@@ -36,7 +36,7 @@ export default function Poster() {
           ))}
         </div>
         <div className="poster-top">
-          <h2 id="poster-h" className="poster-kick">Portfolio <span aria-hidden="true">›</span> Experience</h2>
+          <h2 id="poster-h" className="poster-kick">Experience</h2>
           <p className="poster-count" aria-live="polite">{active + 1} / {n}</p>
         </div>
         <ul className="poster-list" onMouseLeave={() => { hover.current = null; }}>

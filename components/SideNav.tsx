@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const items = [
-  { id: 'work', label: 'Portfolio' },
+  { id: 'work', label: 'Projects' },
   { id: 'builds', label: 'Builds' },
   { id: 'writing', label: 'Writing & Talks' },
   { id: 'words', label: 'Kind words' },

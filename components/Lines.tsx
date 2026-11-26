@@ -9,8 +9,8 @@ function tokens(el: HTMLElement) {
   el.childNodes.forEach(n => {
     if (n.nodeType === 3) (n.textContent || '').split(/\s+/).filter(Boolean).forEach(w => out.push(esc(w)));
     else if (n.nodeType === 1) {
-      const e = n as HTMLElement, tag = e.tagName.toLowerCase(), cls = e.className ? ` class="${e.className}"` : '';
-      (e.textContent || '').split(/\s+/).filter(Boolean).forEach(w => out.push(`<${tag}${cls}>${esc(w)}</${tag}>`));
+      /* keep inline elements (like the highlighted lenses) whole so they stay on one line */
+      out.push((n as HTMLElement).outerHTML);
     }
   });
   return out;

@@ -7,23 +7,11 @@ import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
 import Poster from '@/components/Poster';
+import Projects from '@/components/Projects';
+import WorkedWith from '@/components/WorkedWith';
 import BigHeading from '@/components/BigHeading';
-import { builds, site, voices, work, writing, type Tile } from '@/lib/content';
+import { builds, site, voices, writing } from '@/lib/content';
 
-function WorkTile({ t }: { t: Tile }) {
-  const cls = `tile${t.wide ? ' wide' : ''} c-${t.hue} wipe`;
-  const inner = (
-    <>
-      <div className="art">
-        {t.note && <span className="note">{t.note}</span>}
-        <h4>{t.title}</h4>
-        {t.big && <span className="big" aria-hidden="true">{t.big}</span>}
-      </div>
-      <p className="cap"><b>{t.org}</b> <span>/ {t.role}</span><span className="go">{t.href ? 'Read the case study' : 'Case study soon'}</span></p>
-    </>
-  );
-  return t.href ? <a className={cls} href={t.href} target="_blank" rel="noopener">{inner}</a> : <div className={cls}>{inner}</div>;
-}
 
 const reach = [
   { href: `mailto:${site.email}`, glyph: '@', label: 'Email', hue: 'blue', ext: false },
@@ -39,17 +27,13 @@ export default function Home() {
       <main>
         <Hero />
         <Poster />
+        <WorkedWith />
+        <section className="work-full" id="work">
+          <div className="wrap"><Projects /></div>
+        </section>
         <div className="layout">
           <SideNav />
           <div className="main">
-            <section className="section" id="work">
-              {work.map(g => (
-                <div className="work-group" key={g.id} id={g.id}>
-                  <div className="wg-head rv-rise"><h3>{g.title}</h3><span className="hand">{g.kicker}</span></div>
-                  <div className="tiles">{g.tiles.map(t => <WorkTile key={t.org + t.title} t={t} />)}</div>
-                </div>
-              ))}
-            </section>
 
             <section className="section" id="builds">
               <div className="sec-head big">

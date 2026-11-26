@@ -168,3 +168,25 @@ export const experience: { org: string; role: string; line: string; hue: Hue; hr
   { org: 'Selar', role: 'Product designer', line: 'Experiences for 240,000 African creators', hue: 'pink', href: '#product' },
   { org: 'Blue Fintech', role: 'First product hire', line: 'Peer-to-peer payments, from an idea to 50,000 users', hue: 'blue', href: '#product' },
 ];
+
+/* Organisations for the "Worked with" strip */
+export const workedWith = ['The New York Times', 'Gates Foundation', 'Cook Medical', 'Nexpring Health', 'Heritage Group', 'Elevate Ventures', 'Selar'];
+
+/* Project cards. `image` takes a screenshot path in /public when one is ready. */
+export type Area = 'Product' | 'Strategy' | 'Venture';
+export type Project = { org: string; title: string; area: Area; kind: string; hue: Hue; href?: string; image?: string; big?: string };
+
+export const projects: Project[] = [
+  { org: 'The New York Times', title: 'Built a context layer of institutional knowledge that powers AI tools for the news app team', area: 'Strategy', kind: 'AI strategy', hue: 'blue' },
+  { org: 'Blue Fintech', title: 'Took peer-to-peer mobile payments from an idea to 50,000 users as the first product hire', area: 'Product', kind: 'Product management', hue: 'violet', href: CASE + 'Blue', big: '50k' },
+  { org: 'Cook Medical', title: 'Assessed interventional MRI technologies in China for partnership, licensing or acquisition', area: 'Strategy', kind: 'Corporate development', hue: 'pink' },
+  { org: 'Selar', title: 'Gave African creators a simple way to receive support from their audiences', area: 'Product', kind: 'Product design', hue: 'green', href: CASE + 'ShowLove' },
+  { org: 'Elevate Ventures', title: 'Ran commercial due diligence on an early-stage start-up', area: 'Venture', kind: 'Due diligence', hue: 'sun' },
+  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Product', kind: 'Applied AI', hue: 'blue', href: CASE + 'jesa-ai' },
+  { org: 'Heritage Group', title: 'Supported due diligence on high-growth hardtech companies', area: 'Venture', kind: 'Strategy consulting', hue: 'violet' },
+  { org: 'Nexpring Health', title: 'A market entry strategy that placed second at the Nexpring Health Case Competition', area: 'Strategy', kind: 'Market entry', hue: 'green' },
+  { org: 'Selar', title: 'Rebuilt onboarding for creators selling digital products across Africa', area: 'Product', kind: 'Product design', hue: 'pink', href: CASE + 'Selar-onboarding' },
+  { org: 'IU Innovates', title: 'Guided student founders from idea to a fundable MVP in one month', area: 'Venture', kind: 'Venture building', hue: 'sun' },
+  { org: 'NEPZA', title: 'Digital transformation for Nigeria’s export processing zones authority', area: 'Strategy', kind: 'Digital transformation', hue: 'blue' },
+  { org: 'Cogenthub', title: 'Applied AI for customer experience teams', area: 'Product', kind: 'Applied AI', hue: 'violet' },
+];
