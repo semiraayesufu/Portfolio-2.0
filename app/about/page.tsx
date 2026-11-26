@@ -1,75 +1,105 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
-import AboutTrail from '@/components/AboutTrail';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
-import { passions, personalIndex, site } from '@/lib/content';
+import { hobbies, passions, places, reads, screen, site } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'About Semira Yesufu' };
+
+const Go = () => <svg className="wr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export default function About() {
   return (
     <>
-      <SiteHeader />
-      <main className="about">
-        <div className="in">
-          <div className="ab-hero">
-            <figure className="pol rv" style={{ ['--tilt' as string]: '-2.5deg', ['--i' as string]: 0 }}>
-              <span className="tape" aria-hidden="true" />
+      <SiteHeader current="About" />
+      <main className="ab2">
+        <div className="wrap">
+          {/* intro */}
+          <header className="ab2-hero">
+            <div>
+              <p className="ct-kick">Get to know me</p>
+              <h1 className="ct-head">About</h1>
+              <p className="ab2-tag">Product, strategy and operations</p>
+              <a className="arch-link" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <Arrow /></a>
+            </div>
+            <figure className="ab2-portrait">
               <img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} />
             </figure>
-            <div>
-              <span className="kick rv" style={{ ['--i' as string]: 0 }}>About</span>
-              <h1 className="rv" style={{ ['--i' as string]: 1 }}>Semira Yesufu</h1>
-              <span className="tagline rv" style={{ ['--i' as string]: 2 }}>Product, strategy and operations</span>
-              <div className="btns rv" style={{ ['--i' as string]: 4 }}>
-                <a className="btn solid" href={site.linkedin} target="_blank" rel="noopener">Connect with me on LinkedIn <Arrow /></a>
-              </div>
-            </div>
-          </div>
+          </header>
 
-          <article className="chap">
-            <div className="when"><span className="yr">Chapter one</span><span className="hand">Backstory</span></div>
-            <div className="what">
+          {/* backstory, with the mantra beside it */}
+          <section className="ab2-sec ab2-story" aria-labelledby="story-h">
+            <div className="ab2-story-text">
+              <h2 id="story-h" className="arch-title">Backstory</h2>
               <p>I have always been a technology geek. Leave me with a laptop and I can disappear for days. A new app, a new gadget, and these days a new AI model, still give me the thrill they did when I was a child. I want to open it, set it up my way and find out what it can do. That curiosity became a career. I studied computer science and went straight into building.</p>
-              <p>At <mark>Blue Fintech</mark>, a start-up in Nigeria, I was the <mark>first product hire</mark>, taking <mark>peer-to-peer mobile payments</mark> from an idea to 50,000 users. At <mark>Selar</mark> I designed experiences for 240,000 African creators selling digital products and services globally.</p>
-              <p>Along the way I realised how few seats there are for women in technology, especially in Nigeria. The builder in me wanted to provide a solution, and I founded <mark>Path4Her</mark>, a <mark>technology and AI literacy nonprofit</mark> that has empowered more than <mark>2,000 women</mark> across five locations in Nigeria.</p>
-              <p>My experience in <mark>product management and design</mark> taught me what to build and how to create a delightful experience around it. I wanted to go deeper into the strategy that moves products, businesses and people at scale. That hunger for growth led me to business school, and it has been a fulfilling experience. At <mark>The New York Times</mark> I worked as an <mark>AI Strategist</mark>, building a context layer of institutional knowledge that powered AI-enabled workflows and tools for the news app team. As an <mark>Innovation Fellow</mark> at <mark>IU Innovates</mark>, I worked with student founders to turn their ideas into <mark>fundable MVPs</mark>. I then joined <mark>Elevate Ventures</mark> as a Venture Fellow, doing <mark>commercial due diligence</mark> on an early-stage start-up. Most recently, I completed a strategy consulting project with <mark>Heritage Group Ventures</mark>.</p>
+              <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire, taking peer-to-peer mobile payments from an idea to 50,000 users. At Selar I designed experiences for 240,000 African creators selling digital products and services globally.</p>
+              <p>Along the way I realised how few seats there are for women in technology, especially in Nigeria. The builder in me wanted to provide a solution, and I founded Path4Her, a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
+              <p>Product management and design taught me what to build and how to make it delightful. I wanted to go deeper into the strategy that moves products, businesses and people at scale, and that led me to business school. Since then I have worked as an AI Strategist at The New York Times, an Innovation Fellow at IU Innovates, and on due diligence and strategy projects with Elevate Ventures and Heritage Group Ventures.</p>
             </div>
-          </article>
+            <aside className="ab2-quote">
+              <p className="ab2-quote-k">The mantra I live by</p>
+              <blockquote>A moving woman will always meet her luck.</blockquote>
+            </aside>
+          </section>
 
-          <article className="chap">
-            <div className="when"><span className="yr">Chapter two</span><span className="hand">What I’m passionate about lately</span></div>
-            <div className="what"><ul className="ab-list">{passions.map(p => <li key={p}>{p}</li>)}</ul></div>
-          </article>
-
-          <article className="chap">
-            <div className="when"><span className="yr">Chapter three</span><span className="hand">Personal index</span></div>
-            <div className="what">
-              <dl className="index">{personalIndex.map(r => <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>)}</dl>
-            </div>
-          </article>
-
-          <article className="chap">
-            <div className="when"><span className="yr">Chapter four</span><span className="hand">Say hello</span></div>
-            <div className="what">
-              <p>I’m recruiting for product and business strategy roles for 2027. I’m always happy to talk about AI, products, emerging markets and women in technology.</p>
-              <div className="btns">
-                <a className="btn solid" href={`mailto:${site.email}`}>Email me</a>
-                <a className="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-                <a className="btn" href={site.resume} target="_blank" rel="noopener">Resume</a>
+          {/* personal index */}
+          <section className="ab2-sec" aria-labelledby="index-h">
+            <h2 id="index-h" className="arch-title">A personal index</h2>
+            <p className="ab2-lede">What I do when I’m not working, what I care about lately, and what I keep coming back to.</p>
+            <div className="ab2-grid">
+              <div className="ab2-card">
+                <h3>Hobbies</h3>
+                <ul className="ab2-pills">{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
+              </div>
+              <div className="ab2-card">
+                <h3>Things I’m passionate about lately</h3>
+                <ul className="ab2-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
+              </div>
+              <div className="ab2-card">
+                <h3>Movies and shows</h3>
+                <ul className="ab2-list">{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
+              </div>
+              <div className="ab2-card">
+                <h3>Articles I go back to</h3>
+                <ul className="ab2-reads">
+                  {reads.map(r => (
+                    <li key={r.title}>
+                      <a href={r.href} target="_blank" rel="noopener"><span><b>{r.title}</b><em>{r.by}</em></span><Go /></a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </article>
+          </section>
+
+          {/* travel */}
+          <section className="ab2-sec" aria-labelledby="travel-h">
+            <h2 id="travel-h" className="arch-title">Travel and places</h2>
+            <p className="ab2-lede">Places that have shaped how I see the world.</p>
+            <ul className="ab2-places" aria-label="Explore by place">
+              {places.map(p => <li key={p.city}><a href={`#${slug(p.city)}`}>{p.city}<span>, {p.country}</span></a></li>)}
+            </ul>
+            <div className="ab2-travel-grid">
+            {places.map(p => (
+              <div className="ab2-place" id={slug(p.city)} key={p.city}>
+                <p className="ab2-place-h">{p.city}<span>{p.country}</span></p>
+                <div className="ab2-photos">
+                  {(p.photos.length ? p.photos : [null, null, null]).map((src, i) => src
+                    ? <img key={src} src={src} alt={`${p.city}, ${p.country}`} loading="lazy" />
+                    : <div key={i} className="ab2-ph" aria-hidden="true"><span>{p.city}</span></div>)}
+                </div>
+              </div>
+            ))}
+            </div>
+          </section>
 
           <div className="pn" style={{ paddingTop: 24 }}>
-            <Link className="prev" href="/#builds"><span className="arrow"><Arrow /></span><div><span className="kick">Previous</span><b>Beyond the 9 to 5</b></div></Link>
-            <Link className="next" href="/#work"><div><span className="kick">Next</span><b>Selected work</b></div><span className="arrow"><Arrow /></span></Link>
+            <Link className="next solo" href="/#work"><div><span className="kick">Next</span><b>Selected projects</b></div><span className="arrow"><Arrow /></span></Link>
           </div>
-          <Footer style={{ marginTop: 0, marginBottom: 40 }} />
+          <Footer />
         </div>
-        <AboutTrail />
       </main>
     </>
   );
