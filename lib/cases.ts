@@ -671,6 +671,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'heritage',
     name: 'The Heritage Group',
+    locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
     dek: 'The Heritage Group asked whether a university patent for a polymer-modified asphalt was worth licensing. I led the commercial work, from pricing and market sizing to the go-to-market plan.',
