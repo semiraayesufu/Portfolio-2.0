@@ -1520,3 +1520,6 @@ body{font-weight:420}
 .pl-photos.n4.tall .t1{grid-column:2 / span 2}
 .pl-photos.n4.tall .t2{grid-column:2}
 .pl-photos.n4.tall .t3{grid-column:3}
+/* Light mode after rachelchen.tech: soft paper grey instead of pure white, grain kept */
+:root[data-theme="light"]{--bg:#F3F3F1;--surface:#EAEAE7;--surface-2:#E2E2DE;--grain:.15}
+:root[data-theme="light"] .top.scrolled{background:color-mix(in srgb,#F3F3F1 88%,transparent)}
