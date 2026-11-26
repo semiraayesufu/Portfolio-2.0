@@ -13,9 +13,9 @@ const chars = (t: string) => [...t].map((c, i) => `<span class="ch" style="--ci:
 export default function Hero() {
   const cover = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
-  const { pluck, chord } = useSound();
+  const { pluck, bar } = useSound();
   const pluckRef = useRef(pluck); pluckRef.current = pluck;
-  const chordRef = useRef(chord); chordRef.current = chord;
+  const barRef = useRef(bar); barRef.current = bar;
 
   useEffect(() => {
     const c = cover.current!, n = name.current!;
@@ -38,16 +38,17 @@ export default function Hero() {
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
     const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
-    /* every switch plays the next chord of a short progression (C, Am, Em, F, G, C),
-       with its melody note on top, while the cover is on screen */
-    const PROG = [
-      [130.81, 261.63, 329.63, 392.0, 659.25],
-      [110.0, 220.0, 261.63, 329.63, 523.25],
-      [82.41, 164.81, 196.0, 246.94, 493.88],
-      [87.31, 174.61, 220.0, 261.63, 440.0],
-      [98.0, 196.0, 246.94, 293.66, 493.88],
-      [130.81, 261.63, 329.63, 392.0, 523.25],
-    ];
+    /* every switch plays the next bar of Erik Satie's Gymnopédie No. 1 (1888, public domain):
+       the waltz bass, the floating Gmaj7 and Dmaj7 chords, and its opening melody */
+    const G = { bass: 98.0, chord: [246.94, 293.66, 369.99] }, D = { bass: 146.83, chord: [220.0, 277.18, 369.99] };
+    const SCORE = [
+      { ...G, melody: [[739.99, 1, 1], [880.0, 2, 1]] },
+      { ...D, melody: [[783.99, 0, 1], [739.99, 1, 1], [554.37, 2, 1]] },
+      { ...G, melody: [[493.88, 0, 1], [554.37, 1, 1], [587.33, 2, 1]] },
+      { ...D, melody: [[440.0, 0, 3]] },
+      { ...G, melody: [[369.99, 0, 3]] },
+      { ...D, melody: [] },
+    ] as { bass: number; chord: number[]; melody: [number, number, number][] }[];
     let inView = true;
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
     io.observe(c);
@@ -67,7 +68,7 @@ export default function Hero() {
     let step = -1;
     const next = () => {
       step = (step + 1) % nameLoop.length;
-      if (inView && !document.hidden) chordRef.current(PROG[step % PROG.length]);
+      if (inView && !document.hidden) barRef.current(SCORE[step % SCORE.length]);
       nameLoop[step].forEach((t, i) => later(() => swap(i, t), i * 140));
     };
 
