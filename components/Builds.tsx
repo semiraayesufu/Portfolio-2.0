@@ -52,7 +52,7 @@ export default function Builds() {
               </button>
               <div className="arch-body" id={`arch-${i}`} role="region" hidden={!isOpen}>
                 <div className="arch-text">
-                  {b.body.map(t => <p key={t}>{t.split(/(\[[^\]]+\])/).map((part, k) => part.startsWith('[') ? <span key={k} className="hl">{part.slice(1, -1)}</span> : part)}</p>)}
+                  {b.body.map(t => <p key={t}>{t.split(/(\[[^\]]+\])/).map((part, k) => part.startsWith('[') ? <span key={k} className="hl hl-pink">{part.slice(1, -1)}</span> : part)}</p>)}
                   {b.shots && <Carousel shots={b.shots} name={b.name} stickers={b.stickers} />}
                   {b.credit && <p className="arch-credit">{b.credit}</p>}
                   {b.href && <a className="arch-link" href={b.href} target="_blank" rel="noopener">{b.cta} <Arrow /></a>}

@@ -3,8 +3,8 @@
    Browsers only allow sound after the visitor has clicked or tapped once. */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
-type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void };
-const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {} });
+type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void; chord: (freqs: number[]) => void };
+const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {}, chord: () => {} });
 export const useSound = () => useContext(SoundCtx);
 
 export function SoundProvider({ children }: { children: React.ReactNode }) {
@@ -45,21 +45,38 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     o.start(t); o2.start(t); o.stop(t + 0.35); o2.stop(t + 0.35);
   }, []);
 
-  /* a soft piano note: a few harmonics with a quick strike and a long, gentle fade */
-  const piano = useCallback((f: number) => {
+  /* a warm piano voice with a little room echo, used for the hero's chords */
+  const verb = useRef<AudioNode | null>(null);
+  const room = useCallback((c: AudioContext) => {
+    if (verb.current) return verb.current;
+    const input = c.createGain(), d = c.createDelay(1), fb = c.createGain(), lp = c.createBiquadFilter(), wet = c.createGain();
+    d.delayTime.value = 0.21; fb.gain.value = 0.32; lp.type = 'lowpass'; lp.frequency.value = 2200; wet.gain.value = 0.28;
+    input.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(c.destination);
+    verb.current = input; return input;
+  }, []);
+  const note = useCallback((c: AudioContext, f: number, at: number, vol: number, len: number) => {
+    const out = c.createGain(), lp = c.createBiquadFilter();
+    out.gain.setValueAtTime(0.0001, at); out.gain.exponentialRampToValueAtTime(vol, at + 0.02); out.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(Math.min(f * 5, 6000), at); lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.5, 400), at + len * 0.8);
+    out.connect(lp); lp.connect(c.destination); lp.connect(room(c));
+    [[1, 1], [2, 0.32], [3, 0.1]].forEach(([h, a]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f * h * (h > 1 ? 1.002 : 1), at);
+      g.gain.setValueAtTime(a, at); g.gain.exponentialRampToValueAtTime(0.0001, at + len / h);
+      o.connect(g).connect(out); o.start(at); o.stop(at + len + 0.05);
+    });
+  }, [room]);
+  /* a rolled chord: bass first, inner notes after, melody note last and a touch brighter */
+  const chord = useCallback((freqs: number[]) => {
     if (!onRef.current) return;
     const c = ctx.current; if (!c || c.state !== 'running') return;
-    const t = c.currentTime, out = c.createGain();
-    out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.06, t + 0.012); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 2, t + 1.2);
-    out.connect(lp).connect(c.destination);
-    [[1, 1], [2, 0.45], [3, 0.18], [4, 0.08]].forEach(([h, a]) => {
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(f * h * (h > 1 ? 1.0015 : 1), t);
-      g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6 / h);
-      o.connect(g).connect(out); o.start(t); o.stop(t + 1.7);
+    const t = c.currentTime + 0.02, n = freqs.length;
+    freqs.forEach((f, i) => {
+      const top = i === n - 1;
+      note(c, f, t + (top ? 0.2 : i * 0.055), top ? 0.05 : 0.026, top ? 2.4 : 2);
     });
-  }, []);
+  }, [note]);
+  const piano = useCallback((f: number) => chord([f]), [chord]);
 
   useEffect(() => {
     const click = (e: MouseEvent) => {
@@ -84,5 +101,5 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     });
   }, [tone]);
 
-  return <SoundCtx.Provider value={{ on, toggle, pluck, piano }}>{children}</SoundCtx.Provider>;
+  return <SoundCtx.Provider value={{ on, toggle, pluck, piano, chord }}>{children}</SoundCtx.Provider>;
 }

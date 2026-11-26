@@ -1282,3 +1282,5 @@ body{font-weight:420}
 .rd-verdict{margin:0;min-height:1.4em;font-size:16px;color:var(--muted)}
 .rd-verdict.right{color:var(--role-c)}
 .rd-a{margin-top:0}
+.hl.hl-pink{background:linear-gradient(color-mix(in srgb,var(--c-pink) 34%,transparent),color-mix(in srgb,var(--c-pink) 34%,transparent)) 0 92%/100% 42% no-repeat}
+.hl.hl-violet{background:linear-gradient(color-mix(in srgb,var(--c-violet) 38%,transparent),color-mix(in srgb,var(--c-violet) 38%,transparent)) 0 92%/100% 42% no-repeat}

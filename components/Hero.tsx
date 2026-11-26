@@ -13,9 +13,9 @@ const chars = (t: string) => [...t].map((c, i) => `<span class="ch" style="--ci:
 export default function Hero() {
   const cover = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
-  const { pluck, piano } = useSound();
+  const { pluck, chord } = useSound();
   const pluckRef = useRef(pluck); pluckRef.current = pluck;
-  const pianoRef = useRef(piano); pianoRef.current = piano;
+  const chordRef = useRef(chord); chordRef.current = chord;
 
   useEffect(() => {
     const c = cover.current!, n = name.current!;
@@ -38,14 +38,21 @@ export default function Hero() {
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
     const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
-    /* each role rings its own piano note, rising C, E, G, C, while the cover is on screen */
-    const KEYS: Record<string, number> = { Semira: 523.25, Designer: 659.25, Strategist: 783.99, Builder: 1046.5 };
+    /* every switch plays the next chord of a short progression (C, Am, Em, F, G, C),
+       with its melody note on top, while the cover is on screen */
+    const PROG = [
+      [130.81, 261.63, 329.63, 392.0, 659.25],
+      [110.0, 220.0, 261.63, 329.63, 523.25],
+      [82.41, 164.81, 196.0, 246.94, 493.88],
+      [87.31, 174.61, 220.0, 261.63, 440.0],
+      [98.0, 196.0, 246.94, 293.66, 493.88],
+      [130.81, 261.63, 329.63, 392.0, 523.25],
+    ];
     let inView = true;
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
     io.observe(c);
     const swap = (i: number, t: string) => {
       if (cur[i] === t) return; cur[i] = t;
-      if (KEYS[t] && inView && !document.hidden) pianoRef.current(KEYS[t]);
       /* the logo takes the colour of the role that just appeared */
       if (ROLE_C[t]) document.documentElement.style.setProperty('--role-c', ROLE_C[t]);
       const box = boxes[i], old = [...box.querySelectorAll('.slide')];
@@ -58,7 +65,11 @@ export default function Hero() {
       requestAnimationFrame(() => slide.classList.remove('in'));
     };
     let step = -1;
-    const next = () => { step = (step + 1) % nameLoop.length; nameLoop[step].forEach((t, i) => later(() => swap(i, t), i * 140)); };
+    const next = () => {
+      step = (step + 1) % nameLoop.length;
+      if (inView && !document.hidden) chordRef.current(PROG[step % PROG.length]);
+      nameLoop[step].forEach((t, i) => later(() => swap(i, t), i * 140));
+    };
 
     /* line the photo up with the capitals: top of the caps to the baseline */
     const word = n.querySelector<HTMLElement>('.swapbox .word')!;
