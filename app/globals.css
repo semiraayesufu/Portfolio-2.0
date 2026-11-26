@@ -1643,3 +1643,9 @@ body{font-weight:420}
 .ab3-reads em{font-size:17px}
 .foot{font-size:16px}
 @media (max-width:820px){.rec-grid li:nth-child(-n+3) b,.rec-grid li:nth-child(n+4) b,.rec-grid b{font-size:34px}.rec-grid span{font-size:16px}.cover-foot .hero-now dd{font-size:18px}}
+/* About: social icons under the role line, after sequoiacap.com */
+.ab5-social{list-style:none;margin:clamp(18px,2vw,26px) 0 0;padding:0;display:flex;justify-content:center;gap:12px}
+.ab5-social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);color:var(--ink);transition:background .2s,border-color .2s}
+.ab5-social a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.ab5-social svg{width:18px;height:18px;fill:currentColor}
+.ab5-social svg.ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
