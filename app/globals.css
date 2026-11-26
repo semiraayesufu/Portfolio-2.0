@@ -1284,3 +1284,11 @@ body{font-weight:420}
 .rd-a{margin-top:0}
 .hl.hl-pink{background:linear-gradient(color-mix(in srgb,var(--c-pink) 34%,transparent),color-mix(in srgb,var(--c-pink) 34%,transparent)) 0 92%/100% 42% no-repeat}
 .hl.hl-violet{background:linear-gradient(color-mix(in srgb,var(--c-violet) 38%,transparent),color-mix(in srgb,var(--c-violet) 38%,transparent)) 0 92%/100% 42% no-repeat}
+
+/* Cogenthubcx.ai: deep navy with a glowing network mesh, after the company's own banner */
+.card-art.is-mesh{background:
+  radial-gradient(55% 35% at 40% 60%,rgba(110,90,255,.45),transparent 70%),
+  radial-gradient(45% 30% at 75% 45%,rgba(60,130,255,.35),transparent 70%),
+  linear-gradient(170deg,#03031A 0%,#080A3A 55%,#0D0B4A 100%)}
+.card-mesh{position:absolute;inset:0;background:url(/assets/projects/cogent-mesh.svg) center/cover no-repeat;filter:drop-shadow(0 0 6px rgba(120,160,255,.55))}
+.card-art.is-mesh .card-mark{position:relative;z-index:1}
