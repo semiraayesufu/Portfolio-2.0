@@ -25,7 +25,7 @@ export default function Places() {
 
   return (
     <div className="pl">
-      <p className="pl-k">Explore by place</p>
+      <p className="pl-k">Explore by city</p>
       <div className="pl-grid">
         <ul className="pl-names">
           {places.map((x, i) => (

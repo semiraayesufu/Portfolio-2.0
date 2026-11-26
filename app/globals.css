@@ -1537,3 +1537,6 @@ body{font-weight:420}
 }
 .pl-names button{font-size:clamp(30px,3.8vw,54px);line-height:1.08}
 .ab5-pic:hover img{filter:grayscale(1) contrast(1.05)}
+/* Travel photos in black and white, colour returns on hover */
+.pl-photos .pl-tile img{filter:grayscale(1) contrast(1.04);transition:filter .5s,transform .6s var(--out)}
+.pl-photos .pl-tile:hover img{filter:grayscale(0)}
