@@ -5,12 +5,13 @@ import { useState } from 'react';
 import { builds, type Shot } from '@/lib/content';
 import Arrow from '@/components/Arrow';
 
-function Carousel({ shots, name }: { shots: Shot[]; name: string }) {
+function Carousel({ shots, name, stickers }: { shots: Shot[]; name: string; stickers?: { src: string; pos: string }[] }) {
   const [i, setI] = useState(0);
   const n = shots.length;
   const go = (d: number) => setI(v => (v + d + n) % n);
   return (
-    <div className="arch-car" role="group" aria-roledescription="carousel" aria-label={`${name} images`}>
+    <div className={`arch-car${stickers ? ' has-stickers' : ''}`} role="group" aria-roledescription="carousel" aria-label={`${name} images`}>
+      {stickers?.map(st => <img key={st.src} className={`arch-sticker s-${st.pos}`} src={st.src} alt="" aria-hidden="true" loading="lazy" />)}
       <div className="arch-frame">
         {shots.map((s, k) => (
           <figure key={s.src} className={`arch-shot${k === i ? ' on' : ''}${s.fit === 'cover' ? ' is-cover' : ''}${s.tone ? ' tone-' + s.tone : ''}`} aria-hidden={k !== i}
@@ -52,7 +53,8 @@ export default function Builds() {
               <div className="arch-body" id={`arch-${i}`} role="region" hidden={!isOpen}>
                 <div className="arch-text">
                   {b.body.map(t => <p key={t}>{t}</p>)}
-                  {b.shots && <Carousel shots={b.shots} name={b.name} />}
+                  {b.shots && <Carousel shots={b.shots} name={b.name} stickers={b.stickers} />}
+                  {b.credit && <p className="arch-credit">{b.credit}</p>}
                   {b.href && <a className="arch-link" href={b.href} target="_blank" rel="noopener">{b.cta} <Arrow /></a>}
                 </div>
               </div>
