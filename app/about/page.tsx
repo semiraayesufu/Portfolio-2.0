@@ -52,7 +52,7 @@ export default function About() {
               <div className="arch-intro">
                 <p className="ab3-k"><span className="hl hl-pink">Personal anecdotes</span></p>
                 <h2 id="index-h" className="arch-title">A personal index</h2>
-                <p className="arch-blurb">What I care about lately, what I do when I’m not working, and what I keep coming back to.</p>
+                <p className="arch-blurb">What I care about lately and what I do when I’m not working.</p>
               </div>
               <div className="ab3-index">
                 <div className="ab3-lead">
@@ -61,20 +61,20 @@ export default function About() {
                 </div>
                 <div className="ab3-cols">
                   <div>
-                    <h3>Hobbies</h3>
-                    <ul>{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
-                  </div>
-                  <div>
-                    <h3>Movies and shows</h3>
-                    <ul>{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
-                  </div>
-                  <div>
                     <h3>Articles I go back to</h3>
                     <ul className="ab3-reads">
                       {reads.map(r => (
                         <li key={r.title}><a href={r.href} target="_blank" rel="noopener"><span>{r.title}<em>{r.by}</em></span><Go /></a></li>
                       ))}
                     </ul>
+                  </div>
+                  <div>
+                    <h3>Hobbies</h3>
+                    <ul>{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
+                  </div>
+                  <div>
+                    <h3>Movies and shows</h3>
+                    <ul>{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
                   </div>
                 </div>
               </div>
