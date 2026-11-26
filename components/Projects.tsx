@@ -5,6 +5,12 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { projects, type Area } from '@/lib/content';
 
+/* three colours per card feed a soft, grainy gradient like rachelchen.tech */
+const bgVars = (bg?: string) => {
+  const [a, b, c] = (bg ?? '#26262B,#3A3A42,#1A1A1E').split(',');
+  return { ['--g1' as string]: a, ['--g2' as string]: b, ['--g3' as string]: c };
+};
+
 const AREAS: ('All' | Area)[] = ['All', 'Applied AI', 'Products', 'Strategy'];
 
 export default function Projects() {
@@ -36,7 +42,7 @@ export default function Projects() {
     const g = grid.current, t = tag.current; if (!g || !t || !matchMedia('(hover: hover)').matches) return;
     const move = (e: PointerEvent) => {
       const card = (e.target as HTMLElement).closest<HTMLElement>('.card');
-      if (!card) { t.classList.remove('on'); return; }
+      if (!card || !card.dataset.tag) { t.classList.remove('on'); return; }
       t.textContent = card.dataset.tag || '';
       t.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`;
       t.classList.add('on');
@@ -76,19 +82,21 @@ export default function Projects() {
               if (i % 2 !== col) return null;
               const body = (
                 <>
-                  <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}`} style={{ aspectRatio: p.ar ?? '16 / 10' }}>
+                  <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}`} style={{ aspectRatio: p.ar ?? '16 / 10', ...bgVars(p.bg) }}>
                     {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
+                    {p.locked && <span className="art-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>Locked</span>}
                   </div>
                   <p className="card-cap">
                     <span className="cap-org">{p.org}</span><span className="cap-sep" aria-hidden="true">/</span>
-                    <span className="cap-meta">{p.href ? `${p.kind}${p.year ? ' ' + p.year : ''}` : 'Coming soon'}</span>
+                    <span className="cap-meta">{`${p.kind}${p.year ? ' ' + p.year : ''}`}</span>
+                    {p.locked && <span className="cap-lock" aria-label="Locked under NDA" title="Locked"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg></span>}
                   </p>
                   <p className="card-line">{p.title}</p>
                 </>
               );
               return p.href
                 ? <Link key={p.org} className="card" href={p.href} data-tag="View case study" style={{ ['--i' as string]: col }}>{body}</Link>
-                : <article key={p.org} className="card is-soon" data-tag="Case study coming soon" style={{ ['--i' as string]: col }}>{body}</article>;
+                : <article key={p.org} className="card is-static" {...(p.locked ? { 'data-tag': 'Locked under NDA' } : {})} style={{ ['--i' as string]: col }}>{body}</article>;
             })}
           </div>
         ))}
