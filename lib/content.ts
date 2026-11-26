@@ -199,7 +199,7 @@ export const experience: { org: string; role: string; line: string; hue: Hue; hr
   { org: 'Heritage Group', role: 'Strategy consulting', line: 'Due diligence for high-growth hardtech companies', hue: 'green', href: '#venture' },
   { org: 'IU Innovates', role: 'Innovation Fellow', line: 'Student founders, from idea to fundable MVP in a month', hue: 'sun', href: '#venture' },
   { org: 'Cook Medical', role: 'MBA consulting', line: 'Partnership, licensing and acquisition options for interventional MRI in China', hue: 'pink', href: '#strategy' },
-  { org: 'Path4Her', role: 'Founder', line: 'Technology and AI literacy for more than 2,000 women in Nigeria', hue: 'violet', href: '#labs' },
+  { org: 'Path4Her', role: 'Founder', line: 'Technology and AI literacy for more than 2,000 women in Nigeria', hue: 'violet', href: '#builds' },
   { org: 'Selar', role: 'Product designer', line: 'Experiences for 240,000 African creators', hue: 'pink', href: '#product' },
   { org: 'Blue Fintech', role: 'First product hire', line: 'Peer-to-peer payments, from an idea to 50,000 users', hue: 'blue', href: '#product' },
 ];

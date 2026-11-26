@@ -6,9 +6,10 @@ import Logo from './Logo';
 const links = [
   { href: '/about/', label: 'About' },
   { href: '/#work', label: 'Projects' },
-  { href: '/#labs', label: 'Labs' },
+  { href: '/#builds', label: 'Builds' },
   { href: '/#writing', label: 'Writing' },
   { href: '/contact/', label: 'Contact' },
+  { href: '/fun/', label: 'Fun' },
 ];
 
 export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
