@@ -35,7 +35,7 @@ export default function Builds() {
   return (
     <div className="arch">
       <div className="arch-intro">
-        <h2 className="arch-title">Beyond the bricks</h2>
+        <h2 className="arch-title">Beyond the 9 to 5</h2>
         <p className="arch-blurb">Beyond building products and processes, I want to be a beacon of hope for others to do more and be more. Today, that looks like a nonprofit for young women and girls in tech.</p>
       </div>
       <ul className="arch-list">
