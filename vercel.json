@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/work/:slug*", "destination": "/projects/:slug*", "permanent": true }
+  ]
+}
