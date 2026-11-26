@@ -88,7 +88,7 @@ export default function Projects() {
                   </div>
                   <p className="card-cap">
                     <span className="cap-org">{p.org}</span><span className="cap-sep" aria-hidden="true">/</span>
-                    <span className="cap-meta">{`${p.kind}${p.year ? ' ' + p.year : ''}`}</span>
+                    <span className="cap-meta">{`${p.kind}${p.year ? ', ' + p.year : ''}`}</span>
                     {p.locked && <span className="cap-lock" aria-label="Locked under NDA" title="Locked"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg></span>}
                   </p>
                   <p className="card-line">{p.title}</p>

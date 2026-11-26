@@ -52,7 +52,7 @@ export default async function CasePage({ params }: Props) {
           <Link href={`/work/${next.slug}/`} className="cs-next-card">
             <span className="cs-next-img"><img src={next.hero} alt="" loading="lazy" />{next.locked && <span className="art-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>Locked</span>}</span>
             <span className="cs-next-text">
-              <span className="cs-next-cap">{next.name}<span aria-hidden="true"> / </span>{nextCard?.kind}{nextCard?.year ? ` ${nextCard.year}` : ''}</span>
+              <span className="cs-next-cap">{next.name}<span aria-hidden="true"> / </span>{nextCard?.kind}{nextCard?.year ? `, ${nextCard.year}` : ''}</span>
               <b>{next.teaser ?? next.title}</b>
               <span className="cs-next-go">{next.locked ? 'Enter password to view' : 'Read the case study'} <Arrow /></span>
             </span>
