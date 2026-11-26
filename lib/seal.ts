@@ -6,8 +6,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CaseStudy } from '@/lib/cases';
 
-/* Set CASE_PASSWORD in Vercel to change it. The fallback keeps local builds working. */
-const PASSWORD = (process.env.CASE_PASSWORD || 'open sesame').trim().toLowerCase();
+/* The password lives only in the CASE_PASSWORD environment variable (Vercel settings,
+   or .env.local for local builds). With no password set, the build stops instead of
+   publishing locked cases unprotected. */
+const RAW = process.env.CASE_PASSWORD;
+if (!RAW || !RAW.trim()) throw new Error('CASE_PASSWORD is not set. Add it in Vercel or .env.local before building.');
+const PASSWORD = RAW.trim().toLowerCase();
 const ITER = 210000;
 
 const toB64 = (u: Uint8Array) => Buffer.from(u).toString('base64');
