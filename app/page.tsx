@@ -7,8 +7,9 @@ import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
 import Projects from '@/components/Projects';
+import Builds from '@/components/Builds';
 import BigHeading from '@/components/BigHeading';
-import { builds, site, voices, writing } from '@/lib/content';
+import { site, voices, writing } from '@/lib/content';
 
 
 const reach = [
@@ -27,32 +28,12 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
+        <section className="builds-full" id="builds">
+          <div className="wrap"><Builds /></div>
+        </section>
         <div className="layout">
           <SideNav />
           <div className="main">
-
-            <section className="section" id="builds">
-              <div className="sec-head big">
-                <BigHeading words={[{ t: 'Things' }, { t: 'I’ve', indent: 1.1 }, { t: 'built', indent: 2.2, em: true }]} />
-                <div className="rv-rise"><span className="hand">On my own time</span><Lines>A nonprofit, toolkits, a book and a few keepsakes. Each one started as a problem I kept running into.</Lines></div>
-              </div>
-              <div className="builds">
-                {builds.map(b => {
-                  const body = (
-                    <>
-                      <span className="type">{b.type}</span>
-                      <h3>{b.title}</h3>
-                      <p>{b.body}</p>
-                      {b.cta && <span className="more">{b.cta} <Arrow /></span>}
-                    </>
-                  );
-                  const cls = `rv-rise build${b.feature ? ' feature' : ''}`;
-                  return b.href
-                    ? <a key={b.title} className={cls} href={b.href} target="_blank" rel="noopener">{body}</a>
-                    : <div key={b.title} className={cls}>{body}</div>;
-                })}
-              </div>
-            </section>
 
             <section className="section" id="writing">
               <div className="sec-head big">

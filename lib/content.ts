@@ -77,16 +77,48 @@ export const work: WorkGroup[] = [
   },
 ];
 
-export type Build = { type: string; title: string; body: string; href?: string; cta?: string; feature?: boolean };
+export type Build = {
+  name: string; what: string; tag: string; body: string[];
+  href?: string; cta?: string; brand?: 'path4her';
+  stats?: { value: string; label: string }[];
+};
 
+/* Things I've built: an archive list. Each row opens to show more. */
 export const builds: Build[] = [
-  { type: 'Nonprofit', title: 'Path4Her', body: 'A technology and AI literacy nonprofit I founded in 2022. It has empowered more than 2,000 women across five locations in Nigeria. I now serve on its board as an advisor.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her', feature: true },
-  { type: 'Toolkit', title: 'The MBA Playbook', body: 'My business school notes, rewritten as tools anyone can use for real business decisions.', href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook' },
-  { type: 'Book', title: 'Getting Started with Product Design', body: 'A starting point for people moving into product design.' },
-  { type: 'Toolkit', title: 'Product Design Job Bundle', body: 'Templates for designers preparing for their job search.' },
-  { type: 'Toolkit', title: 'Umrah Packing List', body: 'A checklist I made for my own Umrah and now share with others.' },
-  { type: 'Keepsake', title: 'Medium Reflections', body: 'Essays on AI, careers, money and growth, written as I go.', href: 'https://medium.com/@semirayesufu', cta: 'Read on Medium' },
-  { type: 'Keepsake', title: 'VSCO Photos and Presets', body: 'Photos from my travels and the presets I edit them with.' },
+  {
+    name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder, 2022',
+    body: [
+      'I founded Path4Her in 2022 to introduce young Nigerian women and teenage girls to careers in tech, especially product roles that are often hidden behind the idea that tech is only for coders.',
+      'Path4Her partners with schools to run workshops and share resources and mentorship. I led it as Executive Director until 2025 and now serve on its board as an advisor.',
+    ],
+    stats: [
+      { value: '2,000+', label: 'Women and girls reached' },
+      { value: '5', label: 'Locations across Nigeria' },
+      { value: '₦1.8M', label: 'Raised for outreach' },
+    ],
+    href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
+  },
+  {
+    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit, 2026',
+    body: ['My business school notes, rewritten as tools anyone can use for real business decisions.'],
+    href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook',
+  },
+  {
+    name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book',
+    body: ['A starting point for people moving into product design.'],
+  },
+  {
+    name: 'Product Design Job Bundle', what: 'Job search templates', tag: 'Toolkit',
+    body: ['Templates for designers preparing for their job search.'],
+  },
+  {
+    name: 'Umrah Packing List', what: 'Travel checklist', tag: 'Template',
+    body: ['A checklist I made for my own Umrah and now share with others preparing for the trip.'],
+  },
+  {
+    name: 'VSCO Photos and Presets', what: 'Photography', tag: 'Keepsake',
+    body: ['Photos from my travels and the presets I use to edit them.'],
+  },
 ];
 
 export const voices = [
