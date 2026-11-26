@@ -119,7 +119,6 @@ export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
   { title: 'The Odyssey' },
-  { title: 'Akeelah and the Bee' },
   { title: 'Brooklyn Nine-Nine' },
   { title: 'Gossip Girl' },
   { title: 'Suits' },
