@@ -34,7 +34,7 @@ export const nameLoop: [string, string][] = [
 ];
 
 /* Photos in the frame between the two words */
-export const heroPhotos = ['/assets/slot-1.jpg', '/assets/slot-2.jpg', '/assets/slot-tag.jpg'];
+export const heroPhotos = ['/assets/slot-1.jpg', '/assets/slot-tag.jpg'];
 
 const CASE = 'https://semiraworks.framer.website/';
 
@@ -155,4 +155,16 @@ export const talks: Talk[] = [
   { year: '2022', title: 'Getting Started in UX Design', host: 'Digital Summit 2022' },
   { year: '2022', title: 'Standing Out as an Entry-Level Designer', host: 'Haut Institute of Technology' },
   { year: '2022', title: 'The Amazing Solution for your Career Growth', host: 'Open Source Community Africa, Abuja' },
+];
+
+/* The pinned Portfolio index: scrolling (or hovering) lights each role in turn */
+export const experience: { org: string; role: string; line: string; hue: Hue; href: string }[] = [
+  { org: 'The New York Times', role: 'AI Strategist', line: 'A context layer of institutional knowledge for the news app team', hue: 'blue', href: '#strategy' },
+  { org: 'Elevate Ventures', role: 'Venture Fellow', line: 'Commercial due diligence on an early-stage start-up', hue: 'violet', href: '#venture' },
+  { org: 'Heritage Group', role: 'Strategy consulting', line: 'Due diligence for high-growth hardtech companies', hue: 'green', href: '#venture' },
+  { org: 'IU Innovates', role: 'Innovation Fellow', line: 'Student founders, from idea to fundable MVP in a month', hue: 'sun', href: '#venture' },
+  { org: 'Cook Medical', role: 'MBA consulting', line: 'Partnership, licensing and acquisition options for interventional MRI in China', hue: 'pink', href: '#strategy' },
+  { org: 'Path4Her', role: 'Founder', line: 'Technology and AI literacy for more than 2,000 women in Nigeria', hue: 'violet', href: '#builds' },
+  { org: 'Selar', role: 'Product designer', line: 'Experiences for 240,000 African creators', hue: 'pink', href: '#product' },
+  { org: 'Blue Fintech', role: 'First product hire', line: 'Peer-to-peer payments, from an idea to 50,000 users', hue: 'blue', href: '#product' },
 ];

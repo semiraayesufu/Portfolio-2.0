@@ -6,7 +6,7 @@ import Logo from './Logo';
 
 const links = [
   { href: '/about/', label: 'About' },
-  { href: '/#work', label: 'Portfolio' },
+  { href: '/#portfolio', label: 'Portfolio' },
   { href: '/#builds', label: 'Builds' },
   { href: '/#writing', label: 'Writing & Talks' },
   { href: '/#contact', label: 'Contact' },

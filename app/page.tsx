@@ -6,6 +6,8 @@ import Lines from '@/components/Lines';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
+import Poster from '@/components/Poster';
+import BigHeading from '@/components/BigHeading';
 import { builds, site, voices, work, writing, type Tile } from '@/lib/content';
 
 function WorkTile({ t }: { t: Tile }) {
@@ -36,12 +38,13 @@ export default function Home() {
       <SiteHeader home />
       <main>
         <Hero />
+        <Poster />
         <div className="layout">
           <SideNav />
           <div className="main">
             <section className="section" id="work">
               {work.map(g => (
-                <div className="work-group" key={g.id}>
+                <div className="work-group" key={g.id} id={g.id}>
                   <div className="wg-head rv-rise"><h3>{g.title}</h3><span className="hand">{g.kicker}</span></div>
                   <div className="tiles">{g.tiles.map(t => <WorkTile key={t.org + t.title} t={t} />)}</div>
                 </div>
@@ -49,9 +52,9 @@ export default function Home() {
             </section>
 
             <section className="section" id="builds">
-              <div className="sec-head rv-rise">
-                <h2>Things I’ve <em>built</em></h2>
-                <div><span className="hand">On my own time</span><Lines>A nonprofit, toolkits, a book and a few keepsakes. Each one started as a problem I kept running into.</Lines></div>
+              <div className="sec-head big">
+                <BigHeading words={[{ t: 'Things' }, { t: 'I’ve', indent: 1.1 }, { t: 'built', indent: 2.2, em: true }]} />
+                <div className="rv-rise"><span className="hand">On my own time</span><Lines>A nonprofit, toolkits, a book and a few keepsakes. Each one started as a problem I kept running into.</Lines></div>
               </div>
               <div className="builds">
                 {builds.map(b => {
@@ -72,9 +75,9 @@ export default function Home() {
             </section>
 
             <section className="section" id="writing">
-              <div className="sec-head rv-rise">
-                <h2>Writing &amp; <em>talks</em></h2>
-                <div><span className="hand">Where I share what I learn</span><Lines>I write about AI, careers and money, and I have given more than 30 talks and workshops since 2022.</Lines></div>
+              <div className="sec-head big">
+                <BigHeading words={[{ t: 'Writing' }, { t: '& talks', indent: 1.6, em: true }]} />
+                <div className="rv-rise"><span className="hand">Where I share what I learn</span><Lines>I write about AI, careers and money, and I have given more than 30 talks and workshops since 2022.</Lines></div>
               </div>
               <div className="channels rv-rise">
                 {writing.map(w => {

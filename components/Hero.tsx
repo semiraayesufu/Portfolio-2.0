@@ -35,8 +35,11 @@ export default function Hero() {
       m.textContent = t; box.appendChild(m); const w = m.getBoundingClientRect().width; m.remove(); return w;
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
+    const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
     const swap = (i: number, t: string) => {
       if (cur[i] === t) return; cur[i] = t;
+      /* the logo takes the colour of the role that just appeared */
+      document.documentElement.style.setProperty('--role-c', ROLE_C[t] ?? 'var(--c-pink)');
       const box = boxes[i], old = [...box.querySelectorAll('.slide')];
       const slide = document.createElement('span'); slide.className = 'slide';
       slide.innerHTML = `<span class="word" data-role="${t}">${chars(t)}</span>`;
