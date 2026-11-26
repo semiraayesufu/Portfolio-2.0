@@ -145,11 +145,11 @@ export const places: { city: string; country: string; photos: string[]; tall?: b
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
 export const articles = [
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
+  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
+  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
   { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
   { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
   { title: 'A Product Designer’s Introduction to Service Design', mins: 5, year: '2023', href: 'https://semirayesufu.medium.com/crafting-holistic-experiences-a-product-designers-introduction-to-service-design-4075df8e0275' },
-  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
-  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
 ];
 
 export type Talk = { year: string; title: string; host: string };
