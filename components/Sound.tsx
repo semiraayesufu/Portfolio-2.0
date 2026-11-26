@@ -3,8 +3,9 @@
    Browsers only allow sound after the visitor has clicked or tapped once. */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
-type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void; chord: (freqs: number[]) => void };
-const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {}, chord: () => {} });
+export type Bar = { bass: number; chord: number[]; melody: [number, number, number][] };
+type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void; chord: (freqs: number[]) => void; bar: (b: Bar) => void };
+const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {}, chord: () => {}, bar: () => {} });
 export const useSound = () => useContext(SoundCtx);
 
 export function SoundProvider({ children }: { children: React.ReactNode }) {
@@ -77,6 +78,15 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     });
   }, [note]);
   const piano = useCallback((f: number) => chord([f]), [chord]);
+  /* one bar of a waltz: bass on beat one, the chord on beat two, melody notes as [freq, beat, beats long] */
+  const bar = useCallback((b: Bar) => {
+    if (!onRef.current) return;
+    const c = ctx.current; if (!c || c.state !== 'running') return;
+    const beat = 0.62, t = c.currentTime + 0.03;
+    note(c, b.bass, t, 0.03, 2.2);
+    b.chord.forEach((f, i) => note(c, f, t + beat + i * 0.012, 0.016, 1.6));
+    b.melody.forEach(([f, at, len]) => note(c, f, t + at * beat, 0.045, Math.max(1.2, len * beat + 0.8)));
+  }, [note]);
 
   useEffect(() => {
     const click = (e: MouseEvent) => {
@@ -101,5 +111,5 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     });
   }, [tone]);
 
-  return <SoundCtx.Provider value={{ on, toggle, pluck, piano, chord }}>{children}</SoundCtx.Provider>;
+  return <SoundCtx.Provider value={{ on, toggle, pluck, piano, chord, bar }}>{children}</SoundCtx.Provider>;
 }
