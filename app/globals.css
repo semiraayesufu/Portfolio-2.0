@@ -1477,3 +1477,4 @@ body{font-weight:420}
 .ab5-swap img+img{position:absolute;inset:0;height:100%;animation:ab5-fade 12s ease-in-out infinite}
 @keyframes ab5-fade{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ab5-swap img+img{animation:none;opacity:0}}
+.pl-photos img.t3{object-position:50% 60%}

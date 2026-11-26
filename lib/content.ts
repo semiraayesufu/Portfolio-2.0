@@ -136,7 +136,7 @@ export const reads: { title: string; by: string; href?: string }[] = [
 
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
 export const places: { city: string; country: string; photos: string[] }[] = [
-  { city: 'New York', country: 'USA', photos: [] },
+  { city: 'New York', country: 'USA', photos: ['/assets/places/nyc-taxis.webp', '/assets/places/nyc-broadway.webp', '/assets/places/nyc-brownstone.webp', '/assets/places/nyc-street.webp'] },
   { city: 'Los Angeles', country: 'USA', photos: [] },
   { city: 'Chicago', country: 'USA', photos: [] },
   { city: 'Zanzibar', country: 'Tanzania', photos: [] },
