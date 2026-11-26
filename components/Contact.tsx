@@ -5,7 +5,7 @@ import { site } from '@/lib/content';
 const CV_PDF = 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf';
 
 const services = [
-  { name: 'Product management', note: 'Discovery, roadmaps and shipping products people use' },
+  { name: 'Product management', note: 'Discovery, roadmaps and shipping 0 to 1 and 1 to n products' },
   { name: 'AI strategy and enablement', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
   { name: 'Business strategy', note: 'Market sizing, due diligence and commercialisation' },
   { name: 'Product operations', note: 'Analytics, product marketing and go-to-market planning' },
