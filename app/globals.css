@@ -1204,3 +1204,15 @@ body{font-weight:420}
 .ct-mail{display:inline-block}
 .hl{color:var(--ink);font-weight:500;padding:0 .12em;margin:0 -.04em;border-radius:3px;background:linear-gradient(color-mix(in srgb,var(--c-green) 34%,transparent),color-mix(in srgb,var(--c-green) 34%,transparent)) 0 92%/100% 42% no-repeat}
 .theme-btn{background:var(--ink)}.theme-btn svg{stroke:var(--bg);fill:none}
+
+/* Worked With in light mode: brand colours that stay visible on white */
+:root[data-theme="light"] .ww-row li:hover .ww-logo{background:var(--brand-l)}
+.ww-color.on-light{display:none}
+:root[data-theme="light"] .ww-color.on-light{display:block}
+:root[data-theme="light"] .ww-color.on-dark{display:none}
+
+/* Filter bar, after sierra.ai/blog: flat soft pill, no ring or drop shadow */
+.pbar{box-shadow:none;border:0;background:color-mix(in srgb,var(--ink) 5%,var(--bg));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pbar-tab.on{background:color-mix(in srgb,var(--role-c) 16%,var(--bg));color:var(--ink)}
+.pbar-search{border-left:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding-left:6px}
+.pbar-icon:hover{background:transparent}

@@ -206,12 +206,12 @@ export const experience: { org: string; role: string; line: string; hue: Hue; hr
 
 /* Organisations for the "Worked with" strip */
 /* `brand` is the logo's own colour, shown on hover. `hover` swaps in a full-colour file instead. */
-export const workedWith: { name: string; src: string; mask: boolean; h: number; ar: number; brand?: string; hover?: string }[] = [
-  { name: 'The New York Times', src: '/assets/logos/nyt.svg', mask: true, h: 20, ar: 7.4, brand: '#FFFFFF' },
+export const workedWith: { name: string; src: string; mask: boolean; h: number; ar: number; brand?: string; brandLight?: string; hover?: string; hoverLight?: string }[] = [
+  { name: 'The New York Times', src: '/assets/logos/nyt.svg', mask: true, h: 20, ar: 7.4 },
   { name: 'Cook Medical', src: '/assets/logos/cook.svg', mask: false, h: 30, ar: 1.52, hover: '/assets/logos/cook-color.svg' },
   { name: 'The Heritage Group', src: '/assets/logos/heritage.png', mask: true, h: 36, ar: 1.47, brand: '#F1C34A' },
-  { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57, hover: '/assets/logos/elevate.svg' },
-  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94, brand: '#A855C8' },
+  { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57, hover: '/assets/logos/elevate.svg', hoverLight: '/assets/logos/elevate-dark.svg' },
+  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94, brand: '#8E43AD', brandLight: '#5A0B4D' },
 ];
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */
