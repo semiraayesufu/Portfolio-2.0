@@ -21,7 +21,7 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
-        <section className="builds-full" id="labs">
+        <section className="builds-full" id="builds">
           <div className="wrap"><Builds /></div>
         </section>
         <section className="builds-full" id="writing">

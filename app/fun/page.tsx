@@ -1,0 +1,20 @@
+import type { Metadata } from 'next';
+import SiteHeader from '@/components/SiteHeader';
+import Fun from '@/components/Fun';
+import Footer from '@/components/Footer';
+
+export const metadata: Metadata = { title: 'Fun with Semira Yesufu' };
+
+export default function FunPage() {
+  return (
+    <>
+      <SiteHeader current="Fun" />
+      <main className="ct-page">
+        <div className="wrap">
+          <Fun />
+          <Footer />
+        </div>
+      </main>
+    </>
+  );
+}
