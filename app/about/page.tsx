@@ -20,7 +20,7 @@ export default function About() {
           <header className="ab5-hero">
             <p className="ab5-kick"><span className="hl">About</span></p>
             <h1 className="ab5-name">Semira Yesufu</h1>
-            <p className="ab5-role">Product, strategy and operations</p>
+            <p className="ab5-role">Product and strategy</p>
           </header>
 
           <section className="ab5-frame" aria-labelledby="story-h">
