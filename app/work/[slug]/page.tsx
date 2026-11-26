@@ -29,9 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CasePage({ params }: Props) {
   const c = caseBySlug((await params).slug);
   if (!c) notFound();
-  const open = cases.filter(x => !x.locked);
-  const i = open.indexOf(c);
-  const next = open[(i + 1) % open.length];
+  const next = cases[(cases.indexOf(c) + 1) % cases.length];
   const nextCard = projects.find(p => p.href === `/work/${next.slug}/`);
   const card = projects.find(p => p.href === `/work/${c.slug}/`);
 
@@ -47,12 +45,15 @@ export default async function CasePage({ params }: Props) {
           ? <LockedCase sealed={await seal(c)} org={c.name} title={c.teaser ?? c.title} kind={card?.kind ?? ''} year={card?.year} />
           : <CaseBody c={c} />}
 
-        <div className="cs-col cs-next">
+        <div className="cs-next-wrap">
           <p className="cs-label">Next case study</p>
-          <Link href={`/work/${next.slug}/`} className="cs-next-link">
-            {nextCard?.image && <img src={nextCard.image} alt="" loading="lazy" />}
-            <span><b>{next.name}</b><span>{next.title}</span></span>
-            <span className="arrow"><Arrow /></span>
+          <Link href={`/work/${next.slug}/`} className="cs-next-card">
+            <span className="cs-next-img"><img src={next.hero} alt="" loading="lazy" />{next.locked && <span className="art-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>Locked</span>}</span>
+            <span className="cs-next-text">
+              <span className="cs-next-cap">{next.name}<span aria-hidden="true"> / </span>{nextCard?.kind}{nextCard?.year ? ` ${nextCard.year}` : ''}</span>
+              <b>{next.teaser ?? next.title}</b>
+              <span className="cs-next-go">{next.locked ? 'Enter password to view' : 'Read the case study'} <Arrow /></span>
+            </span>
           </Link>
         </div>
         <div className="cs-col"><Footer /></div>
