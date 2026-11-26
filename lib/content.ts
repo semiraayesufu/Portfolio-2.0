@@ -114,11 +114,10 @@ export const passions = [
   'Technology access for women in emerging markets',
 ];
 
-export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey'];
+export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey', 'Window shopping'];
 
 export const screen = [
   { title: 'Anything Marvel!!' },
-  { title: 'Spider-Man' },
   { title: 'The Odyssey' },
   { title: 'Akeelah and the Bee' },
   { title: 'Brooklyn Nine-Nine' },
