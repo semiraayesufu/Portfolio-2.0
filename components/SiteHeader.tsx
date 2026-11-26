@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useSound } from './Sound';
 import Logo from './Logo';
 
 const links = [
@@ -13,9 +12,17 @@ const links = [
 ];
 
 export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
-  const { on, toggle } = useSound();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(true);
+  useEffect(() => { setDark(document.documentElement.dataset.theme !== 'light'); }, []);
+  const flip = () => {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0C0C0C' : '#FFFFFF');
+    try { localStorage.setItem('sy-theme', next); } catch {}
+    setDark(!dark);
+  };
   useEffect(() => {
     const f = () => setScrolled(scrollY > 8);
     addEventListener('scroll', f, { passive: true }); f();
@@ -32,9 +39,10 @@ export default function SiteHeader({ home = false, current }: { home?: boolean; 
             ))}
           </span>
           <span className="tools">
-            <button className="icon-btn snd" id="snd" type="button" aria-label="Sounds" aria-pressed={on} onClick={toggle}>
-              <svg className="on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
-              <svg className="off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m16 9 5 5M21 9l-5 5" /></svg>
+            <button className="icon-btn theme-btn" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={flip}>
+              {dark
+                ? <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+                : <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>}
             </button>
             <button className="icon-btn menu-btn" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(v => !v)}>
               <svg viewBox="0 0 24 24">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}</svg>
