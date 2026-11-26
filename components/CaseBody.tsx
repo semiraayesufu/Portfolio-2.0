@@ -1,6 +1,7 @@
 /* The body of a case study: hero, title, meta, then labelled sections.
    Shared by open pages (rendered at build) and locked pages (rendered after decryption). */
 import type { Block, CaseStudy } from '@/lib/cases';
+import CaseToc from '@/components/CaseToc';
 
 const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -73,9 +74,7 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
       </header>
 
       <div className="cs-body">
-        <aside className="cs-toc" aria-label="Sections">
-          <ol>{c.sections.map((s, n) => <li key={n}><a href={`#${id(s.label)}-${n}`}>{s.label}</a></li>)}</ol>
-        </aside>
+        <CaseToc items={c.sections.map((s, n) => ({ id: `${id(s.label)}-${n}`, label: s.label }))} />
         <div className="cs-col">
           {c.sections.map((s, n) => (
             <section className="cs-sec" key={n} id={`${id(s.label)}-${n}`}>

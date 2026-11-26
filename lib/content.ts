@@ -77,13 +77,9 @@ export const work: WorkGroup[] = [
   },
 ];
 
-export type Build = {
-  name: string; what: string; tag: string; body: string[];
-  href?: string; cta?: string; brand?: 'path4her';
-  stats?: { value: string; label: string }[];
-};
+export type Shot = { src: string; alt: string; fit?: 'cover' | 'contain' };
+export type Build = { name: string; what: string; tag: string; body: string[]; href?: string; cta?: string; brand?: 'path4her'; logo?: string; stats?: { value: string; label: string }[]; shots?: Shot[] };
 
-/* Things I've built: an archive list. Each row opens to show more. */
 export const builds: Build[] = [
   {
     name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder, 2022',
@@ -96,28 +92,26 @@ export const builds: Build[] = [
       { value: '5', label: 'Locations across Nigeria' },
       { value: '₦1.8M', label: 'Raised for outreach' },
     ],
-    href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
+    href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her', logo: '/assets/builds/logo-path4her.png',
+    shots: [{ src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' }],
   },
   {
-    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit, 2026',
-    body: ['My business school notes, rewritten as tools anyone can use for real business decisions.'],
-    href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook',
-  },
-  {
-    name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book',
+    name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book, free',
     body: ['A starting point for people moving into product design.'],
+    href: 'https://selar.com/gfgw', cta: 'Get the guide',
+    shots: [{ src: '/assets/builds/book-ux.webp', alt: 'Cover of Getting Started with UX and UI Design' }],
   },
   {
     name: 'Product Design Job Bundle', what: 'Job search templates', tag: 'Toolkit',
     body: ['Templates for designers preparing for their job search.'],
+    href: 'https://selar.com/jobsearch', cta: 'Get the bundle',
+    shots: [{ src: '/assets/builds/job-bundle.webp', alt: 'Preview of the Job Search Bundle templates' }],
   },
   {
-    name: 'Umrah Packing List', what: 'Travel checklist', tag: 'Template',
+    name: 'Umrah Packing List', what: 'Travel checklist', tag: 'Template, free',
     body: ['A checklist I made for my own Umrah and now share with others preparing for the trip.'],
-  },
-  {
-    name: 'VSCO Photos and Presets', what: 'Photography', tag: 'Keepsake',
-    body: ['Photos from my travels and the presets I use to edit them.'],
+    href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list',
+    shots: [{ src: '/assets/builds/umrah-list.webp', alt: 'Preview of the Umrah packing list in Google Docs' }],
   },
 ];
 
@@ -226,6 +220,6 @@ export const projects: Project[] = [
   { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/work/blue/', year: '2024', image: '/assets/projects/blue.webp', ar: '1400 / 1277', bg: '#3D5BD9,#8FA4FF,#E6E9FF' },
   { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/show-love/', year: '2024', image: '/assets/projects/showlove.webp', ar: '1400 / 1050', bg: '#B04A74,#F4C2A8,#E88AA6' },
   { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: '/work/selar-onboarding/', year: '2024', image: '/assets/projects/selar.webp', ar: '1400 / 1058', bg: '#5A0B4D,#8E43AD,#F0C4E4' },
-  { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/work/digilink/', year: '2024', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },
-  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/jobified/', year: '2024', image: '/assets/projects/jobified.webp', ar: '1400 / 1036', bg: '#3B6FE0,#9FD0C6,#DFE7FF' },
+  { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/work/digilink/', year: '2023', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },
+  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/jobified/', year: '2022', image: '/assets/projects/jobified.webp', ar: '1400 / 1036', bg: '#3B6FE0,#9FD0C6,#DFE7FF' },
 ];

@@ -133,7 +133,7 @@ export const cases: CaseStudy[] = [
     meta: [
       { label: 'Industry', value: ['Government, civic tech'] },
       { label: 'Deliverables', value: ['Design thinking facilitation', 'Playbook development', 'User research'] },
-      { label: 'Year', value: ['2024'] },
+      { label: 'Year', value: ['2023'] },
     ],
     sections: [
       {
@@ -296,7 +296,7 @@ export const cases: CaseStudy[] = [
     meta: [
       { label: 'Industry', value: ['HR, SaaS'] },
       { label: 'Deliverables', value: ['Product design and strategy'] },
-      { label: 'Year', value: ['2024'] },
+      { label: 'Year', value: ['2022'] },
       { label: 'Recognition', value: ['Top 10 of 200+ teams'] },
     ],
     sections: [
@@ -787,16 +787,9 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
-        label: 'Reflection',
-        heading: 'Feedback from the judges',
+        label: 'Team',
+        heading: 'Who I worked with',
         blocks: [
-          { t: 'stats', items: [
-            { value: '43.25 / 50', label: 'Overall score' },
-            { value: '10 / 10', label: 'Teamwork' },
-            { value: '9 / 10', label: 'Organisation' },
-          ] },
-          { t: 'p', text: 'The judges liked how clearly we connected lab performance to revenue and to a go or no-go decision. They wanted more input from road contractors on what performance would make them switch. They also asked us to count wider savings, like the labour saved when roads last longer. I now plan customer interviews and a yearly revenue build into this kind of work from the start.' },
-          { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Neleena Paul, Technology assessment', 'Erjon Tafaj, Risk and pathway'] },
         ],
       },
