@@ -106,6 +106,7 @@ export default function Hero() {
 
   return (
     <section className="cover is-intro" aria-label="Introduction" ref={cover}>
+      <div className="cover-center">
       <h1 className="name" aria-label="Semira Yesufu" data-scramble="" ref={name} suppressHydrationWarning>
         <span className="mask swapbox"><span className="slide"><span className="word" style={{ ['--at' as string]: '100ms' }} aria-hidden="true">{nameHome[0]}</span></span></span>
         <span className="pic" aria-hidden="true">
@@ -119,11 +120,12 @@ export default function Hero() {
         </span>
         <span className="mask swapbox"><span className="slide"><span className="word" style={{ ['--at' as string]: '220ms' }} aria-hidden="true">{nameHome[1]}</span></span></span>
       </h1>
+        <WorkedWith />
+      </div>
       <div className="cover-foot">
         <Lines className="lenses" instant>
           I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
         </Lines>
-        <WorkedWith />
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>
         </a>
