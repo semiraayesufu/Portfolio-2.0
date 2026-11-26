@@ -88,11 +88,10 @@ export const builds: Build[] = [
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
       { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
-      { src: '/assets/builds/p4h-classroom.webp', alt: 'Students cheering with raised hands during a Path4Her school outreach', fit: 'cover' },
       { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
+      { src: '/assets/builds/p4h-classroom.webp', alt: 'Students cheering with raised hands during a Path4Her school outreach', fit: 'cover' },
     ],
     stickers: [
-      { src: '/assets/builds/sticker-techsis.webp', pos: 'tr' },
       { src: '/assets/builds/sticker-p.webp', pos: 'bl', photosOnly: true },
     ],
     credit: 'Branding and stickers by Sweeney Okuma.',
