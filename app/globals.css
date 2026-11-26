@@ -1510,3 +1510,6 @@ body{font-weight:420}
   .pl-photos{max-width:none;grid-auto-rows:clamp(170px,16vw,250px);gap:14px}
   .pl-photos.n5{grid-auto-rows:clamp(130px,11vw,180px)}
 }
+/* Travel banner: her Hollywood sign photo, darkened at the bottom for the text */
+.ab3-banner{background:linear-gradient(180deg,rgba(10,10,14,.15) 0%,rgba(10,10,14,.25) 45%,rgba(10,10,14,.78) 100%),url(/assets/places/travel-banner.webp) center 55%/cover no-repeat}
+.ab3-banner-k{text-shadow:0 1px 8px rgba(0,0,0,.35)}
