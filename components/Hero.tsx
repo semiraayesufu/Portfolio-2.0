@@ -121,10 +121,10 @@ export default function Hero() {
       </h1>
       <div className="cover-foot">
         <div className="cover-intro">
+        <WorkedWith />
         <Lines className="lenses" instant>
           I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
         </Lines>
-        <WorkedWith />
         </div>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>
