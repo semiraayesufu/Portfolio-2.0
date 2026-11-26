@@ -30,9 +30,9 @@ export default function About() {
               <h2 className="ab5-k" id="story-h">Backstory</h2>
               <div className="ab3-text">
                 <p>Give me a laptop and I can disappear for days. I’ve always loved exploring new technology and finding out what each tool makes possible. That curiosity led me to study computer science and build a career in tech.</p>
-                <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire. I helped take peer-to-peer mobile payments from an idea to 50,000 users. At Selar, the experiences I designed contributed to more than $7 million in platform revenue for 240,000 African creators selling digital products and services worldwide.</p>
-                <p>Building products showed me how few women and girls in Nigeria had the chance to learn technology or see themselves in it. I founded Path4Her to change that. It’s a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
-                <p>Product taught me to understand what people need and build experiences they love. I wanted to go further, into the strategy behind what gets built, how products grow and how businesses scale ideas. That took me to business school and then to AI strategy at The New York Times.</p>
+                <p>At Blue Fintech, a start-up in Nigeria, I was the <span className="hl">first product hire</span>. I helped take peer-to-peer mobile payments from an idea to <span className="hl hl-violet">50,000 users</span>. At Selar, the experiences I designed contributed to <span className="hl hl-pink">more than $7 million in platform revenue</span> for 240,000 African creators selling digital products and services worldwide.</p>
+                <p>Building products showed me how few women and girls in Nigeria had the chance to learn technology or see themselves in it. I founded Path4Her to change that. It’s a technology and AI literacy nonprofit that has reached <span className="hl hl-pink">more than 2,000 women and girls</span>.</p>
+                <p>Product taught me to understand what people need and build experiences they love. I wanted to go further, into the strategy behind what gets built, how products grow and how businesses scale ideas. That took me to business school and then to <span className="hl">AI strategy at The New York Times</span>.</p>
                 <p>I’m still curious about what technology can make possible. Now I want more people to have the knowledge and the opportunity to shape it.</p>
               </div>
             </div>
@@ -43,7 +43,7 @@ export default function About() {
           </section>
 
           {/* personal index, in the site's own archive layout */}
-          <section className="ab3-sec" aria-labelledby="index-h">
+          <section className="ab3-sec ab5-ruled" aria-labelledby="index-h">
             <div className="arch">
               <div className="arch-intro">
                 <p className="ab3-k"><span className="hl">Personal anecdotes</span></p>

@@ -106,12 +106,12 @@ export const voices = [
 ];
 
 export const passions = [
-  'Venture capital for female founders building for the problems women face every day',
   'Applied AI that makes people, products and workforces ten times more effective',
+  'Venture capital for female founders building for the problems women face every day',
   'Democratising access to AI and closing the gap for the people left out',
-  'Mobile money and financial inclusion in emerging markets',
   'The creator economy',
   'Technology access for women in emerging markets',
+  'Mobile money and financial inclusion in emerging markets',
 ];
 
 export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey', 'Window shopping'];
