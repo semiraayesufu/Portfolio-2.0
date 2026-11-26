@@ -79,7 +79,7 @@ export default function About() {
         <section aria-labelledby="travel-h">
           <div className="ab3-banner">
             <div className="wrap">
-              <p className="ab3-banner-k" id="travel-h">Travel › Places</p>
+              <p className="ab3-banner-k" id="travel-h">Travel</p>
               <p className="ab3-banner-t">I travel for the people, the food and the stories. Every city adds a new way of seeing the world.</p>
             </div>
           </div>
