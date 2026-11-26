@@ -37,7 +37,7 @@ function Render({ b }: { b: Block }) {
     );
     case 'video': return (
       <figure className="cs-fig">
-        <video src={b.src} controls playsInline preload="metadata" />
+        <video src={b.src} poster={b.poster} controls playsInline preload="metadata" />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );

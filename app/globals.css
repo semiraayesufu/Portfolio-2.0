@@ -896,3 +896,31 @@ body{font-weight:420}
 .build .more,.stat span,.voice figcaption span,.row .org small{font-size:15.5px}
 .row .tag,.chap .yr,.masthead span{font-size:14.5px}
 @media (max-width:720px){.nav a{font-size:16px}.pbar-tab{font-size:16px;height:40px;padding:0 15px}}
+/* Type, one more step up */
+:root{--t:clamp(18.5px,16px + .45vw,21px)}
+.nav a{font-size:18px}
+.card-cap{font-size:19px}
+.card-line{font-size:18.5px}
+.pbar-tab{font-size:18.5px}
+.pbar-search input{font-size:18.5px}
+.card-tag{font-size:15.5px}
+.ww-label,.cover .ww-label{font-size:14.5px}
+.foot{font-size:16.5px}
+.kick{font-size:15.5px}
+.cs-crumb{font-size:18px}
+.cs-meta dt,.cs-label,.cs-toc ol{font-size:16.5px}
+.cs-meta dd{font-size:18px}
+.cs-p{font-size:clamp(19.5px,1.45vw,22px)}
+.cs-list li,.cs-points p{font-size:clamp(18.5px,1.35vw,20.5px)}
+.cs-points h4{font-size:21px}
+.cs-h3{font-size:24px}
+.cs-sec h2{font-size:clamp(28px,3.2vw,38px)}
+.cs-head h1{font-size:clamp(34px,4.6vw,54px)}
+.cs-fig figcaption{font-size:16.5px}
+.cs-stats dd{font-size:17.5px}
+.cs-badge{font-size:15.5px}
+.cs-next-link b{font-size:21px}
+.cs-next-link span span{font-size:17.5px}
+.build .more,.stat span,.voice figcaption span,.row .org small{font-size:16.5px}
+.row .tag,.chap .yr,.masthead span{font-size:15.5px}
+@media (max-width:720px){.nav a{font-size:17px}.pbar-tab{font-size:16.5px}.card-cap{font-size:18px}.card-line{font-size:17.5px}}

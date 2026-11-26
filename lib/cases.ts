@@ -12,7 +12,7 @@ export type Block =
   | { t: 'list'; items: string[] }
   | { t: 'points'; items: { title: string; body: string }[] }
   | { t: 'img'; src: string; caption?: string; tall?: boolean }
-  | { t: 'video'; src: string; caption?: string }
+  | { t: 'video'; src: string; poster?: string; caption?: string }
   | { t: 'loop'; src: string; poster: string; caption?: string }
   | { t: 'stats'; items: { value: string; label: string }[] };
 
@@ -35,7 +35,7 @@ export const cases: CaseStudy[] = [
     slug: 'jesa-ai',
     name: 'Jesa AI',
     title: 'Turning dense MBA coursework into personalised, adaptive learning',
-    hero: img('MEFdJzH4x6tKbteWDkbLPx5G9b4.png'),
+    hero: img('cover.png'),
     badge: 'Winner, Kelley AI PM Hackathon 2025',
     meta: [
       { label: 'Industry', value: ['EduTech, AI'] },
@@ -78,7 +78,7 @@ export const cases: CaseStudy[] = [
         heading: 'Upload your slides, pick a level and a language, and Jesa handles the rest.',
         blocks: [
           { t: 'p', text: 'Jesa AI ingests any course document (PDF, DOCX, PPTX) and transforms it into a complete, adaptive learning system.' },
-          { t: 'video', src: 'https://framerusercontent.com/assets/ONiKNo4clFgfqt7Os3deteEPWBo.mp4', caption: 'Demo video of Jesa AI' },
+          { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI' },
           { t: 'p', text: 'The adaptive difficulty engine uses Item Response Theory (IRT) via scikit-learn to continuously calibrate quiz difficulty based on each student’s performance. The Retrieval-Augmented Generation (RAG) framework ensures the AI only cites content from the student’s own uploaded document. This removes the hallucination risk that makes general-purpose tools like ChatGPT a poor fit here.' },
         ],
       },
