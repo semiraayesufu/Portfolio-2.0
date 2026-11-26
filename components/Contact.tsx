@@ -14,7 +14,6 @@ const services = [
 const elsewhere: { name: string; handle: string; hover?: string; href: string }[] = [
   { name: 'LinkedIn', handle: 'Semira Yesufu', hover: 'Notes from business school, product and applied AI', href: site.linkedin },
   { name: 'Medium', handle: '@semirayesufu', hover: 'Essays on AI, careers and personal growth', href: site.medium },
-  { name: 'Instagram', handle: '@semira.yesufu', href: site.instagram },
 ];
 
 export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
@@ -26,7 +25,7 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
       <p className="ct-lede">Open to 2027 full-time roles across product, applied AI, strategy and operations.</p>
       <div className="ct-cols">
         <div>
-          <p className="ct-label">Direct</p>
+          <p className="ct-label">Email</p>
           <a className="ct-mail" href={`mailto:${site.email}`}>{site.email}</a>
           <a className="ct-cv" href={CV_PDF} target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></a>
         </div>
@@ -37,7 +36,7 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
           </ul>
         </div>
         <div>
-          <p className="ct-label">Elsewhere</p>
+          <p className="ct-label">Socials</p>
           <ul className="ct-list">
             {elsewhere.map(e => (
               <li key={e.name}>
