@@ -1572,3 +1572,15 @@ body{font-weight:420}
 .ab5-cv{margin-top:8px}
 .ab5-quote blockquote{max-width:none}
 .ab5-quote p{max-width:13ch;margin-inline:auto}
+/* The record: four columns, two rows */
+.rec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rec-grid li,.rec-grid li:nth-child(3n),.rec-grid li:nth-last-child(-n+3){border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rec-grid li:nth-child(4n){border-right:0}
+.rec-grid li:nth-last-child(-n+4){border-bottom:0}
+.rec-grid b{font-size:clamp(32px,3.2vw,50px)}
+@media (max-width:1000px){
+  .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-grid li:nth-child(4n),.rec-grid li:nth-last-child(-n+4){border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .rec-grid li:nth-child(2n){border-right:0}
+  .rec-grid li:nth-last-child(-n+2){border-bottom:0}
+}
