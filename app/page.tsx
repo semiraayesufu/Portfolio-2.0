@@ -2,23 +2,15 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import Hero from '@/components/Hero';
 import SideNav from '@/components/SideNav';
-import Lines from '@/components/Lines';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
-import Talks from '@/components/Talks';
 import Projects from '@/components/Projects';
 import Builds from '@/components/Builds';
 import Testimonials from '@/components/Testimonials';
-import BigHeading from '@/components/BigHeading';
-import { site, writing } from '@/lib/content';
+import Writing from '@/components/Writing';
+import Contact from '@/components/Contact';
 
 
-const reach = [
-  { href: `mailto:${site.email}`, glyph: '@', label: 'Email', hue: 'blue', ext: false },
-  { href: site.linkedin, glyph: 'in', label: 'LinkedIn', hue: 'pink', ext: true },
-  { href: site.medium, glyph: 'M', label: 'Medium', hue: 'violet', ext: true },
-  { href: site.resume, glyph: 'CV', label: 'Resume', hue: 'green', ext: true },
-];
 
 export default function Home() {
   return (
@@ -32,56 +24,22 @@ export default function Home() {
         <section className="builds-full" id="builds">
           <div className="wrap"><Builds /></div>
         </section>
-        <div className="layout">
-          <SideNav />
-          <div className="main">
-
-            <section className="section" id="writing">
-              <div className="sec-head big">
-                <BigHeading words={[{ t: 'Writing' }, { t: '& talks', indent: 1.6, em: true }]} />
-                <div className="rv-rise"><Lines>I write about AI, careers and personal growth, and I’ve given more than 30 talks and workshops since 2022.</Lines></div>
-              </div>
-              <div className="channels rv-rise">
-                {writing.map(w => {
-                  const inner = <><b>{w.name}</b><span>{w.about}</span>{w.href && <span className="arr">↗</span>}</>;
-                  return w.href
-                    ? <a key={w.name} className="channel" href={w.href} target="_blank" rel="noopener">{inner}</a>
-                    : <div key={w.name} className="channel">{inner}</div>;
-                })}
-              </div>
-              <h3 className="talks-head rv-rise">Talks and workshops</h3>
-              <Talks />
-              <p className="talks-book rv-rise">Booking a talk or workshop? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-            </section>
-
-            <section className="section" id="words">
-              <Testimonials />
-            </section>
-
-            <section className="contact" id="contact">
-              <span className="hand">Working on a hard problem?</span>
-              <h2 className="rv-rise"><a href={`mailto:${site.email}`}>Let’s <em>talk</em></a></h2>
-              <p style={{ marginTop: 14, color: 'var(--muted)' }}>{site.email}</p>
-              <ul className="reach rv-rise">
-                {reach.map(r => {
-                  const face = <><span className="glyph">{r.glyph}</span><span className="lbl">{r.label}</span><span className="arr">↗</span></>;
-                  return (
-                    <li key={r.label}>
-                      <a href={r.href} {...(r.ext ? { target: '_blank', rel: 'noopener' } : {})}>
-                        <span className="face">{face}</span>
-                        <span className={`fill c-${r.hue}`} aria-hidden="true">{face}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="pn" style={{ paddingTop: 'clamp(40px,6vw,64px)' }}>
-                <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About me</b></div><span className="arrow"><Arrow /></span></Link>
-              </div>
-              <Footer />
-            </section>
+        <section className="builds-full" id="writing">
+          <div className="wrap"><Writing /></div>
+        </section>
+        <section className="tm-full" id="words">
+          <div className="wrap"><Testimonials /></div>
+        </section>
+        <section className="ct-full" id="contact">
+          <div className="wrap">
+            <Contact />
+            <div className="pn" style={{ paddingTop: 'clamp(48px,6vw,72px)' }}>
+              <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About me</b></div><span className="arrow"><Arrow /></span></Link>
+            </div>
+            <Footer />
           </div>
-        </div>
+        </section>
+        <SideNav />
       </main>
     </>
   );

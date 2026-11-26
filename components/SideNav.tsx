@@ -1,26 +1,31 @@
 'use client';
-import Link from 'next/link';
+/* A quiet rail of dots down the left edge. Each dot is a section; hover shows its name. */
 import { useEffect, useState } from 'react';
 
 const items = [
   { id: 'work', label: 'Projects' },
-  { id: 'builds', label: 'Builds' },
-  { id: 'writing', label: 'Writing & Talks' },
+  { id: 'builds', label: 'Things I’ve built' },
+  { id: 'writing', label: 'Writing' },
   { id: 'words', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export default function SideNav() {
-  const [active, setActive] = useState('work');
+  const [active, setActive] = useState('');
   useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
     items.forEach(i => { const s = document.getElementById(i.id); if (s) io.observe(s); });
-    return () => io.disconnect();
+    const hero = () => { if (scrollY < innerHeight * .6) setActive(''); };
+    addEventListener('scroll', hero, { passive: true });
+    return () => { io.disconnect(); removeEventListener('scroll', hero); };
   }, []);
   return (
-    <nav className="side" aria-label="Sections">
-      <Link href="/about/">About</Link>
-      {items.map(i => <a key={i.id} href={`#${i.id}`} className={active === i.id ? 'on' : ''}>{i.label}</a>)}
+    <nav className={`dots${active ? ' show' : ''}`} aria-label="Sections">
+      {items.map(i => (
+        <a key={i.id} href={`#${i.id}`} className={active === i.id ? 'on' : undefined} aria-label={i.label} aria-current={active === i.id ? 'true' : undefined}>
+          <span className="dot-tip">{i.label}</span>
+        </a>
+      ))}
     </nav>
   );
 }

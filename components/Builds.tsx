@@ -50,19 +50,11 @@ export default function Builds() {
                 <svg className="arch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
               </button>
               <div className="arch-body" id={`arch-${i}`} role="region" hidden={!isOpen}>
-                {b.brand === 'path4her' ? (
-                  <div className="arch-text">
-                    {b.shots && <Carousel shots={b.shots} name={b.name} />}
-                    {b.body.map(t => <p key={t}>{t}</p>)}
-                    {b.href && <a className="arch-link" href={b.href} target="_blank" rel="noopener">{b.cta} <Arrow /></a>}
-                  </div>
-                ) : (
-                  <div className="arch-text">
-                    {b.body.map(t => <p key={t}>{t}</p>)}
-                    {b.shots && <Carousel shots={b.shots} name={b.name} />}
-                    {b.href && <a className="arch-link" href={b.href} target="_blank" rel="noopener">{b.cta} <Arrow /></a>}
-                  </div>
-                )}
+                <div className="arch-text">
+                  {b.body.map(t => <p key={t}>{t}</p>)}
+                  {b.shots && <Carousel shots={b.shots} name={b.name} />}
+                  {b.href && <a className="arch-link" href={b.href} target="_blank" rel="noopener">{b.cta} <Arrow /></a>}
+                </div>
               </div>
             </li>
           );

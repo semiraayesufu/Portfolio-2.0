@@ -21,6 +21,7 @@ export const site = {
   email: 'ysemiraefe@gmail.com',
   linkedin: 'https://www.linkedin.com/in/semirayesufu',
   medium: 'https://medium.com/@semirayesufu',
+  instagram: 'https://www.instagram.com/semira.yesufu',
   resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing',
 };
 
@@ -83,12 +84,18 @@ export type Build = { name: string; what: string; tag: string; body: string[]; h
 export const builds: Build[] = [
   {
     name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder, 2022',
-    body: ['A nonprofit that introduces young Nigerian women and girls to careers in tech. It has reached more than 2,000 women and girls across five locations. I led it until 2025 and now advise its board.'],
+    body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
       { src: '/assets/builds/logo-path4her.png', alt: 'Path4Her logo', tone: 'p4h' },
       { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
     ],
+  },
+  {
+    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit, 2026',
+    body: ['My business school notes, rewritten as tools anyone can use for real business decisions.'],
+    href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook',
+    shots: [{ src: '/assets/builds/mba-playbook.webp', alt: 'The MBA Playbook: business school, sketched out' }],
   },
   {
     name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book, free',
@@ -111,9 +118,10 @@ export const builds: Build[] = [
 ];
 
 export const voices = [
-  { quote: 'Semira is one of the [most determined and driven designers] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble].', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
-  { quote: 'She possesses the [innate ability to improve processes] and also ensures that she [follows through on tasks]… [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
-  { quote: 'Semira is a [seasoned product expert] with years of experience [shipping intuitive and innovative solutions].', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
+  { quote: 'Semira jumped into a complex space with [curiosity, humility and a strong work ethic]. She reached out across the team to set up 1:1s and working sessions, and her research was [diligent and thorough]. In group discussions, she consistently brought [thoughtful questions and strong insights] that helped the team think in new ways. At a work dinner, several colleagues told me she [knocked it out of the park] and was a real pleasure to work with.', name: 'Bailey Evans', role: 'VP, The New York Times' },
+  { quote: 'Semira is one of the [most determined and driven designers] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble]. She will be a great addition to any team.', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
+  { quote: 'Semira has been such a joy to work with. She has been [responsible for a lot of the growth] that we have experienced on the design team at iRecharge. She possesses the [innate ability to improve processes] and also ensures that she follows through on tasks to see that they are executed in an excellent manner. Her radiant personality and ability to interact seamlessly with her colleagues is worth emulating. [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
+  { quote: 'Semira is a [seasoned product expert] with years of experience shipping intuitive and innovative solutions. She brings a strong sense of professionalism, creativity and purpose into everything she does. Her work ethic is exceptional, and she [consistently delivers high-quality outcomes] with integrity and excellence.', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
 ];
 
 export const passions = [
@@ -136,9 +144,14 @@ export const personalIndex = [
 ];
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
-export const writing = [
-  { name: 'Medium', about: 'Essays on AI, careers and personal growth.', href: 'https://medium.com/@semirayesufu' },
-  { name: 'LinkedIn', about: 'Notes from business school, product and applied AI.', href: 'https://www.linkedin.com/in/semirayesufu' },
+export const articles = [
+  { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
+  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
+  { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
+  { title: 'Building a Dollar Investment Portfolio as a Nigerian', mins: 4, year: '2025', href: 'https://semirayesufu.medium.com/building-a-dollar-investment-portfolio-as-a-nigerian-358949f942fd' },
+  { title: '24 Love Notes to My Younger Self', mins: 3, year: '2024', href: 'https://semirayesufu.medium.com/24-love-notes-to-my-younger-self-4256e7fa85ff' },
+  { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
+  { title: 'A Product Designer’s Introduction to Service Design', mins: 5, year: '2023', href: 'https://semirayesufu.medium.com/crafting-holistic-experiences-a-product-designers-introduction-to-service-design-4075df8e0275' },
 ];
 
 export type Talk = { year: string; title: string; host: string };
