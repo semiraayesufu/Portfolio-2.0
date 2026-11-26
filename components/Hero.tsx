@@ -1,8 +1,8 @@
 'use client';
-/* The cover: name words rise in, then take turns swapping roles on their own.
+/* The cover: the name rises in, then its two words take turns in the role colours.
    Letters light up and play a note under the pointer. The photo frame cycles portraits. */
 import { useEffect, useRef } from 'react';
-import { heroPhotos, nameHome, nameLoop } from '@/lib/content';
+import { heroPhotos, nameHome } from '@/lib/content';
 import { useSound } from './Sound';
 import Lines from './Lines';
 import WorkedWith from './WorkedWith';
@@ -52,24 +52,22 @@ export default function Hero() {
     let inView = true;
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
     io.observe(c);
-    const swap = (i: number, t: string) => {
-      if (cur[i] === t) return; cur[i] = t;
-      /* the logo takes the colour of the role that just appeared */
-      if (ROLE_C[t]) document.documentElement.style.setProperty('--role-c', ROLE_C[t]);
-      const box = boxes[i], old = [...box.querySelectorAll('.slide')];
-      const slide = document.createElement('span'); slide.className = 'slide';
-      slide.innerHTML = `<span class="word" data-role="${t}">${chars(t)}</span>`;
-      if (reduce) { old.forEach(o => o.remove()); box.appendChild(slide); box.style.width = widthOf(box, t) + 'px'; return; }
-      slide.classList.add('in'); box.appendChild(slide); void slide.offsetWidth;
-      box.style.width = widthOf(box, t) + 'px';
-      old.forEach(o => { o.classList.add('leave'); later(() => o.remove(), 1100); });
-      requestAnimationFrame(() => slide.classList.remove('in'));
-    };
+    const TINTS: [string, string][] = [
+      [ROLE_C.Builder, 'inherit'],
+      [ROLE_C.Builder, ROLE_C.Strategist],
+      ['inherit', ROLE_C.Strategist],
+      [ROLE_C.Designer, ROLE_C.Strategist],
+      [ROLE_C.Designer, 'inherit'],
+      ['inherit', 'inherit'],
+    ];
     let step = -1;
     const next = () => {
-      step = (step + 1) % nameLoop.length;
-      /* music switched off: the hero now runs silently */
-      nameLoop[step].forEach((t, i) => later(() => swap(i, t), i * 140));
+      step = (step + 1) % TINTS.length;
+      /* the name stays put and takes turns in the three role colours; the logo follows */
+      const [a, b] = TINTS[step];
+      const ws = [...n.querySelectorAll<HTMLElement>('.swapbox .word')];
+      ws[0]?.style.setProperty('color', a); later(() => ws[1]?.style.setProperty('color', b), 140);
+      document.documentElement.style.setProperty('--role-c', a === 'inherit' ? b : a);
     };
 
     /* line the photo up with the capitals: top of the caps to the baseline */
@@ -146,6 +144,11 @@ export default function Hero() {
         <Lines className="lenses" instant>
           I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
         </Lines>
+        <dl className="hero-now">
+          <div><dt>Currently</dt><dd>MBA candidate at Kelley School of Business</dd></div>
+          <div><dt>Previously</dt><dd>AI Strategist at The New York Times</dd></div>
+          <div><dt>Founder</dt><dd>Path4Her, a tech and AI literacy nonprofit</dd></div>
+        </dl>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>
         </a>

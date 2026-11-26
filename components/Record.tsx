@@ -1,9 +1,4 @@
-/* Who I am right now, then the numbers behind the work. Sits between the hero and the projects. */
-const now = [
-  { k: 'Currently', v: 'MBA candidate at Kelley School of Business' },
-  { k: 'Previously', v: 'AI Strategist at The New York Times' },
-  { k: 'Founder', v: 'Path4Her, a tech and AI literacy nonprofit' },
-];
+/* The numbers behind the work. Sits between the hero and the projects. */
 
 const record = [
   { n: '100x', d: 'User growth from 500 to 50,000 as founding PM of a peer-to-peer payments platform' },
@@ -17,9 +12,6 @@ const record = [
 export default function Record() {
   return (
     <div className="rec">
-      <dl className="rec-now">
-        {now.map(x => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>)}
-      </dl>
       <p className="rec-k" id="record-h">The record</p>
       <ul className="rec-grid" aria-labelledby="record-h">
         {record.map(r => <li key={r.n}><b>{r.n}</b><span>{r.d}</span></li>)}
