@@ -182,20 +182,18 @@ export const workedWith: { name: string; src: string; mask: boolean; h: number; 
 ];
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */
-export type Area = 'Product' | 'Strategy' | 'Venture';
+export type Area = 'Applied AI' | 'Products' | 'Strategy';
 export type Project = { org: string; title: string; area: Area; kind: string; hue: Hue; href?: string; image?: string; big?: string };
-
+/* Cards without an href have no case study yet and show as blank tiles. */
 export const projects: Project[] = [
-  { org: 'The New York Times', title: 'Built a context layer of institutional knowledge that powers AI tools for the news app team', area: 'Strategy', kind: 'AI strategy', hue: 'blue' },
-  { org: 'Blue Fintech', title: 'Took peer-to-peer mobile payments from an idea to 50,000 users as the first product hire', area: 'Product', kind: 'Product management', hue: 'violet', href: CASE + 'Blue', big: '50k' },
-  { org: 'Cook Medical', title: 'Assessed interventional MRI technologies in China for partnership, licensing or acquisition', area: 'Strategy', kind: 'Corporate development', hue: 'pink' },
-  { org: 'Selar', title: 'Gave African creators a simple way to receive support from their audiences', area: 'Product', kind: 'Product design', hue: 'green', href: CASE + 'ShowLove' },
-  { org: 'Elevate Ventures', title: 'Ran commercial due diligence on an early-stage start-up', area: 'Venture', kind: 'Due diligence', hue: 'sun' },
-  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Product', kind: 'Applied AI', hue: 'blue', href: CASE + 'jesa-ai' },
-  { org: 'Heritage Group', title: 'Supported due diligence on high-growth hardtech companies', area: 'Venture', kind: 'Strategy consulting', hue: 'violet' },
-  { org: 'Nexpring Health', title: 'A market entry strategy that placed second at the Nexpring Health Case Competition', area: 'Strategy', kind: 'Market entry', hue: 'green' },
-  { org: 'Selar', title: 'Rebuilt onboarding for creators selling digital products across Africa', area: 'Product', kind: 'Product design', hue: 'pink', href: CASE + 'Selar-onboarding' },
-  { org: 'IU Innovates', title: 'Guided student founders from idea to a fundable MVP in one month', area: 'Venture', kind: 'Venture building', hue: 'sun' },
-  { org: 'NEPZA', title: 'Digital transformation for Nigeria’s export processing zones authority', area: 'Strategy', kind: 'Digital transformation', hue: 'blue' },
-  { org: 'Cogenthub', title: 'Applied AI for customer experience teams', area: 'Product', kind: 'Applied AI', hue: 'violet' },
+  { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'AI strategy', hue: 'blue' },
+  { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: CASE + 'Blue', image: '/assets/projects/blue.webp' },
+  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI product', hue: 'blue', href: CASE + 'jesa-ai', image: '/assets/projects/jesa.webp' },
+  { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: CASE + 'ShowLove', image: '/assets/projects/showlove.webp' },
+  { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Service design', hue: 'sun', href: CASE + 'digilink', image: '/assets/projects/digilink.webp' },
+  { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: CASE + 'Selar-onboarding', image: '/assets/projects/selar.webp' },
+  { org: 'The Heritage Group', title: 'Supported due diligence on high-growth hardtech companies', area: 'Strategy', kind: 'Strategy consulting', hue: 'sun' },
+  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: CASE + 'jobified', image: '/assets/projects/jobified.webp' },
+  { org: 'Cogenthubcx.ai', title: 'Applied AI for customer experience teams', area: 'Applied AI', kind: 'AI product', hue: 'violet' },
+  { org: 'Elevate Ventures', title: 'Ran commercial due diligence on an early-stage start-up', area: 'Strategy', kind: 'Due diligence', hue: 'pink' },
 ];

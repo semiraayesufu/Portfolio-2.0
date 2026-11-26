@@ -25,10 +25,10 @@ export default function Home() {
       <SiteHeader home />
       <main>
         <Hero />
-        <Poster />
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
+        <Poster />
         <div className="layout">
           <SideNav />
           <div className="main">

@@ -752,3 +752,36 @@ a.card:hover .card-title{background-size:100% 1px}
 .ww-row li.has-hover:hover .ww-logo,.ww-row li.has-hover:hover .ww-img{opacity:0}
 .ww-row li.has-hover:hover .ww-color{opacity:1}
 @media (max-width:640px){.cover .ww-row li .ww-color{height:calc(var(--h) * .82)}}
+/* ================= Projects: pill filter bar ================= */
+.projects{display:block}
+.pbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px;margin-bottom:clamp(28px,4vw,48px);border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),0 18px 40px -24px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pbar-tabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pbar-tabs::-webkit-scrollbar{display:none}
+.pbar-tab{all:unset;cursor:pointer;flex:none;height:40px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-size:16px;color:var(--muted);transition:color .2s,background-color .25s}
+.pbar-tab:hover{color:var(--ink)}
+.pbar-tab.on{background:color-mix(in srgb,var(--c-green) 20%,transparent);color:var(--c-green)}
+.pbar-tab:focus-visible,.pbar-icon:focus-visible{outline:2px solid var(--c-green);outline-offset:2px}
+.pbar-search{display:flex;align-items:center;flex:none}
+.pbar-search input{width:0;opacity:0;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;outline:none;transition:width .35s var(--out),opacity .25s,padding .35s var(--out)}
+.pbar-search input::placeholder{color:var(--muted)}
+.pbar.is-search .pbar-search input{width:clamp(140px,22vw,260px);opacity:1;padding:0 8px 0 14px}
+.pbar-icon{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:color .2s,background-color .2s}
+.pbar-icon:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.pbar-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 22px}
+.card-art{aspect-ratio:4/3}
+.card-art.has-img{background:#151517}
+.card-art.has-img img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .7s var(--out)}
+a.card:hover .card-art.has-img img{transform:scale(1.04)}
+a.card:hover .card-art{transform:none}
+.proj-empty{grid-column:1/-1;color:var(--muted);margin:0}
+@media (max-width:1000px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .proj-grid{grid-template-columns:minmax(0,1fr)}
+  .pbar{top:calc(env(safe-area-inset-top,0px) + 64px)}
+  .pbar-tab{padding:0 14px;font-size:15px;height:38px}
+  .pbar.is-search .pbar-tabs{display:none}
+  .pbar.is-search .pbar-search{flex:1}
+  .pbar.is-search .pbar-search input{width:100%;flex:1}
+}
+.pbar-search input::-webkit-search-cancel-button,.pbar-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
