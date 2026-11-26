@@ -64,8 +64,8 @@ export default function About() {
           </article>
 
           <div className="pn" style={{ paddingTop: 24 }}>
-            <Link className="prev" href="/builds/"><span className="arrow"><Arrow /></span><div><span className="kick">Previous</span><b>Things I’ve built</b></div></Link>
-            <Link className="next" href="/projects/"><div><span className="kick">Next</span><b>Selected work</b></div><span className="arrow"><Arrow /></span></Link>
+            <Link className="prev" href="/#builds"><span className="arrow"><Arrow /></span><div><span className="kick">Previous</span><b>Things I’ve built</b></div></Link>
+            <Link className="next" href="/#work"><div><span className="kick">Next</span><b>Selected work</b></div><span className="arrow"><Arrow /></span></Link>
           </div>
           <Footer style={{ marginTop: 0, marginBottom: 40 }} />
         </div>
