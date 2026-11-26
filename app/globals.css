@@ -736,3 +736,10 @@ a.card:hover .card-title{background-size:100% 1px}
 /* Logo sized to sit with the nav text */
 .brand .logo{height:19px}
 @media (max-width:720px){.brand .logo{height:18px}}
+/* Logo hover: the mark runs through the palette, the dot turns gold */
+@keyframes logo-hue{0%{color:var(--c-blue)}25%{color:var(--c-pink)}50%{color:var(--c-violet)}75%{color:var(--c-green)}100%{color:var(--c-blue)}}
+.brand .logo{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.brand:hover,.brand:focus-visible{animation:logo-hue 2.4s linear infinite}
+.brand:hover .logo,.brand:focus-visible .logo{transform:rotate(-6deg) scale(1.08)}
+.brand:hover .logo-dot,.brand:focus-visible .logo-dot{fill:var(--c-sun)}
+@media (prefers-reduced-motion:reduce){.brand:hover,.brand:focus-visible{animation:none;color:var(--c-pink)}.brand:hover .logo{transform:none}}
