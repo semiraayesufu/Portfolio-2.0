@@ -135,7 +135,7 @@ export const reads: { title: string; by: string; href?: string }[] = [
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
 export const places: { city: string; country: string; photos: string[]; tall?: boolean }[] = [
   { city: 'Los Angeles', country: 'USA', photos: ['/assets/places/la-hollywood.webp|50% 58%', '/assets/places/la-pantages.webp', '/assets/places/la-pier.webp|32% 55%', '/assets/places/la-santa-monica.webp|50% 34%'] },
-  { city: 'New York', country: 'USA', photos: ['/assets/places/nyc-met.webp|50% 62%', '/assets/places/nyc-brownstone.webp', '/assets/places/nyc-library.webp|50% 55%', '/assets/places/nyc-taxis.webp'] },
+  { city: 'New York', country: 'USA', photos: ['/assets/places/nyc-met.webp|50% 48%', '/assets/places/nyc-flowers.webp|50% 35%', '/assets/places/nyc-library.webp|50% 55%', '/assets/places/nyc-taxis.webp|50% 52%'] },
   { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-starfish.webp|50% 50%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: ['/assets/places/med-minarets.webp|50% 62%', '/assets/places/med-airport-hall.webp|50% 40%', '/assets/places/med-airport-night.webp|60% 38%', '/assets/places/med-umbrellas.webp|50% 42%'] },
   { city: 'Banjul', country: 'The Gambia', photos: ['/assets/places/bjl-palm.webp|50% 38%', '/assets/places/bjl-statue.webp|50% 32%', '/assets/places/bjl-baskets.webp|55% 45%', '/assets/places/bjl-paradiso.webp|50% 52%'] },
