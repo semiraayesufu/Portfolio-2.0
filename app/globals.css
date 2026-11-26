@@ -1301,3 +1301,49 @@ body{font-weight:420}
 .fun-btn:hover .fun-arrow{transform:translateX(3px)}
 .fun-arrow{transition:transform .2s}
 .rd-q{font-family:var(--f-body);letter-spacing:0}
+
+/* ===== About (Nov 26 rebuild) ===== */
+.ab2{padding-top:clamp(110px,12vw,160px)}
+.ab2-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:end;padding-bottom:clamp(48px,6vw,80px)}
+.ab2-tag{margin:18px 0 22px;font-size:clamp(19px,1.5vw,23px);color:var(--muted)}
+.ab2-portrait{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.ab2-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ab2-sec{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--rule)}
+.ab2-sec .arch-title{margin:0 0 18px}
+.ab2-lede{margin:0 0 clamp(28px,4vw,44px);max-width:56ch;font-size:clamp(18px,1.4vw,21px);color:var(--muted)}
+.ab2-story{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ab2-story-text p{max-width:62ch;font-size:clamp(18px,1.35vw,20px);line-height:1.7;margin:0 0 1.1em}
+.ab2-quote{position:sticky;top:120px;padding-left:clamp(18px,2vw,28px);border-left:2px solid var(--role-c)}
+.ab2-quote-k{margin:0 0 14px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ab2-quote blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.ab2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.ab2-card{min-width:0;padding:clamp(22px,2.8vw,34px);border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.ab2-card h3{margin:0 0 18px;font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2vw,30px);letter-spacing:-.02em}
+.ab2-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ab2-pills li{padding:8px 16px;border-radius:999px;background:var(--bg);font-size:17px}
+.ab2-list{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.ab2-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
+.ab2-list li:last-child{border-bottom:0}
+.ab2-reads{list-style:none;margin:0;padding:0}
+.ab2-reads li{border-bottom:1px solid var(--rule)}
+.ab2-reads li:last-child{border-bottom:0}
+.ab2-reads a{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:14px;align-items:center;padding:12px 0;text-decoration:none;color:var(--ink)}
+.ab2-reads b{display:block;font-weight:500;font-size:17.5px;line-height:1.4}
+.ab2-reads em{font-style:normal;font-size:15.5px;color:var(--muted)}
+.ab2-reads a:hover .wr-go{transform:translate(3px,-3px);stroke:var(--ink)}
+.ab2-places{list-style:none;margin:0 0 clamp(28px,4vw,44px);padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ab2-places a{display:inline-block;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));color:var(--ink);text-decoration:none;font-size:16.5px;transition:background .2s}
+.ab2-places a span{color:var(--muted)}
+.ab2-places a:hover{background:color-mix(in srgb,var(--role-c) 18%,var(--bg))}
+.ab2-place{padding:22px 0;scroll-margin-top:110px}
+.ab2-place-h{margin:0 0 12px;font-family:var(--f-display);font-size:clamp(22px,1.8vw,28px);letter-spacing:-.02em}
+.ab2-place-h span{margin-left:10px;font-family:var(--f-body);font-size:16px;color:var(--muted);letter-spacing:0}
+.ab2-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ab2-photos img,.ab2-ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.ab2-ph{display:grid;place-items:end start;padding:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 9%,var(--bg)),color-mix(in srgb,var(--role-c) 14%,var(--bg)))}
+.ab2-ph span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.ab2-hero,.ab2-story{grid-template-columns:minmax(0,1fr)}.ab2-portrait{max-width:300px}.ab2-quote{position:static}.ab2-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.ab2-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ab2-photos img,.ab2-ph{aspect-ratio:4/3}
+.ab2-travel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media (max-width:860px){.ab2-travel-grid{grid-template-columns:minmax(0,1fr)}}

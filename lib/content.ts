@@ -106,22 +106,43 @@ export const voices = [
 ];
 
 export const passions = [
-  'Technology access for women in emerging markets',
-  'More venture capital for female founders and the problems women face every day',
-  'Democratising access to AI. Who gets it, who is left out, and how to close that gap',
-  'Applied AI that makes people, products and workforces ten times more effective, with richer outputs',
-  'Healthcare reimagined with AI',
-  'The future of marketing and media in the AI era',
+  'Venture capital for female founders building for the problems women face every day',
+  'Applied AI that makes people, products and workforces ten times more effective',
+  'Democratising access to AI and closing the gap for the people left out',
   'Mobile money and financial inclusion in emerging markets',
   'The creator economy',
+  'Technology access for women in emerging markets',
 ];
 
-export const personalIndex = [
-  { k: 'Hobbies', v: 'Watching films, writing and documenting my journey, travelling' },
-  { k: 'Things I stan', v: 'Feminism, cats, candles, a good pumpkin chai, hotpot and sushi' },
-  { k: 'Tools I love', v: 'Notion, Claude, Medium, Substack, Loom, Scribe and Otter.ai' },
-  { k: 'Honours', v: 'Winner, Elevate Ventures Competition. Winner, Kelley AI PM Hackathon. 2nd place, Nexpring Health Case Competition. Top finalist, USC × Google Agentic AI Competition.' },
-  { k: 'Writing', v: 'Essays on AI, careers and money on Medium and LinkedIn, plus product design articles in UX Collective' },
+export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey'];
+
+export const screen = [
+  { title: 'Avengers: Endgame' },
+  { title: 'The Marvel films and series' },
+  { title: 'Spider-Man' },
+  { title: 'The Odyssey' },
+  { title: 'Akeelah and the Bee' },
+  { title: 'Brooklyn Nine-Nine' },
+  { title: 'Gossip Girl' },
+  { title: 'Suits' },
+];
+
+/* pieces I keep going back to; add more as you find them */
+export const reads: { title: string; by: string; href?: string }[] = [
+  { title: 'A New Shape for Work', by: 'Notion', href: 'https://www.notion.com/a-new-shape-for-work' },
+  { title: 'Preparing for an Unknown Future Beats Predicting a Specific One', by: 'Richard Banfield', href: 'https://medium.com/@richardmbanfield/preparing-for-an-unknown-future-beats-predicting-a-specific-one-9e40cce0b8a9' },
+  { title: 'Better Than a Master of One', by: 'Ire Aderinokun', href: 'https://medium.com/@ireade/better-than-a-master-of-one-e05078c3e698' },
+  { title: 'Do Hard Things If You Want an Easy Life', by: 'Saurav Mandal', href: 'https://medium.com/@mandalsaurav3/do-hard-things-if-you-want-an-easy-life-81be3a096207' },
+];
+
+/* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
+export const places: { city: string; country: string; photos: string[] }[] = [
+  { city: 'New York', country: 'USA', photos: [] },
+  { city: 'Los Angeles', country: 'USA', photos: [] },
+  { city: 'Chicago', country: 'USA', photos: [] },
+  { city: 'Zanzibar', country: 'Tanzania', photos: [] },
+  { city: 'Medina', country: 'Saudi Arabia', photos: [] },
+  { city: 'Banjul', country: 'The Gambia', photos: [] },
 ];
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */

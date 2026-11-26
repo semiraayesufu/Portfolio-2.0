@@ -104,6 +104,89 @@ const RIDDLES: Riddle[] = [
   { cat: 'Food', q: 'I’m yellow, I’m curved, and monkeys love me.', a: 'A banana', k: ['banana'] },
   { cat: 'Food', q: 'You throw away my outside, cook my inside, eat my outside and throw away my inside.', a: 'Corn on the cob', k: ['corn'] },
   { cat: 'Food', q: 'Which fruit has its seeds on the outside?', a: 'A strawberry', k: ['strawberr'] },
+  { cat: 'Movies', q: 'A girl follows a white rabbit down a hole into a world of mad tea parties.', a: 'Alice in Wonderland', k: ['alice'] },
+  { cat: 'Movies', q: 'A boy wizard with a lightning-shaped scar goes to a school called Hogwarts.', a: 'Harry Potter', k: ['harry potter', 'potter'] },
+  { cat: 'Movies', q: 'A clownfish dad crosses the ocean to find his son.', a: 'Finding Nemo', k: ['nemo'] },
+  { cat: 'Movies', q: 'A billionaire builds an iron suit in a cave and becomes a hero.', a: 'Iron Man', k: ['iron man', 'ironman', 'tony stark'] },
+  { cat: 'Movies', q: 'A friendly green ogre lives in a swamp and rescues a princess.', a: 'Shrek', k: ['shrek'] },
+  { cat: 'Movies', q: 'Toys come to life when their owner leaves the room.', a: 'Toy Story', k: ['toy story'] },
+  { cat: 'Movies', q: 'A snowman who loves warm hugs sings about summer.', a: 'Olaf, from Frozen', k: ['olaf', 'frozen'] },
+  { cat: 'Movies', q: 'A Wakandan princess and genius builds all her brother’s gadgets.', a: 'Shuri, from Black Panther', k: ['shuri'] },
+  { cat: 'Movies', q: 'A young girl from Motunui sails across the ocean with a demigod.', a: 'Moana', k: ['moana'] },
+  { cat: 'Movies', q: 'A rat in Paris secretly becomes a top chef.', a: 'Ratatouille', k: ['ratatouille', 'remy'] },
+  { cat: 'Movies', q: 'In this film, the Avengers travel back in time to undo the snap.', a: 'Avengers: Endgame', k: ['endgame'] },
+  { cat: 'Movies', q: 'A teenager bitten by a spider swings through New York.', a: 'Spider-Man', k: ['spider'] },
+  { cat: 'Movies', q: 'A girl from South Los Angeles competes in the national spelling bee.', a: 'Akeelah and the Bee', k: ['akeelah'] },
+  { cat: 'Movies', q: 'Detectives of the 99th precinct in Brooklyn solve cases and pull pranks.', a: 'Brooklyn Nine-Nine', k: ['brooklyn', 'nine nine', '99'] },
+  { cat: 'Movies', q: 'A lawyer without a law degree works at a top Manhattan firm.', a: 'Suits', k: ['suits'] },
+  { cat: 'Movies', q: '“XOXO” is how this anonymous blogger signs off every post about the Upper East Side.', a: 'Gossip Girl', k: ['gossip girl'] },
+  { cat: 'Movies', q: 'Ancient Greek hero Odysseus spends ten years trying to get home.', a: 'The Odyssey', k: ['odyssey'] },
+  { cat: 'Movies', q: 'A lion, a scarecrow and a tin man walk a yellow brick road with Dorothy.', a: 'The Wizard of Oz', k: ['wizard of oz', 'oz'] },
+  { cat: 'Comedy', q: 'Why did the computer go to the doctor?', a: 'It had a virus', k: ['virus'] },
+  { cat: 'Comedy', q: 'What do you call cheese that isn’t yours?', a: 'Nacho cheese', k: ['nacho'] },
+  { cat: 'Comedy', q: 'Why can’t a bicycle stand up by itself?', a: 'It’s two tired', k: ['two tired', 'too tired', 'tired'] },
+  { cat: 'Comedy', q: 'What do you call a sleeping dinosaur?', a: 'A dino-snore', k: ['snore'] },
+  { cat: 'Comedy', q: 'Why did the cookie go to the doctor?', a: 'It felt crummy', k: ['crummy', 'crumb'] },
+  { cat: 'Comedy', q: 'What did the ocean say to the beach?', a: 'Nothing, it just waved', k: ['wave'] },
+  { cat: 'Comedy', q: 'Why are ghosts bad liars?', a: 'You can see right through them', k: ['see through', 'see right through', 'through'] },
+  { cat: 'Comedy', q: 'What do you call a fish with no eyes?', a: 'A fsh', k: ['fsh'] },
+  { cat: 'Comedy', q: 'Why did the student eat his homework?', a: 'The teacher said it was a piece of cake', k: ['piece of cake', 'cake'] },
+  { cat: 'Comedy', q: 'What has four wheels and flies?', a: 'A rubbish truck', k: ['rubbish', 'garbage', 'trash', 'bin'] },
+  { cat: 'Comedy', q: 'Why do bees have sticky hair?', a: 'They use honeycombs', k: ['honeycomb', 'comb'] },
+  { cat: 'Comedy', q: 'What do you call a pig that does karate?', a: 'A pork chop', k: ['pork chop', 'porkchop'] },
+  { cat: 'Comedy', q: 'Why did the golfer bring two pairs of trousers?', a: 'In case he got a hole in one', k: ['hole in one'] },
+  { cat: 'Comedy', q: 'What do you call a dog that does magic?', a: 'A Labracadabrador', k: ['labracadabrador', 'labra'] },
+  { cat: 'Comedy', q: 'Why was the broom late?', a: 'It over-swept', k: ['overswept', 'over swept', 'swept'] },
+  { cat: 'General knowledge', q: 'What is the capital of Nigeria?', a: 'Abuja', k: ['abuja'] },
+  { cat: 'General knowledge', q: 'How many continents are there?', a: 'Seven', k: ['seven', '7'] },
+  { cat: 'General knowledge', q: 'What is the closest star to Earth?', a: 'The Sun', k: ['sun'] },
+  { cat: 'General knowledge', q: 'What gas do plants breathe in?', a: 'Carbon dioxide', k: ['carbon dioxide', 'co2'] },
+  { cat: 'General knowledge', q: 'What is the longest river in Africa?', a: 'The Nile', k: ['nile'] },
+  { cat: 'General knowledge', q: 'How many days are in a leap year?', a: '366', k: ['366'] },
+  { cat: 'General knowledge', q: 'What is the largest planet in our solar system?', a: 'Jupiter', k: ['jupiter'] },
+  { cat: 'General knowledge', q: 'Which animal is known as the king of the jungle?', a: 'The lion', k: ['lion'] },
+  { cat: 'General knowledge', q: 'How many legs does a spider have?', a: 'Eight', k: ['eight', '8'] },
+  { cat: 'General knowledge', q: 'What colour do you get when you mix blue and yellow?', a: 'Green', k: ['green'] },
+  { cat: 'General knowledge', q: 'What is the hardest natural substance on Earth?', a: 'Diamond', k: ['diamond'] },
+  { cat: 'General knowledge', q: 'Which planet is known as the Red Planet?', a: 'Mars', k: ['mars'] },
+  { cat: 'General knowledge', q: 'What do bees make?', a: 'Honey', k: ['honey'] },
+  { cat: 'General knowledge', q: 'What is frozen water called?', a: 'Ice', k: ['ice'] },
+  { cat: 'General knowledge', q: 'Which country is home to the pyramids of Giza?', a: 'Egypt', k: ['egypt'] },
+  { cat: 'General knowledge', q: 'What is the tallest animal in the world?', a: 'The giraffe', k: ['giraffe'] },
+  { cat: 'General knowledge', q: 'How many sides does a hexagon have?', a: 'Six', k: ['six', '6'] },
+  { cat: 'General knowledge', q: 'What is the currency of Nigeria?', a: 'The naira', k: ['naira'] },
+  { cat: 'Wordplay', q: 'What can travel around the world while staying in a corner?', a: 'A stamp', k: ['stamp'] },
+  { cat: 'Wordplay', q: 'What has many teeth but can’t bite?', a: 'A comb', k: ['comb'] },
+  { cat: 'Wordplay', q: 'What has one eye but can’t see?', a: 'A needle', k: ['needle'] },
+  { cat: 'Wordplay', q: 'What goes up but never comes down?', a: 'Your age', k: ['age'] },
+  { cat: 'Wordplay', q: 'The more you take, the more you leave behind. What are they?', a: 'Footsteps', k: ['footstep', 'steps'] },
+  { cat: 'Wordplay', q: 'What belongs to you, but other people use it more than you do?', a: 'Your name', k: ['name'] },
+  { cat: 'Wordplay', q: 'What has a head and a tail but no body?', a: 'A coin', k: ['coin'] },
+  { cat: 'Wordplay', q: 'What runs but never walks, and has a bed but never sleeps?', a: 'A river', k: ['river'] },
+  { cat: 'Wordplay', q: 'What can you catch but not throw?', a: 'A cold', k: ['cold'] },
+  { cat: 'Wordplay', q: 'What has words but never speaks?', a: 'A book', k: ['book'] },
+  { cat: 'Wordplay', q: 'What gets bigger the more you take away from it?', a: 'A hole', k: ['hole'] },
+  { cat: 'Wordplay', q: 'What has legs but doesn’t walk?', a: 'A table', k: ['table', 'chair'] },
+  { cat: 'Wordplay', q: 'What can fill a room but takes up no space?', a: 'Light', k: ['light'] },
+  { cat: 'Wordplay', q: 'What is full of holes but still holds water?', a: 'A sponge', k: ['sponge'] },
+  { cat: 'Wordplay', q: 'What building has the most stories?', a: 'A library', k: ['library'] },
+  { cat: 'Wordplay', q: 'What has a thumb and four fingers but isn’t alive?', a: 'A glove', k: ['glove'] },
+  { cat: 'Wordplay', q: 'What can you break without touching it?', a: 'A promise', k: ['promise', 'silence'] },
+  { cat: 'Wordplay', q: 'I speak without a mouth and hear without ears. What am I?', a: 'An echo', k: ['echo'] },
+  { cat: 'Food', q: 'I’m a Nigerian street favourite made from ground beans and fried until golden.', a: 'Akara', k: ['akara', 'kosai', 'bean cake'] },
+  { cat: 'Food', q: 'Which yellow fruit do you peel before eating and can make you slip?', a: 'A banana', k: ['banana'] },
+  { cat: 'Food', q: 'What do you call the Nigerian spicy grilled meat sold at night by the roadside?', a: 'Suya', k: ['suya'] },
+  { cat: 'Food', q: 'Which fruit keeps the doctor away if you eat one a day?', a: 'An apple', k: ['apple'] },
+  { cat: 'Food', q: 'What is made from cocoa beans and loved on Valentine’s Day?', a: 'Chocolate', k: ['chocolate'] },
+  { cat: 'Food', q: 'Which vegetable makes you cry when you cut it?', a: 'An onion', k: ['onion'] },
+  { cat: 'Food', q: 'What is green on the outside, red on the inside and full of black seeds?', a: 'A watermelon', k: ['watermelon'] },
+  { cat: 'Food', q: 'Which Italian dish is a flat, round base topped with tomato and cheese?', a: 'Pizza', k: ['pizza'] },
+  { cat: 'Food', q: 'What is the Japanese dish of vinegared rice often served with raw fish?', a: 'Sushi', k: ['sushi'] },
+  { cat: 'Food', q: 'Which drink is made from steeped leaves and loved in Britain?', a: 'Tea', k: ['tea'] },
+  { cat: 'Food', q: 'What do you call fried plantain in Nigeria?', a: 'Dodo', k: ['dodo'] },
+  { cat: 'Food', q: 'Which nut grows underground and makes a popular butter?', a: 'A peanut', k: ['peanut', 'groundnut'] },
+  { cat: 'Food', q: 'What has an eye but cannot see, and grows underground?', a: 'A potato', k: ['potato'] },
+  { cat: 'Food', q: 'Which small red fruit is often on top of a cake or an ice cream sundae?', a: 'A cherry', k: ['cherry', 'cherries'] },
 ];
 const CATS = ['All', 'Movies', 'Comedy', 'General knowledge', 'Wordplay', 'Food'];
 
@@ -123,7 +206,16 @@ function Riddles() {
   }, [cat]);
 
   const r = RIDDLES[order[at] ?? 0];
-  const next = () => { setAt(v => (v + 1) % order.length); setShown(false); setGuess(''); setVerdict(''); };
+  const next = () => {
+    /* at the end of the deck, shuffle again so the riddles never run out */
+    if (at + 1 >= order.length) {
+      const pool = [...order];
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      if (pool.length > 1 && pool[0] === order[at]) [pool[0], pool[1]] = [pool[1], pool[0]];
+      setOrder(pool); setAt(0);
+    } else setAt(v => v + 1);
+    setShown(false); setGuess(''); setVerdict('');
+  };
   const check = () => {
     const g = norm(guess); if (!g) return;
     const ok = r.k.some(k => (' ' + g + ' ').includes(' ' + k) || (k.length > 4 && g.includes(k)));
