@@ -7,7 +7,7 @@ export default function Writing() {
   return (
     <div className="arch">
       <div className="arch-intro">
-        <h2 className="arch-title"><span className="arch-mark" aria-hidden="true" />Writing</h2>
+        <h2 className="arch-title">Writing</h2>
         <p className="arch-blurb">I have over 7,000 followers across LinkedIn and Medium, where I share insights on finance, AI and personal growth.</p>
       </div>
       <div>
