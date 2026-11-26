@@ -1295,3 +1295,8 @@ body{font-weight:420}
 /* light mode keeps the film grain too: darken instead of lighten so it shows on white */
 :root[data-theme="light"]{--grain:.13}
 :root[data-theme="light"] body::after{mix-blend-mode:multiply}
+.rd-go{width:44px;padding:0;justify-content:center}
+.rd-go svg,.fun-arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fun-btn{gap:8px}
+.fun-btn:hover .fun-arrow{transform:translateX(3px)}
+.fun-arrow{transition:transform .2s}

@@ -146,7 +146,7 @@ function Riddles() {
           <label className="sr-only" htmlFor="rd-guess">Your answer</label>
           <input id="rd-guess" type="text" autoComplete="off" placeholder="Type your answer" value={guess}
             onChange={e => { setGuess(e.target.value); if (verdict === 'wrong') setVerdict(''); }} disabled={verdict === 'right'} />
-          <button type="submit" className="fun-btn" disabled={!guess.trim() || verdict === 'right'}>Check</button>
+          <button type="submit" className="fun-btn rd-go" aria-label="Check answer" disabled={!guess.trim() || verdict === 'right'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </form>
         <p className={`rd-verdict ${verdict}`} aria-live="polite">
           {verdict === 'right' ? 'Correct. Nicely done.' : verdict === 'wrong' ? 'Not quite. Try again, or reveal the answer.' : ' '}
@@ -155,7 +155,7 @@ function Riddles() {
       </div>
       <div className="fun-foot">
         <button type="button" className="fun-btn ghost" onClick={() => setShown(v => !v)}>{shown ? 'Hide answer' : 'Reveal answer'}</button>
-        <button type="button" className="fun-btn" onClick={next}>Next riddle</button>
+        <button type="button" className="fun-btn" onClick={next}>Next riddle <svg className="fun-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       </div>
     </section>
   );
