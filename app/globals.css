@@ -1503,3 +1503,10 @@ body{font-weight:420}
 /* Travel grade: lift instead of mute until her VSCO preset is matched */
 .pl-photos .pl-tile img{filter:saturate(1.08) contrast(1.05) brightness(1.02)}
 .pl-photos .pl-tile:hover img{filter:saturate(1.12) contrast(1.06) brightness(1.04)}
+/* Travel: show photos exactly as edited in VSCO, and give the grid more room */
+.pl-photos .pl-tile img,.pl-photos .pl-tile:hover img{filter:none}
+@media (min-width:821px){
+  .pl-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+  .pl-photos{max-width:none;grid-auto-rows:clamp(170px,16vw,250px);gap:14px}
+  .pl-photos.n5{grid-auto-rows:clamp(130px,11vw,180px)}
+}
