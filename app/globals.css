@@ -1500,3 +1500,6 @@ body{font-weight:420}
 .pl-box{z-index:1000}
 @media (min-width:861px){.nav-links{gap:36px}}
 @media (min-width:861px){.nav .tools{margin-left:22px}}
+/* Travel grade: lift instead of mute until her VSCO preset is matched */
+.pl-photos .pl-tile img{filter:saturate(1.08) contrast(1.05) brightness(1.02)}
+.pl-photos .pl-tile:hover img{filter:saturate(1.12) contrast(1.06) brightness(1.04)}
