@@ -30,17 +30,17 @@ export default async function CasePage({ params }: Props) {
   const c = caseBySlug((await params).slug);
   if (!c) notFound();
   /* follow the same order as the cards on the home page */
-  const order = projects.map(p => cases.find(x => p.href === `/work/${x.slug}/`)).filter((x): x is NonNullable<typeof x> => !!x);
+  const order = projects.map(p => cases.find(x => p.href === `/projects/${x.slug}/`)).filter((x): x is NonNullable<typeof x> => !!x);
   const next = order[(order.indexOf(c) + 1) % order.length];
-  const nextCard = projects.find(p => p.href === `/work/${next.slug}/`);
-  const card = projects.find(p => p.href === `/work/${c.slug}/`);
+  const nextCard = projects.find(p => p.href === `/projects/${next.slug}/`);
+  const card = projects.find(p => p.href === `/projects/${c.slug}/`);
 
   return (
     <>
       <SiteHeader current="Projects" />
       <main className="cs">
         <nav className="cs-crumb" aria-label="Breadcrumb">
-          <Link href="/#work"><span aria-hidden="true">←</span> Work</Link><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
+          <Link href="/projects/"><span aria-hidden="true">←</span> Projects</Link><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
         </nav>
 
         {c.locked
@@ -49,7 +49,7 @@ export default async function CasePage({ params }: Props) {
 
         <div className="cs-next-wrap">
           <p className="cs-label">Next case study</p>
-          <Link href={`/work/${next.slug}/`} className="cs-next-card">
+          <Link href={`/projects/${next.slug}/`} className="cs-next-card">
             <span className="cs-next-img"><img src={next.hero} alt="" loading="lazy" />{next.locked && <span className="art-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>Locked</span>}</span>
             <span className="cs-next-text">
               <span className="cs-next-cap">{next.name}<span aria-hidden="true"> / </span>{nextCard?.kind}{nextCard?.year ? `, ${nextCard.year}` : ''}</span>
