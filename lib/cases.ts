@@ -551,6 +551,8 @@ export const cases: CaseStudy[] = [
   {
     slug: 'cogenthub',
     name: 'Cogenthubcx.ai',
+    locked: true,
+    teaser: 'Designing an AI sales intelligence tool for health insurance',
     title: 'Designing an AI sales intelligence tool for health insurance',
     dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
     hero: img('cover.png'),
@@ -567,7 +569,7 @@ export const cases: CaseStudy[] = [
         heading: 'The brief',
         blocks: [
           { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience while keeping people in charge of important decisions. Through the Kelley Business Marketing Academy, they asked my team to help them sell to health insurance companies, a market with long buying cycles and strict compliance rules.' },
-          { t: 'p', text: 'We researched how insurers buy, then turned what we learned into a working prototype and a product requirements document. I led the product work and wrote the PRD. The tool is projected to cut the time the sales team spends researching buyers by 30%.' },
+          { t: 'p', text: 'My team researched how insurers buy. I turned that research into a working prototype and wrote the product requirements document, including the architecture. The tool is projected to cut the time the sales team spends researching buyers by 30%.' },
         ],
       },
       {
@@ -578,7 +580,7 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'Each of these buyers needs different proof at a different point in the journey. The sales team was researching each account by hand and sending the same message to everyone. Our interviews also showed that insurers trust referrals and conferences far more than cold outreach.' },
           { t: 'stats', items: [
             { value: '4', label: 'Buyers who shape every AI purchase' },
-            { value: '80+', label: 'Decision-maker profiles reviewed' },
+            { value: '80+', label: 'Decision-maker profiles reviewed by the team' },
             { value: '100+', label: 'Industry reports and filings analysed' },
           ] },
         ],
@@ -594,10 +596,11 @@ export const cases: CaseStudy[] = [
         label: 'Requirements',
         heading: 'What the product needs to do',
         blocks: [
+          { t: 'p', text: 'I wrote the requirements around the jobs the sales team does every week.' },
           { t: 'points', items: [
             { title: 'Buyer profiles', body: 'One profile for each buyer type, covering their pressures, trusted channels, signals that build trust, key moments, a playbook and what to avoid.' },
             { title: 'Journey map', body: 'Five stages from unaware to deciding, showing when each buyer gets involved and what content they need.' },
-            { title: 'Account research', body: 'AI gathers pain points and buyer roles for a target account from LinkedIn, CRM data and industry signals.' },
+            { title: 'Account research', body: 'AI pulls pain points and buyer roles for a target account from Salesforce, interview insights and industry research.' },
             { title: 'Message drafting', body: 'AI drafts outreach for the right buyer and stage, using templates written from our interviews.' },
             { title: 'Review queue', body: 'Every AI draft waits for a logged human approval before anyone sends it.' },
             { title: 'Buyer briefs', body: 'One-page summaries the team can export before a call or a conference meeting.' },
@@ -606,18 +609,28 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Architecture',
-        heading: 'How the product is built',
+        heading: 'How the product works',
         blocks: [
-          { t: 'p', text: 'The product has four layers. Buyer data comes in from LinkedIn profiles, interview insights, industry research and later the CRM. The AI layer uses the Anthropic API to research accounts, match each contact to a buyer type and draft messages. Every draft then passes through a human review queue. The sales team receives profiles, journey guidance, templates and briefs.' },
-          { t: 'img', src: img('architecture.png'), caption: 'The four layers of the product' },
-          { t: 'p', text: 'We built the prototype on Base44, which handles the app and database. The PRD documents the full database schema and every AI prompt. That makes it possible to rebuild the product on another platform without starting over.' },
+          { t: 'p', text: 'I designed the product in four layers. The diagram shows the architecture as specified in the PRD.' },
+          { t: 'img', src: img('architecture.png'), caption: 'The product architecture' },
+          { t: 'h3', text: 'A knowledge base the AI can search' },
+          { t: 'p', text: 'All buyer data sits in one knowledge base. It holds our interview transcripts, industry research, compliance documents and account data from Salesforce. Contact details and activity come in through the CRM, which keeps one record for every buyer. The AI answers only from what it finds here, so each draft can point back to a source.' },
+          { t: 'h3', text: 'What the Anthropic API does' },
+          { t: 'p', text: 'When a salesperson opens an account, the system first retrieves that account’s Salesforce record along with the interview insights and research most relevant to it. Claude then matches each contact to one of the four buyer types, using their title, department and past activity. It returns the buyer type, a confidence level and the evidence behind it. If confidence is low, a person decides.' },
+          { t: 'p', text: 'Next, Claude reads recent CRM activity to place each buyer in a journey stage. A first touch, a reply or a booked meeting each point to a different stage. Finally, it drafts a message for that buyer and stage, grounded in the retrieved insights.' },
         ],
       },
       {
-        label: 'Guardrails',
-        heading: 'Where AI stops and people take over',
+        label: 'Governance',
+        heading: 'Checks before anything reaches a buyer',
         blocks: [
-          { t: 'p', text: 'AI handles work that needs speed across many accounts, like early research and first drafts. People handle anything that builds trust. Referral introductions, demos and commercial conversations stay fully human. New templates need sign-off from an account owner before they go live, and the team audits content every quarter.' },
+          { t: 'p', text: 'I borrowed ideas from Sierra, which builds AI agents for customer experience. Sierra uses supervisor agents that review responses, and it tests agents against simulated customers before launch. I adapted both for a sales setting.' },
+          { t: 'points', items: [
+            { title: 'Supervisor check', body: 'A second Claude call reviews every draft against clear rules. It flags unproven ROI claims, any patient data, and compliance claims that don’t link to a document.' },
+            { title: 'Human approval', body: 'A person approves every message, and the approval is logged. Referrals, demos and commercial conversations stay fully human.' },
+            { title: 'Simulation tests', body: 'Before a new prompt or template goes live, it is tested against simulated buyers, such as a cautious CIO or a cost-focused CFO. A separate model grades accuracy, tone and compliance.' },
+            { title: 'Monitoring', body: 'Edits and rejections are logged. They show which prompts need work.' },
+          ] },
         ],
       },
       {
