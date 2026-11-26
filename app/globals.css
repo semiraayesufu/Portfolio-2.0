@@ -1104,3 +1104,34 @@ body{font-weight:420}
 .arch-link:hover{border-color:var(--ink)}
 .arch-link svg{fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s}
 .arch-link:hover svg{transform:translateX(3px)}
+
+/* Writing: two channels now */
+.channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.channels{grid-template-columns:minmax(0,1fr)}}
+
+/* Path4Her logo slide on its brand plum with the white grid */
+.arch-shot.tone-p4h{background:#94345E;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:44px 44px}
+.arch-shot.tone-p4h::before{display:none}
+.arch-shot.tone-p4h img{inset:22%;width:56%;height:56%;filter:drop-shadow(6px 6px 0 #2a0f1c)}
+
+/* Testimonials, after trushaneogi.com: big cards, key phrases lit, next card peeking */
+.tm-head{margin:0 0 clamp(28px,4vw,44px);font-family:var(--f-display);font-weight:400;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.045em}
+.tm-stage{position:relative}
+.tm-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tm-track::-webkit-scrollbar{display:none}
+.tm-card{flex:0 0 min(82%,680px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:340px;padding:clamp(26px,3.4vw,40px);border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.tm-card blockquote{margin:0;font-size:clamp(20px,1.6vw,24px);line-height:1.5;color:color-mix(in srgb,var(--ink) 50%,transparent)}
+.tm-card blockquote b{font-weight:inherit;color:var(--ink)}
+.tm-card figcaption{display:flex;flex-direction:column;gap:6px}
+.tm-card figcaption b{font-weight:500;font-size:18px;color:var(--ink)}
+.tm-card figcaption span{font-size:15.5px;color:var(--muted)}
+.tm-nav{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s}
+.tm-nav.next{right:8px}.tm-nav.prev{left:8px}
+.tm-nav:hover{transform:translateY(-50%) scale(1.06)}
+.tm-nav:focus-visible{outline:2px solid var(--role-c);outline-offset:3px}
+.tm-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.tm-dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.tm-dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .2s,transform .2s}
+.tm-dots button.on{background:var(--ink);transform:scale(1.15)}
+.tm-dots button:focus-visible{outline:2px solid var(--role-c);outline-offset:3px}
+@media (max-width:640px){.tm-card{flex-basis:88%;min-height:300px}.tm-nav{display:none}}
