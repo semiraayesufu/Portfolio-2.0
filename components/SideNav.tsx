@@ -6,7 +6,7 @@ const items = [
   { id: 'work', label: 'Projects' },
   { id: 'builds', label: 'Builds' },
   { id: 'writing', label: 'Writing & Talks' },
-  { id: 'words', label: 'Kind words' },
+  { id: 'words', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
 

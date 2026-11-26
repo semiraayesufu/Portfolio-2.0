@@ -77,23 +77,18 @@ export const work: WorkGroup[] = [
   },
 ];
 
-export type Shot = { src: string; alt: string; fit?: 'cover' | 'contain' };
+export type Shot = { src: string; alt: string; fit?: 'cover' | 'contain'; tone?: 'p4h' };
 export type Build = { name: string; what: string; tag: string; body: string[]; href?: string; cta?: string; brand?: 'path4her'; logo?: string; stats?: { value: string; label: string }[]; shots?: Shot[] };
 
 export const builds: Build[] = [
   {
     name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder, 2022',
-    body: [
-      'I founded Path4Her in 2022 to introduce young Nigerian women and teenage girls to careers in tech, especially product roles that are often hidden behind the idea that tech is only for coders.',
-      'Path4Her partners with schools to run workshops and share resources and mentorship. I led it as Executive Director until 2025 and now serve on its board as an advisor.',
+    body: ['A nonprofit that introduces young Nigerian women and girls to careers in tech. It has reached more than 2,000 women and girls across five locations. I led it until 2025 and now advise its board.'],
+    href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
+    shots: [
+      { src: '/assets/builds/logo-path4her.png', alt: 'Path4Her logo', tone: 'p4h' },
+      { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
     ],
-    stats: [
-      { value: '2,000+', label: 'Women and girls reached' },
-      { value: '5', label: 'Locations across Nigeria' },
-      { value: '₦1.8M', label: 'Raised for outreach' },
-    ],
-    href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her', logo: '/assets/builds/logo-path4her.png',
-    shots: [{ src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' }],
   },
   {
     name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book, free',
@@ -108,7 +103,7 @@ export const builds: Build[] = [
     shots: [{ src: '/assets/builds/job-bundle.webp', alt: 'Preview of the Job Search Bundle templates' }],
   },
   {
-    name: 'Umrah Packing List', what: 'Travel checklist', tag: 'Template, free',
+    name: 'Umrah Packing List', what: 'Travel checklist for women', tag: 'Template, free',
     body: ['A checklist I made for my own Umrah and now share with others preparing for the trip.'],
     href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list',
     shots: [{ src: '/assets/builds/umrah-list.webp', alt: 'Preview of the Umrah packing list in Google Docs' }],
@@ -116,9 +111,9 @@ export const builds: Build[] = [
 ];
 
 export const voices = [
-  { quote: 'Semira is one of the most determined and driven designers I’ve had the pleasure of working with. She is smart, highly skilled and incredibly humble.', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
-  { quote: 'She possesses the innate ability to improve processes and also ensures that she follows through on tasks… I would hire her ten times over if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
-  { quote: 'Semira is a seasoned product expert with years of experience shipping intuitive and innovative solutions.', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
+  { quote: 'Semira is one of the [most determined and driven designers] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble].', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
+  { quote: 'She possesses the [innate ability to improve processes] and also ensures that she [follows through on tasks]… [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
+  { quote: 'Semira is a [seasoned product expert] with years of experience [shipping intuitive and innovative solutions].', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
 ];
 
 export const passions = [
@@ -142,9 +137,8 @@ export const personalIndex = [
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
 export const writing = [
-  { name: 'Medium', about: 'Essays on AI, careers, money and growth.', href: 'https://medium.com/@semirayesufu' },
-  { name: 'LinkedIn', about: 'Notes from business school, product work and recruiting.', href: 'https://www.linkedin.com/in/semirayesufu' },
-  { name: 'UX Collective', about: 'Articles on product and service design.' },
+  { name: 'Medium', about: 'Essays on AI, careers and personal growth.', href: 'https://medium.com/@semirayesufu' },
+  { name: 'LinkedIn', about: 'Notes from business school, product and applied AI.', href: 'https://www.linkedin.com/in/semirayesufu' },
 ];
 
 export type Talk = { year: string; title: string; host: string };

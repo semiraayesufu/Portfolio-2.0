@@ -8,8 +8,9 @@ import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
 import Projects from '@/components/Projects';
 import Builds from '@/components/Builds';
+import Testimonials from '@/components/Testimonials';
 import BigHeading from '@/components/BigHeading';
-import { site, voices, writing } from '@/lib/content';
+import { site, writing } from '@/lib/content';
 
 
 const reach = [
@@ -38,7 +39,7 @@ export default function Home() {
             <section className="section" id="writing">
               <div className="sec-head big">
                 <BigHeading words={[{ t: 'Writing' }, { t: '& talks', indent: 1.6, em: true }]} />
-                <div className="rv-rise"><span className="hand">Where I share what I learn</span><Lines>I write about AI, careers and money, and I have given more than 30 talks and workshops since 2022.</Lines></div>
+                <div className="rv-rise"><Lines>I write about AI, careers and personal growth, and I’ve given more than 30 talks and workshops since 2022.</Lines></div>
               </div>
               <div className="channels rv-rise">
                 {writing.map(w => {
@@ -54,15 +55,7 @@ export default function Home() {
             </section>
 
             <section className="section" id="words">
-              <div className="sec-head rv-rise"><h2>Kind <em>words</em></h2><div><span className="hand">From people I’ve worked with</span></div></div>
-              <div className="voices">
-                {voices.map(v => (
-                  <figure className="voice rv-rise" key={v.name}>
-                    <blockquote>“{v.quote}”</blockquote>
-                    <figcaption><b>{v.name}</b><span>{v.role}</span></figcaption>
-                  </figure>
-                ))}
-              </div>
+              <Testimonials />
             </section>
 
             <section className="contact" id="contact">
