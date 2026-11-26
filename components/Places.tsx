@@ -1,5 +1,6 @@
 'use client';
 /* Travel, after dnbls.com: big stacked place names on the left, a compact photo grid on the right.
+   A photo can carry a focal point after a bar, as in '/x.webp|50% 60%'.
    The grid layout changes with the number of photos, every photo shares one colour grade, and a click opens it larger. */
 import { useEffect, useState } from 'react';
 import { places } from '@/lib/content';
@@ -38,14 +39,14 @@ export default function Places() {
         <figure className={`pl-photos n${n}`} key={p.city} aria-live="polite">
           {tiles.map((src, i) => src
             ? <button key={src} type="button" className={`pl-tile t${i}`} aria-label={`View ${p.city} photo ${i + 1}`} onClick={() => setOpen(i)}>
-                <img src={src} alt={`${p.city}, ${p.country}`} loading="lazy" />
+                <img src={src.split('|')[0]} alt={`${p.city}, ${p.country}`} loading="lazy" style={src.includes('|') ? { objectPosition: src.split('|')[1] } : undefined} />
               </button>
             : <div key={i} className={`pl-tile pl-ph t${i}`} aria-hidden="true"><span>{p.city}</span></div>)}
         </figure>
       </div>
       {open !== null && p.photos[open] && (
         <div className="pl-box" role="dialog" aria-modal="true" aria-label={`${p.city} photo ${open + 1}`} onClick={() => setOpen(null)}>
-          <img src={p.photos[open]} alt={`${p.city}, ${p.country}`} />
+          <img src={p.photos[open].split('|')[0]} alt={`${p.city}, ${p.country}`} />
           <p>{p.city} <span>{open + 1} / {p.photos.length}</span></p>
         </div>
       )}

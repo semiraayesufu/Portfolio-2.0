@@ -1498,3 +1498,5 @@ body{font-weight:420}
 @media (max-width:820px){.pl-photos{justify-self:stretch;max-width:none}}
 @media (max-width:820px){.pl-grid{grid-template-columns:minmax(0,1fr)}.pl-photos{grid-auto-rows:clamp(110px,30vw,170px)}}
 .pl-box{z-index:1000}
+@media (min-width:861px){.nav-links{gap:36px}}
+@media (min-width:861px){.nav .tools{margin-left:22px}}
