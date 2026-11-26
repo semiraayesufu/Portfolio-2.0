@@ -25,7 +25,7 @@ export default function About() {
 
           {/* backstory: a big photo and the mantra on one side, the story on the other, after dnbls.com */}
           <section className="ab3-sec" aria-labelledby="story-h">
-            <p className="ab3-tag t-green" id="story-h">Backstory</p>
+            <p className="ab3-k" id="story-h"><span className="hl">Backstory</span></p>
             <div className="ab3-story">
               <div className="ab3-left">
                 <figure className="ab3-big"><img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} /></figure>
@@ -46,30 +46,37 @@ export default function About() {
             </div>
           </section>
 
-          {/* personal index, after treasureokure.com */}
+          {/* personal index, in the site's own archive layout */}
           <section className="ab3-sec" aria-labelledby="index-h">
-            <p className="ab3-tag t-pink">Personal anecdotes</p>
-            <h2 id="index-h" className="ab3-h2">A personal index</h2>
-            <div className="ab3-cols">
-              <div>
-                <h3>Hobbies</h3>
-                <ul>{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
+            <div className="arch">
+              <div className="arch-intro">
+                <p className="ab3-k"><span className="hl hl-pink">Personal anecdotes</span></p>
+                <h2 id="index-h" className="arch-title">A personal index</h2>
+                <p className="arch-blurb">What I care about lately, what I do when I’m not working, and what I keep coming back to.</p>
               </div>
-              <div>
-                <h3>Passionate about lately</h3>
-                <ul>{passions.map(p => <li key={p}>{p}</li>)}</ul>
-              </div>
-              <div>
-                <h3>Movies and shows</h3>
-                <ul>{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
-              </div>
-              <div>
-                <h3>Articles I go back to</h3>
-                <ul className="ab3-reads">
-                  {reads.map(r => (
-                    <li key={r.title}><a href={r.href} target="_blank" rel="noopener"><span>{r.title}<em>{r.by}</em></span><Go /></a></li>
-                  ))}
-                </ul>
+              <div className="ab3-index">
+                <div className="ab3-lead">
+                  <h3>Passionate about lately</h3>
+                  <ul>{passions.map(p => <li key={p}>{p}</li>)}</ul>
+                </div>
+                <div className="ab3-cols">
+                  <div>
+                    <h3>Hobbies</h3>
+                    <ul>{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
+                  </div>
+                  <div>
+                    <h3>Movies and shows</h3>
+                    <ul>{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
+                  </div>
+                  <div>
+                    <h3>Articles I go back to</h3>
+                    <ul className="ab3-reads">
+                      {reads.map(r => (
+                        <li key={r.title}><a href={r.href} target="_blank" rel="noopener"><span>{r.title}<em>{r.by}</em></span><Go /></a></li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
