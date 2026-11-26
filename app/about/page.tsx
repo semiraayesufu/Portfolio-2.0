@@ -16,24 +16,18 @@ export default function About() {
       <SiteHeader current="About" />
       <main className="ab3">
         <div className="wrap">
-          {/* hero, after sequoiacap.com/people: the name large, then the page label and role */}
-          <header className="ab4-hero">
-            <h1 className="ab4-name">Semira Yesufu</h1>
-            <div className="ab4-meta">
-              <p className="ab4-kick"><span>Get to know me</span><span className="hl">About</span></p>
-              <p className="ab4-role">Product, strategy and operations</p>
-            </div>
+          {/* hero, after sequoiacap.com/people: centred name, then a ruled two-by-two frame */}
+          <header className="ab5-hero">
+            <p className="ab5-kick"><span className="hl">About</span></p>
+            <h1 className="ab5-name">Semira Yesufu</h1>
+            <p className="ab5-role">Product, strategy and operations</p>
           </header>
 
-          {/* picture on one side, the mantra and backstory on the other */}
-          <section className="ab4-story" aria-labelledby="story-h">
-            <figure className="ab4-pic"><img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} /></figure>
-            <div className="ab4-words">
-              <blockquote className="ab4-quote">
-                <p>“A moving woman will always meet her luck.”</p>
-                <cite>The mantra I live by</cite>
-              </blockquote>
-              <p className="ab3-k" id="story-h"><span className="hl hl-pink">Backstory</span></p>
+          <section className="ab5-frame" aria-labelledby="story-h">
+            <div className="ab5-cell ab5-pic"><img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} /></div>
+            <div className="ab5-cell ab5-quote"><blockquote><p>“A moving woman will always meet her luck.”</p></blockquote></div>
+            <div className="ab5-cell ab5-row2">
+              <h2 className="ab5-k" id="story-h">Backstory</h2>
               <div className="ab3-text">
                 <p>Give me a laptop and I can disappear for days. I’ve always loved exploring new technology and finding out what each tool makes possible. That curiosity led me to study computer science and build a career in tech.</p>
                 <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire. I helped take peer-to-peer mobile payments from an idea to 50,000 users. At Selar, the experiences I designed contributed to more than $7 million in platform revenue for 240,000 African creators selling digital products and services worldwide.</p>
@@ -42,17 +36,9 @@ export default function About() {
                 <p>I’m still curious about what technology can make possible. Now I want more people to have the knowledge and the opportunity to shape it.</p>
               </div>
             </div>
-          </section>
-
-          {/* passionate about lately, its own section */}
-          <section className="ab3-sec ab4-pass" aria-labelledby="pass-h">
-            <div className="arch">
-              <div className="arch-intro">
-                <p className="ab3-k"><span className="hl hl-violet">Lately</span></p>
-                <h2 id="pass-h" className="arch-title">Passionate about lately</h2>
-                <p className="arch-blurb">The problems and ideas I keep reading about, talking about and working towards.</p>
-              </div>
-              <ul className="ab4-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
+            <div className="ab5-cell ab5-row2">
+              <h2 className="ab5-k">Passionate about lately</h2>
+              <ul className="ab5-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
             </div>
           </section>
 
