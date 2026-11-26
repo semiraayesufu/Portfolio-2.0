@@ -25,6 +25,7 @@ export type CaseStudy = {
   hero: string;
   heroCaption?: string;
   badge?: string;
+  link?: { label: string; href: string };
   meta: { label: string; value: string[] }[];
   sections: Section[];
 };
@@ -541,6 +542,302 @@ export const cases: CaseStudy[] = [
       },
     ],
   },
+  /* ------------------------------------------------------------------ CogentHubCX */
+  {
+    slug: 'cogenthub',
+    name: 'Cogenthubcx.ai',
+    title: 'A buyer intelligence platform for selling AI to health insurers',
+    hero: img('cover.png'),
+    heroCaption: 'The CogentHubCX buyer intelligence platform',
+    link: { label: 'Visit the platform', href: 'https://cogenthubcx.base44.app/' },
+    meta: [
+      { label: 'Client', value: ['CogentHubCX.ai'] },
+      { label: 'My role', value: ['Platform lead', 'PRD'] },
+      { label: 'Built with', value: ['Base44', 'Anthropic API'] },
+      { label: 'Year', value: ['2026'] },
+    ],
+    sections: [
+      {
+        label: 'Overview',
+        heading: 'How should an AI company sell to health insurers?',
+        blocks: [
+          { t: 'p', text: 'CogentHubCX.ai helps B2B companies design customer experience and go-to-market work where AI supports human judgment instead of replacing it. Through the Kelley Business Marketing Academy, they asked our team to build a buyer-based framework for positioning and selling AI-enabled CX solutions to health insurance payers.' },
+          { t: 'p', text: 'We delivered three things. A working AI marketing intelligence platform. A research synthesis covering payer personas, decision-maker mapping and channel strategy. And a product requirements document for scaling the platform to enterprise grade. I led the platform build and wrote the PRD.' },
+          { t: 'img', src: img('site-5.png'), caption: 'The live platform, built on Base44 with the Anthropic API' },
+        ],
+      },
+      {
+        label: 'Market choice',
+        heading: 'Health insurance is a trust market. CogentHubCX is a trust platform.',
+        blocks: [
+          { t: 'p', text: 'We weighed two markets, travel and hospitality against health insurance. Travel is a consumer market. Health insurance runs on compliance, long procurement and high stakes, which is exactly where a human-centred AI partner earns its place.' },
+        ],
+      },
+      {
+        label: 'Research',
+        heading: 'We started with the people who actually buy.',
+        blocks: [
+          { t: 'stats', items: [
+            { value: '80+', label: 'LinkedIn profiles of health insurance decision-makers analysed' },
+            { value: '100+', label: 'Secondary sources, including IBISWorld, Frost & Sullivan and AHIP' },
+            { value: '~$5,000', label: 'Of licensed research accessed through the IU library' },
+          ] },
+          { t: 'p', text: 'We also interviewed payer-side professionals across IT, finance and strategy. Four themes came up again and again.' },
+          { t: 'points', items: [
+            { title: 'Buying cycles are long and legal-heavy.', body: 'Compliance reviews, contracts and security requirements can stretch procurement past a year, even when the buyer already knows which vendor they want.' },
+            { title: 'AI must earn trust and be easy to understand.', body: 'Finance leaders struggle to justify AI when ROI is hard to quantify. Vendors that overpromise lose credibility fast.' },
+            { title: 'Poor data quality creates AI risk.', body: 'Without clean records and identity resolution, personalisation and automation deliver poor results.' },
+            { title: 'AI fails without clear operational goals.', body: 'Projects stall when they aren’t tied to business outcomes, KPIs and real workflows.' },
+          ] },
+        ],
+      },
+      {
+        label: 'Buyers',
+        heading: 'Four buyers control every deal, and one of them never takes the meeting.',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Technical buyer, CIO or VP of IT', body: 'Owns the integration decision and can kill the deal before finance ever sees it.' },
+            { title: 'Economic buyer, CFO or VP of Finance', body: 'Controls the budget and gives the final yes, based on ROI evidence.' },
+            { title: 'Champion, operations lead', body: 'The internal advocate who carries your materials through the organisation and builds consensus.' },
+            { title: 'Gatekeeper, AI governance task force', body: 'A newer cross-functional committee with veto power over AI ethics, explainability and compliance.' },
+          ] },
+          { t: 'img', src: img('slide-07.png'), caption: 'Who controls the budget in a health insurance organisation' },
+        ],
+      },
+      {
+        label: 'Journey map',
+        heading: 'From unaware to deciding, each buyer needs different content at a different stage.',
+        blocks: [
+          { t: 'p', text: 'We mapped five stages, from unaware to problem aware, solution aware, evaluating and deciding. For each buyer we named the channels they trust and the stage where they enter. Champions respond to LinkedIn thought leadership and workshops early on. Technical buyers want whitepapers and HITRUST or SOC 2 documentation. The governance task force is reached through the champion, never by direct outreach. Finance leaders trust peer referrals, conference introductions and ROI calculators.' },
+          { t: 'img', src: img('slide-08.png'), caption: 'Customer journey map by buyer, channel and stage' },
+        ],
+      },
+      {
+        label: 'Framework',
+        heading: 'AI does the research and drafting. Humans own the trust.',
+        blocks: [
+          { t: 'p', text: 'We designed AI as a layer in the go-to-market workflow, not a replacement for it.' },
+          { t: 'list', items: [
+            'Research layer. AI identifies target accounts, pain points and buyer roles from LinkedIn, CRM data and industry signals.',
+            'Persona messaging layer. AI maps outreach to the right buyer and drafts role-specific messages.',
+            'Outreach workflow layer. AI prepares follow-ups, channel choices and buyer briefings once trust signals appear.',
+          ] },
+          { t: 'p', text: 'Every high-trust moment stays human. Referral outreach, demos and all commercial conversations are reviewed by a person before anything reaches a buyer.' },
+          { t: 'img', src: img('slide-11.png'), caption: 'The gaps we found and how the platform answers them' },
+        ],
+      },
+      {
+        label: 'Platform',
+        heading: 'We didn’t stop at recommendations. We built the tool.',
+        blocks: [
+          { t: 'p', text: 'The platform gives CogentHubCX’s marketing team buyer intelligence in one place. Each buyer profile shows their pressures, the channels they trust, the signals that build trust, key moments, a playbook and what to avoid. The journey map shows every touchpoint from unaware to close, and where AI should and shouldn’t be used.' },
+          { t: 'img', src: img('site-2.png'), caption: 'Buyer profiles for technical and financial buyers' },
+          { t: 'img', src: img('site-3.png'), caption: 'The journey from unaware to close' },
+          { t: 'img', src: img('site-4.png'), caption: 'Playbooks and key moments for each buyer' },
+        ],
+      },
+      {
+        label: 'Roadmap',
+        heading: 'Three phases from prototype to growth engine.',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Deploy now', body: 'Two buyer personas, ten outreach templates across all five journey stages, and a human review queue on every AI output.' },
+            { title: 'Expand', body: 'CRM integration, all four personas and two adjacent verticals.' },
+            { title: 'Scale', body: 'Predictive lead scoring, account-based automation and white-label deployment for enterprise clients.' },
+          ] },
+          { t: 'img', src: img('slide-15.png'), caption: 'The three-phase roadmap' },
+        ],
+      },
+      {
+        label: 'Reflection',
+        heading: 'What this project taught me.',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'AI fluency is a new kind of professional literacy.', body: 'Building the tool ourselves changed the quality of our recommendations.' },
+            { title: 'Primary research is irreplaceable.', body: 'The interviews told us things no report could, especially about procurement and trust.' },
+            { title: 'Human judgment is the differentiator.', body: 'The best AI workflow is the one that knows where to hand back to a person.' },
+          ] },
+          { t: 'h3', text: 'Team' },
+          { t: 'list', items: ['Shravani Kharote, Team Lead and Research', 'Valeria Naldos, Research and Framework Design', 'Micah Jackson, Research and AI Integration'] },
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ The Heritage Group */
+  {
+    slug: 'heritage',
+    name: 'The Heritage Group',
+    title: 'Is a university patent for self-healing asphalt worth the investment?',
+    hero: img('cover.png'),
+    meta: [
+      { label: 'Client', value: ['The Heritage Group'] },
+      { label: 'My role', value: ['Commercialisation lead'] },
+      { label: 'Programme', value: ['Entrepreneurial Innovation Academy'] },
+      { label: 'Year', value: ['2026'] },
+    ],
+    sections: [
+      {
+        label: 'Overview',
+        heading: 'A smart polymer that could make roads last longer, but only if the numbers work.',
+        blocks: [
+          { t: 'p', text: 'The Heritage Group asked our team to evaluate LSU patent US 10,954,390, a shape memory polymer that helps asphalt spring back in summer heat and stay flexible in winter cold. In theory, it fixes both rutting and cracking.' },
+          { t: 'p', text: 'We tested the technology, sized the prize for every possible lab result, and recommended one of four pathways. I led commercialisation, covering pricing, market sizing and the go-to-market plan.' },
+          { t: 'img', src: img('slide-01.png'), caption: 'Shape memory polymer asphalt, patent evaluation and recommendation' },
+        ],
+      },
+      {
+        label: 'Technology',
+        heading: 'The patent is granted, but its performance is unproven.',
+        blocks: [
+          { t: 'p', text: 'The patent was granted in March 2021 and runs to June 2039, giving about twelve years of protection. It covers the US only and has a sole inventor. What’s proven is the patent itself. What isn’t shown yet is that it works in real binder, the working dose, and its cost, storage and field life.' },
+          { t: 'img', src: img('slide-04.png') },
+        ],
+      },
+      {
+        label: 'Feasibility',
+        heading: 'Four lab tests decide if it works. It must work at 5 lb a ton or less to pay.',
+        blocks: [
+          { t: 'list', items: [
+            'MSCR, for summer rutting. Does it spring back after hot, heavy loading?',
+            'BBR, for winter cracking. Does it stay flexible in the cold?',
+            'Storage. Does the polymer stay mixed in a hot tank?',
+            'LAS, for fatigue. How many load cycles before it cracks?',
+          ] },
+          { t: 'img', src: img('slide-05.png') },
+        ],
+      },
+      {
+        label: 'Applications',
+        heading: 'Start with high-stress state roads, where Heritage already sells.',
+        blocks: [
+          { t: 'p', text: 'We scored five concepts on failure cost, channel fit, speed and tonnage. High-stress DOT roads came out first. Airports and disaster-prone roads follow in phase two. Racing surfaces are marketing only, since they buy under 30,000 tons a year and DOTs won’t accept racetrack results as proof for public roads.' },
+          { t: 'img', src: img('slide-06.png') },
+        ],
+      },
+      {
+        label: 'Commercialisation',
+        heading: 'Heritage profits only if the road lasts at least 15% longer.',
+        blocks: [
+          { t: 'p', text: 'I priced the polymer by what a longer-lasting road saves a state DOT on a $120 ton of mix. Heritage charges half that value, so the DOT still keeps the other half as savings. Polymer cost stays the same in every case, 5 lb at $1.50 a lb. Below a Significant result, every ton loses money.' },
+          { t: 'img', src: img('slide-07.png'), caption: 'Value by lab result tier, per ton of mix' },
+          { t: 'stats', items: [
+            { value: '$8.3B', label: 'Total addressable market, all US asphalt mix a year' },
+            { value: '$1.24B', label: 'Serviceable market, the 15% using modified binder' },
+            { value: '$9M to $28M', label: 'Annual profit at a Significant or Game changing result' },
+          ] },
+          { t: 'img', src: img('slide-08.png'), caption: 'Market size and value at stake' },
+          { t: 'p', text: 'The go-to-market follows the evidence. Prove it in the lab, qualify it with INDOT on a real road, then scale through Heritage’s asphalt terminals.' },
+          { t: 'img', src: img('slide-09.png'), caption: 'Prove, qualify, scale' },
+        ],
+      },
+      {
+        label: 'Recommendation',
+        heading: 'Spend $150k on research first. Pilot only if the result is Significant or better.',
+        blocks: [
+          { t: 'p', text: 'No money beyond $150k moves until two gates are passed. First, LSU shares its dose and lab data. Second, the results reach Significant or better. If they do, Heritage funds a $300k to $400k pilot on a real road, then licenses with a fee plus a 2 to 5% royalty. If not, Heritage passes and revisits only if a cheaper polymer or lower dose appears.' },
+          { t: 'img', src: img('slide-11.png') },
+        ],
+      },
+      {
+        label: 'Reflection',
+        heading: 'What the judges said, and what I took from it.',
+        blocks: [
+          { t: 'p', text: 'Judges scored us 43.25 out of 50 and gave full marks for teamwork. They singled out the logical progression and the clear tie between lab performance, revenue and a go or no-go decision.' },
+          { t: 'p', text: 'Their main push was to hear more from the customer, meaning which performance a DOT contractor would actually adopt, and to count system-level value such as labour saved by longer road life. Both are lessons I now build into every commercial case.' },
+          { t: 'h3', text: 'Team' },
+          { t: 'list', items: ['Neleena Paul, Technology assessment', 'Erjon Tafaj, Risk and pathway'] },
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ Elevate Ventures */
+  {
+    slug: 'elevate',
+    name: 'Elevate Ventures',
+    title: 'Why we told an investment committee to pass, and what would change our mind',
+    hero: img('cover.png'),
+    badge: '1st Place, Elevate Ventures Competition',
+    meta: [
+      { label: 'Client', value: ['Elevate Ventures'] },
+      { label: 'Company', value: ['Kinesa Health'] },
+      { label: 'Deliverables', value: ['Due diligence report', 'Investment committee deck'] },
+      { label: 'Year', value: ['2026'] },
+    ],
+    sections: [
+      {
+        label: 'Overview',
+        heading: 'A $1.4M note for a medical device that measures soft-tissue therapy.',
+        blocks: [
+          { t: 'p', text: 'Kinesa Health is a pre-revenue medical device and data platform. Its handheld system captures the force, motion, angle, area and stroke of soft-tissue therapy as structured data. The company asked for a $1.4M convertible note at a $4.0M cap.' },
+          { t: 'p', text: 'In one intensive week, our team of three ran full due diligence and presented a recommendation to Elevate Ventures’ investment committee.' },
+          { t: 'img', src: img('slide-02.png'), caption: 'Our executive recommendation' },
+        ],
+      },
+      {
+        label: 'Research',
+        heading: 'The 35% dropout rate is real. Measurement fixes only a slice of it.',
+        blocks: [
+          { t: 'p', text: 'Management’s case rested on patients dropping out of therapy. We tested it with 12 clinician interviews and 4 physical therapy site visits. Affordability was the most cited reason patients stop, then scheduling, then not seeing improvement. Only the last one is something objective measurement can touch.' },
+          { t: 'img', src: img('slide-03.png') },
+        ],
+      },
+      {
+        label: 'Product',
+        heading: 'Strong engineering and a clear workflow.',
+        blocks: [
+          { t: 'p', text: 'The therapist treats with the device, the system measures each stroke, the session is stored with the patient’s history, and clinicians learn from reports and dashboards. The company has experienced medtech leadership.' },
+          { t: 'img', src: img('slide-04.png') },
+        ],
+      },
+      {
+        label: 'Market',
+        heading: 'Rebuilt from the bottom up, the market is real but niche.',
+        blocks: [
+          { t: 'stats', items: [
+            { value: '$820M', label: 'Our bottom-up TAM, against management’s $17.8B' },
+            { value: '$598M', label: 'Serviceable market the product and channel can reach today' },
+            { value: '$212M', label: 'Obtainable market within three years' },
+          ] },
+          { t: 'img', src: img('slide-06.png') },
+        ],
+      },
+      {
+        label: 'Economics',
+        heading: 'Acquisition costs outgrow the economics of the installed base.',
+        blocks: [
+          { t: 'p', text: 'Only 25% of a site’s first-year revenue is recurring, and software is just 6.4% of the 2027 plan. Our model showed the cost to win a site rising from $4,217 in 2027 to $14,058 by 2030, with recurring payback stretching to 60.7 months on a device built to last 36.' },
+          { t: 'img', src: img('slide-09.png') },
+        ],
+      },
+      {
+        label: 'Recommendation',
+        heading: 'Pass for now, with four clear gates to come back.',
+        blocks: [
+          { t: 'list', items: [
+            'A signed enterprise agreement at a stated price, with a named budget owner.',
+            'A Phase III study showing better completion rates than a matched control.',
+            'Ten paying sites, each clearing customer acquisition payback inside 18 months.',
+            'One college or pro sports programme paying from its own budget.',
+          ] },
+          { t: 'img', src: img('slide-10.png'), caption: 'Traction today and the gates to re-engage' },
+          { t: 'p', text: 'We also gave the committee an alternative. If it wanted to stay close, it could fund a $250k evidence bridge ring-fenced to the Phase III study, with a right of first refusal on the next round.' },
+          { t: 'img', src: img('slide-12.png'), caption: 'What they asked for, why we pass, and what would change it' },
+        ],
+      },
+      {
+        label: 'Reflection',
+        heading: 'A good company aimed at the wrong buyer.',
+        blocks: [
+          { t: 'p', text: 'Our recommendation won first place. The lesson I keep is that primary research can overturn a pitch deck’s central claim. Twelve conversations with clinicians reshaped a thesis built on a single statistic, and turning that into clear, testable gates made the pass useful to the founders as well as the investors.' },
+          { t: 'h3', text: 'Team' },
+          { t: 'list', items: ['Ansaf Raza', 'Ayush Mishra'] },
+        ],
+      },
+    ],
+  },
+
 ];
 
 /* resolve file names to local paths, and GIFs to looping videos */
