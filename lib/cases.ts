@@ -929,18 +929,89 @@ export const cases: CaseStudy[] = [
     name: 'The New York Times',
     locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
-    title: 'Structuring institutional knowledge for AI-enabled workflows',
-    hero: '/assets/projects/nyt.webp',
+    title: 'Improving AI workflows with better context',
+    dek: 'As an AI strategist intern on the New AI Products and Platforms team, I designed a Context Kit. It gives AI tools the team knowledge they need to do useful work from the first prompt.',
+    hero: img('cover.png'),
+    heroCaption: 'At The New York Times, summer 2026',
     meta: [
-      { label: 'Team', value: ['Products and Platforms'] },
-      { label: 'Role', value: ['AI Strategist, MBA Intern'] },
+      { label: 'Team', value: ['New AI Products and Platforms'] },
+      { label: 'My role', value: ['AI Strategist, MBA Intern'] },
+      { label: 'Focus', value: ['Context engineering', 'Product discovery', 'AI enablement'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
-        label: 'Coming soon',
-        heading: 'The full case study is on its way',
-        blocks: [{ t: 'p', text: 'This work is under NDA. A detailed write-up will be added here soon.' }],
+        label: 'The challenge',
+        heading: 'AI is only as useful as the context it gets',
+        blocks: [
+          { t: 'p', text: 'Have you ever used AI to draft a PRD or a test case document, then spent more time uploading files and rewriting prompts than doing the work? The responses come back generic because the AI doesn’t know the team, the project or the decisions already made.' },
+          { t: 'p', text: 'Before an AI tool could help, people had to find the right background, check which sources were current, explain terminology and constraints, and share project history. They repeated this in every new session.' },
+          { t: 'p', text: 'That led to the question behind my project. What if a team’s important context could be structured once and reused across many AI workflows?' },
+        ],
+      },
+      {
+        label: 'Discovery',
+        heading: 'Understanding how context flows',
+        blocks: [
+          { t: 'p', text: 'I started with product discovery. I ran 1:1 interviews with 8 stakeholders across product, engineering, design and business to learn how they created, found, shared and maintained information. Four themes came up again and again.' },
+          { t: 'points', items: [
+            { title: 'Information lived in many places', body: 'Teams knew the context existed, but finding the right source took time.' },
+            { title: 'Context changed at different speeds', body: 'Terminology, standards and goals stayed fairly stable. Project status, decisions and dependencies changed often.' },
+            { title: 'Context got lost between tools', body: 'Decisions and the reasons behind them were hard to find later.' },
+            { title: 'Each role used different tools', body: 'Any solution had to fit how people already worked, not add another system to manage.' },
+          ] },
+          { t: 'img', src: img('process.png'), caption: 'My development process' },
+        ],
+      },
+      {
+        label: 'Design',
+        heading: 'Designing the Context Kit',
+        blocks: [
+          { t: 'p', text: 'I designed the Context Kit as a curated set of Markdown files stored in GitHub. GitHub gives the team version control and shared access, and Markdown is easy for AI to read and uses fewer tokens.' },
+          { t: 'p', text: 'The kit has two layers. The stable layer holds knowledge the team relies on again and again, like the glossary, standards, constraints and stakeholders. The project layer holds what changes as work moves forward, like the brief, decisions, status and blockers. Separating them keeps the kit easier to maintain. It also tells the AI which information is settled and which is expected to change.' },
+          { t: 'img', src: img('anatomy.png'), caption: 'Anatomy of a Context Kit' },
+          { t: 'p', text: 'The project layer stays current through MCP connections to the tools the team already uses, including Glean, Jira, Slack and Braintrust.' },
+        ],
+      },
+      {
+        label: 'Workflows',
+        heading: 'Turning context into everyday workflows',
+        blocks: [
+          { t: 'p', text: 'A knowledge base only matters if people use it. From my research and workflow mapping, I picked four recurring tasks and built a Claude skill for each, all drawing on the same Context Kit.' },
+          { t: 'img', src: img('skills.png'), caption: 'The Claude skills built on the Context Kit' },
+          { t: 'p', text: 'The kit is only useful if it stays current. I also built two maintenance skills that review recent activity and update the right layer on GitHub.' },
+        ],
+      },
+      {
+        label: 'Results',
+        heading: 'Testing it with the team',
+        blocks: [
+          { t: 'stats', items: [
+            { value: '50%', label: 'Less time spent gathering context, by one engineer’s estimate' },
+            { value: '8', label: 'Stakeholders interviewed in discovery' },
+            { value: '6', label: 'Claude skills built on the kit' },
+          ] },
+          { t: 'p', text: 'I tested the Context Kit in hands-on pilots with subject-matter experts, engineers and a senior stakeholder. They checked both the knowledge structure and the workflows end to end. Engineers reached usable outputs faster than with their usual process.' },
+          { t: 'img', src: img('team.jpg'), caption: 'With the team on my presentation day' },
+        ],
+      },
+      {
+        label: 'Next steps',
+        heading: 'Where the Context Kit goes next',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Replicate across teams', body: 'Adapt the structure for other teams in New AI Products and Platforms.' },
+            { title: 'Strengthen documentation practices', body: 'Use consistent naming, metadata, ownership and source-of-truth rules so the kit stays current and authoritative.' },
+            { title: 'Build more workflows', body: 'Keep developing Claude skills that use the kit for recurring work and new use cases.' },
+          ] },
+        ],
+      },
+      {
+        label: 'Reflection',
+        heading: 'What I learned',
+        blocks: [
+          { t: 'p', text: 'Structure institutional knowledge before scaling AI. When knowledge is organised, current and reusable, AI workflows are easier to scale and easier for teams to adopt. They also deliver more consistent value.' },
+        ],
       },
     ],
   },
