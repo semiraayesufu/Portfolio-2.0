@@ -1,10 +1,10 @@
 'use client';
-/* Soft Web Audio sounds (no files): clicks on links and buttons, and a plucked note per letter of the name.
+/* Soft Web Audio sounds (no files): clicks on links and buttons, a plucked note per letter of the name, and a piano note as each hero word appears.
    Browsers only allow sound after the visitor has clicked or tapped once. */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
-type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void };
-const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {} });
+type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void };
+const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {} });
 export const useSound = () => useContext(SoundCtx);
 
 export function SoundProvider({ children }: { children: React.ReactNode }) {
@@ -45,6 +45,22 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     o.start(t); o2.start(t); o.stop(t + 0.35); o2.stop(t + 0.35);
   }, []);
 
+  /* a soft piano note: a few harmonics with a quick strike and a long, gentle fade */
+  const piano = useCallback((f: number) => {
+    if (!onRef.current) return;
+    const c = ctx.current; if (!c || c.state !== 'running') return;
+    const t = c.currentTime, out = c.createGain();
+    out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.06, t + 0.012); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 2, t + 1.2);
+    out.connect(lp).connect(c.destination);
+    [[1, 1], [2, 0.45], [3, 0.18], [4, 0.08]].forEach(([h, a]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f * h * (h > 1 ? 1.0015 : 1), t);
+      g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6 / h);
+      o.connect(g).connect(out); o.start(t); o.stop(t + 1.7);
+    });
+  }, []);
+
   useEffect(() => {
     const click = (e: MouseEvent) => {
       ac();
@@ -68,5 +84,5 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     });
   }, [tone]);
 
-  return <SoundCtx.Provider value={{ on, toggle, pluck }}>{children}</SoundCtx.Provider>;
+  return <SoundCtx.Provider value={{ on, toggle, pluck, piano }}>{children}</SoundCtx.Provider>;
 }
