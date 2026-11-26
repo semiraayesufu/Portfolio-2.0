@@ -25,10 +25,7 @@ export default function About() {
 
           <section className="ab5-frame" aria-labelledby="story-h">
             <div className="ab5-cell ab5-pic">
-              <div className="ab5-swap">
-                <img src="/assets/about-portrait.webp" alt="Semira Yesufu" width={1200} height={1500} />
-                <img src="/assets/about-portrait-2.webp" alt="" aria-hidden="true" width={1140} height={1425} />
-              </div>
+              <img src="/assets/about-portrait.webp" alt="Semira Yesufu" width={1140} height={1425} />
             </div>
             <div className="ab5-cell ab5-quote"><blockquote><p>“A moving woman will always meet her luck.”</p></blockquote></div>
             <div className="ab5-cell ab5-row2">
