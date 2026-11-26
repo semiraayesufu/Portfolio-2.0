@@ -51,14 +51,14 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'An AI study copilot that helps MBA students learn, not just skim.',
+        heading: 'An AI study copilot for MBA students',
         blocks: [
           { t: 'p', text: 'Jesa AI is an AI-powered study copilot designed to help MBA students move beyond AI-generated summaries toward deeper understanding and long-term knowledge retention. Built during the Kelley AI PM Hackathon, Jesa transforms uploaded course materials into personalised quizzes, adaptive flashcards and multilingual video explainers that adapt to each student’s learning progress in real time.' },
         ],
       },
       {
         label: 'Problem',
-        heading: 'Summarisation isn’t the same as learning.',
+        heading: 'Summarisation isn’t the same as learning',
         blocks: [
           { t: 'p', text: 'MBA students are expected to absorb large volumes of complex information while balancing recruiting, networking, leadership responsibilities and coursework. As these demands increase, many turn to AI tools to summarise readings, lecture notes and case studies simply to keep up.' },
           { t: 'p', text: 'While AI helps students consume information faster, it rarely helps them understand, retain or apply that knowledge. Students often finish reading a summary without knowing whether they’ve truly mastered the underlying concepts. We framed this as a knowledge assimilation problem, and that’s the challenge we set out to solve with Jesa AI.' },
@@ -67,7 +67,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Research',
-        heading: 'Ten student interviews revealed three recurring pain points.',
+        heading: 'Ten student interviews revealed three recurring pain points',
         blocks: [
           { t: 'p', text: 'To validate whether this problem extended beyond our own experience, I conducted ten semi-structured interviews with Kelley MBA students.' },
           { t: 'list', items: [
@@ -81,7 +81,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Solution',
-        heading: 'Upload your slides, pick a level and a language, and Jesa handles the rest.',
+        heading: 'Our solution',
         blocks: [
           { t: 'p', text: 'Jesa AI ingests any course document (PDF, DOCX, PPTX) and transforms it into a complete, adaptive learning system.' },
           { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI' },
@@ -90,7 +90,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Product and AI architecture',
-        heading: 'I wrote the PRD and defined the end-to-end system in five layers.',
+        heading: 'Product and AI architecture',
         blocks: [
           { t: 'p', text: 'I led the product strategy, authored the PRD and defined the end-to-end AI system architecture to align technical implementation with the product vision.' },
           { t: 'list', items: ['Document ingestion', 'Content preprocessing', 'AI generation', 'Post-processing and validation', 'User experience'] },
@@ -103,12 +103,12 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Metrics',
-        heading: 'The success metrics we designed for.',
+        heading: 'The success metrics we designed for',
         blocks: [{ t: 'img', src: img('uFdKz9gGhD5n998J6AibJVzsc.png') }],
       },
       {
         label: 'Reflection',
-        heading: 'What building Jesa taught me about AI product strategy.',
+        heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
           { t: 'p', text: 'Winning the Kelley AI PM Hackathon validated the approach, from how we researched the problem to how we designed the solution. Beyond the win, building Jesa sharpened how I think about AI product strategy in every project since.' },
           { t: 'points', items: [
@@ -138,7 +138,7 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'True transformation in governance takes more than technology.',
+        heading: 'Bringing design thinking into government',
         blocks: [
           { t: 'p', text: 'With one of Nigeria’s youngest populations and over 70% internet penetration, Edo State had strong digital potential. Real change in governance demands a shift in how public services are designed, delivered and experienced.' },
           { t: 'p', text: 'The DigiLink project was launched to embed user-centred design into the heart of government operations, transforming how problems are approached and how citizens are served.' },
@@ -146,7 +146,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'My role',
-        heading: 'Service Design Consultant, working inside public sector workflows.',
+        heading: 'My role as a service design consultant',
         blocks: [
           { t: 'p', text: 'I worked with a multidisciplinary team to integrate design thinking into public sector workflows. I facilitated collaborative design sprints with civil servants across various agencies, led field research on critical state programmes, and co-developed the Edo State Design Sprint Playbook. The playbook is a practical guide that helps civil servants sustain design-led problem-solving long after our engagement.' },
           { t: 'img', src: img('bpkH2gkB9iXPP5haW4BiBvIM.jpeg'), caption: 'Edo State Government officials carrying out problem identification during design sprints' },
@@ -154,7 +154,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Challenge',
-        heading: 'Getting stakeholder buy-in.',
+        heading: 'Getting stakeholder buy-in',
         blocks: [
           { t: 'p', text: 'Public services in Edo State were often designed and implemented from the top down, leading to inefficiencies, low adoption and fragmented citizen experiences. Many digital initiatives failed to resonate because they weren’t built with the end user in mind.' },
           { t: 'p', text: 'At the same time, there was deep scepticism toward new methods like design thinking. Most civil servants had never taken part in a design sprint, and some saw it as “too techie” or irrelevant to their work. Getting buy-in meant reintroducing design as a practical tool for solving real, everyday problems.' },
@@ -163,7 +163,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Approach',
-        heading: 'Reframing design in government.',
+        heading: 'Reframing design in government',
         blocks: [
           { t: 'p', text: 'Our first sprint, especially Day 1, became a powerful turning point. Every detail, from the way sessions were facilitated to the co-creation exercises, was crafted to build confidence, foster collaboration and show how this approach could enhance existing workflows.' },
           { t: 'p', text: 'We began with team bonding exercises that helped break silos, then moved into collaborative problem-definition workshops. One highlight was a playful naming game where participants chose titles like “Chief Pixel Pusher” and “Idea Activator”. These lighthearted moments sparked energy and made the process feel approachable.' },
@@ -173,7 +173,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Edo Residency ID',
-        heading: 'A user-centred rollout of a state-wide resident identity system.',
+        heading: 'A user-centred rollout of a state-wide resident identity system',
         blocks: [
           { t: 'p', text: 'One of the most impactful applications of our approach was the Edo Residency ID programme. I co-led the user research effort alongside civil servants, running field interviews and usability tests with parents, traders, students and public workers.' },
           { t: 'p', text: 'Their feedback shaped the product at every level. We rewrote the onboarding flow to match how people naturally moved through registration, and simplified the language for every literacy level. Many residents didn’t understand why the ID mattered, so we reworked the value proposition to show its everyday benefits.' },
@@ -182,7 +182,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'A tangible culture shift across government teams.',
+        heading: 'A tangible culture shift across government teams',
         blocks: [
           { t: 'stats', items: [
             { value: '100+', label: 'Civil servants equipped with practical design skills' },
@@ -210,14 +210,14 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'Empowering over 200,000 African creators.',
+        heading: 'Empowering over 200,000 African creators',
         blocks: [
           { t: 'p', text: 'Selar is an e-commerce platform enabling African creators to sell digital products and services globally. With a footprint in over 15 African countries and a user base of 1 million, Selar has helped over 200,000 creators launch and profit from their knowledge.' },
         ],
       },
       {
         label: 'Problem',
-        heading: 'A one-size-fits-all onboarding was driving users away.',
+        heading: 'An erroneous onboarding',
         blocks: [
           { t: 'p', text: 'I joined Selar as the sole product designer in 2023 with a clear mission to improve the platform’s user experience. One pressing challenge was the generic onboarding process, which caused a substantial number of users to drop off.' },
           { t: 'p', text: 'New users were often shown features irrelevant to their user type. Customers, for example, saw creator options like “view products” and “add bank details” immediately after signing up. The mismatch confused people and kept them from finding the features that mattered to them.' },
@@ -238,7 +238,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Touchpoints',
-        heading: 'Identifying the moments that matter.',
+        heading: 'Identifying key user touchpoints',
         blocks: [
           { t: 'p', text: 'With a clearer picture of our users, I looked across the platform to find the key touchpoints where they interact with Selar, and how to optimise each for conversion and experience.' },
           { t: 'list', items: ['Chat widget', 'Onboarding page', 'Profile dashboard'] },
@@ -247,7 +247,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Solution',
-        heading: 'The sweet feeling of being included.',
+        heading: 'The sweet feeling of being included',
         blocks: [
           { t: 'p', text: 'I used personalisation so every user feels included. Creators, affiliates and customers each get a tailored onboarding. Once registered, you choose why you’re using Selar, and that choice shapes the experience that follows.' },
           { t: 'img', src: img('yFaNJNtAkBnWtYnIrv7oLZa1x7Y.png'), caption: 'The new intent page added to Selar’s onboarding' },
@@ -261,7 +261,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Support',
-        heading: 'Optimising the chat widget for each journey.',
+        heading: 'Optimising our chat widget',
         blocks: [
           { t: 'p', text: 'Selar’s chat widget runs on a third-party platform, Crisp, which limited customisation. I focused on optimising the experience across the places the widget appears.' },
           { t: 'list', items: ['Dashboard', 'Receipt', 'Landing page', 'Storefront'] },
@@ -273,7 +273,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Growth in revenue and engagement by the end of 2024.',
+        heading: 'Growth in revenue and engagement by the end of 2024',
         blocks: [
           { t: 'stats', items: [
             { value: '$7M+', label: 'Platform revenue (GMV) processed' },
@@ -302,14 +302,14 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'One tool to identify, screen, assess and vet talent.',
+        heading: 'A safer way to hire remote talent in Africa',
         blocks: [
           { t: 'p', text: 'African businesses hiring remotely faced identity fraud among applicants, recruitment scams and a fragmented process that needed separate tools for verification, screening and assessment. Jobified is a SaaS platform that lets verified companies do all of this in one place, creating a secure environment for employers and job seekers.' },
         ],
       },
       {
         label: 'My role',
-        heading: 'Designer and team lead, from discovery to prototype.',
+        heading: 'My role',
         blocks: [
           { t: 'p', text: 'Jobified was born at a hackathon focused on using identity verification tools to build impactful solutions. My team proposed a long-term answer to the growing problem of identity fraud in remote hiring.' },
           { t: 'p', text: 'I designed the product with Ibrahim Salami, the other designer on the team, from discovery to prototype. I also managed the team, prioritised features, set internal deadlines and tracked progress.' },
@@ -318,7 +318,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Research',
-        heading: 'Existing tools solved one problem each.',
+        heading: 'Exploring existing solutions',
         blocks: [
           { t: 'p', text: 'We ran a competitive analysis of TestGorilla, DevSkiller, e-Verify, LinkedIn, PaycomChecker, GoodHire, Justworks and TriNet.' },
           { t: 'points', items: [
@@ -331,7 +331,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Prioritisation',
-        heading: 'An all-in-one MVP built around trust.',
+        heading: 'Prioritising key features',
         blocks: [
           { t: 'p', text: 'Our findings validated an all-in-one platform where verified businesses can identify talent and screen and assess skills in one place. The MVP included the features that carry the value proposition.' },
           { t: 'list', items: ['Streamlined onboarding and verification', 'A monitored assessment system', 'Dashboards with data-driven insights', 'An intuitive assessment creation tool'] },
@@ -343,7 +343,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Business view',
-        heading: 'The business view.',
+        heading: 'The business view',
         blocks: [
           { t: 'img', src: img('mqxdxdh7XiDu9adxO5BpVE5lKY.png') },
           { t: 'points', items: [
@@ -367,7 +367,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Applicant view',
-        heading: 'The applicant view.',
+        heading: 'The applicant view',
         blocks: [
           { t: 'img', src: img('qJ8xHudhx8mk3PFD6g7moi8EEF4.gif') },
           { t: 'points', items: [
@@ -379,7 +379,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Reflection',
-        heading: 'Top 10 finalists out of over 200 teams.',
+        heading: 'Top 10 finalists out of over 200 teams',
         blocks: [
           { t: 'p', text: 'This was my first hackathon, and an entirely new experience. Working at speed with tight deadlines taught me how to design and launch quickly, and how to manage a team to get there.' },
           { t: 'h3', text: 'Team' },
@@ -404,7 +404,7 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'Fans wanted to say thank you. Creators needed a way to receive it.',
+        heading: 'Giving fans a way to support creators',
         blocks: [
           { t: 'p', text: 'African creators had no structured way to receive tips or gifts from their fans. Sales were the only real form of support, leaving little room for small gestures of appreciation.' },
           { t: 'p', text: 'We built Show Love, a tool that makes it easy for creators to receive tips and tokens of gratitude. Whether it’s ₦500 or $10, audiences now have a way to say thanks beyond words.' },
@@ -412,7 +412,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'My role',
-        heading: 'Product strategy, end-to-end design and delivery.',
+        heading: 'My role',
         blocks: [
           { t: 'p', text: 'I led product strategy with stakeholders, directed the end-to-end design of Show Love’s features and partnered with engineering to ship them well.' },
           { t: 'img', src: img('9k6AMyPRBvTK4bdrNAE1I4QREM.gif'), caption: 'A Show Love page' },
@@ -420,7 +420,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Competitive edge',
-        heading: 'Tipping in more than ten African currencies.',
+        heading: 'Spotting a competitive edge',
         blocks: [
           { t: 'p', text: 'Competitors often limited tipping to a single currency. Show Love supports multiple currencies, including over ten African currencies, to serve creators’ diverse supporters.' },
           { t: 'img', src: img('3ZV34u2cf6ZomGrKCLtrIWTJT2I.png'), caption: 'The Show Love dashboard with multiple currencies' },
@@ -428,7 +428,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Research',
-        heading: 'Breaking the stigma of asking for support.',
+        heading: 'Breaking stereotypes',
         blocks: [
           { t: 'p', text: 'User research showed creators worried that asking for tips might look like begging. I designed a feature that lets creators personalise their tipping prompts and write custom thank-you messages. Creators use their own tone and language, which strengthens the bond with their fans.' },
           { t: 'img', src: img('aWtzrOPNs5dRwCosaRhKcVrE8.png'), caption: 'A Show Love thank-you note' },
@@ -436,7 +436,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Ecosystem',
-        heading: 'Branding synergy with Selar.',
+        heading: 'Branding synergy with Selar',
         blocks: [
           { t: 'p', text: 'Show Love is a Selar product, built to amplify creators’ monetisation and deepen their bond with audiences. A dedicated section on each Show Love page sends visitors to the creator’s Selar storefront.' },
           { t: 'img', src: img('WrB3lZZ1udEa6fg6iEHZMYpBs.gif'), caption: 'A creator’s storefront section on a Show Love page' },
@@ -444,7 +444,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Trade-offs',
-        heading: 'Function first, to launch in the December peak.',
+        heading: 'Rewarding trade-offs',
         blocks: [
           { t: 'p', text: 'The dashboard would take time to build, and we were working to a marketing deadline. I prioritised function over polish by reusing Selar’s design components. This let engineering move faster and we launched on time.' },
           { t: 'img', src: img('P7faxcN6EBUIbwaErRc2fmv8.png'), caption: 'The Show Love dashboard built from Selar’s reusable components' },
@@ -455,7 +455,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Strong adoption and a new revenue stream for Selar.',
+        heading: 'Strong adoption and a new revenue stream for Selar',
         blocks: [
           { t: 'stats', items: [
             { value: '23,000', label: 'Creators within 12 months of launch' },
@@ -483,7 +483,7 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'Making QR and barcode payments the core of everyday money.',
+        heading: 'Redefining P2P payments in Nigeria',
         blocks: [
           { t: 'p', text: 'Africa’s P2P landscape was advancing, but Nigeria still faced fragmented payment flows and limited digital payment options for small businesses. Blue Fintech positioned QR and barcode payments as its core differentiator. Individuals pay seamlessly and businesses collect through QR and barcodes, solving a real weakness in Nigeria’s digital payments.' },
           { t: 'img', src: img('3Fjj2aNvNj6vd1nmxySsydB4JYY.png'), caption: 'BluePersonal home screen', tall: true },
@@ -491,14 +491,14 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'My role',
-        heading: 'Leading a cross-functional team from idea to beta.',
+        heading: 'My role',
         blocks: [
           { t: 'p', text: 'I led developers and a designer to conceptualise and build Blue’s core products, BluePersonal and BlueBusiness, from ideation to a successful beta launch. I drove strategy and feature prioritisation, oversaw the design of key features, built a design system for later iterations and kept the team working in agile cycles.' },
         ],
       },
       {
         label: 'Product',
-        heading: 'Many ways to send, collect and request money.',
+        heading: 'Many ways to send, collect and request money',
         blocks: [
           { t: 'p', text: 'Blue is a fast P2P payment platform for individuals (BluePersonal) and businesses (BlueBusiness). Users send, collect and request money by QR code, barcode, phone number, USSD and direct transfer between Blue accounts.' },
           { t: 'img', src: img('EFAZGG6kTcMLu1oKw7dbShmnl6Y.png'), caption: 'BluePersonal payment options' },
@@ -516,7 +516,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Ecosystem',
-        heading: 'A financial ecosystem for individuals and businesses.',
+        heading: 'A financial ecosystem for individuals and businesses',
         blocks: [
           { t: 'p', text: 'Blue built its ecosystem around QR codes and barcodes. Businesses collect by scanning a customer’s Blue code, and individuals pay by scanning a BlueBusiness code.' },
           { t: 'img', src: img('aO3c3I8B2i5dTzuAKYrM5HQEA.png'), caption: 'BlueBusiness desktop view for receiving payments' },
@@ -526,7 +526,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Testing',
-        heading: 'User testing reshaped the home screen.',
+        heading: 'User testing reshaped the home screen',
         blocks: [
           { t: 'p', text: 'The first home screen showed Send, Receive, Top-up and Withdraw. Testing showed these buttons hid the convenience of our QR and barcode ecosystem, so I changed them to Scan, Pay, Receive and Wallet.' },
           { t: 'p', text: 'I kept Receive in the top four to reinforce the P2P idea and keep money flowing within Blue. Users also liked how easy it became to share their wallet ID or QR code.' },
@@ -535,7 +535,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Launched on schedule in six months, with strong beta adoption.',
+        heading: 'Launched on schedule in six months, with strong beta adoption',
         blocks: [
           { t: 'stats', items: [
             { value: '50,000+', label: 'Users, up from 500, after pitch decks that onboarded retail businesses' },
@@ -553,115 +553,112 @@ export const cases: CaseStudy[] = [
     name: 'Cogenthubcx.ai',
     title: 'A buyer intelligence platform for selling AI to health insurers',
     hero: img('cover.png'),
-    heroCaption: 'The CogentHubCX buyer intelligence platform',
+    heroCaption: 'Cogenthubcx.ai',
     link: { label: 'Visit the platform', href: 'https://cogenthubcx.base44.app/' },
     meta: [
       { label: 'Client', value: ['CogentHubCX.ai'] },
-      { label: 'My role', value: ['Platform lead', 'PRD'] },
+      { label: 'My role', value: ['Platform lead', 'Product requirements'] },
       { label: 'Built with', value: ['Base44', 'Anthropic API'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
         label: 'Overview',
-        heading: 'How should an AI company sell to health insurers?',
+        heading: 'Helping an AI company sell to health insurers',
         blocks: [
-          { t: 'p', text: 'CogentHubCX.ai helps B2B companies design customer experience and go-to-market work where AI supports human judgment instead of replacing it. Through the Kelley Business Marketing Academy, they asked our team to build a buyer-based framework for positioning and selling AI-enabled CX solutions to health insurance payers.' },
-          { t: 'p', text: 'We delivered three things. A working AI marketing intelligence platform. A research synthesis covering payer personas, decision-maker mapping and channel strategy. And a product requirements document for scaling the platform to enterprise grade. I led the platform build and wrote the PRD.' },
-          { t: 'img', src: img('site-5.png'), caption: 'The live platform, built on Base44 with the Anthropic API' },
+          { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience and go-to-market work while keeping people in charge of the decisions that matter. Through the Kelley Business Marketing Academy, they asked my team to build a framework for positioning and selling their AI-enabled CX solutions to health insurance companies.' },
+          { t: 'p', text: 'We delivered a working marketing intelligence platform, a research synthesis on buyers and channels, and a product requirements document for scaling the platform. I led the platform build and wrote the PRD.' },
+          { t: 'img', src: img('site-5.png'), caption: 'The platform home page, built on Base44 with the Anthropic API' },
         ],
       },
       {
         label: 'Market choice',
-        heading: 'Health insurance is a trust market. CogentHubCX is a trust platform.',
+        heading: 'Why we chose health insurance',
         blocks: [
-          { t: 'p', text: 'We weighed two markets, travel and hospitality against health insurance. Travel is a consumer market. Health insurance runs on compliance, long procurement and high stakes, which is exactly where a human-centred AI partner earns its place.' },
+          { t: 'p', text: 'We compared two markets, travel and hospitality, and health insurance. Travel buyers move fast and focus on price. Health insurers move slowly and care most about compliance, data security and proof of value. That matched CogentHubCX’s strengths in careful, human-reviewed AI, so we chose health insurance.' },
         ],
       },
       {
         label: 'Research',
-        heading: 'We started with the people who actually buy.',
+        heading: 'Learning how insurers buy',
         blocks: [
           { t: 'stats', items: [
-            { value: '80+', label: 'LinkedIn profiles of health insurance decision-makers analysed' },
-            { value: '100+', label: 'Secondary sources, including IBISWorld, Frost & Sullivan and AHIP' },
-            { value: '~$5,000', label: 'Of licensed research accessed through the IU library' },
+            { value: '80+', label: 'LinkedIn profiles of health insurance decision-makers reviewed' },
+            { value: '100+', label: 'Industry reports and filings analysed' },
+            { value: '~$5,000', label: 'Worth of licensed research accessed through the IU library' },
           ] },
-          { t: 'p', text: 'We also interviewed payer-side professionals across IT, finance and strategy. Four themes came up again and again.' },
+          { t: 'p', text: 'We also interviewed people working in IT, finance and strategy at health insurers. Four themes came up in almost every conversation.' },
           { t: 'points', items: [
-            { title: 'Buying cycles are long and legal-heavy.', body: 'Compliance reviews, contracts and security requirements can stretch procurement past a year, even when the buyer already knows which vendor they want.' },
-            { title: 'AI must earn trust and be easy to understand.', body: 'Finance leaders struggle to justify AI when ROI is hard to quantify. Vendors that overpromise lose credibility fast.' },
-            { title: 'Poor data quality creates AI risk.', body: 'Without clean records and identity resolution, personalisation and automation deliver poor results.' },
-            { title: 'AI fails without clear operational goals.', body: 'Projects stall when they aren’t tied to business outcomes, KPIs and real workflows.' },
+            { title: 'Buying takes a long time', body: 'Compliance reviews, contracts and security checks can stretch a purchase past a year, even after a vendor has been chosen.' },
+            { title: 'AI has to be easy to justify', body: 'Finance leaders find AI returns hard to measure. Vendors who overpromise lose their attention quickly.' },
+            { title: 'Data quality decides results', body: 'Without clean records, personalisation and automation produce poor outputs.' },
+            { title: 'Projects need clear goals', body: 'AI work stalls when it is not tied to a business outcome, a KPI and a real workflow.' },
           ] },
         ],
       },
       {
         label: 'Buyers',
-        heading: 'Four buyers control every deal, and one of them never takes the meeting.',
+        heading: 'Who decides on an AI purchase',
         blocks: [
+          { t: 'p', text: 'At a health insurer, four people shape every AI deal. Each one needs to be convinced in a different way.' },
           { t: 'points', items: [
-            { title: 'Technical buyer, CIO or VP of IT', body: 'Owns the integration decision and can kill the deal before finance ever sees it.' },
-            { title: 'Economic buyer, CFO or VP of Finance', body: 'Controls the budget and gives the final yes, based on ROI evidence.' },
-            { title: 'Champion, operations lead', body: 'The internal advocate who carries your materials through the organisation and builds consensus.' },
-            { title: 'Gatekeeper, AI governance task force', body: 'A newer cross-functional committee with veto power over AI ethics, explainability and compliance.' },
+            { title: 'The technical buyer', body: 'Usually the CIO or VP of IT. Owns the integration decision and can reject a vendor before finance sees the proposal.' },
+            { title: 'The economic buyer', body: 'Usually the CFO or VP of Finance. Controls the budget and gives the final approval based on ROI.' },
+            { title: 'The champion', body: 'Often an operations lead. Carries the vendor’s materials through the organisation and builds support across teams.' },
+            { title: 'The AI governance group', body: 'A newer committee that reviews ethics, explainability and compliance. It rarely meets vendors directly but can stop a deal.' },
           ] },
-          { t: 'img', src: img('slide-07.png'), caption: 'Who controls the budget in a health insurance organisation' },
+          { t: 'img', src: img('slide-07.png'), caption: 'The four buyers and the role each plays' },
         ],
       },
       {
         label: 'Journey map',
-        heading: 'From unaware to deciding, each buyer needs different content at a different stage.',
+        heading: 'Mapping the buyer journey',
         blocks: [
-          { t: 'p', text: 'We mapped five stages, from unaware to problem aware, solution aware, evaluating and deciding. For each buyer we named the channels they trust and the stage where they enter. Champions respond to LinkedIn thought leadership and workshops early on. Technical buyers want whitepapers and HITRUST or SOC 2 documentation. The governance task force is reached through the champion, never by direct outreach. Finance leaders trust peer referrals, conference introductions and ROI calculators.' },
-          { t: 'img', src: img('slide-08.png'), caption: 'Customer journey map by buyer, channel and stage' },
+          { t: 'p', text: 'We mapped five stages, from unaware to deciding, and matched each buyer to the stage where they usually get involved. Champions respond to LinkedIn posts, webinars and workshops early on. Technical buyers look for whitepapers and security certifications. The governance group is reached through the champion. Finance leaders listen to peer referrals, conference introductions and ROI calculators.' },
+          { t: 'img', src: img('slide-08.png'), caption: 'The customer journey map by buyer, channel and stage' },
         ],
       },
       {
         label: 'Framework',
-        heading: 'AI does the research and drafting. Humans own the trust.',
+        heading: 'Where AI helps and where people stay in charge',
         blocks: [
-          { t: 'p', text: 'We designed AI as a layer in the go-to-market workflow, not a replacement for it.' },
-          { t: 'list', items: [
-            'Research layer. AI identifies target accounts, pain points and buyer roles from LinkedIn, CRM data and industry signals.',
-            'Persona messaging layer. AI maps outreach to the right buyer and drafts role-specific messages.',
-            'Outreach workflow layer. AI prepares follow-ups, channel choices and buyer briefings once trust signals appear.',
+          { t: 'p', text: 'We designed AI to support three parts of the marketing workflow.' },
+          { t: 'points', items: [
+            { title: 'Research', body: 'Finding target accounts, pain points and buyer roles from LinkedIn, CRM data and industry signals.' },
+            { title: 'Messaging', body: 'Drafting outreach for each buyer type, written in the language that buyer cares about.' },
+            { title: 'Outreach', body: 'Preparing follow-ups, picking channels and building briefing notes once a buyer shows interest.' },
           ] },
-          { t: 'p', text: 'Every high-trust moment stays human. Referral outreach, demos and all commercial conversations are reviewed by a person before anything reaches a buyer.' },
-          { t: 'img', src: img('slide-11.png'), caption: 'The gaps we found and how the platform answers them' },
+          { t: 'p', text: 'A person reviews every message before it reaches a buyer. Referrals, demos and commercial conversations stay fully human.' },
+          { t: 'img', src: img('slide-11.png'), caption: 'The gaps we found and how the platform addresses them' },
         ],
       },
       {
         label: 'Platform',
-        heading: 'We didn’t stop at recommendations. We built the tool.',
+        heading: 'Building the tool',
         blocks: [
-          { t: 'p', text: 'The platform gives CogentHubCX’s marketing team buyer intelligence in one place. Each buyer profile shows their pressures, the channels they trust, the signals that build trust, key moments, a playbook and what to avoid. The journey map shows every touchpoint from unaware to close, and where AI should and shouldn’t be used.' },
-          { t: 'img', src: img('site-2.png'), caption: 'Buyer profiles for technical and financial buyers' },
-          { t: 'img', src: img('site-3.png'), caption: 'The journey from unaware to close' },
+          { t: 'p', text: 'Instead of handing over a slide deck, we built the platform the marketing team would use every day. Each buyer profile shows their pressures, trusted channels, key moments, a playbook and what to avoid. The journey map shows every touchpoint from first contact to close, with notes on where AI fits.' },
+          { t: 'img', src: img('site-2.png'), caption: 'Buyer profiles for the technical and financial buyer' },
+          { t: 'img', src: img('site-3.png'), caption: 'The buyer journey from unaware to close' },
           { t: 'img', src: img('site-4.png'), caption: 'Playbooks and key moments for each buyer' },
         ],
       },
       {
         label: 'Roadmap',
-        heading: 'Three phases from prototype to growth engine.',
+        heading: 'From prototype to growth engine',
         blocks: [
           { t: 'points', items: [
-            { title: 'Deploy now', body: 'Two buyer personas, ten outreach templates across all five journey stages, and a human review queue on every AI output.' },
-            { title: 'Expand', body: 'CRM integration, all four personas and two adjacent verticals.' },
-            { title: 'Scale', body: 'Predictive lead scoring, account-based automation and white-label deployment for enterprise clients.' },
+            { title: 'Phase 1, now', body: 'Two buyer personas, ten outreach templates and a human review step on every AI output.' },
+            { title: 'Phase 2, later in 2026', body: 'CRM integration, all four personas and two more industries.' },
+            { title: 'Phase 3, 2027', body: 'Lead scoring, account-based automation and a white-label version for enterprise clients.' },
           ] },
           { t: 'img', src: img('slide-15.png'), caption: 'The three-phase roadmap' },
         ],
       },
       {
         label: 'Reflection',
-        heading: 'What this project taught me.',
+        heading: 'What I learned',
         blocks: [
-          { t: 'points', items: [
-            { title: 'AI fluency is a new kind of professional literacy.', body: 'Building the tool ourselves changed the quality of our recommendations.' },
-            { title: 'Primary research is irreplaceable.', body: 'The interviews told us things no report could, especially about procurement and trust.' },
-            { title: 'Human judgment is the differentiator.', body: 'The best AI workflow is the one that knows where to hand back to a person.' },
-          ] },
+          { t: 'p', text: 'Building the tool ourselves made our recommendations sharper, because we had to decide exactly what a marketer would see and do. The interviews mattered just as much. They told us how long procurement takes and why trust matters, which no report showed clearly.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Shravani Kharote, Team Lead and Research', 'Valeria Naldos, Research and Framework Design', 'Micah Jackson, Research and AI Integration'] },
         ],
@@ -676,133 +673,127 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
-    dek: 'Due diligence on a smart-polymer asphalt technology, run like a consulting engagement. We framed one question, tested what would have to be true, built the economics for every possible lab result, and recommended a staged path that risks $150k before it risks millions.',
+    dek: 'The Heritage Group asked whether a university patent for a polymer-modified asphalt was worth licensing. I led the commercial work, from pricing and market sizing to the go-to-market plan.',
     hero: img('cover.png'),
     meta: [
       { label: 'Client', value: ['The Heritage Group'] },
-      { label: 'My role', value: ['Commercialisation lead', 'Business case and pricing'] },
-      { label: 'Engagement', value: ['Patent evaluation', '6 weeks'] },
+      { label: 'My role', value: ['Commercialisation lead'] },
+      { label: 'Project', value: ['Patent evaluation', '6 weeks'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
-        label: 'Executive summary',
-        heading: 'Fund the research, not the licence. Pilot only if the lab says Significant or better.',
+        label: 'Summary',
+        heading: 'Our recommendation',
         blocks: [
           { t: 'stats', items: [
-            { value: '$150k', label: 'Sponsored research to learn the result tier before any licence' },
-            { value: '15%', label: 'Minimum extra road life for Heritage to make money' },
-            { value: '$9M to $28M', label: 'Annual profit if the polymer reaches Significant or Game changing' },
+            { value: '$150k', label: 'Research budget to test the technology before licensing' },
+            { value: '15%', label: 'Minimum extra road life needed for Heritage to make a profit' },
+            { value: '$9M to $28M', label: 'Yearly profit if the lab results are strong' },
           ] },
-          { t: 'callout', title: 'The answer, first', items: [
-            'The patent is granted but unproven. Performance in real binder, the working dose and field life are all unknown.',
-            'The economics only work if roads last at least 15% longer at a dose of 5 lb a ton or less. Below that, every ton loses money.',
-            'If it clears that bar, the obtainable market is worth $9M to $28M a year in profit to Heritage’s asphalt business.',
-            'Spend $150k to find out first. Two gates must pass before any larger commitment.',
-          ] },
+          { t: 'p', text: 'We recommended that Heritage fund about $150k of lab research before committing to a licence. The patent is granted, but nobody has shown it working in real asphalt yet. If the lab results show roads lasting at least 15% longer, the opportunity is worth $9M to $28M a year in profit. Below that level, Heritage would lose money on every ton sold.' },
           { t: 'img', src: img('slide-01.png') },
         ],
       },
       {
-        label: 'Situation',
-        heading: 'A smart polymer that claims to fix both summer rutting and winter cracking.',
+        label: 'Background',
+        heading: 'What the patent claims to do',
         blocks: [
-          { t: 'p', text: 'The Heritage Group is a family-owned industrial company with a large asphalt and paving business. Through the Entrepreneurial Innovation Academy, its innovation team asked us to evaluate LSU patent US 10,954,390, a shape memory polymer that springs back in summer heat and expands in winter cold.' },
-          { t: 'p', text: 'The complication is that a patent is a promise, not a product. It was granted in 2021 with twelve claims, but nobody had shown it working in real binder, at a dose Heritage could afford, over a road’s life. Licensing early would mean paying for an option before knowing what it is worth.' },
-          { t: 'callout', title: 'The key question', items: ['Is LSU’s patent worth Heritage’s investment, and if so, how should Heritage commit capital without betting on an unproven result?'] },
+          { t: 'p', text: 'The Heritage Group is a family-owned industrial company with a large asphalt and paving business. Its innovation team asked us to evaluate LSU patent US 10,954,390. The patent covers a shape memory polymer added to asphalt binder. It is meant to recover its shape in summer heat, which reduces rutting, and expand in winter cold, which reduces cracking.' },
+          { t: 'p', text: 'Heritage needed to know whether the technology was worth licensing, and how to commit money without betting on results nobody had seen.' },
         ],
       },
       {
         label: 'Approach',
-        heading: 'We broke the question into three things that would have to be true.',
+        heading: 'How we split the work',
         blocks: [
+          { t: 'p', text: 'We broke the decision into three questions and each took one.' },
           { t: 'points', items: [
-            { title: 'Does it work?', body: 'Technology assessment. What the patent covers, what is proven, and which lab tests define success.' },
-            { title: 'Where would it sell?', body: 'Application concepts scored on failure cost, channel fit, speed to revenue and tonnage.' },
-            { title: 'Is it worth it?', body: 'My workstream. Pricing logic, value at each lab result, market sizing, break-even conditions and the go-to-market path.' },
+            { title: 'Does it work?', body: 'Neleena reviewed the patent, what has been proven and which lab tests would show success.' },
+            { title: 'Where would it sell?', body: 'Erjon scored possible uses by cost of failure, fit with Heritage’s sales channels, speed and volume.' },
+            { title: 'Is it worth it?', body: 'I built the pricing, the value at each possible lab result, the market size and the go-to-market plan.' },
           ] },
-          { t: 'p', text: 'We worked with Heritage’s technical expert and its Director of Enterprise Innovation, and grounded every assumption in FHWA, NAPA, USPTO and supplier data.' },
+          { t: 'p', text: 'We worked closely with Heritage’s technical expert and Director of Enterprise Innovation. Our numbers drew on FHWA, NAPA, USPTO and supplier data.' },
         ],
       },
       {
-        label: 'Finding 1',
-        heading: 'The patent is granted, but its performance is unproven.',
+        label: 'Technology',
+        heading: 'Granted, but not yet proven',
         blocks: [
-          { t: 'p', text: 'Protection runs to June 2039, about twelve years, US only, with a sole inventor whose spin-out appears inactive. Four standard binder tests decide whether it works, and it must work at 5 lb of polymer a ton or less to pay. Heritage also lacks a supplier for the crosslinked polymer it would need.' },
+          { t: 'p', text: 'The patent runs until June 2039 and covers the US only. It lists one inventor, and his spin-out company appears inactive. Four standard lab tests would show whether the polymer works. To be profitable, it has to work at 5 lb of polymer per ton of asphalt or less. Heritage would also need a new supplier for the polymer.' },
           { t: 'img', src: img('slide-04.png') },
-          { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the bar each must clear' },
+          { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the result each needs to reach' },
         ],
       },
       {
-        label: 'Finding 2',
-        heading: 'Start with high-stress state roads, where Heritage already sells.',
+        label: 'Applications',
+        heading: 'Where to sell first',
         blocks: [
-          { t: 'p', text: 'High-stress DOT roads scored highest on failure cost, channel fit and tonnage. Airports and disaster-prone roads follow in phase two. Racing surfaces are marketing only, since they buy under 30,000 tons a year and DOTs won’t accept racetrack results as proof for public roads.' },
+          { t: 'p', text: 'Busy state highways ranked first. Road failures there are expensive, and Heritage already sells to state transport departments. Airports and roads in disaster-prone areas came next. Racing tracks buy too little asphalt to matter, and state agencies will not accept track results as proof for public roads.' },
           { t: 'img', src: img('slide-06.png') },
         ],
       },
       {
         label: 'Business case',
-        heading: 'Price on the value of a longer-lasting road, and split it with the DOT.',
+        heading: 'Pricing the polymer on the value it creates',
         blocks: [
-          { t: 'p', text: 'I built the pricing from the buyer’s side. A state DOT pays about $120 for a ton of mix that lasts ten years. If the polymer extends that life, each year of road costs less. Heritage charges half of that saving as a premium, so the DOT still keeps the other half and has a reason to switch.' },
-          { t: 'p', text: 'The polymer costs the same in every scenario, 5 lb at $1.50 a lb, or $7.50 a ton. That fixed cost is what makes the result tier decisive. At No better or Incremental, Heritage loses money on every ton. At Significant it keeps $3.52 a ton, a 32% margin. At Game changing it keeps $11.12, a 60% margin.' },
-          { t: 'img', src: img('slide-07.png'), caption: 'Value to the DOT and profit to Heritage at each lab result' },
+          { t: 'p', text: 'I priced the product from the buyer’s point of view. A state transport department pays about $120 for a ton of asphalt that lasts ten years. If the polymer makes the road last longer, each year of road costs less. Heritage would charge half of that saving as a premium, leaving the other half with the buyer.' },
+          { t: 'p', text: 'The polymer costs about $7.50 per ton in every scenario. That fixed cost makes the lab result decisive. With small improvements, Heritage loses money on each ton. With a significant result it keeps $3.52 a ton, and with an exceptional result it keeps $11.12.' },
+          { t: 'img', src: img('slide-07.png'), caption: 'Value to the buyer and profit to Heritage at each lab result' },
           { t: 'stats', items: [
-            { value: '$8.3B', label: 'TAM, all US asphalt mix a year' },
-            { value: '$1.24B', label: 'SAM, the 15% that uses modified binder' },
-            { value: '$47.1M', label: 'SOM, the 2.53M tons Heritage can reach first' },
+            { value: '$8.3B', label: 'All US asphalt sold each year' },
+            { value: '$1.24B', label: 'The share that uses modified binder' },
+            { value: '$47.1M', label: 'What Heritage can reach first' },
           ] },
-          { t: 'img', src: img('slide-08.png'), caption: 'Market size and annual profit at stake' },
-          { t: 'p', text: 'I also tested how sensitive the case is to the polymer price, the biggest unknown. Significant breaks even at $2.20 a lb and Game changing at $3.70, against a $1.50 planning price. That headroom told us the risk sits in the lab result, not the supply cost.' },
+          { t: 'img', src: img('slide-08.png'), caption: 'Market size and yearly profit at stake' },
+          { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk sits in the lab result, not the supply cost.' },
         ],
       },
       {
         label: 'Requirements',
-        heading: 'What must be true to commercialise.',
+        heading: 'What has to be true to commercialise it',
         blocks: [
           { t: 'list', items: [
-            'Performance. Significant or better on the four binder tests, meaning roads last at least 15% longer.',
-            'Dose. Effective at 5 lb of polymer a ton or less.',
-            'Cost. Polymer at or below $1.50 a lb, confirmed by a supplier quote.',
-            'Compatibility. Blends with plain and SBS-modified binder and stays mixed in a hot tank.',
-            'Supply. A qualified source of crosslinked cis-polybutadiene, since Heritage can’t make it in-house without capital.',
-            'Approval. A place on INDOT’s approved list after a real-road trial.',
-            'IP. LSU lab and dose data shared up front, an NDA scoped to this patent only, and a freedom-to-operate search before licensing.',
+            'Roads last at least 15% longer in lab testing.',
+            'The polymer works at 5 lb per ton or less.',
+            'A supplier can provide it at about $1.50 per lb.',
+            'It mixes with standard binder and stays mixed in a hot storage tank.',
+            'Indiana’s transport department approves it after a road trial.',
+            'LSU shares its lab data, and a patent search confirms no one else’s rights get in the way.',
           ] },
         ],
       },
       {
         label: 'Go-to-market',
-        heading: 'Prove it in the lab, qualify it with INDOT, then scale through Heritage’s terminals.',
+        heading: 'Prove it, qualify it, then scale it',
         blocks: [
+          { t: 'p', text: 'The plan has three phases. First, lab tests show which result level the polymer reaches. Next, a road trial with Indiana’s transport department earns a place on its approved list. Finally, Heritage sells the premium binder through its existing asphalt terminals.' },
           { t: 'img', src: img('slide-09.png') },
         ],
       },
       {
         label: 'Recommendation',
-        heading: 'A staged commitment with two gates before any real money moves.',
+        heading: 'Commit in stages',
         blocks: [
           { t: 'points', items: [
-            { title: 'Now: sponsored research, about $150k over 6 to 9 months', body: 'Learn the result tier, the working dose and whether the polymer stays mixed.' },
-            { title: 'Gate 1: LSU shares its dose and lab data', body: 'No money moves before this.' },
-            { title: 'Gate 2: results reach Significant or better', body: 'Then a $300k to $400k pilot on a real road. Otherwise Heritage passes and revisits only if a cheaper polymer or lower dose appears.' },
-            { title: 'Then: licence with a fee plus a 2 to 5% royalty', body: 'Payments grow only as sales do, and Heritage still keeps $8M to $27M a year after royalty.' },
+            { title: 'Start with research', body: 'About $150k over six to nine months to learn the result level, the dose and whether the polymer stays mixed.' },
+            { title: 'Check the first gate', body: 'LSU shares its dose and lab data before any money moves.' },
+            { title: 'Check the second gate', body: 'If results are significant or better, run a $300k to $400k road pilot. If not, pass.' },
+            { title: 'Then license', body: 'An upfront fee plus a 2 to 5% royalty, which still leaves Heritage $8M to $27M a year.' },
           ] },
           { t: 'img', src: img('slide-11.png') },
-          { t: 'p', text: 'The upside is $9M to $28M a year for about 1.5% of Heritage’s $10M innovation budget.' },
         ],
       },
       {
         label: 'Reflection',
-        heading: 'What the judges said, and what I would do next time.',
+        heading: 'Feedback from the judges',
         blocks: [
           { t: 'stats', items: [
-            { value: '43.25 / 50', label: 'Judges’ score' },
+            { value: '43.25 / 50', label: 'Overall score' },
             { value: '10 / 10', label: 'Teamwork' },
             { value: '9 / 10', label: 'Organisation' },
           ] },
-          { t: 'p', text: 'Judges praised the logical progression and the clear tie between lab performance, revenue and a go or no-go decision. Their push was to hear more from the customer, meaning what performance a DOT contractor would actually adopt, and to count system-level value such as labour saved by longer road life. Next time I would put voice-of-customer interviews and a year-by-year revenue build at the heart of the case.' },
+          { t: 'p', text: 'The judges liked how clearly we connected lab performance to revenue and to a go or no-go decision. They wanted more input from road contractors on what performance would make them switch. They also asked us to count wider savings, like the labour saved when roads last longer. I now plan customer interviews and a yearly revenue build into this kind of work from the start.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Neleena Paul, Technology assessment', 'Erjon Tafaj, Risk and pathway'] },
         ],
@@ -817,111 +808,112 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'Stress-testing a medtech investment thesis',
     title: 'Stress-testing a medtech investment thesis',
-    dek: 'An investment memo for a venture capital committee on a $1.4M pre-seed round. We tested the founders’ thesis claim by claim, found the one that broke it, recommended a pass, and set four gates that would bring the fund back.',
+    dek: 'A one-week due diligence project for Elevate Ventures on a $1.4M pre-seed round. We tested each claim behind the investment case and recommended passing for now.',
     hero: img('cover.png'),
     badge: '1st Place, Elevate Ventures Competition',
     meta: [
       { label: 'Fund', value: ['Elevate Ventures'] },
-      { label: 'Company', value: ['PrecisionCare AI', 'Pre-revenue medtech'] },
+      { label: 'Company', value: ['PrecisionCare AI'] },
       { label: 'Deliverables', value: ['Due diligence report', 'Investment committee deck'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
-        label: 'Decision',
-        heading: 'Pass for now. Timing, not the team, is the problem.',
+        label: 'Summary',
+        heading: 'Our recommendation',
         blocks: [
           { t: 'stats', items: [
             { value: 'Pass', label: 'On a $1.4M convertible note at a $4.0M cap' },
-            { value: '12 + 4', label: 'Clinician interviews and PT site visits' },
-            { value: '4 gates', label: 'Clear conditions to re-engage' },
+            { value: '16', label: 'Clinician interviews and therapy site visits' },
+            { value: '4', label: 'Conditions that would bring the fund back' },
           ] },
-          { t: 'p', text: 'The round would fund sales and manufacturing scale before PrecisionCare has shown that anyone will pay, buy again or expand. Our recommendation was to pass, stay close, and come back when the evidence arrives.' },
+          { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We set out four conditions that would make the company investable.' },
           { t: 'img', src: img('slide-02.png') },
         ],
       },
       {
         label: 'The company',
-        heading: 'A device that turns hands-on therapy into data.',
+        heading: 'What PrecisionCare AI does',
         blocks: [
-          { t: 'p', text: 'PrecisionCare AI is a pre-revenue Indianapolis medtech company. Its handheld device records the force, motion, angle, area and stroke of soft-tissue therapy, stores each session in the cloud, and gives clinicians reports and dashboards. It has an issued US patent, $1.2M of NIH funding, a completed design freeze and five Phase III sites confirmed.' },
+          { t: 'p', text: 'PrecisionCare AI is a pre-revenue medical device company in Indianapolis. Its handheld device measures the force, motion, angle and stroke of soft-tissue therapy. Each session is saved in the cloud, and clinicians see reports and dashboards. The company has a granted US patent, $1.2M of NIH funding and five clinical trial sites confirmed.' },
           { t: 'img', src: img('slide-04.png') },
         ],
       },
       {
         label: 'The pitch',
-        heading: 'The founders’ thesis rested on three claims.',
+        heading: 'The founders’ case for investment',
         blocks: [
+          { t: 'p', text: 'The pitch rested on three claims.' },
           { t: 'list', items: [
-            'Patients drop out of therapy because they can’t see progress, and objective measurement keeps them in care. Management cites a 35% dropout rate and $1,680 of revenue at risk per patient.',
-            'Clinics will pay for the platform on a recurring basis, making this a software business.',
-            'The market is large enough for a venture return, at a stated $17.8B.',
+            'Patients stop therapy because they can’t see their progress, and measurement keeps them in care. The company cited a 35% dropout rate and $1,680 of lost revenue per patient.',
+            'Clinics will pay for the platform every year, making it a software business.',
+            'The market is worth $17.8B.',
           ] },
-          { t: 'p', text: 'An investment thesis is only as strong as its weakest claim, so we tested each one against primary research and the company’s own numbers.' },
+          { t: 'p', text: 'We tested each claim against our own research and the company’s financial model.' },
         ],
       },
       {
         label: 'Diligence',
-        heading: 'Claim by claim, what we found.',
+        heading: 'What we found',
         blocks: [
           { t: 'verdicts', items: [
-            { claim: 'Measurement fixes dropout', finding: 'Across 12 clinician interviews and 4 site visits, affordability and scheduling were the top reasons patients stop. Lack of visible progress came third. The device can only touch the third, so the addressable share of the 35% is unknown and may be small.', verdict: 'Does not hold', tone: 'no' },
-            { claim: 'This is a software business', finding: 'Only 25% of a site’s first-year revenue is recurring, and software is 6.4% of the 2027 plan. It is a medical device with a software layer.', verdict: 'Does not hold', tone: 'no' },
-            { claim: 'The market is $17.8B', finding: 'Our bottom-up rebuild from BLS practitioner counts gives an $820M TAM, $598M SAM and $212M SOM. Real, but niche.', verdict: 'Overstated', tone: 'mixed' },
-            { claim: 'The product is differentiated', finding: 'No alternative captures clinician-delivered treatment dose as structured data. But force sensors are copyable, so the moat must come from workflow integration and proprietary data, which aren’t proven yet.', verdict: 'Partly holds', tone: 'mixed' },
+            { claim: 'Measurement reduces dropout', finding: 'In 12 clinician interviews and 4 site visits, cost and scheduling were the main reasons patients stopped. Not seeing progress came third. The device only helps with that third reason.', verdict: 'Does not hold', tone: 'no' },
+            { claim: 'It is a software business', finding: 'Only 25% of first-year revenue per site repeats each year. Software is 6.4% of the 2027 plan. Most revenue comes from selling devices.', verdict: 'Does not hold', tone: 'no' },
+            { claim: 'The market is $17.8B', finding: 'We rebuilt it from US practitioner counts. The total market is about $820M, with $212M reachable in three years.', verdict: 'Overstated', tone: 'mixed' },
+            { claim: 'The product stands out', finding: 'No competing product records treatment as structured data. The sensors can be copied, though, and the company has not yet built a lead in data or workflow.', verdict: 'Partly holds', tone: 'mixed' },
           ] },
-          { t: 'img', src: img('slide-03.png'), caption: 'Why patients actually stop care' },
-          { t: 'img', src: img('slide-06.png'), caption: 'Our bottom-up rebuild of the market' },
+          { t: 'img', src: img('slide-03.png'), caption: 'Why patients stop therapy, from our interviews' },
+          { t: 'img', src: img('slide-06.png'), caption: 'Our market sizing, built from practitioner counts' },
         ],
       },
       {
         label: 'Unit economics',
-        heading: 'Acquisition costs outgrow what each site is worth.',
+        heading: 'The cost of winning each customer',
         blocks: [
-          { t: 'p', text: 'Using management’s own sales spend and site targets, the cost to win a site rises from $4,217 in 2027 to $14,058 by 2030. Recurring gross-profit payback stretches to 60.7 months, on a device built to last 36. The 2027 plan also needs about 150 new sites with less than one full-time sales rep, far above medtech benchmarks.' },
+          { t: 'p', text: 'Using the company’s own figures, the cost to win a new site rises from $4,217 in 2027 to $14,058 in 2030. Earning that cost back from recurring revenue takes 60.7 months. The device itself is designed to last 36 months. The 2027 plan also needs about 150 new sites with less than one full-time salesperson.' },
           { t: 'img', src: img('slide-09.png') },
         ],
       },
       {
-        label: 'What’s strong',
-        heading: 'A good company aimed at the wrong buyer.',
+        label: 'Strengths',
+        heading: 'What the company does well',
         blocks: [
-          { t: 'p', text: 'A pass memo should be fair. PrecisionCare has an issued patent, $1.2M of non-dilutive funding turned into product, an enterprise channel most pre-seed companies never get, and a founding pair of an experienced medtech operator and the technique’s academic originator. It is Indiana-based and eligible for state tax credits. The small market also means larger players are unlikely to chase it, leaving room to lead a niche.' },
-          { t: 'p', text: 'We proposed a sharper beachhead. College and pro sports programmes value return-to-play data, pay from institutional budgets and sit outside insurance, so they are the cleanest place to prove willingness to pay before expanding into enterprise rehab.' },
+          { t: 'p', text: 'PrecisionCare has real strengths. It has a granted patent, $1.2M of non-dilutive funding already turned into a product, and an enterprise pilot with a national therapy chain. The founders pair an experienced medtech CEO with the academic who created the technique.' },
+          { t: 'p', text: 'We suggested a different first market. College and professional sports teams care about getting athletes back on the field, pay from their own budgets and do not rely on insurance. They are a cleaner place to prove that customers will pay.' },
         ],
       },
       {
-        label: 'Why we pass',
-        heading: 'Four reasons, each with the evidence that would reverse it.',
+        label: 'Decision',
+        heading: 'Why we recommended passing',
         blocks: [
           { t: 'points', items: [
-            { title: 'Demand', body: 'Patients don’t mainly stop for reasons measurement fixes.' },
-            { title: 'Evidence', body: 'Zero paying customers. The pilot was two sites and four clinicians.' },
-            { title: 'Economics', body: 'A 60.7-month payback on a 36-month product.' },
-            { title: 'Timing', body: 'The round funds scale before demand is proven.' },
+            { title: 'Demand', body: 'The main reasons patients stop are outside what the device can change.' },
+            { title: 'Evidence', body: 'There are no paying customers yet. The pilot covered two sites and four clinicians.' },
+            { title: 'Economics', body: 'Payback takes 60.7 months on a product that lasts 36.' },
+            { title: 'Timing', body: 'The round pays for growth before demand is proven.' },
           ] },
-          { t: 'img', src: img('slide-12.png'), caption: 'The ask, why we decline, and what would change it' },
+          { t: 'img', src: img('slide-12.png'), caption: 'The ask, our reasons and what would change them' },
         ],
       },
       {
-        label: 'Path back',
-        heading: 'Four proof points that would bring us back to the table.',
+        label: 'Next steps',
+        heading: 'What would bring Elevate back',
         blocks: [
-          { t: 'callout', title: 'Re-engage when', items: [
-            'A buyer pays. One signed enterprise agreement with a stated price and a named budget owner.',
-            'The mechanism works. Phase III results on 100+ patients showing better completion than a matched control.',
-            'The economics work. Ten paying sites with customer acquisition payback under 18 months.',
-            'Demand repeats. Repeat orders or expansion from existing institutional customers.',
+          { t: 'list', items: [
+            'One signed enterprise contract with a set price and a named budget owner.',
+            'Trial results from at least 100 patients showing more of them finish therapy.',
+            'Ten paying sites, each earning back its acquisition cost within 18 months.',
+            'Repeat or larger orders from existing customers.',
           ] },
-          { t: 'p', text: 'For a committee that wanted to stay close, we offered an alternative. A $250k evidence bridge ring-fenced to the Phase III study, at the founders’ cap, with a right of first refusal on the next round and a board observer seat.' },
-          { t: 'img', src: img('slide-10.png'), caption: 'Traction today and the gates ahead' },
+          { t: 'p', text: 'We also gave the committee a smaller option. Elevate could invest $250k tied to the clinical trial, with the right to invest first in the next round and a seat as a board observer.' },
+          { t: 'img', src: img('slide-10.png'), caption: 'Progress so far and the milestones ahead' },
         ],
       },
       {
         label: 'Reflection',
-        heading: 'What this taught me about diligence.',
+        heading: 'What I learned',
         blocks: [
-          { t: 'p', text: 'Our memo won first place. The lesson I keep is that one primary data point can carry more weight than a pitch deck’s headline statistic. Twelve conversations reframed the question from whether dropout exists to how much of it the product can actually change. Turning a pass into specific, testable gates also made the work useful to the founders, not only to the fund.' },
+          { t: 'p', text: 'Our memo won first place. The interviews shaped the whole recommendation. Twelve conversations with clinicians showed that the headline dropout figure could not carry the investment case alone. Writing clear conditions for coming back also made the pass useful to the founders.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ansaf Raza', 'Ayush Mishra'] },
         ],
@@ -945,7 +937,7 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Coming soon',
-        heading: 'The full case study is on its way.',
+        heading: 'The full case study is on its way',
         blocks: [{ t: 'p', text: 'This work is under NDA. A detailed write-up will be added here soon.' }],
       },
     ],
