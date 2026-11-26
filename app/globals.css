@@ -1189,3 +1189,7 @@ body{font-weight:420}
 @media (max-width:900px){.dots{display:none}}
 .ct-list li>span{display:block;margin-top:4px;line-height:1.45}
 .ct-swap{margin-top:4px;line-height:1.45}
+
+/* hero photos stay in full colour */
+.name .pic img,.name .slot img,.slot .frame img,.slot .frame video{filter:none}
+.ct-lede{max-width:30ch}
