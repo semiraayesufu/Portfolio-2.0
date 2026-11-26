@@ -1515,3 +1515,8 @@ body{font-weight:420}
 .ab3-banner-k{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 /* Travel banner v2: black and white, soft blur and grain baked into the image */
 .ab3-banner{background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.45) 100%),#0b0b0d url(/assets/places/travel-banner.webp) center/cover no-repeat}
+/* A city can lead with a full-height portrait: first photo spans both rows */
+.pl-photos.n4.tall .t0{grid-column:1;grid-row:span 2}
+.pl-photos.n4.tall .t1{grid-column:2 / span 2}
+.pl-photos.n4.tall .t2{grid-column:2}
+.pl-photos.n4.tall .t3{grid-column:3}

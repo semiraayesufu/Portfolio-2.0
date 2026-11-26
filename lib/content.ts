@@ -130,18 +130,17 @@ export const reads: { title: string; by: string; href?: string }[] = [
   { title: 'A New Shape for Work', by: 'Notion', href: 'https://www.notion.com/a-new-shape-for-work' },
   { title: 'Preparing for an Unknown Future Beats Predicting a Specific One', by: 'Richard Banfield', href: 'https://medium.com/@richardmbanfield/preparing-for-an-unknown-future-beats-predicting-a-specific-one-9e40cce0b8a9' },
   { title: 'Better Than a Master of One', by: 'Ire Aderinokun', href: 'https://medium.com/@ireade/better-than-a-master-of-one-e05078c3e698' },
-  { title: 'Do Hard Things If You Want an Easy Life', by: 'Saurav Mandal', href: 'https://medium.com/@mandalsaurav3/do-hard-things-if-you-want-an-easy-life-81be3a096207' },
   { title: 'How to Enter Side Doors', by: 'Maja, Velvet Noise', href: 'https://velvetnoise.substack.com/p/how-to-enter-side-doors' },
 ];
 
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
-export const places: { city: string; country: string; photos: string[] }[] = [
+export const places: { city: string; country: string; photos: string[]; tall?: boolean }[] = [
   { city: 'Los Angeles', country: 'USA', photos: ['/assets/places/la-hollywood.webp|50% 58%', '/assets/places/la-pantages.webp', '/assets/places/la-pier.webp|32% 55%', '/assets/places/la-santa-monica.webp|50% 50%'] },
   { city: 'New York', country: 'USA', photos: ['/assets/places/nyc-met.webp|50% 62%', '/assets/places/nyc-brownstone.webp', '/assets/places/nyc-library.webp|50% 55%', '/assets/places/nyc-taxis.webp'] },
   { city: 'Chicago', country: 'USA', photos: ['/assets/places/chi-marina.webp|50% 48%', '/assets/places/chi-michigan.webp|50% 40%', '/assets/places/chi-mural.webp|35% 40%', '/assets/places/chi-jordan.webp|50% 55%'] },
   { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-door.webp|45% 55%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: ['/assets/places/med-minarets.webp|50% 62%', '/assets/places/med-airport-hall.webp|50% 40%', '/assets/places/med-airport-night.webp|60% 38%', '/assets/places/med-umbrellas.webp|50% 42%'] },
-  { city: 'Banjul', country: 'The Gambia', photos: ['/assets/places/bjl-palm.webp|50% 55%', '/assets/places/bjl-statue.webp|50% 45%', '/assets/places/bjl-baskets.webp|55% 45%', '/assets/places/bjl-paradiso.webp|50% 52%'] },
+  { city: 'Banjul', country: 'The Gambia', photos: ['/assets/places/bjl-palm.webp|50% 50%', '/assets/places/bjl-statue.webp|50% 32%', '/assets/places/bjl-baskets.webp|55% 45%', '/assets/places/bjl-paradiso.webp|50% 52%'], tall: true },
   { city: 'Abuja', country: 'Nigeria', photos: ['/assets/places/abj-pergola.webp|50% 45%', '/assets/places/abj-cakes.webp|60% 55%', '/assets/places/abj-cafe.webp|50% 50%', '/assets/places/abj-bar.webp|50% 55%'] },
 ];
 
