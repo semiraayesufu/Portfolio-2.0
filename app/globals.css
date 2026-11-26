@@ -1300,3 +1300,4 @@ body{font-weight:420}
 .fun-btn{gap:8px}
 .fun-btn:hover .fun-arrow{transform:translateX(3px)}
 .fun-arrow{transition:transform .2s}
+.rd-q{font-family:var(--f-body);letter-spacing:0}
