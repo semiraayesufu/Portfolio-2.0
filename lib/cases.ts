@@ -551,114 +551,103 @@ export const cases: CaseStudy[] = [
   {
     slug: 'cogenthub',
     name: 'Cogenthubcx.ai',
-    title: 'A buyer intelligence platform for selling AI to health insurers',
+    title: 'Designing an AI sales intelligence tool for health insurance',
+    dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
     hero: img('cover.png'),
     heroCaption: 'Cogenthubcx.ai',
-    link: { label: 'Visit the platform', href: 'https://cogenthubcx.base44.app/' },
     meta: [
       { label: 'Client', value: ['CogentHubCX.ai'] },
-      { label: 'My role', value: ['Platform lead', 'Product requirements'] },
-      { label: 'Built with', value: ['Base44', 'Anthropic API'] },
+      { label: 'My role', value: ['Product lead', 'PRD and architecture'] },
+      { label: 'Stack', value: ['Base44', 'Anthropic API'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
         label: 'Overview',
-        heading: 'Helping an AI company sell to health insurers',
+        heading: 'The brief',
         blocks: [
-          { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience and go-to-market work while keeping people in charge of the decisions that matter. Through the Kelley Business Marketing Academy, they asked my team to build a framework for positioning and selling their AI-enabled CX solutions to health insurance companies.' },
-          { t: 'p', text: 'We delivered a working marketing intelligence platform, a research synthesis on buyers and channels, and a product requirements document for scaling the platform. I led the platform build and wrote the PRD.' },
-          { t: 'img', src: img('site-5.png'), caption: 'The platform home page, built on Base44 with the Anthropic API' },
+          { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience while keeping people in charge of important decisions. Through the Kelley Business Marketing Academy, they asked my team to help them sell to health insurance companies, a market with long buying cycles and strict compliance rules.' },
+          { t: 'p', text: 'We researched how insurers buy, then turned what we learned into a working prototype and a product requirements document. I led the product work and wrote the PRD. The tool is projected to cut the time the sales team spends researching buyers by 30%.' },
         ],
       },
       {
-        label: 'Market choice',
-        heading: 'Why we chose health insurance',
+        label: 'Problem',
+        heading: 'Why selling to insurers is hard',
         blocks: [
-          { t: 'p', text: 'We compared two markets, travel and hospitality, and health insurance. Travel buyers move fast and focus on price. Health insurers move slowly and care most about compliance, data security and proof of value. That matched CogentHubCX’s strengths in careful, human-reviewed AI, so we chose health insurance.' },
-        ],
-      },
-      {
-        label: 'Research',
-        heading: 'Learning how insurers buy',
-        blocks: [
+          { t: 'p', text: 'At a health insurer, four people shape an AI purchase. The CIO checks security and integration. The CFO approves the budget. An operations lead champions the idea inside the company. A newer AI governance group reviews ethics and compliance and can stop the deal.' },
+          { t: 'p', text: 'Each of these buyers needs different proof at a different point in the journey. The sales team was researching each account by hand and sending the same message to everyone. Our interviews also showed that insurers trust referrals and conferences far more than cold outreach.' },
           { t: 'stats', items: [
-            { value: '80+', label: 'LinkedIn profiles of health insurance decision-makers reviewed' },
+            { value: '4', label: 'Buyers who shape every AI purchase' },
+            { value: '80+', label: 'Decision-maker profiles reviewed' },
             { value: '100+', label: 'Industry reports and filings analysed' },
-            { value: '~$5,000', label: 'Worth of licensed research accessed through the IU library' },
           ] },
-          { t: 'p', text: 'We also interviewed people working in IT, finance and strategy at health insurers. Four themes came up in almost every conversation.' },
+        ],
+      },
+      {
+        label: 'Users',
+        heading: 'Who the tool is for',
+        blocks: [
+          { t: 'p', text: 'The primary user is CogentHubCX’s marketing and sales team. They need to know who to contact at an insurer, what each person cares about, which channels they trust and what to say at each stage. A second user is the account owner who reviews every message before it goes out.' },
+        ],
+      },
+      {
+        label: 'Requirements',
+        heading: 'What the product needs to do',
+        blocks: [
           { t: 'points', items: [
-            { title: 'Buying takes a long time', body: 'Compliance reviews, contracts and security checks can stretch a purchase past a year, even after a vendor has been chosen.' },
-            { title: 'AI has to be easy to justify', body: 'Finance leaders find AI returns hard to measure. Vendors who overpromise lose their attention quickly.' },
-            { title: 'Data quality decides results', body: 'Without clean records, personalisation and automation produce poor outputs.' },
-            { title: 'Projects need clear goals', body: 'AI work stalls when it is not tied to a business outcome, a KPI and a real workflow.' },
+            { title: 'Buyer profiles', body: 'One profile for each buyer type, covering their pressures, trusted channels, signals that build trust, key moments, a playbook and what to avoid.' },
+            { title: 'Journey map', body: 'Five stages from unaware to deciding, showing when each buyer gets involved and what content they need.' },
+            { title: 'Account research', body: 'AI gathers pain points and buyer roles for a target account from LinkedIn, CRM data and industry signals.' },
+            { title: 'Message drafting', body: 'AI drafts outreach for the right buyer and stage, using templates written from our interviews.' },
+            { title: 'Review queue', body: 'Every AI draft waits for a logged human approval before anyone sends it.' },
+            { title: 'Buyer briefs', body: 'One-page summaries the team can export before a call or a conference meeting.' },
           ] },
         ],
       },
       {
-        label: 'Buyers',
-        heading: 'Who decides on an AI purchase',
+        label: 'Architecture',
+        heading: 'How the product is built',
         blocks: [
-          { t: 'p', text: 'At a health insurer, four people shape every AI deal. Each one needs to be convinced in a different way.' },
-          { t: 'points', items: [
-            { title: 'The technical buyer', body: 'Usually the CIO or VP of IT. Owns the integration decision and can reject a vendor before finance sees the proposal.' },
-            { title: 'The economic buyer', body: 'Usually the CFO or VP of Finance. Controls the budget and gives the final approval based on ROI.' },
-            { title: 'The champion', body: 'Often an operations lead. Carries the vendor’s materials through the organisation and builds support across teams.' },
-            { title: 'The AI governance group', body: 'A newer committee that reviews ethics, explainability and compliance. It rarely meets vendors directly but can stop a deal.' },
-          ] },
-          { t: 'img', src: img('slide-07.png'), caption: 'The four buyers and the role each plays' },
+          { t: 'p', text: 'The product has four layers. Buyer data comes in from LinkedIn profiles, interview insights, industry research and later the CRM. The AI layer uses the Anthropic API to research accounts, match each contact to a buyer type and draft messages. Every draft then passes through a human review queue. The sales team receives profiles, journey guidance, templates and briefs.' },
+          { t: 'img', src: img('architecture.png'), caption: 'The four layers of the product' },
+          { t: 'p', text: 'We built the prototype on Base44, which handles the app and database. The PRD documents the full database schema and every AI prompt. That makes it possible to rebuild the product on another platform without starting over.' },
         ],
       },
       {
-        label: 'Journey map',
-        heading: 'Mapping the buyer journey',
+        label: 'Guardrails',
+        heading: 'Where AI stops and people take over',
         blocks: [
-          { t: 'p', text: 'We mapped five stages, from unaware to deciding, and matched each buyer to the stage where they usually get involved. Champions respond to LinkedIn posts, webinars and workshops early on. Technical buyers look for whitepapers and security certifications. The governance group is reached through the champion. Finance leaders listen to peer referrals, conference introductions and ROI calculators.' },
-          { t: 'img', src: img('slide-08.png'), caption: 'The customer journey map by buyer, channel and stage' },
-        ],
-      },
-      {
-        label: 'Framework',
-        heading: 'Where AI helps and where people stay in charge',
-        blocks: [
-          { t: 'p', text: 'We designed AI to support three parts of the marketing workflow.' },
-          { t: 'points', items: [
-            { title: 'Research', body: 'Finding target accounts, pain points and buyer roles from LinkedIn, CRM data and industry signals.' },
-            { title: 'Messaging', body: 'Drafting outreach for each buyer type, written in the language that buyer cares about.' },
-            { title: 'Outreach', body: 'Preparing follow-ups, picking channels and building briefing notes once a buyer shows interest.' },
-          ] },
-          { t: 'p', text: 'A person reviews every message before it reaches a buyer. Referrals, demos and commercial conversations stay fully human.' },
-          { t: 'img', src: img('slide-11.png'), caption: 'The gaps we found and how the platform addresses them' },
-        ],
-      },
-      {
-        label: 'Platform',
-        heading: 'Building the tool',
-        blocks: [
-          { t: 'p', text: 'Instead of handing over a slide deck, we built the platform the marketing team would use every day. Each buyer profile shows their pressures, trusted channels, key moments, a playbook and what to avoid. The journey map shows every touchpoint from first contact to close, with notes on where AI fits.' },
-          { t: 'img', src: img('site-2.png'), caption: 'Buyer profiles for the technical and financial buyer' },
-          { t: 'img', src: img('site-3.png'), caption: 'The buyer journey from unaware to close' },
-          { t: 'img', src: img('site-4.png'), caption: 'Playbooks and key moments for each buyer' },
+          { t: 'p', text: 'AI handles work that needs speed across many accounts, like early research and first drafts. People handle anything that builds trust. Referral introductions, demos and commercial conversations stay fully human. New templates need sign-off from an account owner before they go live, and the team audits content every quarter.' },
         ],
       },
       {
         label: 'Roadmap',
-        heading: 'From prototype to growth engine',
+        heading: 'Three phases from prototype to scale',
         blocks: [
           { t: 'points', items: [
-            { title: 'Phase 1, now', body: 'Two buyer personas, ten outreach templates and a human review step on every AI output.' },
-            { title: 'Phase 2, later in 2026', body: 'CRM integration, all four personas and two more industries.' },
-            { title: 'Phase 3, 2027', body: 'Lead scoring, account-based automation and a white-label version for enterprise clients.' },
+            { title: 'Phase 1, now', body: 'Technical and economic buyer profiles, ten outreach templates across all five stages, and the review queue. Runs on Base44’s free tier.' },
+            { title: 'Phase 2, later in 2026', body: 'CRM integration, all four buyer types and two more industries. About $80 a month.' },
+            { title: 'Phase 3, 2027', body: 'Lead scoring, account-based automation and a white-label version for enterprise clients. About $500 or more a month.' },
           ] },
-          { t: 'img', src: img('slide-15.png'), caption: 'The three-phase roadmap' },
+        ],
+      },
+      {
+        label: 'Risks',
+        heading: 'What could go wrong',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Skipping human review under pressure', body: 'The review queue cannot be bypassed. No AI message reaches a buyer without a logged approval.' },
+            { title: 'Claims running ahead of compliance proof', body: 'Every buyer conversation starts with HIPAA and SOC 2 documentation.' },
+            { title: 'Content quality slipping as the tool grows', body: 'Each template has an owner, and new content is reviewed before release.' },
+            { title: 'Running out of platform credits', body: 'Move to a paid plan before real accounts go live, with an alert at 70% of the monthly limit.' },
+          ] },
         ],
       },
       {
         label: 'Reflection',
         heading: 'What I learned',
         blocks: [
-          { t: 'p', text: 'Building the tool ourselves made our recommendations sharper, because we had to decide exactly what a marketer would see and do. The interviews mattered just as much. They told us how long procurement takes and why trust matters, which no report showed clearly.' },
+          { t: 'p', text: 'Writing the PRD forced every recommendation to become a specific feature, rule or cost. The interviews shaped those decisions more than any report. They showed how long insurers take to buy and why every message needs a person behind it.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Shravani Kharote, Team Lead and Research', 'Valeria Naldos, Research and Framework Design', 'Micah Jackson, Research and AI Integration'] },
         ],
