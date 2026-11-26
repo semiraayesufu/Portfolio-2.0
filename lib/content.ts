@@ -141,7 +141,7 @@ export const places: { city: string; country: string; photos: string[]; tall?: b
   { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-door.webp|45% 55%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: ['/assets/places/med-minarets.webp|50% 62%', '/assets/places/med-airport-hall.webp|50% 40%', '/assets/places/med-airport-night.webp|60% 38%', '/assets/places/med-umbrellas.webp|50% 42%'] },
   { city: 'Banjul', country: 'The Gambia', photos: ['/assets/places/bjl-palm.webp|50% 38%', '/assets/places/bjl-statue.webp|50% 32%', '/assets/places/bjl-baskets.webp|55% 45%', '/assets/places/bjl-paradiso.webp|50% 52%'] },
-  { city: 'Abuja', country: 'Nigeria', photos: ['/assets/places/abj-pergola.webp|50% 45%', '/assets/places/abj-cakes.webp|60% 55%', '/assets/places/abj-cafe.webp|50% 50%', '/assets/places/abj-bar.webp|50% 55%'] },
+  { city: 'Abuja', country: 'Nigeria', photos: ['/assets/places/abj-pergola.webp|50% 45%', '/assets/places/abj-lawn.webp|50% 70%', '/assets/places/abj-cafe.webp|50% 50%', '/assets/places/abj-bar.webp|50% 55%'] },
 ];
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
@@ -214,7 +214,7 @@ export const workedWith: { name: string; src: string; mask: boolean; h: number; 
   { name: 'Cook Medical', src: '/assets/logos/cook.svg', mask: false, h: 30, ar: 1.52, hover: '/assets/logos/cook-color.svg' },
   { name: 'The Heritage Group', src: '/assets/logos/heritage.png', mask: true, h: 36, ar: 1.47, brand: '#F1C34A' },
   { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57, hover: '/assets/logos/elevate.svg', hoverLight: '/assets/logos/elevate-dark.svg' },
-  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94, brand: '#8E43AD', brandLight: '#5A0B4D' },
+  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 28, ar: 1.94, brand: '#8E43AD', brandLight: '#5A0B4D' },
 ];
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */

@@ -7,13 +7,13 @@ const CV_PDF = 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEO
 const services = [
   { name: 'Product management', note: 'Discovery, roadmaps and shipping 0 to 1 and 1 to n products' },
   { name: 'AI strategy and enablement', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
-  { name: 'Business strategy', note: 'Market sizing, due diligence and commercialisation' },
-  { name: 'Product operations', note: 'Analytics, product marketing and go-to-market planning' },
+  { name: 'Business strategy and operations', note: 'Market sizing, due diligence and commercialisation' },
 ];
 
 const elsewhere: { name: string; handle: string; hover?: string; href: string }[] = [
   { name: 'LinkedIn', handle: 'Semira Yesufu', hover: 'Notes from business school, product and applied AI', href: site.linkedin },
   { name: 'Medium', handle: '@semirayesufu', hover: 'Essays on AI, careers and personal growth', href: site.medium },
+  { name: 'Press kit', handle: 'Bio and headshots', hover: 'For events and media', href: 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj' },
 ];
 
 export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
