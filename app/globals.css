@@ -1202,3 +1202,4 @@ body{font-weight:420}
 .ct-cv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .2s}
 .ct-cv:hover svg{transform:translateY(2px)}
 .ct-mail{display:inline-block}
+.hl{color:var(--ink);font-weight:500;padding:0 .12em;margin:0 -.04em;border-radius:3px;background:linear-gradient(color-mix(in srgb,var(--c-green) 34%,transparent),color-mix(in srgb,var(--c-green) 34%,transparent)) 0 92%/100% 42% no-repeat}
