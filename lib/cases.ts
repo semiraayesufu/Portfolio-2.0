@@ -551,7 +551,6 @@ export const cases: CaseStudy[] = [
   {
     slug: 'cogenthub',
     name: 'Cogenthubcx.ai',
-    locked: true,
     teaser: 'Designing an AI sales intelligence tool for health insurance',
     title: 'Designing an AI sales intelligence tool for health insurance',
     dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
@@ -672,7 +671,6 @@ export const cases: CaseStudy[] = [
   {
     slug: 'heritage',
     name: 'The Heritage Group',
-    locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
     dek: 'The Heritage Group asked whether a university patent for a polymer-modified asphalt was worth licensing. I led the commercial work, from pricing and market sizing to the go-to-market plan.',
@@ -920,7 +918,6 @@ export const cases: CaseStudy[] = [
   {
     slug: 'nyt',
     name: 'The New York Times',
-    locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
     dek: 'As an AI strategist intern on the New AI Products and Platforms team, I designed a Context Kit. It gives AI tools the team knowledge they need to do useful work from the first prompt.',

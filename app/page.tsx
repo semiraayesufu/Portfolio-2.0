@@ -9,6 +9,7 @@ import Builds from '@/components/Builds';
 import Testimonials from '@/components/Testimonials';
 import Writing from '@/components/Writing';
 import Contact from '@/components/Contact';
+import Record from '@/components/Record';
 
 
 
@@ -18,6 +19,9 @@ export default function Home() {
       <SiteHeader home />
       <main>
         <Hero />
+        <section className="rec-full" aria-label="Currently and the record">
+          <div className="wrap"><Record /></div>
+        </section>
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
