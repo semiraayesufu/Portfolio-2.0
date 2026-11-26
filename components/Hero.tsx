@@ -40,7 +40,7 @@ export default function Hero() {
     const swap = (i: number, t: string) => {
       if (cur[i] === t) return; cur[i] = t;
       /* the logo takes the colour of the role that just appeared */
-      document.documentElement.style.setProperty('--role-c', ROLE_C[t] ?? 'var(--c-pink)');
+      if (ROLE_C[t]) document.documentElement.style.setProperty('--role-c', ROLE_C[t]);
       const box = boxes[i], old = [...box.querySelectorAll('.slide')];
       const slide = document.createElement('span'); slide.className = 'slide';
       slide.innerHTML = `<span class="word" data-role="${t}">${chars(t)}</span>`;

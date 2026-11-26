@@ -29,8 +29,10 @@ export const nameHome: [string, string] = ['Semira', 'Yesufu'];
 export const nameLoop: [string, string][] = [
   ['Builder', 'Yesufu'],
   ['Builder', 'Strategist'],
+  ['Semira', 'Strategist'],
   ['Designer', 'Strategist'],
   ['Designer', 'Yesufu'],
+  ['Semira', 'Yesufu'],
 ];
 
 /* Photos in the frame between the two words */
@@ -170,13 +172,13 @@ export const experience: { org: string; role: string; line: string; hue: Hue; hr
 ];
 
 /* Organisations for the "Worked with" strip */
-export const workedWith: { name: string; src: string; mask: boolean; h: number; ar: number }[] = [
-  { name: 'The New York Times', src: '/assets/logos/nyt.svg', mask: true, h: 20, ar: 7.4 },
-  { name: 'Gates Foundation', src: '/assets/logos/gates.svg', mask: true, h: 32, ar: 4 },
-  { name: 'Cook Medical', src: '/assets/logos/cook.svg', mask: false, h: 30, ar: 1.52 },
-  { name: 'The Heritage Group', src: '/assets/logos/heritage.png', mask: true, h: 36, ar: 1.47 },
-  { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57 },
-  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94 },
+/* `brand` is the logo's own colour, shown on hover. `hover` swaps in a full-colour file instead. */
+export const workedWith: { name: string; src: string; mask: boolean; h: number; ar: number; brand?: string; hover?: string }[] = [
+  { name: 'The New York Times', src: '/assets/logos/nyt.svg', mask: true, h: 20, ar: 7.4, brand: '#FFFFFF' },
+  { name: 'Cook Medical', src: '/assets/logos/cook.svg', mask: false, h: 30, ar: 1.52, hover: '/assets/logos/cook-color.svg' },
+  { name: 'The Heritage Group', src: '/assets/logos/heritage.png', mask: true, h: 36, ar: 1.47, brand: '#F1C34A' },
+  { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57, hover: '/assets/logos/elevate.svg' },
+  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94, brand: '#A855C8' },
 ];
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */

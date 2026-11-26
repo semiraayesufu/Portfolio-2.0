@@ -743,3 +743,12 @@ a.card:hover .card-title{background-size:100% 1px}
 .brand:hover .logo,.brand:focus-visible .logo{transform:rotate(-6deg) scale(1.08)}
 .brand:hover .logo-dot,.brand:focus-visible .logo-dot{fill:var(--c-sun)}
 @media (prefers-reduced-motion:reduce){.brand:hover,.brand:focus-visible{animation:none;color:var(--c-pink)}.brand:hover .logo{transform:none}}
+/* Worked With: brand colour on hover */
+.ww-row li{position:relative}
+.ww-row li .ww-logo{transition:background-color .3s ease,opacity .3s ease}
+.ww-row li .ww-img{transition:opacity .3s ease,filter .3s ease}
+.ww-row li:hover .ww-logo{background:var(--brand)}
+.ww-color{position:absolute;left:0;top:50%;height:var(--h);width:auto;transform:translateY(-50%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.ww-row li.has-hover:hover .ww-logo,.ww-row li.has-hover:hover .ww-img{opacity:0}
+.ww-row li.has-hover:hover .ww-color{opacity:1}
+@media (max-width:640px){.cover .ww-row li .ww-color{height:calc(var(--h) * .82)}}
