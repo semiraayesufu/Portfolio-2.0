@@ -1,5 +1,7 @@
 'use client';
-/* Projects: a pill filter bar with search, then the cards. */
+/* Selected projects: a heading, a pill filter bar with search, then a two-column grid.
+   Cards follow rachelchen.tech: a wide thumbnail, one quiet caption line, and a cursor tag on hover. */
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { projects, type Area } from '@/lib/content';
 
@@ -11,6 +13,7 @@ export default function Projects() {
   const [searching, setSearching] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const tag = useRef<HTMLDivElement>(null);
 
   const needle = q.trim().toLowerCase();
   const list = projects
@@ -19,7 +22,7 @@ export default function Projects() {
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
 
-  /* cards wipe up as they enter, again whenever the filter changes */
+  /* cards rise in as they enter, again whenever the filter changes */
   useEffect(() => {
     const cards = grid.current?.querySelectorAll<HTMLElement>('.card') ?? [];
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach(c => c.classList.add('in')); return; }
@@ -28,10 +31,26 @@ export default function Projects() {
     return () => io.disconnect();
   }, [area, needle]);
 
+  /* a small tag follows the pointer over a card */
+  useEffect(() => {
+    const g = grid.current, t = tag.current; if (!g || !t || !matchMedia('(hover: hover)').matches) return;
+    const move = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.card');
+      if (!card) { t.classList.remove('on'); return; }
+      t.textContent = card.dataset.tag || '';
+      t.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`;
+      t.classList.add('on');
+    };
+    const leave = () => t.classList.remove('on');
+    g.addEventListener('pointermove', move); g.addEventListener('pointerleave', leave);
+    return () => { g.removeEventListener('pointermove', move); g.removeEventListener('pointerleave', leave); };
+  }, []);
+
   const closeSearch = () => { setQ(''); setSearching(false); };
 
   return (
     <div className="projects">
+      <h2 className="proj-heading">Selected projects</h2>
       <div className={`pbar${searching ? ' is-search' : ''}`}>
         <div className="pbar-tabs" role="group" aria-label="Filter projects">
           {AREAS.map(a => (
@@ -55,20 +74,22 @@ export default function Projects() {
           const body = (
             <>
               <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}`}>
-                {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '').charAt(0)}</span>}
-                {!p.href && <span className="card-soon">Case study coming soon</span>}
+                {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
               </div>
-              <p className="card-org">{p.org}</p>
-              <h3 className="card-title">{p.title}</h3>
-              <p className="card-meta"><span>{p.kind}</span><span>{p.area}</span></p>
+              <p className="card-cap">
+                <span className="cap-org">{p.org}</span><span className="cap-sep" aria-hidden="true">/</span>
+                <span className="cap-meta">{p.href ? `${p.kind}${p.year ? ' ' + p.year : ''}` : 'Coming soon'}</span>
+              </p>
+              <p className="card-line">{p.title}</p>
             </>
           );
           return p.href
-            ? <a key={p.org} className="card" href={p.href} target="_blank" rel="noopener" style={{ ['--i' as string]: i % 2 }}>{body}</a>
-            : <article key={p.org} className="card" style={{ ['--i' as string]: i % 2 }}>{body}</article>;
+            ? <Link key={p.org} className="card" href={p.href} data-tag="View case study" style={{ ['--i' as string]: i % 2 }}>{body}</Link>
+            : <article key={p.org} className="card is-soon" data-tag="Case study coming soon" style={{ ['--i' as string]: i % 2 }}>{body}</article>;
         })}
         {list.length === 0 && <p className="proj-empty">No projects match “{q}”.</p>}
       </div>
+      <div className="card-tag" ref={tag} aria-hidden="true" />
     </div>
   );
 }

@@ -10,6 +10,7 @@ export type Tile = {
   big?: string;
   href?: string;
   wide?: boolean;
+  year?: string;
   hue: Hue;
 };
 
@@ -46,10 +47,10 @@ export const work: WorkGroup[] = [
     title: 'Product',
     kicker: 'Design and applied AI',
     tiles: [
-      { title: 'Peer-to-peer payments', org: 'Blue Fintech', role: 'First product hire', note: 'From idea to launch', big: '50k', href: CASE + 'Blue', wide: true, hue: 'blue' },
-      { title: 'Show Love', org: 'Selar', role: 'Product design', note: 'For African creators', href: CASE + 'ShowLove', hue: 'pink' },
-      { title: 'Creator onboarding', org: 'Selar', role: 'Product design', note: 'A cleaner first run', href: CASE + 'Selar-onboarding', hue: 'violet' },
-      { title: 'Jesa AI', org: 'Jesa AI', role: 'Applied AI', note: 'Adaptive MBA learning', href: CASE + 'jesa-ai', hue: 'green' },
+      { title: 'Peer-to-peer payments', org: 'Blue Fintech', role: 'First product hire', note: 'From idea to launch', big: '50k', href: '/work/blue/', year: '2024', wide: true, hue: 'blue' },
+      { title: 'Show Love', org: 'Selar', role: 'Product design', note: 'For African creators', href: '/work/show-love/', year: '2024', hue: 'pink' },
+      { title: 'Creator onboarding', org: 'Selar', role: 'Product design', note: 'A cleaner first run', href: '/work/selar-onboarding/', year: '2024', hue: 'violet' },
+      { title: 'Jesa AI', org: 'Jesa AI', role: 'Applied AI', note: 'Adaptive MBA learning', href: '/work/jesa-ai/', year: '2025', hue: 'green' },
       { title: 'Cogenthub', org: 'cogenthubcx.ai', role: 'Applied AI', note: 'Customer experience', hue: 'sun' },
     ],
   },
@@ -183,17 +184,17 @@ export const workedWith: { name: string; src: string; mask: boolean; h: number; 
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */
 export type Area = 'Applied AI' | 'Products' | 'Strategy';
-export type Project = { org: string; title: string; area: Area; kind: string; hue: Hue; href?: string; image?: string; big?: string };
+export type Project = { org: string; title: string; area: Area; kind: string; hue: Hue; href?: string; image?: string; big?: string; year?: string };
 /* Cards without an href have no case study yet and show as blank tiles. */
 export const projects: Project[] = [
-  { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'AI strategy', hue: 'blue' },
-  { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: CASE + 'Blue', image: '/assets/projects/blue.webp' },
-  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI product', hue: 'blue', href: CASE + 'jesa-ai', image: '/assets/projects/jesa.webp' },
-  { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: CASE + 'ShowLove', image: '/assets/projects/showlove.webp' },
-  { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Service design', hue: 'sun', href: CASE + 'digilink', image: '/assets/projects/digilink.webp' },
-  { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: CASE + 'Selar-onboarding', image: '/assets/projects/selar.webp' },
-  { org: 'The Heritage Group', title: 'Supported due diligence on high-growth hardtech companies', area: 'Strategy', kind: 'Strategy consulting', hue: 'sun' },
-  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: CASE + 'jobified', image: '/assets/projects/jobified.webp' },
+  { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'AI strategy', hue: 'blue', year: '2026' },
+  { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/work/blue/', year: '2024', image: '/assets/projects/blue.webp' },
+  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI product', hue: 'blue', href: '/work/jesa-ai/', year: '2025', image: '/assets/projects/jesa.webp' },
+  { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/show-love/', year: '2024', image: '/assets/projects/showlove.webp' },
+  { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Service design', hue: 'sun', href: '/work/digilink/', year: '2024', image: '/assets/projects/digilink.webp' },
+  { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: '/work/selar-onboarding/', year: '2024', image: '/assets/projects/selar.webp' },
+  { org: 'The Heritage Group', title: 'Supported due diligence on high-growth hardtech companies', area: 'Strategy', kind: 'Strategy consulting', hue: 'sun', year: '2026' },
+  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/jobified/', year: '2024', image: '/assets/projects/jobified.webp' },
   { org: 'Cogenthubcx.ai', title: 'Applied AI for customer experience teams', area: 'Applied AI', kind: 'AI product', hue: 'violet' },
-  { org: 'Elevate Ventures', title: 'Ran commercial due diligence on an early-stage start-up', area: 'Strategy', kind: 'Due diligence', hue: 'pink' },
+  { org: 'Elevate Ventures', title: 'Ran commercial due diligence on an early-stage start-up', area: 'Strategy', kind: 'Due diligence', hue: 'pink', year: '2026' },
 ];

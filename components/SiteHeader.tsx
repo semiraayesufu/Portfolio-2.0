@@ -12,7 +12,7 @@ const links = [
   { href: '/#contact', label: 'Contact' },
 ];
 
-export default function SiteHeader({ home = false }: { home?: boolean }) {
+export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
   const { on, toggle } = useSound();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
         <nav className="nav" aria-label="Primary">
           <span className="nav-links" id="nav-links">
             {links.map(l => (
-              <Link key={l.label} href={l.href} onClick={() => setOpen(false)} aria-current={!home && l.href === '/about/' ? 'page' : undefined}>{l.label}</Link>
+              <Link key={l.label} href={l.href} onClick={() => setOpen(false)} aria-current={!home && l.label === (current ?? 'About') ? 'page' : undefined}>{l.label}</Link>
             ))}
           </span>
           <span className="tools">
