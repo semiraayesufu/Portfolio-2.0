@@ -9,11 +9,12 @@ export default function WorkedWith() {
       <ul className="ww-row" aria-labelledby="ww-label">
         {workedWith.map((l, i) => (
           <li key={l.name} className={l.hover ? 'has-hover' : undefined}
-            style={{ ['--h' as string]: `${l.h}px`, ['--ar' as string]: l.ar, ['--i' as string]: i, ['--brand' as string]: l.brand ?? 'var(--ink)' }}>
+            style={{ ['--h' as string]: `${l.h}px`, ['--ar' as string]: l.ar, ['--i' as string]: i, ['--brand' as string]: l.brand ?? 'var(--ink)', ['--brand-l' as string]: l.brandLight ?? l.brand ?? 'var(--ink)' }}>
             {l.mask
               ? <span className="ww-logo" role="img" aria-label={l.name} style={{ WebkitMaskImage: `url(${l.src})`, maskImage: `url(${l.src})` }} />
               : <img className="ww-img" src={l.src} alt={l.name} />}
-            {l.hover && <img className="ww-color" src={l.hover} alt="" aria-hidden="true" loading="lazy" />}
+            {l.hover && <img className={`ww-color${l.hoverLight ? ' on-dark' : ''}`} src={l.hover} alt="" aria-hidden="true" loading="lazy" />}
+            {l.hoverLight && <img className="ww-color on-light" src={l.hoverLight} alt="" aria-hidden="true" loading="lazy" />}
           </li>
         ))}
       </ul>
