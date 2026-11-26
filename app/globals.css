@@ -1444,7 +1444,7 @@ body{font-weight:420}
 .ab5-cell{position:relative;min-width:0;padding:16px}
 .ab5-cell:nth-child(even){border-left:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .ab5-cell::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
-.ab5-pic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.ab5-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:4px}
 .ab5-quote{display:grid;place-items:center;padding:clamp(32px,5vw,72px)}
 .ab5-quote blockquote{margin:0;max-width:26ch;text-align:center}
 .ab5-quote p{margin:0;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(24px,2.3vw,32px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
