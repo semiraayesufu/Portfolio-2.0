@@ -139,7 +139,7 @@ export const places: { city: string; country: string; photos: string[] }[] = [
   { city: 'New York', country: 'USA', photos: ['/assets/places/nyc-met.webp|50% 62%', '/assets/places/nyc-brownstone.webp', '/assets/places/nyc-library.webp|50% 55%', '/assets/places/nyc-taxis.webp'] },
   { city: 'Los Angeles', country: 'USA', photos: ['/assets/places/la-hollywood.webp|50% 58%', '/assets/places/la-pantages.webp', '/assets/places/la-windsor.webp', '/assets/places/la-santa-monica.webp|50% 50%'] },
   { city: 'Chicago', country: 'USA', photos: ['/assets/places/chi-michigan.webp|50% 40%', '/assets/places/chi-mural.webp|35% 40%', '/assets/places/chi-jordan.webp|50% 55%'] },
-  { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-door.webp|45% 55%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-stonetown.webp|50% 50%'] },
+  { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-door.webp|45% 55%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: [] },
   { city: 'Banjul', country: 'The Gambia', photos: [] },
 ];
