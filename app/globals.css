@@ -1458,3 +1458,4 @@ body{font-weight:420}
 .ab5-ruled{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .ab5-pic img{filter:grayscale(1) contrast(1.05)}
 .ab5-quote p{font-family:var(--f-body)}
+.ab5-quote p{font-style:normal}
