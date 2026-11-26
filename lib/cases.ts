@@ -14,7 +14,9 @@ export type Block =
   | { t: 'img'; src: string; caption?: string; tall?: boolean }
   | { t: 'video'; src: string; poster?: string; caption?: string }
   | { t: 'loop'; src: string; poster: string; caption?: string }
-  | { t: 'stats'; items: { value: string; label: string }[] };
+  | { t: 'stats'; items: { value: string; label: string }[] }
+  | { t: 'callout'; title?: string; items: string[] }
+  | { t: 'verdicts'; items: { claim: string; finding: string; verdict: string; tone: 'no' | 'mixed' | 'yes' }[] };
 
 export type Section = { label: string; heading: string; blocks: Block[] };
 
@@ -25,6 +27,9 @@ export type CaseStudy = {
   hero: string;
   heroCaption?: string;
   badge?: string;
+  dek?: string;
+  locked?: boolean;
+  teaser?: string;
   link?: { label: string; href: string };
   meta: { label: string; value: string[] }[];
   sections: Section[];
@@ -664,87 +669,140 @@ export const cases: CaseStudy[] = [
     ],
   },
 
-  /* ------------------------------------------------------------------ The Heritage Group */
+  /* ------------------------------------------------------------------ The Heritage Group (locked) */
   {
     slug: 'heritage',
     name: 'The Heritage Group',
-    title: 'Is a university patent for self-healing asphalt worth the investment?',
+    locked: true,
+    teaser: 'The business case for licensing a self-healing asphalt patent',
+    title: 'The business case for licensing a self-healing asphalt patent',
+    dek: 'A patent evaluation run like a consulting engagement. We framed one question, tested what would have to be true, built the economics for every possible lab result, and recommended a staged path that risks $150k before it risks millions.',
     hero: img('cover.png'),
     meta: [
       { label: 'Client', value: ['The Heritage Group'] },
-      { label: 'My role', value: ['Commercialisation lead'] },
-      { label: 'Programme', value: ['Entrepreneurial Innovation Academy'] },
+      { label: 'My role', value: ['Commercialisation lead', 'Business case and pricing'] },
+      { label: 'Engagement', value: ['Patent evaluation', '6 weeks'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
-        label: 'Overview',
-        heading: 'A smart polymer that could make roads last longer, but only if the numbers work.',
+        label: 'Executive summary',
+        heading: 'Fund the research, not the licence. Pilot only if the lab says Significant or better.',
         blocks: [
-          { t: 'p', text: 'The Heritage Group asked our team to evaluate LSU patent US 10,954,390, a shape memory polymer that helps asphalt spring back in summer heat and stay flexible in winter cold. In theory, it fixes both rutting and cracking.' },
-          { t: 'p', text: 'We tested the technology, sized the prize for every possible lab result, and recommended one of four pathways. I led commercialisation, covering pricing, market sizing and the go-to-market plan.' },
-          { t: 'img', src: img('slide-01.png'), caption: 'Shape memory polymer asphalt, patent evaluation and recommendation' },
+          { t: 'stats', items: [
+            { value: '$150k', label: 'Sponsored research to learn the result tier before any licence' },
+            { value: '15%', label: 'Minimum extra road life for Heritage to make money' },
+            { value: '$9M to $28M', label: 'Annual profit if the polymer reaches Significant or Game changing' },
+          ] },
+          { t: 'callout', title: 'The answer, first', items: [
+            'The patent is granted but unproven. Performance in real binder, the working dose and field life are all unknown.',
+            'The economics only work if roads last at least 15% longer at a dose of 5 lb a ton or less. Below that, every ton loses money.',
+            'If it clears that bar, the obtainable market is worth $9M to $28M a year in profit to Heritage’s asphalt business.',
+            'Spend $150k to find out first. Two gates must pass before any larger commitment.',
+          ] },
+          { t: 'img', src: img('slide-01.png') },
         ],
       },
       {
-        label: 'Technology',
+        label: 'Situation',
+        heading: 'A smart polymer that claims to fix both summer rutting and winter cracking.',
+        blocks: [
+          { t: 'p', text: 'The Heritage Group is a family-owned industrial company with a large asphalt and paving business. Through the Entrepreneurial Innovation Academy, its innovation team asked us to evaluate LSU patent US 10,954,390, a shape memory polymer that springs back in summer heat and expands in winter cold.' },
+          { t: 'p', text: 'The complication is that a patent is a promise, not a product. It was granted in 2021 with twelve claims, but nobody had shown it working in real binder, at a dose Heritage could afford, over a road’s life. Licensing early would mean paying for an option before knowing what it is worth.' },
+          { t: 'callout', title: 'The key question', items: ['Is LSU’s patent worth Heritage’s investment, and if so, how should Heritage commit capital without betting on an unproven result?'] },
+        ],
+      },
+      {
+        label: 'Approach',
+        heading: 'We broke the question into three things that would have to be true.',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Does it work?', body: 'Technology assessment. What the patent covers, what is proven, and which lab tests define success.' },
+            { title: 'Where would it sell?', body: 'Application concepts scored on failure cost, channel fit, speed to revenue and tonnage.' },
+            { title: 'Is it worth it?', body: 'My workstream. Pricing logic, value at each lab result, market sizing, break-even conditions and the go-to-market path.' },
+          ] },
+          { t: 'p', text: 'We worked with Heritage’s technical expert and its Director of Enterprise Innovation, and grounded every assumption in FHWA, NAPA, USPTO and supplier data.' },
+        ],
+      },
+      {
+        label: 'Finding 1',
         heading: 'The patent is granted, but its performance is unproven.',
         blocks: [
-          { t: 'p', text: 'The patent was granted in March 2021 and runs to June 2039, giving about twelve years of protection. It covers the US only and has a sole inventor. What’s proven is the patent itself. What isn’t shown yet is that it works in real binder, the working dose, and its cost, storage and field life.' },
+          { t: 'p', text: 'Protection runs to June 2039, about twelve years, US only, with a sole inventor whose spin-out appears inactive. Four standard binder tests decide whether it works, and it must work at 5 lb of polymer a ton or less to pay. Heritage also lacks a supplier for the crosslinked polymer it would need.' },
           { t: 'img', src: img('slide-04.png') },
+          { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the bar each must clear' },
         ],
       },
       {
-        label: 'Feasibility',
-        heading: 'Four lab tests decide if it works. It must work at 5 lb a ton or less to pay.',
-        blocks: [
-          { t: 'list', items: [
-            'MSCR, for summer rutting. Does it spring back after hot, heavy loading?',
-            'BBR, for winter cracking. Does it stay flexible in the cold?',
-            'Storage. Does the polymer stay mixed in a hot tank?',
-            'LAS, for fatigue. How many load cycles before it cracks?',
-          ] },
-          { t: 'img', src: img('slide-05.png') },
-        ],
-      },
-      {
-        label: 'Applications',
+        label: 'Finding 2',
         heading: 'Start with high-stress state roads, where Heritage already sells.',
         blocks: [
-          { t: 'p', text: 'We scored five concepts on failure cost, channel fit, speed and tonnage. High-stress DOT roads came out first. Airports and disaster-prone roads follow in phase two. Racing surfaces are marketing only, since they buy under 30,000 tons a year and DOTs won’t accept racetrack results as proof for public roads.' },
+          { t: 'p', text: 'High-stress DOT roads scored highest on failure cost, channel fit and tonnage. Airports and disaster-prone roads follow in phase two. Racing surfaces are marketing only, since they buy under 30,000 tons a year and DOTs won’t accept racetrack results as proof for public roads.' },
           { t: 'img', src: img('slide-06.png') },
         ],
       },
       {
-        label: 'Commercialisation',
-        heading: 'Heritage profits only if the road lasts at least 15% longer.',
+        label: 'Business case',
+        heading: 'Price on the value of a longer-lasting road, and split it with the DOT.',
         blocks: [
-          { t: 'p', text: 'I priced the polymer by what a longer-lasting road saves a state DOT on a $120 ton of mix. Heritage charges half that value, so the DOT still keeps the other half as savings. Polymer cost stays the same in every case, 5 lb at $1.50 a lb. Below a Significant result, every ton loses money.' },
-          { t: 'img', src: img('slide-07.png'), caption: 'Value by lab result tier, per ton of mix' },
+          { t: 'p', text: 'I built the pricing from the buyer’s side. A state DOT pays about $120 for a ton of mix that lasts ten years. If the polymer extends that life, each year of road costs less. Heritage charges half of that saving as a premium, so the DOT still keeps the other half and has a reason to switch.' },
+          { t: 'p', text: 'The polymer costs the same in every scenario, 5 lb at $1.50 a lb, or $7.50 a ton. That fixed cost is what makes the result tier decisive. At No better or Incremental, Heritage loses money on every ton. At Significant it keeps $3.52 a ton, a 32% margin. At Game changing it keeps $11.12, a 60% margin.' },
+          { t: 'img', src: img('slide-07.png'), caption: 'Value to the DOT and profit to Heritage at each lab result' },
           { t: 'stats', items: [
-            { value: '$8.3B', label: 'Total addressable market, all US asphalt mix a year' },
-            { value: '$1.24B', label: 'Serviceable market, the 15% using modified binder' },
-            { value: '$9M to $28M', label: 'Annual profit at a Significant or Game changing result' },
+            { value: '$8.3B', label: 'TAM, all US asphalt mix a year' },
+            { value: '$1.24B', label: 'SAM, the 15% that uses modified binder' },
+            { value: '$47.1M', label: 'SOM, the 2.53M tons Heritage can reach first' },
           ] },
-          { t: 'img', src: img('slide-08.png'), caption: 'Market size and value at stake' },
-          { t: 'p', text: 'The go-to-market follows the evidence. Prove it in the lab, qualify it with INDOT on a real road, then scale through Heritage’s asphalt terminals.' },
-          { t: 'img', src: img('slide-09.png'), caption: 'Prove, qualify, scale' },
+          { t: 'img', src: img('slide-08.png'), caption: 'Market size and annual profit at stake' },
+          { t: 'p', text: 'I also tested how sensitive the case is to the polymer price, the biggest unknown. Significant breaks even at $2.20 a lb and Game changing at $3.70, against a $1.50 planning price. That headroom told us the risk sits in the lab result, not the supply cost.' },
+        ],
+      },
+      {
+        label: 'Requirements',
+        heading: 'What must be true to commercialise.',
+        blocks: [
+          { t: 'list', items: [
+            'Performance. Significant or better on the four binder tests, meaning roads last at least 15% longer.',
+            'Dose. Effective at 5 lb of polymer a ton or less.',
+            'Cost. Polymer at or below $1.50 a lb, confirmed by a supplier quote.',
+            'Compatibility. Blends with plain and SBS-modified binder and stays mixed in a hot tank.',
+            'Supply. A qualified source of crosslinked cis-polybutadiene, since Heritage can’t make it in-house without capital.',
+            'Approval. A place on INDOT’s approved list after a real-road trial.',
+            'IP. LSU lab and dose data shared up front, an NDA scoped to this patent only, and a freedom-to-operate search before licensing.',
+          ] },
+        ],
+      },
+      {
+        label: 'Go-to-market',
+        heading: 'Prove it in the lab, qualify it with INDOT, then scale through Heritage’s terminals.',
+        blocks: [
+          { t: 'img', src: img('slide-09.png') },
         ],
       },
       {
         label: 'Recommendation',
-        heading: 'Spend $150k on research first. Pilot only if the result is Significant or better.',
+        heading: 'A staged commitment with two gates before any real money moves.',
         blocks: [
-          { t: 'p', text: 'No money beyond $150k moves until two gates are passed. First, LSU shares its dose and lab data. Second, the results reach Significant or better. If they do, Heritage funds a $300k to $400k pilot on a real road, then licenses with a fee plus a 2 to 5% royalty. If not, Heritage passes and revisits only if a cheaper polymer or lower dose appears.' },
+          { t: 'points', items: [
+            { title: 'Now: sponsored research, about $150k over 6 to 9 months', body: 'Learn the result tier, the working dose and whether the polymer stays mixed.' },
+            { title: 'Gate 1: LSU shares its dose and lab data', body: 'No money moves before this.' },
+            { title: 'Gate 2: results reach Significant or better', body: 'Then a $300k to $400k pilot on a real road. Otherwise Heritage passes and revisits only if a cheaper polymer or lower dose appears.' },
+            { title: 'Then: licence with a fee plus a 2 to 5% royalty', body: 'Payments grow only as sales do, and Heritage still keeps $8M to $27M a year after royalty.' },
+          ] },
           { t: 'img', src: img('slide-11.png') },
+          { t: 'p', text: 'The upside is $9M to $28M a year for about 1.5% of Heritage’s $10M innovation budget.' },
         ],
       },
       {
         label: 'Reflection',
-        heading: 'What the judges said, and what I took from it.',
+        heading: 'What the judges said, and what I would do next time.',
         blocks: [
-          { t: 'p', text: 'Judges scored us 43.25 out of 50 and gave full marks for teamwork. They singled out the logical progression and the clear tie between lab performance, revenue and a go or no-go decision.' },
-          { t: 'p', text: 'Their main push was to hear more from the customer, meaning which performance a DOT contractor would actually adopt, and to count system-level value such as labour saved by longer road life. Both are lessons I now build into every commercial case.' },
+          { t: 'stats', items: [
+            { value: '43.25 / 50', label: 'Judges’ score' },
+            { value: '10 / 10', label: 'Teamwork' },
+            { value: '9 / 10', label: 'Organisation' },
+          ] },
+          { t: 'p', text: 'Judges praised the logical progression and the clear tie between lab performance, revenue and a go or no-go decision. Their push was to hear more from the customer, meaning what performance a DOT contractor would actually adopt, and to count system-level value such as labour saved by longer road life. Next time I would put voice-of-customer interviews and a year-by-year revenue build at the heart of the case.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Neleena Paul, Technology assessment', 'Erjon Tafaj, Risk and pathway'] },
         ],
@@ -752,85 +810,118 @@ export const cases: CaseStudy[] = [
     ],
   },
 
-  /* ------------------------------------------------------------------ Elevate Ventures */
+  /* ------------------------------------------------------------------ Elevate Ventures (locked) */
   {
     slug: 'elevate',
     name: 'Elevate Ventures',
-    title: 'Why we told an investment committee to pass, and what would change our mind',
+    locked: true,
+    teaser: 'Why we passed on a $1.4M medtech note',
+    title: 'Why we passed on a $1.4M medtech note',
+    dek: 'An investment memo for a venture capital committee. We tested the founders’ thesis claim by claim, found the one that broke it, and turned the pass into four gates that would bring us back.',
     hero: img('cover.png'),
     badge: '1st Place, Elevate Ventures Competition',
     meta: [
-      { label: 'Client', value: ['Elevate Ventures'] },
-      { label: 'Company', value: ['PrecisionCare AI'] },
+      { label: 'Fund', value: ['Elevate Ventures'] },
+      { label: 'Company', value: ['PrecisionCare AI', 'Pre-revenue medtech'] },
       { label: 'Deliverables', value: ['Due diligence report', 'Investment committee deck'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
       {
-        label: 'Overview',
-        heading: 'A $1.4M note for a medical device that measures soft-tissue therapy.',
+        label: 'Decision',
+        heading: 'Pass for now. Timing, not the team, is the problem.',
         blocks: [
-          { t: 'p', text: 'PrecisionCare AI is a pre-revenue medical device and data platform in Indianapolis. Its handheld system captures the force, motion, angle, area and stroke of soft-tissue therapy as structured data. The company asked for a $1.4M convertible note at a $4.0M cap.' },
-          { t: 'p', text: 'In one intensive week, our team of three ran full due diligence and presented a recommendation to Elevate Ventures’ investment committee.' },
-          { t: 'img', src: img('slide-02.png'), caption: 'Our executive recommendation' },
+          { t: 'stats', items: [
+            { value: 'Pass', label: 'On a $1.4M convertible note at a $4.0M cap' },
+            { value: '12 + 4', label: 'Clinician interviews and PT site visits' },
+            { value: '4 gates', label: 'Clear conditions to re-engage' },
+          ] },
+          { t: 'p', text: 'The round would fund sales and manufacturing scale before PrecisionCare has shown that anyone will pay, buy again or expand. Our recommendation was to pass, stay close, and come back when the evidence arrives.' },
+          { t: 'img', src: img('slide-02.png') },
         ],
       },
       {
-        label: 'Research',
-        heading: 'The 35% dropout rate is real. Measurement fixes only a slice of it.',
+        label: 'The company',
+        heading: 'A device that turns hands-on therapy into data.',
         blocks: [
-          { t: 'p', text: 'Management’s case rested on patients dropping out of therapy. We tested it with 12 clinician interviews and 4 physical therapy site visits. Affordability was the most cited reason patients stop, then scheduling, then not seeing improvement. Only the last one is something objective measurement can touch.' },
-          { t: 'img', src: img('slide-03.png') },
-        ],
-      },
-      {
-        label: 'Product',
-        heading: 'Strong engineering, a clear workflow and an issued patent.',
-        blocks: [
-          { t: 'p', text: 'The therapist treats with the device, the system measures each stroke, the session is stored with the patient’s history, and clinicians learn from reports and dashboards. The company has an issued US patent, $1.2M in NIH funding and experienced medtech leadership.' },
+          { t: 'p', text: 'PrecisionCare AI is a pre-revenue Indianapolis medtech company. Its handheld device records the force, motion, angle, area and stroke of soft-tissue therapy, stores each session in the cloud, and gives clinicians reports and dashboards. It has an issued US patent, $1.2M of NIH funding, a completed design freeze and five Phase III sites confirmed.' },
           { t: 'img', src: img('slide-04.png') },
         ],
       },
       {
-        label: 'Market',
-        heading: 'Rebuilt from the bottom up, the market is real but niche.',
+        label: 'The pitch',
+        heading: 'The founders’ thesis rested on three claims.',
         blocks: [
-          { t: 'stats', items: [
-            { value: '$820M', label: 'Our bottom-up TAM, against management’s $17.8B' },
-            { value: '$598M', label: 'Serviceable market the product and channel can reach today' },
-            { value: '$212M', label: 'Obtainable market within three years' },
+          { t: 'list', items: [
+            'Patients drop out of therapy because they can’t see progress, and objective measurement keeps them in care. Management cites a 35% dropout rate and $1,680 of revenue at risk per patient.',
+            'Clinics will pay for the platform on a recurring basis, making this a software business.',
+            'The market is large enough for a venture return, at a stated $17.8B.',
           ] },
-          { t: 'img', src: img('slide-06.png') },
+          { t: 'p', text: 'An investment thesis is only as strong as its weakest claim, so we tested each one against primary research and the company’s own numbers.' },
         ],
       },
       {
-        label: 'Economics',
-        heading: 'Acquisition costs outgrow the economics of the installed base.',
+        label: 'Diligence',
+        heading: 'Claim by claim, what we found.',
         blocks: [
-          { t: 'p', text: 'Only 25% of a site’s first-year revenue is recurring, and software is just 6.4% of the 2027 plan. Our model showed the cost to win a site rising from $4,217 in 2027 to $14,058 by 2030, with recurring payback stretching to 60.7 months on a device built to last 36.' },
+          { t: 'verdicts', items: [
+            { claim: 'Measurement fixes dropout', finding: 'Across 12 clinician interviews and 4 site visits, affordability and scheduling were the top reasons patients stop. Lack of visible progress came third. The device can only touch the third, so the addressable share of the 35% is unknown and may be small.', verdict: 'Does not hold', tone: 'no' },
+            { claim: 'This is a software business', finding: 'Only 25% of a site’s first-year revenue is recurring, and software is 6.4% of the 2027 plan. It is a medical device with a software layer.', verdict: 'Does not hold', tone: 'no' },
+            { claim: 'The market is $17.8B', finding: 'Our bottom-up rebuild from BLS practitioner counts gives an $820M TAM, $598M SAM and $212M SOM. Real, but niche.', verdict: 'Overstated', tone: 'mixed' },
+            { claim: 'The product is differentiated', finding: 'No alternative captures clinician-delivered treatment dose as structured data. But force sensors are copyable, so the moat must come from workflow integration and proprietary data, which aren’t proven yet.', verdict: 'Partly holds', tone: 'mixed' },
+          ] },
+          { t: 'img', src: img('slide-03.png'), caption: 'Why patients actually stop care' },
+          { t: 'img', src: img('slide-06.png'), caption: 'Our bottom-up rebuild of the market' },
+        ],
+      },
+      {
+        label: 'Unit economics',
+        heading: 'Acquisition costs outgrow what each site is worth.',
+        blocks: [
+          { t: 'p', text: 'Using management’s own sales spend and site targets, the cost to win a site rises from $4,217 in 2027 to $14,058 by 2030. Recurring gross-profit payback stretches to 60.7 months, on a device built to last 36. The 2027 plan also needs about 150 new sites with less than one full-time sales rep, far above medtech benchmarks.' },
           { t: 'img', src: img('slide-09.png') },
         ],
       },
       {
-        label: 'Recommendation',
-        heading: 'Pass for now, with four clear gates to come back.',
+        label: 'What’s strong',
+        heading: 'A good company aimed at the wrong buyer.',
         blocks: [
-          { t: 'list', items: [
-            'A signed enterprise agreement at a stated price, with a named budget owner.',
-            'A Phase III study showing better completion rates than a matched control.',
-            'Ten paying sites, each clearing customer acquisition payback inside 18 months.',
-            'One college or pro sports programme paying from its own budget.',
+          { t: 'p', text: 'A pass memo should be fair. PrecisionCare has an issued patent, $1.2M of non-dilutive funding turned into product, an enterprise channel most pre-seed companies never get, and a founding pair of an experienced medtech operator and the technique’s academic originator. It is Indiana-based and eligible for state tax credits. The small market also means larger players are unlikely to chase it, leaving room to lead a niche.' },
+          { t: 'p', text: 'We proposed a sharper beachhead. College and pro sports programmes value return-to-play data, pay from institutional budgets and sit outside insurance, so they are the cleanest place to prove willingness to pay before expanding into enterprise rehab.' },
+        ],
+      },
+      {
+        label: 'Why we pass',
+        heading: 'Four reasons, each with the evidence that would reverse it.',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Demand', body: 'Patients don’t mainly stop for reasons measurement fixes.' },
+            { title: 'Evidence', body: 'Zero paying customers. The pilot was two sites and four clinicians.' },
+            { title: 'Economics', body: 'A 60.7-month payback on a 36-month product.' },
+            { title: 'Timing', body: 'The round funds scale before demand is proven.' },
           ] },
-          { t: 'img', src: img('slide-10.png'), caption: 'Traction today and the gates to re-engage' },
-          { t: 'p', text: 'We also gave the committee an alternative. If it wanted to stay close, it could fund a $250k evidence bridge ring-fenced to the Phase III study, with a right of first refusal on the next round.' },
-          { t: 'img', src: img('slide-12.png'), caption: 'What they asked for, why we pass, and what would change it' },
+          { t: 'img', src: img('slide-12.png'), caption: 'The ask, why we decline, and what would change it' },
+        ],
+      },
+      {
+        label: 'Path back',
+        heading: 'Four proof points that would bring us back to the table.',
+        blocks: [
+          { t: 'callout', title: 'Re-engage when', items: [
+            'A buyer pays. One signed enterprise agreement with a stated price and a named budget owner.',
+            'The mechanism works. Phase III results on 100+ patients showing better completion than a matched control.',
+            'The economics work. Ten paying sites with customer acquisition payback under 18 months.',
+            'Demand repeats. Repeat orders or expansion from existing institutional customers.',
+          ] },
+          { t: 'p', text: 'For a committee that wanted to stay close, we offered an alternative. A $250k evidence bridge ring-fenced to the Phase III study, at the founders’ cap, with a right of first refusal on the next round and a board observer seat.' },
+          { t: 'img', src: img('slide-10.png'), caption: 'Traction today and the gates ahead' },
         ],
       },
       {
         label: 'Reflection',
-        heading: 'A good company aimed at the wrong buyer.',
+        heading: 'What this taught me about diligence.',
         blocks: [
-          { t: 'p', text: 'Our recommendation won first place. The lesson I keep is that primary research can overturn a pitch deck’s central claim. Twelve conversations with clinicians reshaped a thesis built on a single statistic, and turning that into clear, testable gates made the pass useful to the founders as well as the investors.' },
+          { t: 'p', text: 'Our memo won first place. The lesson I keep is that one primary data point can carry more weight than a pitch deck’s headline statistic. Twelve conversations reframed the question from whether dropout exists to how much of it the product can actually change. Turning a pass into specific, testable gates also made the work useful to the founders, not only to the fund.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ansaf Raza', 'Ayush Mishra'] },
         ],
@@ -838,12 +929,33 @@ export const cases: CaseStudy[] = [
     ],
   },
 
+  /* ------------------------------------------------------------------ The New York Times (locked) */
+  {
+    slug: 'nyt',
+    name: 'The New York Times',
+    locked: true,
+    teaser: 'Structuring institutional knowledge for AI-enabled workflows',
+    title: 'Structuring institutional knowledge for AI-enabled workflows',
+    hero: '/assets/projects/nyt.webp',
+    meta: [
+      { label: 'Team', value: ['Products and Platforms'] },
+      { label: 'Role', value: ['AI Strategist, MBA Intern'] },
+      { label: 'Year', value: ['2026'] },
+    ],
+    sections: [
+      {
+        label: 'Coming soon',
+        heading: 'The full case study is on its way.',
+        blocks: [{ t: 'p', text: 'This work is under NDA. A detailed write-up will be added here soon.' }],
+      },
+    ],
+  },
 ];
 
 /* resolve file names to local paths, and GIFs to looping videos */
 const local = (slug: string, f: string) => `/assets/cases/${slug}/${f.replace(/^@/, '').replace(/\.\w+$/, '')}`;
 for (const c of cases) {
-  c.hero = local(c.slug, c.hero) + '.webp';
+  if (c.hero.startsWith('@')) c.hero = local(c.slug, c.hero) + '.webp';
   for (const s of c.sections) s.blocks = s.blocks.map(b => {
     if (b.t !== 'img' || !b.src.startsWith('@')) return b;
     const base = local(c.slug, b.src);
