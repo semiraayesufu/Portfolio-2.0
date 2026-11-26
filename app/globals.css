@@ -1460,3 +1460,15 @@ body{font-weight:420}
 .ab5-quote p{font-family:var(--f-body)}
 .ab5-quote p{font-style:normal}
 .ab3-index .ab3-cols h3{white-space:nowrap}
+/* About: larger reading sizes, colour on hover */
+.ab5-pic img{transition:filter .5s var(--ease)}
+.ab5-pic:hover img{filter:none}
+.ab5-quote p{font-size:clamp(20px,1.8vw,25px)}
+.ab5-row2 .ab3-text p{font-size:clamp(19px,1.5vw,22px);line-height:1.6}
+.ab5-list li{font-size:clamp(19px,1.5vw,22px)}
+.ab5-k,.ab5-kick,.ab3-k,.ab3-index .ab3-cols h3{font-size:15px}
+.ab3-index .ab3-cols li{font-size:clamp(18px,1.4vw,20px)}
+.ab3-reads em{font-size:16px}
+.ab3 .arch-blurb{font-size:clamp(19px,1.5vw,22px)}
+.ab3-banner-k,.pl-k{font-size:15px}
+.pl-names sup{font-size:16px}
