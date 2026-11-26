@@ -35,10 +35,11 @@ export default function About() {
               </blockquote>
               <p className="ab3-k" id="story-h"><span className="hl hl-pink">Backstory</span></p>
               <div className="ab3-text">
-                <p>I have always been a technology geek. Leave me with a laptop and I can disappear for days. A new app, a new gadget, and these days a new AI model, still give me the thrill they did when I was a child. That curiosity became a career. I studied computer science and went straight into building.</p>
-                <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire, taking peer-to-peer mobile payments from an idea to 50,000 users. At Selar I designed experiences for 240,000 African creators selling digital products and services globally.</p>
-                <p>Along the way I saw how few seats there are for women in technology, especially in Nigeria. The builder in me wanted a solution, and I founded Path4Her, a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
-                <p>I wanted to go deeper into the strategy that moves products, businesses and people at scale, and that led me to business school. Since then I have worked as an AI Strategist at The New York Times, an Innovation Fellow at IU Innovates, and on strategy projects with Elevate Ventures and Heritage Group Ventures.</p>
+                <p>Give me a laptop and I can disappear for days. I’ve always loved exploring new technology and finding out what each tool makes possible. That curiosity led me to study computer science and build a career in tech.</p>
+                <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire. I helped take peer-to-peer mobile payments from an idea to 50,000 users. At Selar, the experiences I designed contributed to more than $7 million in platform revenue for 240,000 African creators selling digital products and services worldwide.</p>
+                <p>Building products showed me how few women and girls in Nigeria had the chance to learn technology or see themselves in it. I founded Path4Her to change that. It’s a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
+                <p>Product taught me to understand what people need and build experiences they love. I wanted to go further, into the strategy behind what gets built, how products grow and how businesses scale ideas. That took me to business school and then to AI strategy at The New York Times.</p>
+                <p>I’m still curious about what technology can make possible. Now I want more people to have the knowledge and the opportunity to shape it.</p>
               </div>
             </div>
           </section>
