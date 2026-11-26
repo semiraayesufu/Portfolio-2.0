@@ -8,8 +8,8 @@ const links = [
   { href: '/about/', label: 'About' },
   { href: '/#work', label: 'Projects' },
   { href: '/#builds', label: 'Builds' },
-  { href: '/#writing', label: 'Writing & Talks' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#writing', label: 'Writing' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
