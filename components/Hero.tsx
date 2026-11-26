@@ -13,8 +13,9 @@ const chars = (t: string) => [...t].map((c, i) => `<span class="ch" style="--ci:
 export default function Hero() {
   const cover = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
-  const { pluck } = useSound();
+  const { pluck, piano } = useSound();
   const pluckRef = useRef(pluck); pluckRef.current = pluck;
+  const pianoRef = useRef(piano); pianoRef.current = piano;
 
   useEffect(() => {
     const c = cover.current!, n = name.current!;
@@ -37,8 +38,14 @@ export default function Hero() {
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
     const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
+    /* each role rings its own piano note, rising C, E, G, C, while the cover is on screen */
+    const KEYS: Record<string, number> = { Semira: 523.25, Designer: 659.25, Strategist: 783.99, Builder: 1046.5 };
+    let inView = true;
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
+    io.observe(c);
     const swap = (i: number, t: string) => {
       if (cur[i] === t) return; cur[i] = t;
+      if (KEYS[t] && inView && !document.hidden) pianoRef.current(KEYS[t]);
       /* the logo takes the colour of the role that just appeared */
       if (ROLE_C[t]) document.documentElement.style.setProperty('--role-c', ROLE_C[t]);
       const box = boxes[i], old = [...box.querySelectorAll('.slide')];
@@ -100,6 +107,7 @@ export default function Hero() {
     return () => {
       timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
+      io.disconnect();
       n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);
     };
   }, []);
