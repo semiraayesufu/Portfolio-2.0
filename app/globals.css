@@ -1256,3 +1256,15 @@ body{font-weight:420}
 .lock-form .lock-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;cursor:pointer}
 .builds-sep{margin-top:clamp(72px,9vw,128px)}
 .arch-name{font-family:var(--f-body);font-weight:500;letter-spacing:0}
+
+/* Path4Her stickers, stuck on the corners of the photo frame */
+.arch-car.has-stickers{position:relative}
+.arch-car.has-stickers .arch-frame{z-index:0}
+.arch-sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));transition:transform .4s var(--out)}
+.arch-sticker.s-tr{width:clamp(84px,11vw,132px);top:clamp(-34px,-2.6vw,-22px);right:clamp(-10px,-1.4vw,-22px);transform:rotate(8deg)}
+.arch-sticker.s-bl{width:clamp(62px,8vw,96px);bottom:clamp(30px,4vw,52px);left:clamp(-10px,-1.4vw,-22px);transform:rotate(-10deg)}
+.arch-car.has-stickers:hover .s-tr{transform:rotate(3deg) scale(1.04)}
+.arch-car.has-stickers:hover .s-bl{transform:rotate(-4deg) scale(1.04)}
+.arch-shot.tone-p4h img{inset:18% 14%;width:72%;height:64%}
+.arch-credit{margin:-6px 0 14px;font-size:15.5px!important;color:var(--muted)!important;font-style:italic}
+@media (max-width:640px){.arch-sticker.s-tr{right:-4px}.arch-sticker.s-bl{left:-4px}}
