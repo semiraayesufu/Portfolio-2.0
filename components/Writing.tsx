@@ -8,7 +8,7 @@ export default function Writing() {
     <div className="arch">
       <div className="arch-intro">
         <h2 className="arch-title">Writing</h2>
-        <p className="arch-blurb">I have <span className="hl">over 7,000 followers</span> across LinkedIn and Medium, where I share insights on finance, AI and personal growth.</p>
+        <p className="arch-blurb">I have <span className="hl hl-violet">over 7,000 followers</span> across LinkedIn and Medium, where I share insights on finance, AI and personal growth.</p>
       </div>
       <div>
         <ul className="arch-list">
