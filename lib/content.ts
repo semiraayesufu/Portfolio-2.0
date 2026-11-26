@@ -139,7 +139,7 @@ export const personalIndex = [
   { k: 'Hobbies', v: 'Watching films, writing and documenting my journey, travelling' },
   { k: 'Things I stan', v: 'Feminism, cats, candles, a good pumpkin chai, hotpot and sushi' },
   { k: 'Tools I love', v: 'Notion, Claude, Medium, Substack, Loom, Scribe and Otter.ai' },
-  { k: 'Honours', v: '1st place, Elevate Ventures Competition. 1st place, Kelley AI PM Hackathon. 2nd place, Nexpring Health Case Competition. Top finalist, USC × Google Agentic AI Competition.' },
+  { k: 'Honours', v: 'Winner, Elevate Ventures Competition. Winner, Kelley AI PM Hackathon. 2nd place, Nexpring Health Case Competition. Top finalist, USC × Google Agentic AI Competition.' },
   { k: 'Writing', v: 'Essays on AI, careers and money on Medium and LinkedIn, plus product design articles in UX Collective' },
 ];
 

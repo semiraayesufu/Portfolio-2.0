@@ -805,7 +805,7 @@ export const cases: CaseStudy[] = [
     title: 'Stress-testing a medtech investment thesis',
     dek: 'A one-week due diligence project for Elevate Ventures on a $1.4M pre-seed round. We tested each claim behind the investment case and recommended passing for now.',
     hero: img('cover.png'),
-    badge: '1st Place, Elevate Ventures Competition',
+    badge: 'Winner, Elevate Ventures Competition 2026',
     meta: [
       { label: 'Fund', value: ['Elevate Ventures'] },
       { label: 'Company', value: ['PrecisionCare AI'] },
@@ -908,7 +908,7 @@ export const cases: CaseStudy[] = [
         label: 'Reflection',
         heading: 'What I learned',
         blocks: [
-          { t: 'p', text: 'Our memo won first place. The interviews shaped the whole recommendation. Twelve conversations with clinicians showed that the headline dropout figure could not carry the investment case alone. Writing clear conditions for coming back also made the pass useful to the founders.' },
+          { t: 'p', text: 'Our memo won the competition. The interviews shaped the whole recommendation. Twelve conversations with clinicians showed that the headline dropout figure could not carry the investment case alone. Writing clear conditions for coming back also made the pass useful to the founders.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ansaf Raza', 'Ayush Mishra'] },
         ],
