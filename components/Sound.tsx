@@ -35,16 +35,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
   }, [ac]);
 
-  const pluck = useCallback((f: number) => {
-    if (!onRef.current) return;
-    const c = ctx.current; if (!c || c.state !== 'running') return;
-    const t = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
-    o.type = 'triangle'; o2.type = 'sine';
-    o.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * 2, t);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-    o.connect(g); o2.connect(g); g.connect(c.destination);
-    o.start(t); o2.start(t); o.stop(t + 0.35); o2.stop(t + 0.35);
-  }, []);
+  /* letters stay silent; the hero music is the only sound */
+  const pluck = useCallback((f: number) => { void f; }, []);
 
   /* a warm piano voice with a little room echo, used for the hero's chords */
   const verb = useRef<AudioNode | null>(null);
@@ -89,13 +81,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   }, [note]);
 
   useEffect(() => {
-    const click = (e: MouseEvent) => {
-      ac();
-      const el = (e.target as HTMLElement).closest('a,button'); if (!el || !onRef.current || el.id === 'snd') return;
-      if (el.matches('.tile, .build, .pn .next')) { tone(620, 760, 0.07, 0.04); tone(930, 1100, 0.08, 0.025, 'sine', 0.045); }
-      else if (el.matches('.pn .prev, .brand')) tone(760, 560, 0.08, 0.035);
-      else tone(1250, 950, 0.035, 0.03, 'triangle');
-    };
+    /* a click or key press only unlocks audio; the hero music is the site's only sound */
+    const click = () => { ac(); };
     const key = () => ac();
     document.addEventListener('click', click, true);
     window.addEventListener('keydown', key, { once: true });
