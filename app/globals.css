@@ -1540,3 +1540,7 @@ body{font-weight:420}
 /* Travel photos in black and white, colour returns on hover */
 .pl-photos .pl-tile img{filter:grayscale(1) contrast(1.04);transition:filter .5s,transform .6s var(--out)}
 .pl-photos .pl-tile:hover img{filter:grayscale(0)}
+/* Travel photos in full colour again */
+.pl-photos .pl-tile img,.pl-photos .pl-tile:hover img{filter:none}
+/* About portrait: black and white, colour on hover */
+.ab5-pic:hover img{filter:none}
