@@ -20,7 +20,7 @@ export default function About() {
           <header className="ab5-hero">
             <p className="ab5-kick"><span className="hl">About</span></p>
             <h1 className="ab5-name">Semira Yesufu</h1>
-            <p className="ab5-role">Women, technology and strategy</p>
+            <p className="ab5-role">Builder, designer and strategist</p>
           </header>
 
           <section className="ab5-frame" aria-labelledby="story-h">
@@ -36,6 +36,7 @@ export default function About() {
                 <p>Along the way, I noticed how few women and girls in Nigeria had the chance to learn about technology or see themselves building it. To help change that, I founded Path4Her, a tech and AI literacy nonprofit that has reached <span className="hl hl-pink">more than 2,000 women and girls</span>.</p>
                 <p>Building products taught me how to solve user problems, but I wanted to master the strategy behind how businesses bring ideas to scale. That drive took me to <span className="hl hl-violet">Kelley School of Business</span> and then to <span className="hl">AI strategy at The New York Times</span>. Today, I’m still driven by that same curiosity. I want to give more people the knowledge and opportunity to shape what technology makes possible next.</p>
               </div>
+              <a className="ct-cv ab5-cv" href="https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></a>
             </div>
             <div className="ab5-cell ab5-row2">
               <h2 className="ab5-k">Passionate about lately</h2>

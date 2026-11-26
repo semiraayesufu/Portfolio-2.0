@@ -146,15 +146,12 @@ export const places: { city: string; country: string; photos: string[]; tall?: b
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
 export const articles = [
-  { title: 'Five Business Lessons from My MBA So Far', mins: 2, year: '2026', href: 'https://lnkd.in/p/g7MyUsne' },
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
-  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
-  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
   { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
-  { title: '24 Love Notes to My Younger Self', mins: 3, year: '2024', href: 'https://semirayesufu.medium.com/24-love-notes-to-my-younger-self-4256e7fa85ff' },
-  { title: 'Making Money Work for You as a Gen Z Professional Living in Nigeria', mins: 9, year: '2024', href: 'https://semirayesufu.medium.com/making-money-work-for-you-as-a-gen-z-professional-living-in-nigeria-4bc6c8d1325f' },
   { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
   { title: 'A Product Designer’s Introduction to Service Design', mins: 5, year: '2023', href: 'https://semirayesufu.medium.com/crafting-holistic-experiences-a-product-designers-introduction-to-service-design-4075df8e0275' },
+  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
+  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
 ];
 
 export type Talk = { year: string; title: string; host: string };
@@ -222,11 +219,11 @@ export type Area = 'Applied AI' | 'Products' | 'Strategy';
 export type Project = { org: string; title: string; area: Area; kind: string; hue: Hue; href?: string; image?: string; big?: string; year?: string; ar?: string; locked?: boolean; bg?: string; bleed?: boolean; mesh?: boolean };
 /* Cards without an href have no case study page yet. `locked` marks work under NDA. */
 export const projects: Project[] = [
-  { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'Context engineering', hue: 'blue', href: '/projects/nyt/', year: '2026', image: '/assets/projects/nyt.webp', ar: '1 / 1', locked: true, bg: '#2B2B2E,#6B6B72,#141416' },
-  { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI products', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', locked: true, bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
+  { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'Context engineering', hue: 'blue', href: '/projects/nyt/', year: '2026', image: '/assets/projects/nyt.webp', ar: '1 / 1', bg: '#2B2B2E,#6B6B72,#141416' },
+  { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI products', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
   { org: 'Elevate Ventures', title: 'Stress-testing a medtech investment thesis for a venture committee', area: 'Strategy', kind: 'Due diligence', hue: 'pink', href: '/projects/elevate/', year: '2026', image: '/assets/projects/elevate.webp', ar: '16 / 10', bleed: true, locked: true },
-  { org: 'The Heritage Group', title: 'Patent due diligence and business case for a smart-polymer asphalt technology', area: 'Strategy', kind: 'Business development', hue: 'sun', href: '/projects/heritage/', year: '2026', image: '/assets/projects/heritage.webp', ar: '16 / 10', bleed: true, locked: true },
-  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI products', hue: 'blue', href: '/projects/jesa-ai/', year: '2025', ar: '4 / 3', bg: '#120F2E,#5B4BDB,#3FB8E8' },
+  { org: 'The Heritage Group', title: 'Patent due diligence and business case for a smart-polymer asphalt technology', area: 'Strategy', kind: 'Business development', hue: 'sun', href: '/projects/heritage/', year: '2026', image: '/assets/projects/heritage.webp', ar: '16 / 10', bleed: true },
+  { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI products', hue: 'blue', href: '/projects/jesa-ai/', year: '2025', ar: '9 / 10', bg: '#120F2E,#5B4BDB,#3FB8E8' },
   { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/projects/blue/', year: '2024', image: '/assets/projects/blue.webp', ar: '1400 / 1277', bg: '#3D5BD9,#8FA4FF,#E6E9FF' },
   { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: '/projects/show-love/', year: '2024', image: '/assets/projects/showlove.webp', ar: '1400 / 1050', bg: '#B04A74,#F4C2A8,#E88AA6' },
   { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: '/projects/selar-onboarding/', year: '2024', image: '/assets/projects/selar.webp', ar: '1400 / 1058', bg: '#5A0B4D,#8E43AD,#F0C4E4' },
