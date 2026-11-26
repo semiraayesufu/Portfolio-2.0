@@ -126,6 +126,7 @@ export const personalIndex = [
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
 export const articles = [
+  { title: 'Five Business Lessons from My MBA So Far', mins: 2, year: '2026', href: 'https://lnkd.in/p/g7MyUsne' },
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
   { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
   { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
