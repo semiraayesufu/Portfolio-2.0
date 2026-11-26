@@ -1,0 +1,91 @@
+/* The body of a case study: hero, title, meta, then labelled sections.
+   Shared by open pages (rendered at build) and locked pages (rendered after decryption). */
+import type { Block, CaseStudy } from '@/lib/cases';
+
+const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function Render({ b }: { b: Block }) {
+  switch (b.t) {
+    case 'p': return <p className="cs-p">{b.text}</p>;
+    case 'h3': return <h3 className="cs-h3">{b.text}</h3>;
+    case 'list': return <ul className="cs-list">{b.items.map(i => <li key={i}>{i}</li>)}</ul>;
+    case 'points': return (
+      <div className="cs-points">{b.items.map(i => <div key={i.title}><h4>{i.title}</h4><p>{i.body}</p></div>)}</div>
+    );
+    case 'callout': return (
+      <div className="cs-callout">
+        {b.title && <p className="cs-callout-t">{b.title}</p>}
+        <ol>{b.items.map(i => <li key={i}>{i}</li>)}</ol>
+      </div>
+    );
+    case 'verdicts': return (
+      <div className="cs-verdicts">
+        {b.items.map(i => (
+          <div key={i.claim} className={`cs-verdict v-${i.tone}`}>
+            <p className="cs-v-claim">{i.claim}</p>
+            <p className="cs-v-find">{i.finding}</p>
+            <p className="cs-v-tag">{i.verdict}</p>
+          </div>
+        ))}
+      </div>
+    );
+    case 'img': return (
+      <figure className={`cs-fig${b.tall ? ' tall' : ''}`}>
+        <img src={b.src} alt={b.caption ?? ''} loading="lazy" decoding="async" />
+        {b.caption && <figcaption>{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'video': return (
+      <figure className="cs-fig">
+        <video src={b.src} poster={b.poster} controls playsInline preload="metadata" />
+        {b.caption && <figcaption>{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'loop': return (
+      <figure className="cs-fig">
+        <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" aria-label={b.caption ?? 'Product walkthrough'} />
+        {b.caption && <figcaption>{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'stats': return (
+      <dl className="cs-stats">{b.items.map(i => <div key={i.label}><dt>{i.value}</dt><dd>{i.label}</dd></div>)}</dl>
+    );
+  }
+}
+
+export default function CaseBody({ c }: { c: CaseStudy }) {
+  return (
+    <>
+      <figure className="cs-hero">
+        <img src={c.hero} alt={c.heroCaption ?? ''} />
+      </figure>
+
+      <header className="cs-col cs-head">
+        {c.badge && <p className="cs-badge">{c.badge}</p>}
+        <h1>{c.title}</h1>
+        {c.dek && <p className="cs-dek">{c.dek}</p>}
+        {c.link && <a className="cs-link" href={c.link.href} target="_blank" rel="noopener">{c.link.label} <span aria-hidden="true">↗</span></a>}
+        <dl className="cs-meta">
+          {c.meta.map(m => (
+            <div key={m.label}><dt>{m.label}</dt>{m.value.map(v => <dd key={v}>{v}</dd>)}</div>
+          ))}
+        </dl>
+      </header>
+
+      <div className="cs-body">
+        <aside className="cs-toc" aria-label="Sections">
+          <ol>{c.sections.map((s, n) => <li key={n}><a href={`#${id(s.label)}-${n}`}>{s.label}</a></li>)}</ol>
+        </aside>
+        <div className="cs-col">
+          {c.sections.map((s, n) => (
+            <section className="cs-sec" key={n} id={`${id(s.label)}-${n}`}>
+              <p className="cs-label">{s.label}</p>
+              <h2>{s.heading}</h2>
+              {s.blocks.map((b, k) => <Render key={k} b={b} />)}
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
