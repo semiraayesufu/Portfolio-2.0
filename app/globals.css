@@ -733,3 +733,6 @@ a.card:hover .card-title{background-size:100% 1px}
 .cover-center .ww-row li{animation-delay:calc(1.3s + var(--i) * 90ms)}
 @media (min-width:1101px){.cover-center .ww-row{flex-wrap:nowrap}}
 @media (max-width:600px){.cover-center{align-items:flex-start}.cover-center .worked{align-items:flex-start}.cover-center .ww-label{align-self:flex-start}.cover-center .ww-row{justify-content:flex-start}}
+/* Logo sized to sit with the nav text */
+.brand .logo{height:19px}
+@media (max-width:720px){.brand .logo{height:18px}}

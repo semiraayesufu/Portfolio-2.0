@@ -34,7 +34,7 @@ export const nameLoop: [string, string][] = [
 ];
 
 /* Photos in the frame between the two words */
-export const heroPhotos = ['/assets/slot-1.jpg', '/assets/slot-tag.jpg'];
+export const heroPhotos = ['/assets/slot-1.jpg'];
 
 const CASE = 'https://semiraworks.framer.website/';
 
