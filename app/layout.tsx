@@ -8,9 +8,22 @@ import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://semirayesufu.com'),
-  title: 'Semira Yesufu',
-  description: "Semira Yesufu works across product, strategy and operations. MBA candidate at Indiana University's Kelley School of Business.",
-  openGraph: { title: 'Semira Yesufu', description: 'Builder, designer and strategist.', images: ['/assets/slot-1.jpg'] },
+  title: 'Semira Yesufu | Builder, Designer and Strategist',
+  description: "I'm Semira, a builder, designer and strategist working across product, AI and strategy.",
+  openGraph: {
+    type: 'website',
+    url: 'https://semirayesufu.com',
+    siteName: 'Semira Yesufu',
+    title: 'Semira Yesufu | Builder, Designer and Strategist',
+    description: "I'm Semira, a builder, designer and strategist.",
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Semira Yesufu, builder, designer and strategist' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Semira Yesufu | Builder, Designer and Strategist',
+    description: "I'm Semira, a builder, designer and strategist.",
+    images: ['/og.jpg'],
+  },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0C0C0C' };
