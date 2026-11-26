@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import type { CaseStudy } from '@/lib/cases';
 
 /* Set CASE_PASSWORD in Vercel to change it. The fallback keeps local builds working. */
-const PASSWORD = process.env.CASE_PASSWORD || '123456';
+const PASSWORD = (process.env.CASE_PASSWORD || 'open sesame').trim().toLowerCase();
 const ITER = 210000;
 
 const toB64 = (u: Uint8Array) => Buffer.from(u).toString('base64');
