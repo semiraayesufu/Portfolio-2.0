@@ -16,33 +16,42 @@ export default function About() {
       <SiteHeader current="About" />
       <main className="ab3">
         <div className="wrap">
-          {/* intro, after treasureokure.com */}
-          <header className="ab3-hero">
-            <p className="ct-kick">Get to know me</p>
-            <h1 className="ab3-h1">About</h1>
-            <p className="ab3-lede">I build products, shape strategy and open doors for the next woman in tech.</p>
+          {/* hero, after sequoiacap.com/people: the name large, then the page label and role */}
+          <header className="ab4-hero">
+            <h1 className="ab4-name">Semira Yesufu</h1>
+            <div className="ab4-meta">
+              <p className="ab4-kick"><span>Get to know me</span><span className="hl">About</span></p>
+              <p className="ab4-role">Product, strategy and operations</p>
+            </div>
           </header>
 
-          {/* backstory: a big photo and the mantra on one side, the story on the other, after dnbls.com */}
-          <section className="ab3-sec" aria-labelledby="story-h">
-            <p className="ab3-k" id="story-h"><span className="hl">Backstory</span></p>
-            <div className="ab3-story">
-              <div className="ab3-left">
-                <figure className="ab3-big"><img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} /></figure>
-                <blockquote className="ab3-quote">
-                  <p>A moving woman will always meet her luck.</p>
-                  <cite>The mantra I live by</cite>
-                </blockquote>
+          {/* picture on one side, the mantra and backstory on the other */}
+          <section className="ab4-story" aria-labelledby="story-h">
+            <figure className="ab4-pic"><img src="/assets/slot-1.jpg" alt="Portrait of Semira Yesufu" width={704} height={640} /></figure>
+            <div className="ab4-words">
+              <blockquote className="ab4-quote">
+                <p>“A moving woman will always meet her luck.”</p>
+                <cite>The mantra I live by</cite>
+              </blockquote>
+              <p className="ab3-k" id="story-h"><span className="hl hl-pink">Backstory</span></p>
+              <div className="ab3-text">
+                <p>I have always been a technology geek. Leave me with a laptop and I can disappear for days. A new app, a new gadget, and these days a new AI model, still give me the thrill they did when I was a child. That curiosity became a career. I studied computer science and went straight into building.</p>
+                <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire, taking peer-to-peer mobile payments from an idea to 50,000 users. At Selar I designed experiences for 240,000 African creators selling digital products and services globally.</p>
+                <p>Along the way I saw how few seats there are for women in technology, especially in Nigeria. The builder in me wanted a solution, and I founded Path4Her, a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
+                <p>I wanted to go deeper into the strategy that moves products, businesses and people at scale, and that led me to business school. Since then I have worked as an AI Strategist at The New York Times, an Innovation Fellow at IU Innovates, and on strategy projects with Elevate Ventures and Heritage Group Ventures.</p>
               </div>
-              <div className="ab3-right">
-                <figure className="ab3-small"><img src="/assets/slot-portrait.jpg" alt="Semira Yesufu" /></figure>
-                <div className="ab3-text">
-                  <p>I have always been a technology geek. Leave me with a laptop and I can disappear for days. A new app, a new gadget, and these days a new AI model, still give me the thrill they did when I was a child. That curiosity became a career. I studied computer science and went straight into building.</p>
-                  <p>At Blue Fintech, a start-up in Nigeria, I was the first product hire, taking peer-to-peer mobile payments from an idea to 50,000 users. At Selar I designed experiences for 240,000 African creators selling digital products and services globally.</p>
-                  <p>Along the way I saw how few seats there are for women in technology, especially in Nigeria. The builder in me wanted a solution, and I founded Path4Her, a technology and AI literacy nonprofit that has reached more than 2,000 women and girls.</p>
-                  <p>I wanted to go deeper into the strategy that moves products, businesses and people at scale, and that led me to business school. Since then I have worked as an AI Strategist at The New York Times, an Innovation Fellow at IU Innovates, and on strategy projects with Elevate Ventures and Heritage Group Ventures.</p>
-                </div>
+            </div>
+          </section>
+
+          {/* passionate about lately, its own section */}
+          <section className="ab3-sec ab4-pass" aria-labelledby="pass-h">
+            <div className="arch">
+              <div className="arch-intro">
+                <p className="ab3-k"><span className="hl hl-violet">Lately</span></p>
+                <h2 id="pass-h" className="arch-title">Passionate about lately</h2>
+                <p className="arch-blurb">The problems and ideas I keep reading about, talking about and working towards.</p>
               </div>
+              <ul className="ab4-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
             </div>
           </section>
 
@@ -50,15 +59,11 @@ export default function About() {
           <section className="ab3-sec" aria-labelledby="index-h">
             <div className="arch">
               <div className="arch-intro">
-                <p className="ab3-k"><span className="hl hl-pink">Personal anecdotes</span></p>
+                <p className="ab3-k"><span className="hl">Personal anecdotes</span></p>
                 <h2 id="index-h" className="arch-title">A personal index</h2>
-                <p className="arch-blurb">What I care about lately and what I do when I’m not working.</p>
+                <p className="arch-blurb">What I read, watch and do when I’m not working.</p>
               </div>
               <div className="ab3-index">
-                <div className="ab3-lead">
-                  <h3>Passionate about lately</h3>
-                  <ul>{passions.map(p => <li key={p}>{p}</li>)}</ul>
-                </div>
                 <div className="ab3-cols">
                   <div>
                     <h3>Articles I go back to</h3>
