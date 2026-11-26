@@ -53,7 +53,7 @@ export default function LockedCase({ sealed, org, title, kind, year, cover }: { 
         <p className="lock-kick">{org} / {kind}{year ? `, ${year}` : ''}</p>
         <h1>{title}</h1>
         <p className="lock-note">This case study contains confidential client information. Enter the password to view it.</p>
-        <form className="lock-form" onSubmit={e => { e.preventDefault(); if (pw.trim()) tryOpen(pw.trim(), true); }}>
+        <form className="lock-form" onSubmit={e => { e.preventDefault(); if (pw.trim()) tryOpen(pw.trim().toLowerCase(), true); }}>
           <label className="sr-only" htmlFor="lock-pw">Password</label>
           <input id="lock-pw" type="password" autoComplete="off" placeholder="Password" value={pw}
             onChange={e => { setPw(e.target.value); if (state === 'wrong') setState('idle'); }} />

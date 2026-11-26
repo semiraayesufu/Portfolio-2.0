@@ -987,7 +987,7 @@ export const cases: CaseStudy[] = [
         heading: 'Testing it with the team',
         blocks: [
           { t: 'stats', items: [
-            { value: '50%', label: 'Less time spent gathering context, by one engineer’s estimate' },
+            { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },
             { value: '6', label: 'Claude skills built on the kit' },
           ] },
