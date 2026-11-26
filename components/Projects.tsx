@@ -95,8 +95,8 @@ export default function Projects() {
                 </>
               );
               return p.href
-                ? <Link key={p.org} className="card" href={p.href} data-tag={p.locked ? 'Enter password to view' : 'View case study'} style={{ ['--i' as string]: col }}>{body}</Link>
-                : <article key={p.org} className="card is-static" {...(p.locked ? { 'data-tag': 'Locked under NDA' } : {})} style={{ ['--i' as string]: col }}>{body}</article>;
+                ? <Link key={p.org} className="card" href={p.href} data-tag={p.locked ? 'Enter password to view' : 'View case study'} style={{ ['--i' as string]: col, order: i }}>{body}</Link>
+                : <article key={p.org} className="card is-static" {...(p.locked ? { 'data-tag': 'Locked under NDA' } : {})} style={{ ['--i' as string]: col, order: i }}>{body}</article>;
             })}
           </div>
         ))}
