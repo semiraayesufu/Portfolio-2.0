@@ -34,7 +34,7 @@ export default function Home() {
           <div className="wrap">
             <Contact />
             <div className="pn" style={{ paddingTop: 'clamp(48px,6vw,72px)' }}>
-              <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About me</b></div><span className="arrow"><Arrow /></span></Link>
+              <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About</b></div><span className="arrow"><Arrow /></span></Link>
             </div>
             <Footer />
           </div>
