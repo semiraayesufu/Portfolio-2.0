@@ -75,6 +75,7 @@ export default async function CasePage({ params }: Props) {
         <header className="cs-col cs-head">
           {c.badge && <p className="cs-badge">{c.badge}</p>}
           <h1>{c.title}</h1>
+          {c.link && <a className="cs-link" href={c.link.href} target="_blank" rel="noopener">{c.link.label} <span aria-hidden="true">↗</span></a>}
           <dl className="cs-meta">
             {c.meta.map(m => (
               <div key={m.label}><dt>{m.label}</dt>{m.value.map(v => <dd key={v}>{v}</dd>)}</div>
