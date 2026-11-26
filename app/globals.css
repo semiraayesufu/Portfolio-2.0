@@ -1272,3 +1272,5 @@ body{font-weight:420}
 .arch-sticker.off{opacity:0}
 .arch-shot.tone-p4h img{inset:14%;width:72%;height:72%}
 .arch-credit{font-style:normal}
+.proj-more{display:flex;justify-content:center;margin-top:clamp(28px,4vw,48px)}
+.wr-head .arch-name{font-size:clamp(16.5px,1.15vw,18.5px)}

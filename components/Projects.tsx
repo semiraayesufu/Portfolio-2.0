@@ -17,14 +17,19 @@ export default function Projects() {
   const [area, setArea] = useState<'All' | Area>('All');
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
+  const [all, setAll] = useState(false);
+  const LIMIT = 6;
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);
 
   const needle = q.trim().toLowerCase();
-  const list = projects
+  const matches = projects
     .filter(p => area === 'All' || p.area === area)
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
+  /* the full list shows only six until "View more"; filters and search always show every match */
+  const capped = area === 'All' && !needle && !all && matches.length > LIMIT;
+  const list = capped ? matches.slice(0, LIMIT) : matches;
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
 
@@ -35,7 +40,7 @@ export default function Projects() {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     cards.forEach(c => io.observe(c));
     return () => io.disconnect();
-  }, [area, needle]);
+  }, [area, needle, all]);
 
   /* a small tag follows the pointer over a card */
   useEffect(() => {
@@ -75,7 +80,7 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="proj-grid" ref={grid} key={area + needle}>
+      <div className="proj-grid" ref={grid} key={area + needle + all}>
         {[0, 1].map(col => (
           <div className="proj-col" key={col}>
             {list.map((p, i) => {
@@ -102,6 +107,11 @@ export default function Projects() {
         ))}
         {list.length === 0 && <p className="proj-empty">No projects match “{q}”.</p>}
       </div>
+      {capped && (
+        <div className="proj-more">
+          <button type="button" className="fun-btn ghost" onClick={() => setAll(true)}>View all {matches.length} projects</button>
+        </div>
+      )}
       <div className="card-tag" ref={tag} aria-hidden="true" />
     </div>
   );
