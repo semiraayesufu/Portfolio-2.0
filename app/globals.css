@@ -1472,3 +1472,8 @@ body{font-weight:420}
 .ab3 .arch-blurb{font-size:clamp(19px,1.5vw,22px)}
 .ab3-banner-k,.pl-k{font-size:15px}
 .pl-names sup{font-size:16px}
+/* About portrait: two shots from the same session cross-fade slowly */
+.ab5-swap{position:relative;border-radius:4px;overflow:hidden}
+.ab5-swap img+img{position:absolute;inset:0;height:100%;animation:ab5-fade 12s ease-in-out infinite}
+@keyframes ab5-fade{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ab5-swap img+img{animation:none;opacity:0}}
