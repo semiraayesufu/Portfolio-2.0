@@ -75,18 +75,23 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     if (!onRef.current) return;
     const c = ctx.current; if (!c || c.state !== 'running') return;
     const beat = 0.62, t = c.currentTime + 0.03;
-    note(c, b.bass, t, 0.03, 2.2);
-    b.chord.forEach((f, i) => note(c, f, t + beat + i * 0.012, 0.016, 1.6));
-    b.melody.forEach(([f, at, len]) => note(c, f, t + at * beat, 0.045, Math.max(1.2, len * beat + 0.8)));
+    note(c, b.bass, t, 0.07, 2.2);
+    b.chord.forEach((f, i) => note(c, f, t + beat + i * 0.012, 0.035, 1.6));
+    b.melody.forEach(([f, at, len]) => note(c, f, t + at * beat, 0.1, Math.max(1.2, len * beat + 0.8)));
   }, [note]);
 
   useEffect(() => {
     /* a click or key press only unlocks audio; the hero music is the site's only sound */
     const click = () => { ac(); };
     const key = () => ac();
+    const early = () => ac();
+    document.addEventListener('pointerdown', early, true);
+    document.addEventListener('touchend', early, true);
+    /* some browsers let a site play sound straight away once a visitor has engaged with it before */
+    try { const c0 = ac(); c0?.resume().catch(() => {}); } catch {}
     document.addEventListener('click', click, true);
     window.addEventListener('keydown', key, { once: true });
-    return () => { document.removeEventListener('click', click, true); window.removeEventListener('keydown', key); };
+    return () => { document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
   }, [ac, tone]);
 
   const toggle = useCallback(() => {
