@@ -79,7 +79,7 @@ export const work: WorkGroup[] = [
 ];
 
 export type Shot = { src: string; alt: string; fit?: 'cover' | 'contain'; tone?: 'p4h' };
-export type Build = { name: string; what: string; tag: string; body: string[]; href?: string; cta?: string; brand?: 'path4her'; logo?: string; stats?: { value: string; label: string }[]; shots?: Shot[]; stickers?: { src: string; pos: 'tr' | 'bl' }[]; credit?: string };
+export type Build = { name: string; what: string; tag: string; body: string[]; href?: string; cta?: string; brand?: 'path4her'; logo?: string; stats?: { value: string; label: string }[]; shots?: Shot[]; stickers?: { src: string; pos: 'tr' | 'bl'; photosOnly?: boolean }[]; credit?: string };
 
 export const builds: Build[] = [
   {
@@ -87,13 +87,13 @@ export const builds: Build[] = [
     body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
-      { src: '/assets/builds/p4h-wordmark.webp', alt: 'Path4Her wordmark', tone: 'p4h' },
+      { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
       { src: '/assets/builds/p4h-classroom.webp', alt: 'Students cheering with raised hands during a Path4Her school outreach', fit: 'cover' },
       { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
     ],
     stickers: [
       { src: '/assets/builds/sticker-techsis.webp', pos: 'tr' },
-      { src: '/assets/builds/sticker-p.webp', pos: 'bl' },
+      { src: '/assets/builds/sticker-p.webp', pos: 'bl', photosOnly: true },
     ],
     credit: 'Branding and stickers by Sweeney Okuma.',
   },

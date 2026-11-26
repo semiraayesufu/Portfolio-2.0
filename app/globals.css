@@ -1268,3 +1268,6 @@ body{font-weight:420}
 .arch-shot.tone-p4h img{inset:18% 14%;width:72%;height:64%}
 .arch-credit{margin:-6px 0 14px;font-size:15.5px!important;color:var(--muted)!important;font-style:italic}
 @media (max-width:640px){.arch-sticker.s-tr{right:-4px}.arch-sticker.s-bl{left:-4px}}
+.arch-sticker{transition:transform .4s var(--out),opacity .3s ease}
+.arch-sticker.off{opacity:0}
+.arch-shot.tone-p4h img{inset:14%;width:72%;height:72%}
