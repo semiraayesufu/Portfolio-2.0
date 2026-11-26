@@ -131,6 +131,7 @@ export const reads: { title: string; by: string; href?: string }[] = [
   { title: 'Preparing for an Unknown Future Beats Predicting a Specific One', by: 'Richard Banfield', href: 'https://medium.com/@richardmbanfield/preparing-for-an-unknown-future-beats-predicting-a-specific-one-9e40cce0b8a9' },
   { title: 'Better Than a Master of One', by: 'Ire Aderinokun', href: 'https://medium.com/@ireade/better-than-a-master-of-one-e05078c3e698' },
   { title: 'Do Hard Things If You Want an Easy Life', by: 'Saurav Mandal', href: 'https://medium.com/@mandalsaurav3/do-hard-things-if-you-want-an-easy-life-81be3a096207' },
+  { title: 'How to Enter Side Doors', by: 'Maja, Velvet Noise', href: 'https://velvetnoise.substack.com/p/how-to-enter-side-doors' },
 ];
 
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
