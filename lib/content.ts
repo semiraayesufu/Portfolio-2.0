@@ -83,7 +83,7 @@ export type Build = { name: string; what: string; tag: string; body: string[]; h
 
 export const builds: Build[] = [
   {
-    name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder, 2022',
+    name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder',
     body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
@@ -92,7 +92,7 @@ export const builds: Build[] = [
     ],
   },
   {
-    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit, 2026',
+    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit',
     body: ['My business school notes, rewritten as tools anyone can use for real business decisions.'],
     href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook',
     shots: [{ src: '/assets/builds/mba-playbook.webp', alt: 'The MBA Playbook: business school, sketched out' }],
@@ -148,8 +148,8 @@ export const articles = [
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
   { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
   { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
-  { title: 'Building a Dollar Investment Portfolio as a Nigerian', mins: 4, year: '2025', href: 'https://semirayesufu.medium.com/building-a-dollar-investment-portfolio-as-a-nigerian-358949f942fd' },
   { title: '24 Love Notes to My Younger Self', mins: 3, year: '2024', href: 'https://semirayesufu.medium.com/24-love-notes-to-my-younger-self-4256e7fa85ff' },
+  { title: 'Making Money Work for You as a Gen Z Professional Living in Nigeria', mins: 9, year: '2024', href: 'https://semirayesufu.medium.com/making-money-work-for-you-as-a-gen-z-professional-living-in-nigeria-4bc6c8d1325f' },
   { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
   { title: 'A Product Designer’s Introduction to Service Design', mins: 5, year: '2023', href: 'https://semirayesufu.medium.com/crafting-holistic-experiences-a-product-designers-introduction-to-service-design-4075df8e0275' },
 ];
