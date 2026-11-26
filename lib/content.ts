@@ -91,30 +91,6 @@ export const builds: Build[] = [
       { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
     ],
   },
-  {
-    name: 'The MBA Playbook', what: 'Business toolkit', tag: 'Toolkit',
-    body: ['My business school notes, rewritten as tools anyone can use for real business decisions.'],
-    href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook',
-    shots: [{ src: '/assets/builds/mba-playbook.webp', alt: 'The MBA Playbook: business school, sketched out' }],
-  },
-  {
-    name: 'Getting Started with Product Design', what: 'Guide for career switchers', tag: 'Book, free',
-    body: ['A starting point for people moving into product design.'],
-    href: 'https://selar.com/gfgw', cta: 'Get the guide',
-    shots: [{ src: '/assets/builds/book-ux.webp', alt: 'Cover of Getting Started with UX and UI Design' }],
-  },
-  {
-    name: 'Product Design Job Bundle', what: 'Job search templates', tag: 'Toolkit',
-    body: ['Templates for designers preparing for their job search.'],
-    href: 'https://selar.com/jobsearch', cta: 'Get the bundle',
-    shots: [{ src: '/assets/builds/job-bundle.webp', alt: 'Preview of the Job Search Bundle templates' }],
-  },
-  {
-    name: 'Umrah Packing List', what: 'Travel checklist for women', tag: 'Template, free',
-    body: ['A checklist I made for my own Umrah and now share with others preparing for the trip.'],
-    href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list',
-    shots: [{ src: '/assets/builds/umrah-list.webp', alt: 'Preview of the Umrah packing list in Google Docs' }],
-  },
 ];
 
 export const voices = [
