@@ -1536,3 +1536,4 @@ body{font-weight:420}
   .cover-center .ww-row li .ww-logo,.cover-center .ww-row li .ww-img{height:calc(var(--h) * .66)}
 }
 .pl-names button{font-size:clamp(30px,3.8vw,54px);line-height:1.08}
+.ab5-pic:hover img{filter:grayscale(1) contrast(1.05)}
