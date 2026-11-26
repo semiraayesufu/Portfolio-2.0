@@ -1414,3 +1414,23 @@ body{font-weight:420}
 .ab3-lead li{font-family:var(--f-body);font-size:clamp(18.5px,1.45vw,21px);letter-spacing:0;padding:12px 0}
 .ab3-index .ab3-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:1000px){.ab3-index .ab3-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ab3-index .ab3-cols>div:first-child{grid-column:1 / -1}}
+/* About, after sequoiacap.com/people */
+.ab4-hero{padding-bottom:clamp(36px,5vw,60px);border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+.ab4-name{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(64px,12.5vw,200px);line-height:.88;letter-spacing:-.055em;text-wrap:balance}
+.ab4-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;margin-top:clamp(24px,3vw,40px)}
+.ab4-kick,.ab4-role{margin:0;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.ab4-kick{display:flex;gap:14px;align-items:baseline;color:var(--muted)}
+.ab4-kick .hl{padding:0 .3em;color:var(--ink)}
+.ab4-role{color:var(--ink)}
+.ab4-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,96px);align-items:start;padding-block:clamp(48px,6vw,88px)}
+.ab4-pic{position:sticky;top:110px;margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden}
+.ab4-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ab4-quote{margin:0 0 clamp(40px,5vw,64px)}
+.ab4-quote p{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.ab4-quote cite{display:block;margin-top:16px;font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ab4-pass{border-top:1px solid var(--rule)}
+.ab4-list{list-style:none;margin:0;padding:0}
+.ab4-list li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--rule);font-size:clamp(18.5px,1.45vw,21px);line-height:1.4}
+.ab4-list li::before{content:"–";color:var(--muted)}
+.ab4-list li:first-child{border-top:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+@media (max-width:820px){.ab4-story{grid-template-columns:minmax(0,1fr)}.ab4-pic{position:static;max-width:480px}}

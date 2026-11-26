@@ -117,7 +117,7 @@ export const passions = [
 export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey', 'Window shopping'];
 
 export const screen = [
-  { title: 'Anything Marvel!!' },
+  { title: 'Marvel Cinematic Universe (MCU)' },
   { title: 'The Odyssey' },
   { title: 'Akeelah and the Bee' },
   { title: 'Brooklyn Nine-Nine' },
