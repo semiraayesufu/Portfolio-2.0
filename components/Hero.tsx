@@ -68,7 +68,7 @@ export default function Hero() {
     let step = -1;
     const next = () => {
       step = (step + 1) % nameLoop.length;
-      if (inView && !document.hidden) barRef.current(SCORE[step % SCORE.length]);
+      /* music switched off: the hero now runs silently */
       nameLoop[step].forEach((t, i) => later(() => swap(i, t), i * 140));
     };
 

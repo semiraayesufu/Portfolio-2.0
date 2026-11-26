@@ -36,7 +36,7 @@ export default function Places() {
             </li>
           ))}
         </ul>
-        <figure className={`pl-photos n${n}`} key={p.city} aria-live="polite">
+        <figure className={`pl-photos n${n}${p.tall ? ' tall' : ''}`} key={p.city} aria-live="polite">
           {tiles.map((src, i) => src
             ? <button key={src} type="button" className={`pl-tile t${i}`} aria-label={`View ${p.city} photo ${i + 1}`} onClick={() => setOpen(i)}>
                 <img src={src.split('|')[0]} alt={`${p.city}, ${p.country}`} loading="lazy" style={src.includes('|') ? { objectPosition: src.split('|')[1] } : undefined} />
