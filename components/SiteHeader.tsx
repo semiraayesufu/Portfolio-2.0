@@ -7,7 +7,7 @@ const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/#work', label: 'Projects' },
   { href: '/#builds', label: 'P4H' },
   { href: '/about/', label: 'About' },
-  { href: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf', label: 'CV', external: true },
+  { href: '/#contact', label: 'Contact' },
   { href: '/fun/', label: 'Fun' },
 ];
 

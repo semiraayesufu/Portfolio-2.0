@@ -18,7 +18,10 @@ export default function Projects() {
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
   const [all, setAll] = useState(false);
-  const LIMIT = 6;
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => { const m = matchMedia('(max-width: 700px)'); const f = () => setMobile(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  /* phones show four, larger screens six */
+  const LIMIT = mobile ? 4 : 6;
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);
@@ -27,7 +30,7 @@ export default function Projects() {
   const matches = projects
     .filter(p => area === 'All' || p.area === area)
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
-  /* the full list shows only six until "View more"; filters and search always show every match */
+  /* the full list shows only a few until "View more"; filters and search always show every match */
   const capped = area === 'All' && !needle && !all && matches.length > LIMIT;
   const list = capped ? matches.slice(0, LIMIT) : matches;
 

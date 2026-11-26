@@ -1618,3 +1618,28 @@ body{font-weight:420}
   .cover-foot .hero-now{grid-column:1 / -1;grid-row:2;justify-self:start;width:100%;margin-top:8px}
 }
 .ab5-quote p{font-style:italic}
+/* Case study images open full size */
+.cs-fig img{cursor:zoom-in}
+.cs-zoom img{max-width:min(96vw,1600px);max-height:86vh}
+.cs-zoom p{text-transform:none;letter-spacing:0;font-size:16px}
+/* Larger type across the site */
+:root{--t:clamp(19px,17px + .5vw,23px)}
+.cover-foot .hero-now{gap:18px;width:min(40ch,100%)}
+.cover-foot .hero-now dt{font-size:14px}
+.cover-foot .hero-now dd{font-size:clamp(18px,1.5vw,21px)}
+.cover-foot .lenses{font-size:clamp(20px,1.8vw,27px)}
+.rec-k,.ab3-k,.ab5-k,.pl-k,.ct-label,.ct-kick{font-size:15px}
+.rec-grid span{font-size:18px}
+.rec-grid li:nth-child(-n+3) b,.rec-grid li:nth-child(n+4) b,.rec-grid b{font-size:44px}
+.card-cap{font-size:clamp(19px,1.5vw,21px)}
+.card-line{font-size:clamp(18px,1.4vw,20px)}
+.arch-blurb{font-size:clamp(19px,1.5vw,22px)}
+.arch-head .arch-name{font-size:clamp(18px,1.4vw,21px)}
+.arch-what,.arch-tag{font-size:16px}
+.ct-list b{font-size:19px}.ct-list span{font-size:17px}
+.ct-lede{font-size:clamp(20px,1.7vw,24px)}
+.ab3-index .ab3-cols li{font-size:clamp(19px,1.5vw,21px)}
+.ab3-index .ab3-cols h3{font-size:15px}
+.ab3-reads em{font-size:17px}
+.foot{font-size:16px}
+@media (max-width:820px){.rec-grid li:nth-child(-n+3) b,.rec-grid li:nth-child(n+4) b,.rec-grid b{font-size:34px}.rec-grid span{font-size:16px}.cover-foot .hero-now dd{font-size:18px}}
