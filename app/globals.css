@@ -1255,3 +1255,4 @@ body{font-weight:420}
 @media (max-width:520px){.lock-form .lock-eye{text-align:initial}}
 .lock-form .lock-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;cursor:pointer}
 .builds-sep{margin-top:clamp(72px,9vw,128px)}
+.arch-name{font-family:var(--f-body);font-weight:500;letter-spacing:0}
