@@ -1292,3 +1292,7 @@ body{font-weight:420}
   linear-gradient(170deg,#03031A 0%,#080A3A 55%,#0D0B4A 100%)}
 .card-mesh{position:absolute;inset:0;background:url(/assets/projects/cogent-mesh.svg) center/cover no-repeat;filter:drop-shadow(0 0 6px rgba(120,160,255,.55))}
 .card-art.is-mesh .card-mark{position:relative;z-index:1}
+
+/* light mode: a fine dot grid instead of film grain (like trushaneogi.com); dark mode keeps the grain */
+:root[data-theme="light"] body::after{display:none}
+:root[data-theme="light"] body{background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:16px 16px;background-attachment:fixed}
