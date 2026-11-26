@@ -84,7 +84,7 @@ export type Build = { name: string; what: string; tag: string; body: string[]; h
 export const builds: Build[] = [
   {
     name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder',
-    body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
+    body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
       { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
@@ -100,9 +100,9 @@ export const builds: Build[] = [
 
 export const voices = [
   { quote: 'Semira jumped into a complex space with [curiosity, humility and a strong work ethic]. She reached out across the team to set up 1:1s and working sessions, and her research was [diligent and thorough]. In group discussions, she consistently brought [thoughtful questions and strong insights] that helped the team think in new ways. Colleagues across the company told me she [knocked it out of the park] and was a real pleasure to work with.', name: 'Bailey Evans', role: 'VP, New Products and Platforms, The New York Times' },
-  { quote: 'She possesses the [innate ability to improve processes] and also ensures that she follows through on tasks to see that they are executed in an excellent manner. Her radiant personality and ability to interact seamlessly with her colleagues is worth emulating. [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
+  { quote: 'She possesses the [innate ability to improve processes] and also ensures that she follows through on tasks to see that they are executed in an excellent manner. Her radiant personality and ability to interact seamlessly with her colleagues is worth emulating. [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'Co-founder and CTO, Blue Fintech' },
   { quote: 'Semira is a [seasoned product expert] with years of experience shipping intuitive and innovative solutions. She brings a strong sense of professionalism, creativity and purpose into everything she does. Her work ethic is exceptional, and she [consistently delivers high-quality outcomes] with integrity and excellence.', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
-  { quote: 'Semira is one of the [most determined and driven designers] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble]. She will be a great addition to any team.', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
+  { quote: 'Semira is one of the [most determined and driven people] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble]. She will be a great addition to any team.', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
 ];
 
 export const passions = [
