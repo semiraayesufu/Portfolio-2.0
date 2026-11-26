@@ -128,6 +128,7 @@ export const personalIndex = [
 export const articles = [
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
   { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
+  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
   { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
   { title: '24 Love Notes to My Younger Self', mins: 3, year: '2024', href: 'https://semirayesufu.medium.com/24-love-notes-to-my-younger-self-4256e7fa85ff' },
   { title: 'Making Money Work for You as a Gen Z Professional Living in Nigeria', mins: 9, year: '2024', href: 'https://semirayesufu.medium.com/making-money-work-for-you-as-a-gen-z-professional-living-in-nigeria-4bc6c8d1325f' },
