@@ -1274,3 +1274,11 @@ body{font-weight:420}
 .arch-credit{font-style:normal}
 .proj-more{display:flex;justify-content:center;margin-top:clamp(28px,4vw,48px)}
 .wr-head .arch-name{font-size:clamp(16.5px,1.15vw,18.5px)}
+.rd-try{display:flex;gap:8px;margin-top:6px}
+.rd-try input{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ink) 4%,var(--bg));color:var(--ink);font:inherit;font-size:17px;outline:none}
+.rd-try input:focus{border-color:var(--role-c)}
+.rd-try .fun-btn{height:44px}
+.rd-try .fun-btn:disabled{opacity:.4;cursor:default}
+.rd-verdict{margin:0;min-height:1.4em;font-size:16px;color:var(--muted)}
+.rd-verdict.right{color:var(--role-c)}
+.rd-a{margin-top:0}

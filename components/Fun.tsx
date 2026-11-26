@@ -78,31 +78,32 @@ function Noughts() {
 }
 
 /* ---------- Riddles ---------- */
-type Riddle = { cat: string; q: string; a: string };
+type Riddle = { cat: string; q: string; a: string; k: string[] };
+const norm = (t: string) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const RIDDLES: Riddle[] = [
-  { cat: 'Movies', q: 'I’m a toy cowboy, and my best friend is a space ranger who thinks he can fly. Who am I?', a: 'Woody, from Toy Story' },
-  { cat: 'Movies', q: 'This 1997 film is about a ship everyone said could never sink.', a: 'Titanic' },
-  { cat: 'Movies', q: 'A lion cub runs away from home, then returns to take his place as king.', a: 'The Lion King' },
-  { cat: 'Movies', q: 'She can turn anything to ice and builds herself a palace on a mountain.', a: 'Elsa, from Frozen' },
-  { cat: 'Movies', q: 'A king of Wakanda gets his powers from a heart-shaped herb.', a: 'Black Panther' },
-  { cat: 'Comedy', q: 'Why did the scarecrow win an award?', a: 'He was outstanding in his field' },
-  { cat: 'Comedy', q: 'What do you call a fake noodle?', a: 'An impasta' },
-  { cat: 'Comedy', q: 'Why don’t eggs tell jokes?', a: 'They’d crack each other up' },
-  { cat: 'Comedy', q: 'What do you call a bear with no teeth?', a: 'A gummy bear' },
-  { cat: 'Comedy', q: 'Why did the maths book look sad?', a: 'It had too many problems' },
-  { cat: 'General knowledge', q: 'What has keys but can’t open a single lock?', a: 'A piano' },
-  { cat: 'General knowledge', q: 'What has hands but can’t clap?', a: 'A clock' },
-  { cat: 'General knowledge', q: 'Which month has 28 days?', a: 'All of them' },
-  { cat: 'General knowledge', q: 'What is the largest ocean on Earth?', a: 'The Pacific' },
-  { cat: 'General knowledge', q: 'What gets wetter the more it dries?', a: 'A towel' },
-  { cat: 'Wordplay', q: 'What word is always spelled wrong in the dictionary?', a: '“Wrong”' },
-  { cat: 'Wordplay', q: 'I’m tall when I’m young and short when I’m old. What am I?', a: 'A candle' },
-  { cat: 'Wordplay', q: 'What has a neck but no head?', a: 'A bottle' },
-  { cat: 'Wordplay', q: 'What has to be broken before you can use it?', a: 'An egg' },
-  { cat: 'Food', q: 'Which West African rice dish starts friendly arguments between Nigerians and Ghanaians?', a: 'Jollof rice' },
-  { cat: 'Food', q: 'I’m yellow, I’m curved, and monkeys love me.', a: 'A banana' },
-  { cat: 'Food', q: 'You throw away my outside, cook my inside, eat my outside and throw away my inside.', a: 'Corn on the cob' },
-  { cat: 'Food', q: 'Which fruit has its seeds on the outside?', a: 'A strawberry' },
+  { cat: 'Movies', q: 'I’m a toy cowboy, and my best friend is a space ranger who thinks he can fly. Who am I?', a: 'Woody, from Toy Story', k: ['woody'] },
+  { cat: 'Movies', q: 'This 1997 film is about a ship everyone said could never sink.', a: 'Titanic', k: ['titanic'] },
+  { cat: 'Movies', q: 'A lion cub runs away from home, then returns to take his place as king.', a: 'The Lion King', k: ['lion king'] },
+  { cat: 'Movies', q: 'She can turn anything to ice and builds herself a palace on a mountain.', a: 'Elsa, from Frozen', k: ['elsa', 'frozen'] },
+  { cat: 'Movies', q: 'A king of Wakanda gets his powers from a heart-shaped herb.', a: 'Black Panther', k: ['black panther', 'panther'] },
+  { cat: 'Comedy', q: 'Why did the scarecrow win an award?', a: 'He was outstanding in his field', k: ['outstanding'] },
+  { cat: 'Comedy', q: 'What do you call a fake noodle?', a: 'An impasta', k: ['impasta', 'im pasta'] },
+  { cat: 'Comedy', q: 'Why don’t eggs tell jokes?', a: 'They’d crack each other up', k: ['crack'] },
+  { cat: 'Comedy', q: 'What do you call a bear with no teeth?', a: 'A gummy bear', k: ['gummy'] },
+  { cat: 'Comedy', q: 'Why did the maths book look sad?', a: 'It had too many problems', k: ['problem'] },
+  { cat: 'General knowledge', q: 'What has keys but can’t open a single lock?', a: 'A piano', k: ['piano'] },
+  { cat: 'General knowledge', q: 'What has hands but can’t clap?', a: 'A clock', k: ['clock', 'watch'] },
+  { cat: 'General knowledge', q: 'Which month has 28 days?', a: 'All of them', k: ['all'] },
+  { cat: 'General knowledge', q: 'What is the largest ocean on Earth?', a: 'The Pacific', k: ['pacific'] },
+  { cat: 'General knowledge', q: 'What gets wetter the more it dries?', a: 'A towel', k: ['towel'] },
+  { cat: 'Wordplay', q: 'What word is always spelled wrong in the dictionary?', a: '“Wrong”', k: ['wrong'] },
+  { cat: 'Wordplay', q: 'I’m tall when I’m young and short when I’m old. What am I?', a: 'A candle', k: ['candle'] },
+  { cat: 'Wordplay', q: 'What has a neck but no head?', a: 'A bottle', k: ['bottle'] },
+  { cat: 'Wordplay', q: 'What has to be broken before you can use it?', a: 'An egg', k: ['egg'] },
+  { cat: 'Food', q: 'Which West African rice dish starts friendly arguments between Nigerians and Ghanaians?', a: 'Jollof rice', k: ['jollof'] },
+  { cat: 'Food', q: 'I’m yellow, I’m curved, and monkeys love me.', a: 'A banana', k: ['banana'] },
+  { cat: 'Food', q: 'You throw away my outside, cook my inside, eat my outside and throw away my inside.', a: 'Corn on the cob', k: ['corn'] },
+  { cat: 'Food', q: 'Which fruit has its seeds on the outside?', a: 'A strawberry', k: ['strawberr'] },
 ];
 const CATS = ['All', 'Movies', 'Comedy', 'General knowledge', 'Wordplay', 'Food'];
 
@@ -111,16 +112,23 @@ function Riddles() {
   const [order, setOrder] = useState<number[]>(() => RIDDLES.map((_, i) => i));
   const [at, setAt] = useState(0);
   const [shown, setShown] = useState(false);
+  const [guess, setGuess] = useState('');
+  const [verdict, setVerdict] = useState<'' | 'right' | 'wrong'>('');
 
   /* shuffle after mount so the first render matches the static page */
   useEffect(() => {
     const pool = RIDDLES.map((r, i) => i).filter(i => cat === 'All' || RIDDLES[i].cat === cat);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    setOrder(pool); setAt(0); setShown(false);
+    setOrder(pool); setAt(0); setShown(false); setGuess(''); setVerdict('');
   }, [cat]);
 
   const r = RIDDLES[order[at] ?? 0];
-  const next = () => { setAt(v => (v + 1) % order.length); setShown(false); };
+  const next = () => { setAt(v => (v + 1) % order.length); setShown(false); setGuess(''); setVerdict(''); };
+  const check = () => {
+    const g = norm(guess); if (!g) return;
+    const ok = r.k.some(k => (' ' + g + ' ').includes(' ' + k) || (k.length > 4 && g.includes(k)));
+    setVerdict(ok ? 'right' : 'wrong'); if (ok) setShown(true);
+  };
 
   return (
     <section className="fun-card" aria-labelledby="rd-h">
@@ -134,10 +142,19 @@ function Riddles() {
       <div className="rd-card">
         <p className="rd-cat">{r.cat}</p>
         <p className="rd-q">{r.q}</p>
+        <form className="rd-try" onSubmit={e => { e.preventDefault(); check(); }}>
+          <label className="sr-only" htmlFor="rd-guess">Your answer</label>
+          <input id="rd-guess" type="text" autoComplete="off" placeholder="Type your answer" value={guess}
+            onChange={e => { setGuess(e.target.value); if (verdict === 'wrong') setVerdict(''); }} disabled={verdict === 'right'} />
+          <button type="submit" className="fun-btn" disabled={!guess.trim() || verdict === 'right'}>Check</button>
+        </form>
+        <p className={`rd-verdict ${verdict}`} aria-live="polite">
+          {verdict === 'right' ? 'Correct. Nicely done.' : verdict === 'wrong' ? 'Not quite. Try again, or reveal the answer.' : ' '}
+        </p>
         <p className={`rd-a${shown ? ' on' : ''}`} aria-live="polite">{shown ? r.a : ' '}</p>
       </div>
       <div className="fun-foot">
-        <button type="button" className="fun-btn ghost" onClick={() => setShown(v => !v)}>{shown ? 'Hide answer' : 'Show answer'}</button>
+        <button type="button" className="fun-btn ghost" onClick={() => setShown(v => !v)}>{shown ? 'Hide answer' : 'Reveal answer'}</button>
         <button type="button" className="fun-btn" onClick={next}>Next riddle</button>
       </div>
     </section>
@@ -148,7 +165,7 @@ export default function Fun() {
   return (
     <div className="fun">
       <h1 className="ct-head">Fun</h1>
-      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then try a few easy riddles.</p>
+      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then have a go at a few easy riddles.</p>
       <div className="fun-grid">
         <Noughts />
         <Riddles />
