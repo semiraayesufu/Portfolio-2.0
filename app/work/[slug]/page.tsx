@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CasePage({ params }: Props) {
   const c = caseBySlug((await params).slug);
   if (!c) notFound();
-  const next = cases[(cases.indexOf(c) + 1) % cases.length];
+  /* follow the same order as the cards on the home page */
+  const order = projects.map(p => cases.find(x => p.href === `/work/${x.slug}/`)).filter((x): x is NonNullable<typeof x> => !!x);
+  const next = order[(order.indexOf(c) + 1) % order.length];
   const nextCard = projects.find(p => p.href === `/work/${next.slug}/`);
   const card = projects.find(p => p.href === `/work/${c.slug}/`);
 
