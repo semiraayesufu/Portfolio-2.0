@@ -6,14 +6,12 @@ const now = [
 ];
 
 const record = [
-  { n: '4+ yrs', d: 'Building products across media, fintech, healthcare and enterprise' },
   { n: '100x', d: 'User growth from 500 to 50,000 as founding PM of a peer-to-peer payments platform' },
   { n: '$7M', d: 'Platform revenue at Selar, tripled with product experiences I helped launch' },
-  { n: '$6.5B', d: 'Government investment portfolio moved onto digital workflows' },
   { n: '50%', d: 'Faster AI workflow setup at The New York Times' },
-  { n: '5M+', d: 'Residents given secure digital ID access in a Gates Foundation-supported programme' },
-  { n: '2,000+', d: 'Women and girls reached by Path4Her across five locations' },
-  { n: '7,000+', d: 'Followers across LinkedIn and Medium' },
+  { n: '$6.5B', d: 'Government investment portfolio moved onto digital workflows' },
+  { n: '2,000+', d: 'Women and girls reached by Path4Her across five locations in Africa' },
+  { n: '4+ yrs', d: 'Building products across media, fintech, healthcare and enterprise' },
 ];
 
 export default function Record() {
