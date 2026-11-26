@@ -31,13 +31,19 @@ function Render({ b }: { b: Block }) {
     );
     case 'img': return (
       <figure className={`cs-fig${b.tall ? ' tall' : ''}`}>
-        <img src={b.src} alt={b.caption ?? ''} loading="lazy" />
+        <img src={b.src} alt={b.caption ?? ''} loading="lazy" decoding="async" />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );
     case 'video': return (
       <figure className="cs-fig">
         <video src={b.src} controls playsInline preload="metadata" />
+        {b.caption && <figcaption>{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'loop': return (
+      <figure className="cs-fig">
+        <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" aria-label={b.caption ?? 'Product walkthrough'} />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );

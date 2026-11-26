@@ -70,23 +70,28 @@ export default function Projects() {
       </div>
 
       <div className="proj-grid" ref={grid} key={area + needle}>
-        {list.map((p, i) => {
-          const body = (
-            <>
-              <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}`}>
-                {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
-              </div>
-              <p className="card-cap">
-                <span className="cap-org">{p.org}</span><span className="cap-sep" aria-hidden="true">/</span>
-                <span className="cap-meta">{p.href ? `${p.kind}${p.year ? ' ' + p.year : ''}` : 'Coming soon'}</span>
-              </p>
-              <p className="card-line">{p.title}</p>
-            </>
-          );
-          return p.href
-            ? <Link key={p.org} className="card" href={p.href} data-tag="View case study" style={{ ['--i' as string]: i % 2 }}>{body}</Link>
-            : <article key={p.org} className="card is-soon" data-tag="Case study coming soon" style={{ ['--i' as string]: i % 2 }}>{body}</article>;
-        })}
+        {[0, 1].map(col => (
+          <div className="proj-col" key={col}>
+            {list.map((p, i) => {
+              if (i % 2 !== col) return null;
+              const body = (
+                <>
+                  <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}`} style={{ aspectRatio: p.ar ?? '16 / 10' }}>
+                    {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
+                  </div>
+                  <p className="card-cap">
+                    <span className="cap-org">{p.org}</span><span className="cap-sep" aria-hidden="true">/</span>
+                    <span className="cap-meta">{p.href ? `${p.kind}${p.year ? ' ' + p.year : ''}` : 'Coming soon'}</span>
+                  </p>
+                  <p className="card-line">{p.title}</p>
+                </>
+              );
+              return p.href
+                ? <Link key={p.org} className="card" href={p.href} data-tag="View case study" style={{ ['--i' as string]: col }}>{body}</Link>
+                : <article key={p.org} className="card is-soon" data-tag="Case study coming soon" style={{ ['--i' as string]: col }}>{body}</article>;
+            })}
+          </div>
+        ))}
         {list.length === 0 && <p className="proj-empty">No projects match “{q}”.</p>}
       </div>
       <div className="card-tag" ref={tag} aria-hidden="true" />

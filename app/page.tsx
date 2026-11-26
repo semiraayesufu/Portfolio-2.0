@@ -6,7 +6,6 @@ import Lines from '@/components/Lines';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
-import Poster from '@/components/Poster';
 import Projects from '@/components/Projects';
 import BigHeading from '@/components/BigHeading';
 import { builds, site, voices, writing } from '@/lib/content';
@@ -28,7 +27,6 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
-        <Poster />
         <div className="layout">
           <SideNav />
           <div className="main">

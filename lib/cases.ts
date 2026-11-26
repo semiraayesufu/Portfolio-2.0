@@ -2,8 +2,9 @@
    Structure follows rachelchen.tech: hero image, title, meta row, then sections that each
    carry a small label, a statement heading and the story. Images load from Framer's CDN. */
 
-const F = 'https://framerusercontent.com/images/';
-const img = (f: string) => F + f + (f.endsWith('.gif') ? '' : '?scale-down-to=2048');
+/* Files are named after their Framer originals and live in /public/assets/cases/<slug>/.
+   Stills are WebP. GIFs became short looping MP4s with a WebP poster. */
+const img = (f: string) => '@' + f;
 
 export type Block =
   | { t: 'p'; text: string }
@@ -12,6 +13,7 @@ export type Block =
   | { t: 'points'; items: { title: string; body: string }[] }
   | { t: 'img'; src: string; caption?: string; tall?: boolean }
   | { t: 'video'; src: string; caption?: string }
+  | { t: 'loop'; src: string; poster: string; caption?: string }
   | { t: 'stats'; items: { value: string; label: string }[] };
 
 export type Section = { label: string; heading: string; blocks: Block[] };
@@ -334,7 +336,7 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
-        label: 'Showcase',
+        label: 'Business view',
         heading: 'The business view.',
         blocks: [
           { t: 'img', src: img('mqxdxdh7XiDu9adxO5BpVE5lKY.png') },
@@ -358,7 +360,7 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
-        label: 'Showcase',
+        label: 'Applicant view',
         heading: 'The applicant view.',
         blocks: [
           { t: 'img', src: img('qJ8xHudhx8mk3PFD6g7moi8EEF4.gif') },
@@ -540,5 +542,16 @@ export const cases: CaseStudy[] = [
     ],
   },
 ];
+
+/* resolve file names to local paths, and GIFs to looping videos */
+const local = (slug: string, f: string) => `/assets/cases/${slug}/${f.replace(/^@/, '').replace(/\.\w+$/, '')}`;
+for (const c of cases) {
+  c.hero = local(c.slug, c.hero) + '.webp';
+  for (const s of c.sections) s.blocks = s.blocks.map(b => {
+    if (b.t !== 'img' || !b.src.startsWith('@')) return b;
+    const base = local(c.slug, b.src);
+    return b.src.endsWith('.gif') ? { t: 'loop', src: base + '.mp4', poster: base + '.webp', caption: b.caption } : { ...b, src: base + '.webp' };
+  });
+}
 
 export const caseBySlug = (s: string) => cases.find(c => c.slug === s);

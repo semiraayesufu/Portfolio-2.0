@@ -859,3 +859,40 @@ a.card:hover .card-art{transform:none}
 .cs-next-link b{display:block;font-weight:500;font-size:18px}
 .cs-next-link span span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 @media (max-width:560px){.cs-next-link{grid-template-columns:80px minmax(0,1fr) auto}.cs-next-link img{width:80px}}
+/* ================= v3: masonry cards, exact images, larger type ================= */
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);align-items:start}
+.proj-col{display:flex;flex-direction:column;gap:clamp(40px,4.4vw,64px);min-width:0}
+.proj-col:empty{display:none}
+.card-art,.card.tall .card-art{aspect-ratio:auto}
+.card-art.has-img img{object-fit:contain;background:#141416}
+.proj-empty{grid-column:1/-1}
+@media (max-width:700px){.proj-grid{grid-template-columns:minmax(0,1fr)}.proj-col{gap:40px}}
+
+/* Larger, sturdier type across the site */
+:root{--t:clamp(17.5px,15.5px + .4vw,20px)}
+body{font-weight:420}
+.nav a{font-size:17px}
+.card-cap{font-size:17.5px;margin-top:14px}
+.card-line{font-size:17px}
+.card-tag{font-size:14.5px;padding:8px 14px}
+.pbar-tab{font-size:17.5px;height:44px;padding:0 22px}
+.pbar-search input{font-size:17.5px}
+.proj-heading{font-size:clamp(38px,4.8vw,66px)}
+.ww-label,.cover .ww-label{font-size:13.5px}
+.foot{font-size:15.5px}
+.kick{font-size:14.5px}
+.cs-crumb{font-size:17px}
+.cs-meta dt,.cs-label,.cs-toc ol{font-size:15.5px}
+.cs-meta dd{font-size:17px}
+.cs-p{font-size:clamp(18.5px,1.35vw,20.5px)}
+.cs-list li,.cs-points p{font-size:clamp(17.5px,1.25vw,19px)}
+.cs-points h4{font-size:19.5px}
+.cs-h3{font-size:22px}
+.cs-fig figcaption{font-size:15.5px}
+.cs-stats dd{font-size:16.5px}
+.cs-badge{font-size:14.5px}
+.cs-next-link b{font-size:20px}
+.cs-next-link span span{font-size:16.5px}
+.build .more,.stat span,.voice figcaption span,.row .org small{font-size:15.5px}
+.row .tag,.chap .yr,.masthead span{font-size:14.5px}
+@media (max-width:720px){.nav a{font-size:16px}.pbar-tab{font-size:16px;height:40px;padding:0 15px}}
