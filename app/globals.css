@@ -1193,3 +1193,12 @@ body{font-weight:420}
 /* hero photos stay in full colour */
 .name .pic img,.name .slot img,.slot .frame img,.slot .frame video{filter:none}
 .ct-lede{max-width:30ch}
+
+/* one heading size for Selected projects, Testimonials and Contact */
+.proj-heading,.tm-head,.ct-head{font-family:var(--f-display);font-weight:400;font-size:clamp(46px,6.2vw,88px);line-height:.95;letter-spacing:-.04em}
+.ct-lede{font-size:clamp(19px,1.5vw,23px);max-width:34ch}
+.ct-cv{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:18px;color:var(--ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent);padding-bottom:2px}
+.ct-cv:hover{border-color:var(--ink)}
+.ct-cv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .2s}
+.ct-cv:hover svg{transform:translateY(2px)}
+.ct-mail{display:inline-block}
