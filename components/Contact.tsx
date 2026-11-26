@@ -6,7 +6,7 @@ const services = [
   { name: 'Product management', note: 'Discovery, roadmaps and shipping products people use' },
   { name: 'AI strategy', note: 'Where AI fits, what to build and how to roll it out' },
   { name: 'Business strategy', note: 'Market sizing, due diligence and growth decisions' },
-  { name: 'Consulting & advisory', note: 'Short engagements to scope, test or sharpen a plan' },
+  { name: 'Product operations', note: 'Analytics, team alignment and AI enablement' },
 ];
 
 const elsewhere: { name: string; handle: string; hover?: string; href: string }[] = [
@@ -22,7 +22,7 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
     <div className="ct">
       <p className="ct-kick">Let’s work together</p>
       <H className="ct-head">Contact</H>
-      <p className="ct-lede">Open to full-time, contract and advisory roles.</p>
+      <p className="ct-lede">Open to 2027 full-time roles across product, applied AI, strategy and operations.</p>
       <div className="ct-cols">
         <div>
           <p className="ct-label">Direct</p>

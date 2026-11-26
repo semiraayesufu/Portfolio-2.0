@@ -118,7 +118,7 @@ export const builds: Build[] = [
 ];
 
 export const voices = [
-  { quote: 'Semira jumped into a complex space with [curiosity, humility and a strong work ethic]. She reached out across the team to set up 1:1s and working sessions, and her research was [diligent and thorough]. In group discussions, she consistently brought [thoughtful questions and strong insights] that helped the team think in new ways. At a work dinner, several colleagues told me she [knocked it out of the park] and was a real pleasure to work with.', name: 'Bailey Evans', role: 'VP, The New York Times' },
+  { quote: 'Semira jumped into a complex space with [curiosity, humility and a strong work ethic]. She reached out across the team to set up 1:1s and working sessions, and her research was [diligent and thorough]. In group discussions, she consistently brought [thoughtful questions and strong insights] that helped the team think in new ways. At a work dinner, several colleagues told me she [knocked it out of the park] and was a real pleasure to work with.', name: 'Bailey Evans', role: 'VP, New Products and Platforms, The New York Times' },
   { quote: 'Semira is one of the [most determined and driven designers] I’ve had the pleasure of working with. She is [smart, highly skilled and incredibly humble]. She will be a great addition to any team.', name: 'Teslim Alabi', role: 'Principal AI Product Designer, Dropbox' },
   { quote: 'Semira has been such a joy to work with. She has been [responsible for a lot of the growth] that we have experienced on the design team at iRecharge. She possesses the [innate ability to improve processes] and also ensures that she follows through on tasks to see that they are executed in an excellent manner. Her radiant personality and ability to interact seamlessly with her colleagues is worth emulating. [I would hire her ten times over] if I had the chance.', name: 'Tobenna Nwokike', role: 'CTO, iRecharge' },
   { quote: 'Semira is a [seasoned product expert] with years of experience shipping intuitive and innovative solutions. She brings a strong sense of professionalism, creativity and purpose into everything she does. Her work ethic is exceptional, and she [consistently delivers high-quality outcomes] with integrity and excellence.', name: 'Mercy Fred-Ekhose', role: 'COO, InfoStrategy Technology' },
@@ -145,9 +145,9 @@ export const personalIndex = [
 
 /* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
 export const articles = [
-  { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
-  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
+  { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
+  { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
   { title: 'Building a Dollar Investment Portfolio as a Nigerian', mins: 4, year: '2025', href: 'https://semirayesufu.medium.com/building-a-dollar-investment-portfolio-as-a-nigerian-358949f942fd' },
   { title: '24 Love Notes to My Younger Self', mins: 3, year: '2024', href: 'https://semirayesufu.medium.com/24-love-notes-to-my-younger-self-4256e7fa85ff' },
   { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
