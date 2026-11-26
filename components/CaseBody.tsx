@@ -2,6 +2,7 @@
    Shared by open pages (rendered at build) and locked pages (rendered after decryption). */
 import type { Block, CaseStudy } from '@/lib/cases';
 import CaseToc from '@/components/CaseToc';
+import CaseZoom from '@/components/CaseZoom';
 
 const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -57,6 +58,7 @@ function Render({ b }: { b: Block }) {
 export default function CaseBody({ c }: { c: CaseStudy }) {
   return (
     <>
+      <CaseZoom />
       <figure className="cs-hero">
         <img src={c.hero} alt={c.heroCaption ?? ''} />
       </figure>
