@@ -4,6 +4,7 @@ import { SoundProvider } from '@/components/Sound';
 import SmoothScroll from '@/components/SmoothScroll';
 import Progress from '@/components/Progress';
 import Reveal from '@/components/Reveal';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://semirayesufu.com'),
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Reveal />
           {children}
         </SoundProvider>
+        <Analytics />
       </body>
     </html>
   );
