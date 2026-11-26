@@ -22,7 +22,6 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/semirayesufu',
   medium: 'https://medium.com/@semirayesufu',
   resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing',
-  mantra: 'A moving woman will always meet her luck.',
 };
 
 /* The hero name swaps one word at a time, in this order, then loops from the first pair */
@@ -188,11 +187,11 @@ export type Project = { org: string; title: string; area: Area; kind: string; hu
 /* Cards without an href have no case study page yet. `locked` marks work under NDA. */
 export const projects: Project[] = [
   { org: 'The New York Times', title: 'Structuring institutional knowledge for AI-enabled workflows', area: 'Applied AI', kind: 'Context engineering', hue: 'blue', href: '/work/nyt/', year: '2026', image: '/assets/projects/nyt.webp', ar: '1 / 1', locked: true, bg: '#2B2B2E,#6B6B72,#141416' },
-  { org: 'Cogenthubcx.ai', title: 'A buyer intelligence platform for selling AI to health insurers', area: 'Applied AI', kind: 'AI products', hue: 'violet', href: '/work/cogenthub/', year: '2026', ar: '4 / 5', bg: '#6F5CCF,#2F8F9D,#C9B8FF' },
+  { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/work/blue/', year: '2024', image: '/assets/projects/blue.webp', ar: '1400 / 1277', bg: '#3D5BD9,#8FA4FF,#E6E9FF' },
+  { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI products', hue: 'violet', href: '/work/cogenthub/', year: '2026', ar: '4 / 5', bg: '#6F5CCF,#2F8F9D,#C9B8FF' },
   { org: 'Elevate Ventures', title: 'Stress-testing a medtech investment thesis for a venture committee', area: 'Strategy', kind: 'Due diligence', hue: 'pink', href: '/work/elevate/', year: '2026', image: '/assets/projects/elevate.webp', ar: '16 / 10', bleed: true, locked: true },
   { org: 'The Heritage Group', title: 'Patent due diligence and business case for a smart-polymer asphalt technology', area: 'Strategy', kind: 'Business development', hue: 'sun', href: '/work/heritage/', year: '2026', image: '/assets/projects/heritage.webp', ar: '16 / 10', bleed: true, locked: true },
   { org: 'Jesa AI', title: 'Turning dense MBA coursework into personalised, adaptive learning', area: 'Applied AI', kind: 'AI products', hue: 'blue', href: '/work/jesa-ai/', year: '2025', ar: '4 / 3', bg: '#120F2E,#5B4BDB,#3FB8E8' },
-  { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/work/blue/', year: '2024', image: '/assets/projects/blue.webp', ar: '1400 / 1277', bg: '#3D5BD9,#8FA4FF,#E6E9FF' },
   { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product design', hue: 'green', href: '/work/show-love/', year: '2024', image: '/assets/projects/showlove.webp', ar: '1400 / 1050', bg: '#B04A74,#F4C2A8,#E88AA6' },
   { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: '/work/selar-onboarding/', year: '2024', image: '/assets/projects/selar.webp', ar: '1400 / 1058', bg: '#5A0B4D,#8E43AD,#F0C4E4' },
   { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/work/digilink/', year: '2024', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },

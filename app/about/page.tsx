@@ -23,7 +23,6 @@ export default function About() {
               <span className="kick rv" style={{ ['--i' as string]: 0 }}>About</span>
               <h1 className="rv" style={{ ['--i' as string]: 1 }}>Semira Yesufu</h1>
               <span className="tagline rv" style={{ ['--i' as string]: 2 }}>Product, strategy and operations</span>
-              <p className="quote rv" style={{ ['--i' as string]: 3 }}>“{site.mantra}”</p>
               <div className="btns rv" style={{ ['--i' as string]: 4 }}>
                 <a className="btn solid" href={site.linkedin} target="_blank" rel="noopener">Connect with me on LinkedIn <Arrow /></a>
               </div>
