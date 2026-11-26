@@ -111,3 +111,48 @@ export const personalIndex = [
   { k: 'Honours', v: '1st place, Elevate Ventures Competition. 1st place, Kelley AI PM Hackathon. 2nd place, Nexpring Health Case Competition. Top finalist, USC × Google Agentic AI Competition.' },
   { k: 'Writing', v: 'Essays on AI, careers and money on Medium and LinkedIn, plus product design articles in UX Collective' },
 ];
+
+/* Writing channels and talks (from the speaking list on the old site, 2022 to 2025) */
+export const writing = [
+  { name: 'Medium', about: 'Essays on AI, careers, money and growth.', href: 'https://medium.com/@semirayesufu' },
+  { name: 'LinkedIn', about: 'Notes from business school, product work and recruiting.', href: 'https://www.linkedin.com/in/semirayesufu' },
+  { name: 'UX Collective', about: 'Articles on product and service design.' },
+];
+
+export type Talk = { year: string; title: string; host: string };
+
+export const talks: Talk[] = [
+  { year: '2025', title: 'Resume and LinkedIn Optimization', host: 'Women TechMakers × Path4Her' },
+  { year: '2025', title: 'Breaking Into the UI/UX Industry: Career Paths and Growth Strategies', host: 'Haut Institute' },
+  { year: '2025', title: 'Personal Finance: Halal Edition', host: 'Beyond the Stereotypes' },
+  { year: '2025', title: 'A Rewarding Career in UI/UX and Product Design', host: 'Women TechMakers × Owllup' },
+  { year: '2024', title: 'The Role of Financial Independence in Helping Women Avoid or Leave Abusive Relationships', host: 'JUGA × TheBigSis' },
+  { year: '2024', title: 'Financial Literacy for Women in Tech', host: 'Lilac Africa' },
+  { year: '2024', title: 'Crafting a Standout Resume and Digital Presence', host: 'HerBrand' },
+  { year: '2024', title: 'Remote Work and Digital Nomadism', host: 'Muslim Tech Expo 2.0' },
+  { year: '2024', title: 'STEM Mentor Hangout', host: 'The Visiola Foundation' },
+  { year: '2024', title: 'How to Effectively Transition into a Tech Career', host: 'Tech4Dev Women Techsters' },
+  { year: '2024', title: 'How to Manage your Finance as a Creator', host: 'Zikoko × Selar × PiggyVest' },
+  { year: '2024', title: 'Key Takeaways from Figma Config 2024', host: 'The Designer’s Convo' },
+  { year: '2024', title: 'Opportunities in Product Design: Landing your First Job', host: 'ChigiSoft Academy' },
+  { year: '2024', title: 'Balancing Creativity and Practicality in Design', host: 'GDSC, UniAbuja' },
+  { year: '2024', title: 'Crafting Compelling Case Studies as Designers', host: 'Design Chics' },
+  { year: '2023', title: 'Her Tech Story: Celebrating Women’s Achievements', host: 'Women TechMakers, Abuja' },
+  { year: '2023', title: 'Leveraging Productivity and Documentation for Career Growth', host: 'Friends of Figma, Africa' },
+  { year: '2023', title: 'The Future of UI/UX Design: Trends and Predictions', host: 'Jupita Academy' },
+  { year: '2023', title: 'Doubt to Success: Finding your Design Superpower', host: 'Women TechMakers, Abuja' },
+  { year: '2023', title: 'UI Design Principles 101', host: 'Friends of Figma, Abuja' },
+  { year: '2023', title: 'Upscaling your Career as a Designer', host: 'MusCreatives' },
+  { year: '2023', title: 'The Power of Digital Transformation in Gender, Advocacy and Policy', host: 'Ignite Conference by Tasck' },
+  { year: '2023', title: 'LinkedIn Optimisation Workshop', host: 'MusCreatives' },
+  { year: '2023', title: 'How Product Designers Can Earn Extra Money Selling Digital Products', host: 'Selar' },
+  { year: '2023', title: 'Are Non-Coding Roles a Temporary Trend in Tech?', host: 'Path4Her' },
+  { year: '2023', title: 'Design Mentorship Workshop', host: 'MentorH3R' },
+  { year: '2023', title: 'How I Built my Career in Product Design', host: 'NorthernBox, Kenya' },
+  { year: '2022', title: 'Highlighting the Non-Coding Opportunities in Tech', host: 'Women TechMakers, Abuja' },
+  { year: '2022', title: 'Women in Tech: Career Challenges, Growth and the Future', host: 'Muslims in Tech' },
+  { year: '2022', title: 'Career Story: Setting your Career Goals in 2023', host: 'Prembly Community' },
+  { year: '2022', title: 'Getting Started in UX Design', host: 'Digital Summit 2022' },
+  { year: '2022', title: 'Standing Out as an Entry-Level Designer', host: 'Haut Institute of Technology' },
+  { year: '2022', title: 'The Amazing Solution for your Career Growth', host: 'Open Source Community Africa, Abuja' },
+];

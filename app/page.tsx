@@ -5,7 +5,8 @@ import SideNav from '@/components/SideNav';
 import Lines from '@/components/Lines';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
-import { builds, site, voices, work, type Tile } from '@/lib/content';
+import Talks from '@/components/Talks';
+import { builds, site, voices, work, writing, type Tile } from '@/lib/content';
 
 function WorkTile({ t }: { t: Tile }) {
   const cls = `tile${t.wide ? ' wide' : ''} c-${t.hue} wipe`;
@@ -68,6 +69,24 @@ export default function Home() {
                     : <div key={b.title} className={cls}>{body}</div>;
                 })}
               </div>
+            </section>
+
+            <section className="section" id="writing">
+              <div className="sec-head rv-rise">
+                <h2>Writing &amp; <em>talks</em></h2>
+                <div><span className="hand">Where I share what I learn</span><Lines>I write about AI, careers and money, and I have given more than 30 talks and workshops since 2022.</Lines></div>
+              </div>
+              <div className="channels rv-rise">
+                {writing.map(w => {
+                  const inner = <><b>{w.name}</b><span>{w.about}</span>{w.href && <span className="arr">↗</span>}</>;
+                  return w.href
+                    ? <a key={w.name} className="channel" href={w.href} target="_blank" rel="noopener">{inner}</a>
+                    : <div key={w.name} className="channel">{inner}</div>;
+                })}
+              </div>
+              <h3 className="talks-head rv-rise">Talks and workshops</h3>
+              <Talks />
+              <p className="talks-book rv-rise">Booking a talk or workshop? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
             </section>
 
             <section className="section" id="words">

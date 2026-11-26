@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const items = [
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Portfolio' },
   { id: 'builds', label: 'Builds' },
+  { id: 'writing', label: 'Writing & Talks' },
   { id: 'words', label: 'Kind words' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -18,11 +19,8 @@ export default function SideNav() {
   }, []);
   return (
     <nav className="side" aria-label="Sections">
-      <a href="#work" className={active === 'work' ? 'on' : ''}>Work</a>
-      <a href="#builds" className={active === 'builds' ? 'on' : ''}>Builds</a>
-      <a href="#words" className={active === 'words' ? 'on' : ''}>Kind words</a>
       <Link href="/about/">About</Link>
-      <a href="#contact" className={active === 'contact' ? 'on' : ''}>Contact</a>
+      {items.map(i => <a key={i.id} href={`#${i.id}`} className={active === i.id ? 'on' : ''}>{i.label}</a>)}
     </nav>
   );
 }

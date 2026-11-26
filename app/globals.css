@@ -524,3 +524,39 @@ body::after{mix-blend-mode:screen}
 /* ================= Next.js port ================= */
 html{background:var(--bg)}
 a.brand{cursor:pointer}
+
+/* ================= Logo, five-link nav, writing and talks ================= */
+.brand{display:inline-flex;align-items:center;color:var(--ink)}
+.brand .logo{height:30px;width:auto;display:block}
+.brand .logo-dot{transition:fill .25s ease}
+.brand:hover .logo-dot{fill:var(--c-pink)}
+.home-top .brand{color:var(--ink)}
+.nav{gap:18px}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .12s;white-space:nowrap}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.menu-btn{display:none}
+.menu-btn svg{stroke:var(--ink)}
+@media (max-width:860px){
+  .menu-btn{display:grid}
+  .nav-links{position:fixed;left:0;right:0;top:64px;flex-direction:column;align-items:flex-start;gap:4px;padding:12px max(16px,env(safe-area-inset-left,0px)) 24px;background:var(--bg);border-bottom:1px solid var(--rule);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s var(--out)}
+  .nav-links a{font-size:22px;font-family:var(--f-display);color:var(--ink);padding:8px 0}
+  .menu-open .nav-links{opacity:1;transform:none;pointer-events:auto}
+}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:clamp(40px,5vw,64px)}
+.channel{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 26px;background:var(--bg);text-decoration:none;color:var(--ink);transition:background-color .2s ease}
+a.channel:hover{background:var(--surface)}
+.channel b{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em}
+.channel span{font-size:15px;color:var(--muted);line-height:1.45}
+.channel .arr{position:absolute;right:16px;top:14px;color:var(--c-violet)}
+@media (max-width:700px){.channels{grid-template-columns:minmax(0,1fr)}}
+.talks-head{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;margin-bottom:12px}
+.talk-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.55fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.talk-yr{font-family:var(--f-display);color:var(--c-pink);font-size:17px}
+.talk-title{font-size:17px;line-height:1.4}
+.talk-host{font-size:15px;color:var(--muted);text-align:right}
+@media (max-width:700px){.talk{grid-template-columns:44px minmax(0,1fr)}.talk-host{grid-column:2;text-align:left}}
+.talk-more{margin-top:20px;background:transparent;cursor:pointer;color:var(--ink)}
+.talks-book{margin:20px 0 0;color:var(--muted);font-size:15px}
+.talks-book a{color:var(--ink)}
