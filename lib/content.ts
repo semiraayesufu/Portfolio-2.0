@@ -170,7 +170,14 @@ export const experience: { org: string; role: string; line: string; hue: Hue; hr
 ];
 
 /* Organisations for the "Worked with" strip */
-export const workedWith = ['The New York Times', 'Gates Foundation', 'Cook Medical', 'Nexpring Health', 'Heritage Group', 'Elevate Ventures', 'Selar'];
+export const workedWith: { name: string; src: string; mask: boolean; h: number; ar: number }[] = [
+  { name: 'The New York Times', src: '/assets/logos/nyt.svg', mask: true, h: 20, ar: 7.4 },
+  { name: 'Gates Foundation', src: '/assets/logos/gates.svg', mask: true, h: 32, ar: 4 },
+  { name: 'Cook Medical', src: '/assets/logos/cook.svg', mask: false, h: 30, ar: 1.52 },
+  { name: 'The Heritage Group', src: '/assets/logos/heritage.png', mask: true, h: 36, ar: 1.47 },
+  { name: 'Elevate Ventures', src: '/assets/logos/elevate.svg', mask: true, h: 30, ar: 2.57 },
+  { name: 'Selar', src: '/assets/logos/selar.png', mask: true, h: 32, ar: 1.94 },
+];
 
 /* Project cards. `image` takes a screenshot path in /public when one is ready. */
 export type Area = 'Product' | 'Strategy' | 'Venture';

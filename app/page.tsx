@@ -8,7 +8,6 @@ import Arrow from '@/components/Arrow';
 import Talks from '@/components/Talks';
 import Poster from '@/components/Poster';
 import Projects from '@/components/Projects';
-import WorkedWith from '@/components/WorkedWith';
 import BigHeading from '@/components/BigHeading';
 import { builds, site, voices, writing } from '@/lib/content';
 
@@ -27,7 +26,6 @@ export default function Home() {
       <main>
         <Hero />
         <Poster />
-        <WorkedWith />
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>

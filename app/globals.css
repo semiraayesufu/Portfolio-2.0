@@ -679,3 +679,21 @@ a.card:hover .card-title{background-size:100% 1px}
 .lenses .r-build,.lenses .r-design,.lenses .r-strat{background-position:0 100%;line-height:1.1;padding-bottom:.04em}
 .lenses.in .r-build,.lenses.in .r-design,.lenses.in .r-strat{background-size:100% 40%}
 .work-full{padding-top:clamp(48px,6vw,80px)}
+
+/* ================= Worked with, under the introduction ================= */
+.cover-intro{display:flex;flex-direction:column;gap:clamp(22px,3vw,34px);min-width:0;flex:1}
+.cover-foot .lenses{max-width:52ch}
+.lenses .nw{white-space:nowrap}
+.cover .worked{border:0;padding:0;display:flex;align-items:center;gap:22px;max-width:min(860px,100%);opacity:0;animation:fade .8s ease 1.4s both}
+.cover .ww-label{padding:0;flex:none;font-family:var(--f-body);font-style:italic;font-size:15px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ww-row{gap:clamp(36px,4vw,56px);padding-right:clamp(36px,4vw,56px)}
+.ww-row li{display:flex;align-items:center;height:36px}
+.ww-logo{display:block;height:var(--h);aspect-ratio:var(--ar,4);background:color-mix(in srgb,var(--ink) 78%,transparent);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;transition:background-color .2s}
+.ww-img{display:block;height:var(--h);width:auto;opacity:.85;filter:saturate(0)}
+.ww-row li:hover .ww-logo{background:var(--ink)}
+.ww-row li:hover .ww-img{opacity:1}
+@media (max-width:640px){.cover .worked{flex-direction:column;align-items:flex-start;gap:10px;width:100%}}
+.cover{grid-template-columns:minmax(0,1fr)}.cover-foot{min-width:0}.cover .worked{min-width:0;width:100%}
+.cover .worked{opacity:1;animation:ww-in .8s ease 1.4s both}
+@keyframes ww-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cover-foot .lenses{max-width:56ch;text-wrap:balance}
