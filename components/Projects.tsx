@@ -91,7 +91,7 @@ export default function Projects() {
               const body = (
                 <>
                   <div className={`card-art c-${p.hue}${p.image ? ' has-img' : ''}${p.bleed ? ' is-bleed' : ''}${p.mesh ? ' is-mesh' : ''}`} style={{ aspectRatio: p.ar ?? '16 / 10', ...bgVars(p.bg) }}>
-                    {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
+                    {p.image ? <img src={p.image} alt={`${p.org} project cover`} loading="lazy" /> : <span className="card-mark" aria-hidden="true">{p.org.replace(/^The /, '')}</span>}
                     {p.locked && <span className="art-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" /></svg>Locked</span>}
                   </div>
                   <p className="card-cap">

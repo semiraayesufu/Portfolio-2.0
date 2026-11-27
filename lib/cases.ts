@@ -11,9 +11,9 @@ export type Block =
   | { t: 'h3'; text: string }
   | { t: 'list'; items: string[] }
   | { t: 'points'; items: { title: string; body: string }[] }
-  | { t: 'img'; src: string; caption?: string; tall?: boolean }
+  | { t: 'img'; src: string; caption?: string; alt?: string; tall?: boolean }
   | { t: 'video'; src: string; poster?: string; caption?: string }
-  | { t: 'loop'; src: string; poster: string; caption?: string }
+  | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
   | { t: 'stats'; items: { value: string; label: string }[] }
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'verdicts'; items: { claim: string; finding: string; verdict: string; tone: 'no' | 'mixed' | 'yes' }[] };
@@ -62,7 +62,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'MBA students are expected to absorb large volumes of complex information while balancing recruiting, networking, leadership responsibilities and coursework. As these demands increase, many turn to AI tools to summarise readings, lecture notes and case studies simply to keep up.' },
           { t: 'p', text: 'While AI helps students consume information faster, it rarely helps them understand, retain or apply that knowledge. Students often finish reading a summary without knowing whether they’ve truly mastered the underlying concepts. We framed this as a knowledge assimilation problem, and that’s the challenge we set out to solve with Jesa AI.' },
-          { t: 'img', src: img('xeZJSKuHp7K6Ks7jxGpPaxn5dI.png') },
+          { t: 'img', src: img('xeZJSKuHp7K6Ks7jxGpPaxn5dI.png'), alt: 'Interview quote from a part-time working MBA student who relies on ChatGPT when coursework gets overwhelming' },
         ],
       },
       {
@@ -75,7 +75,7 @@ export const cases: CaseStudy[] = [
             'Technical concepts that were particularly challenging for career-switchers and international students, who often needed additional context beyond lectures and readings.',
             'A fragmented learning experience, with students switching between multiple AI tools for summaries, flashcards, quizzes and video explanations instead of having one study workflow.',
           ] },
-          { t: 'img', src: img('ZckLmi9mc6dSj8Z8Y3JIBnVlVZs.png') },
+          { t: 'img', src: img('ZckLmi9mc6dSj8Z8Y3JIBnVlVZs.png'), alt: 'Interview quote from an international MBA student who translates course terms before understanding them' },
           { t: 'p', text: 'We also benchmarked existing solutions such as ChatGPT, NotebookLM and Quizlet. Each excelled at specific tasks. None combined grounded content generation, adaptive learning and multimodal study formats within a single workflow built around a student’s own course materials.' },
         ],
       },
@@ -104,7 +104,7 @@ export const cases: CaseStudy[] = [
       {
         label: 'Metrics',
         heading: 'The success metrics we designed for',
-        blocks: [{ t: 'img', src: img('uFdKz9gGhD5n998J6AibJVzsc.png') }],
+        blocks: [{ t: 'img', src: img('uFdKz9gGhD5n998J6AibJVzsc.png'), alt: 'Jesa AI success targets: 60% less study time, 42% better learning outcomes, under 5% hallucinations and an NPS of 50 or more' }],
       },
       {
         label: 'Reflection',
@@ -338,43 +338,43 @@ export const cases: CaseStudy[] = [
           { t: 'img', src: img('R9kNUKDRrDJWhrpAFbFD0ZBGtSc.png'), caption: 'User flow for businesses' },
           { t: 'h3', text: 'The applicant side' },
           { t: 'p', text: 'We designed for applicants going through verification and assessment too. Microcopy did a lot of work here. Clear, concise instructions and easy CTAs helped the experience feel trustworthy.' },
-          { t: 'img', src: img('l6PwqzMHllpg1KcaByZBMZZlc.png') },
+          { t: 'img', src: img('l6PwqzMHllpg1KcaByZBMZZlc.png'), alt: 'Jobified applicant user flow, from identity verification to the skill assessment' },
         ],
       },
       {
         label: 'Business view',
         heading: 'The business view',
         blocks: [
-          { t: 'img', src: img('mqxdxdh7XiDu9adxO5BpVE5lKY.png') },
+          { t: 'img', src: img('mqxdxdh7XiDu9adxO5BpVE5lKY.png'), alt: 'Jobified sign-up screen with the tagline Hire Safely' },
           { t: 'points', items: [
             { title: 'Get started in under 3 minutes', body: 'Businesses add their details and verify their company email to begin.' },
             { title: 'Verified businesses only', body: 'An extra layer of verification confirms every business is legitimate, which removes recruitment fraud for job seekers.' },
           ] },
-          { t: 'img', src: img('K8BNEIbFKQDeutDlRaXW4ed1G4.gif') },
-          { t: 'img', src: img('I8uTBMdF19S3S7S5lE2LtANULT0.png') },
+          { t: 'img', src: img('K8BNEIbFKQDeutDlRaXW4ed1G4.gif'), alt: 'Recruiter onboarding walkthrough, from consent form to business verification' },
+          { t: 'img', src: img('I8uTBMdF19S3S7S5lE2LtANULT0.png'), alt: 'Jobified screen for creating a new applicant verification' },
           { t: 'points', items: [
             { title: 'Applicant verification setup', body: 'Businesses upload their applicant list and Jobified sends each person a time-bound verification link.' },
             { title: 'Screening out unverified applicants', body: 'Once applicants verify, businesses shortlist the verified ones and invite them to a skills assessment.' },
           ] },
-          { t: 'img', src: img('gBtQbMGASFqnW4aIaBxTOz7TirI.gif') },
-          { t: 'img', src: img('l3WKbuLjz4ZZmfysvpDAmQz9oI.gif') },
+          { t: 'img', src: img('gBtQbMGASFqnW4aIaBxTOz7TirI.gif'), alt: 'Walkthrough of the verified applicants list for a product designer role' },
+          { t: 'img', src: img('l3WKbuLjz4ZZmfysvpDAmQz9oI.gif'), alt: 'Walkthrough of creating a new skill assessment' },
           { t: 'points', items: [
             { title: 'A robust assessment tool', body: 'Businesses set the cut-off mark, time limit and role-specific questions, preview them, then share a link with applicants.' },
             { title: 'Data-driven insight', body: 'If an applicant is flagged for cheating, the system explains why. Businesses can also filter qualified candidates from every submission.' },
           ] },
-          { t: 'img', src: img('HJalqOeGBtGLy4kCODRJorXeQk.png') },
+          { t: 'img', src: img('HJalqOeGBtGLy4kCODRJorXeQk.png'), alt: 'Assessment results with a cheat card flagging a candidate who switched tabs' },
         ],
       },
       {
         label: 'Applicant view',
         heading: 'The applicant view',
         blocks: [
-          { t: 'img', src: img('qJ8xHudhx8mk3PFD6g7moi8EEF4.gif') },
+          { t: 'img', src: img('qJ8xHudhx8mk3PFD6g7moi8EEF4.gif'), alt: 'Applicant walkthrough of the consent form and identity verification steps' },
           { t: 'points', items: [
             { title: 'Applicant verification', body: 'Applicants open the link, fill in their details and take a selfie so Jobified can match them to their bio before the assessment.' },
             { title: 'Monitored assessments', body: 'Applicants are photographed at random during the test. The biometric check confirms the person who applied is the person taking it.' },
           ] },
-          { t: 'img', src: img('8w6XFBNzHe9Zg5nStO9OTEM3jYI.png') },
+          { t: 'img', src: img('8w6XFBNzHe9Zg5nStO9OTEM3jYI.png'), alt: 'Applicant assessment screen with questions and live webcam proctoring' },
         ],
       },
       {
@@ -693,7 +693,7 @@ export const cases: CaseStudy[] = [
             { value: '$9M to $28M', label: 'Yearly profit if the lab results are strong' },
           ] },
           { t: 'p', text: 'We recommended that Heritage fund about $150k of lab research before committing to a licence. The patent is granted, but nobody has shown it working in real asphalt yet. If the lab results show roads lasting at least 15% longer, the opportunity is worth $9M to $28M a year in profit. Below that level, Heritage would lose money on every ton sold.' },
-          { t: 'img', src: img('slide-01.png') },
+          { t: 'img', src: img('slide-01.png'), alt: 'Title slide, Shape memory polymer asphalt patent evaluation and recommendation, with a close-up of the patent plaque' },
         ],
       },
       {
@@ -722,7 +722,7 @@ export const cases: CaseStudy[] = [
         heading: 'Granted, but not yet proven',
         blocks: [
           { t: 'p', text: 'The patent runs until June 2039 and covers the US only. It lists one inventor, and his spin-out company appears inactive. Four standard lab tests would show whether the polymer works. To be profitable, it has to work at 5 lb of polymer per ton of asphalt or less. Heritage would also need a new supplier for the polymer.' },
-          { t: 'img', src: img('slide-04.png') },
+          { t: 'img', src: img('slide-04.png'), alt: 'Patent snapshot showing what the asphalt technology claims, what is proven and what is not yet shown' },
           { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the result each needs to reach' },
         ],
       },
@@ -731,7 +731,7 @@ export const cases: CaseStudy[] = [
         heading: 'Where to sell first',
         blocks: [
           { t: 'p', text: 'Busy state highways ranked first. Road failures there are expensive, and Heritage already sells to state transport departments. Airports and roads in disaster-prone areas came next. Racing tracks buy too little asphalt to matter, and state agencies will not accept track results as proof for public roads.' },
-          { t: 'img', src: img('slide-06.png') },
+          { t: 'img', src: img('slide-06.png'), alt: 'Application concepts compared by failure cost, channel fit, speed and tonnage, with high-stress DOT roads first' },
         ],
       },
       {
@@ -769,7 +769,7 @@ export const cases: CaseStudy[] = [
         heading: 'Prove it, qualify it, then scale it',
         blocks: [
           { t: 'p', text: 'The plan has three phases. First, lab tests show which result level the polymer reaches. Next, a road trial with Indiana’s transport department earns a place on its approved list. Finally, Heritage sells the premium binder through its existing asphalt terminals.' },
-          { t: 'img', src: img('slide-09.png') },
+          { t: 'img', src: img('slide-09.png'), alt: 'Three-phase go-to-market plan to prove the technology in the lab, qualify it with INDOT, then scale through AMI' },
         ],
       },
       {
@@ -782,7 +782,7 @@ export const cases: CaseStudy[] = [
             { title: 'Check the second gate', body: 'If results are significant or better, run a $300k to $400k road pilot. If not, pass.' },
             { title: 'Then license', body: 'An upfront fee plus a 2 to 5% royalty, which still leaves Heritage $8M to $27M a year.' },
           ] },
-          { t: 'img', src: img('slide-11.png') },
+          { t: 'img', src: img('slide-11.png'), alt: 'Pathway recommendation to fund focused research first, then pilot or license based on the results' },
         ],
       },
       {
@@ -822,7 +822,7 @@ export const cases: CaseStudy[] = [
             { value: '4', label: 'Conditions that would bring the fund back' },
           ] },
           { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We set out four conditions that would make the company investable.' },
-          { t: 'img', src: img('slide-02.png') },
+          { t: 'img', src: img('slide-02.png'), alt: 'Executive recommendation to pass on Kinesa Health, which addresses only part of the patient dropout problem' },
         ],
       },
       {
@@ -830,7 +830,7 @@ export const cases: CaseStudy[] = [
         heading: 'What Kinesa Health does',
         blocks: [
           { t: 'p', text: 'Kinesa Health is a pre-revenue medical device company. Its handheld device measures the force, motion, angle and stroke of soft-tissue therapy. Each session is saved in the cloud, and clinicians see reports and dashboards. The company has five clinical trial sites confirmed.' },
-          { t: 'img', src: img('slide-04.png') },
+          { t: 'img', src: img('slide-04.png'), alt: 'The handheld device and four-step workflow for capturing treatment data' },
         ],
       },
       {
@@ -865,7 +865,7 @@ export const cases: CaseStudy[] = [
         heading: 'The cost of winning each customer',
         blocks: [
           { t: 'p', text: 'Using the company’s own figures, the cost to win a new site rises from $4,217 in 2027 to $14,058 in 2030. Earning that cost back from recurring revenue takes 60.7 months. The device itself is designed to last 36 months. The 2027 plan also needs about 150 new sites with less than one full-time salesperson.' },
-          { t: 'img', src: img('slide-09.png') },
+          { t: 'img', src: img('slide-09.png'), alt: 'Revenue projections and unit economics showing customer acquisition costs outgrowing the installed base' },
         ],
       },
       {
@@ -1015,7 +1015,7 @@ for (const c of cases) {
   for (const s of c.sections) s.blocks = s.blocks.map(b => {
     if (b.t !== 'img' || !b.src.startsWith('@')) return b;
     const base = local(c.slug, b.src);
-    return b.src.endsWith('.gif') ? { t: 'loop', src: base + '.mp4', poster: base + '.webp', caption: b.caption } : { ...b, src: base + '.webp' };
+    return b.src.endsWith('.gif') ? { t: 'loop', src: base + '.mp4', poster: base + '.webp', caption: b.caption, alt: b.alt } : { ...b, src: base + '.webp' };
   });
 }
 

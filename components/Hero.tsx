@@ -139,7 +139,7 @@ export default function Hero() {
           <span className="slot">
             {heroPhotos.map((src, i) => (
               <span key={src} className={`frame${i === 0 ? ' on' : ''}`}>
-                <img src={src} alt="" width={704} height={640} loading={i === 0 ? 'eager' : 'lazy'} />
+                <img src={src} alt={i === 0 ? 'Semira Yesufu in the studio' : 'Semira Yesufu seated on a wooden chair'} width={704} height={640} loading={i === 0 ? 'eager' : 'lazy'} />
               </span>
             ))}
           </span>

@@ -134,6 +134,38 @@ export const reads: { title: string; by: string; href?: string }[] = [
 ];
 
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
+/* alt text for each travel photo, keyed by file name */
+export const placeAlts: Record<string, string> = {
+  'znz-boats': 'Boats out on the turquoise sea off Zanzibar',
+  'znz-starfish': 'Holding a red starfish above clear turquoise water in Zanzibar',
+  'znz-spices': 'A colourful market stall in Zanzibar',
+  'znz-terrace': 'Palm trees and a white terrace at golden hour in Zanzibar',
+  'med-minarets': 'Worshippers crossing the courtyard towards a minaret in Medina',
+  'med-airport-hall': 'The latticed white roof of the airport hall in Medina',
+  'med-airport-night': 'Medina airport lit up in blue at night',
+  'med-umbrellas': 'Giant shade umbrellas over the mosque courtyard in Medina',
+  'la-hollywood': 'The Hollywood sign on the hills above Los Angeles',
+  'la-pantages': 'The Pantages Theatre sign on Hollywood Boulevard at dusk',
+  'la-pier': 'Santa Monica Pier at sunset, with the Ferris wheel in the distance',
+  'la-santa-monica': 'Palm trees and a crossing at the entrance to Santa Monica Pier',
+  'nyc-met': 'A sculpture gallery under a skylit vaulted ceiling at the Met in New York',
+  'nyc-flowers': 'A flower stall packed with bright bouquets in New York',
+  'nyc-library': 'People studying under arched windows in a New York library reading room',
+  'nyc-taxis': 'Yellow taxis on a busy avenue lined with tall buildings in New York',
+  'abj-pergola': 'A restaurant with a leafy, lantern-lit ceiling in Abuja',
+  'abj-lounge': 'A lounge with rocking chairs and a wall of hanging plants in Abuja',
+  'abj-neon': 'Neon bottle shapes glowing at night in Abuja',
+  'abj-bar': 'A café with brick walls and white chairs in Abuja',
+  'chi-marina': 'The twin towers of Marina City above the Chicago River',
+  'chi-michigan': 'Skyscrapers and traffic lights in downtown Chicago',
+  'chi-mural': 'Semira standing in front of a black and white Chicago mural',
+  'chi-jordan': 'Looking down on the Michael Jordan statue inside the United Center in Chicago',
+  'bjl-palm': 'A palm tree framing a white building across a lawn in Banjul',
+  'bjl-statue': 'A carved wooden statue by a window at night in Banjul',
+  'bjl-baskets': 'Woven baskets on a white wall in Banjul',
+  'bjl-paradiso': 'The neon Paradiso sign lighting up a street at night in Banjul',
+};
+
 export const places: { city: string; country: string; photos: string[]; tall?: boolean }[] = [
   { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-starfish.webp|50% 50%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: ['/assets/places/med-minarets.webp|50% 62%', '/assets/places/med-airport-hall.webp|50% 40%', '/assets/places/med-airport-night.webp|60% 38%', '/assets/places/med-umbrellas.webp|50% 42%'] },
