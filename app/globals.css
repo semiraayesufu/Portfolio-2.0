@@ -1686,3 +1686,20 @@ body{font-weight:420}
 }
 @media (min-width:901px){.cover .cover-foot .lenses{max-width:58ch;width:100%}}
 @media (min-width:901px){.cover .cover-foot{column-gap:40px}.cover .cover-foot .hero-now dd{white-space:nowrap}}
+/* Slightly larger Newsreader text across the site */
+:root{--t:clamp(20px,18px + .5vw,24px)}
+.cover .cover-foot .lenses,.cover .cover-foot .hero-now dd{font-size:clamp(20px,1.65vw,23px)}
+.rec-grid span{font-size:19px}
+.card-cap{font-size:clamp(20px,1.6vw,22px)}
+.card-line,.ct-list span,.ab3-reads em{font-size:clamp(18px,1.4vw,19px)}
+.arch-blurb,.ct-lede,.ab5-row2 .ab3-text p,.ab5-list li{font-size:clamp(20px,1.6vw,23px)}
+.arch-head .arch-name,.ab3-index .ab3-cols li,.ct-list b{font-size:clamp(19px,1.5vw,22px)}
+@media (max-width:700px){
+  :root{--t:19px}
+  .cover .cover-foot .lenses,.cover .cover-foot .hero-now dd{font-size:19px}
+  .ct-lede,.arch-blurb,.ab5-row2 .ab3-text p,.ab5-list li,.ab3-index .ab3-cols li,.ct-list b,.arch-head .arch-name{font-size:19px}
+  .rec-grid span,.ct-list span,.arch-what,.arch-tag,.card-line{font-size:17px}
+}
+@media (min-width:901px){.cover .cover-foot .lenses{text-wrap:wrap}}
+@media (min-width:901px){.cover .cover-foot{grid-template-columns:minmax(0,1fr) auto;position:relative;padding-right:48px}.cover .cover-foot .down{position:absolute;right:0;bottom:4px}}
+@media (min-width:901px){.cover .cover-foot .lenses{text-wrap:pretty;max-width:none}.cover .cover-foot{column-gap:56px}}
