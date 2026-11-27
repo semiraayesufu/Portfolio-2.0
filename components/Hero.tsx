@@ -4,7 +4,6 @@
 import { useEffect, useRef } from 'react';
 import { heroPhotos, nameHome } from '@/lib/content';
 import { useSound } from './Sound';
-import Lines from './Lines';
 import WorkedWith from './WorkedWith';
 
 const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
@@ -97,6 +96,14 @@ export default function Hero() {
       const i = [...n.querySelectorAll('.ch')].indexOf(ch);
       pluckRef.current(NOTES[Math.max(0, i) % NOTES.length]);
     };
+    /* hovering the name plays the next bar of the Gymnopédie, one bar at a time */
+    let barStep = 0, lastBar = 0;
+    const hum = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement).closest('.word, .pic')) return;
+      const now = performance.now(); if (now - lastBar < 1100) return; lastBar = now;
+      barRef.current(SCORE[barStep % SCORE.length]); barStep++;
+    };
+    n.addEventListener('pointerover', hum);
     const leave = () => { prev = null; n.querySelectorAll<HTMLElement>('.ch[data-hit]').forEach(x => delete x.dataset.hit); };
     n.addEventListener('pointerover', over); n.addEventListener('pointerleave', leave);
 
@@ -118,7 +125,7 @@ export default function Hero() {
       timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
-      n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);
+      n.removeEventListener('pointerover', over); n.removeEventListener('pointerover', hum); n.removeEventListener('pointerleave', leave);
     };
   }, []);
 
@@ -141,12 +148,12 @@ export default function Hero() {
         <WorkedWith />
       </div>
       <div className="cover-foot">
-        <Lines className="lenses" instant>
-          I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
-        </Lines>
-        <dl className="hero-now">
-          <div><dt>Currently</dt><dd>MBA candidate at Kelley School of Business</dd></div>
-          <div><dt>Previously</dt><dd>AI Strategist at The New York Times</dd></div>
+        <dl className="hero-facts">
+          <div><dt className="r-build">Builder</dt><dd>Turning ideas into working systems</dd></div>
+          <div><dt className="r-design">Designer</dt><dd>Making complex experiences feel simple</dd></div>
+          <div><dt className="r-strat">Strategist</dt><dd>Knowing what moves the business</dd></div>
+          <div><dt>Currently</dt><dd>MBA candidate, Kelley School of Business</dd></div>
+          <div><dt>Previously</dt><dd>AI Strategist, The New York Times</dd></div>
         </dl>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>
