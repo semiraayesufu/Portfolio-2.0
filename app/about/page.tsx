@@ -6,7 +6,11 @@ import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
 import { hobbies, passions, reads, screen, site } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'About Semira Yesufu' };
+export const metadata: Metadata = {
+  title: 'About Semira Yesufu',
+  description: 'Semira Yesufu is a builder, designer and strategist from Nigeria. Founding PM at Blue Fintech, founder of Path4Her, former AI Strategist at The New York Times and MBA candidate at Kelley School of Business.',
+  alternates: { canonical: '/about/' },
+};
 
 const Go = () => <svg className="wr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
 

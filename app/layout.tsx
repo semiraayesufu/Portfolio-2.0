@@ -9,21 +9,63 @@ import { Analytics } from '@vercel/analytics/next';
 export const metadata: Metadata = {
   metadataBase: new URL('https://semirayesufu.com'),
   title: 'Semira Yesufu | Builder, Designer and Strategist',
-  description: "I'm Semira, a builder, designer and strategist working across product, AI and strategy.",
+  description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
+  alternates: { canonical: '/' },
+  authors: [{ name: 'Semira Yesufu', url: 'https://semirayesufu.com' }],
+  creator: 'Semira Yesufu',
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   openGraph: {
     type: 'website',
     url: 'https://semirayesufu.com',
     siteName: 'Semira Yesufu',
     title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I'm Semira, a builder, designer and strategist.",
+    description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Semira Yesufu, builder, designer and strategist' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I'm Semira, a builder, designer and strategist.",
+    description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
     images: ['/og.jpg'],
   },
+};
+
+/* Tells search engines who this site is about, so a search for the name can show it as her profile. */
+const personLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://semirayesufu.com/#semira',
+      name: 'Semira Yesufu',
+      url: 'https://semirayesufu.com',
+      image: 'https://semirayesufu.com/assets/about-portrait.webp',
+      description: 'Builder, designer and strategist working across AI, fintech and media.',
+      jobTitle: 'MBA Candidate',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' },
+      alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' }],
+      knowsAbout: ['Product management', 'Artificial intelligence', 'AI strategy', 'Product design', 'Fintech', 'Business strategy', 'Venture capital'],
+      founder: { '@type': 'Organization', name: 'Path4Her' },
+      sameAs: [
+        'https://www.linkedin.com/in/semirayesufu',
+        'https://medium.com/@semirayesufu',
+        'https://www.instagram.com/semira.yesufu',
+        'https://github.com/semiraayesufu',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://semirayesufu.com/#site',
+      url: 'https://semirayesufu.com',
+      name: 'Semira Yesufu',
+      publisher: { '@id': 'https://semirayesufu.com/#semira' },
+    },
+    {
+      '@type': 'ProfilePage',
+      url: 'https://semirayesufu.com/about/',
+      mainEntity: { '@id': 'https://semirayesufu.com/#semira' },
+    },
+  ],
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0C0C0C' };
@@ -41,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
         <a className="skip" href="#main">Skip to content</a>
         <SoundProvider>
           <Progress />
