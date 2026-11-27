@@ -131,6 +131,7 @@ export const screen = [
   { title: 'Brooklyn Nine-Nine' },
   { title: 'Gossip Girl' },
   { title: 'Suits' },
+  { title: 'I Said What I Said, the podcast' },
 ];
 
 /* pieces I keep going back to; add more as you find them */
