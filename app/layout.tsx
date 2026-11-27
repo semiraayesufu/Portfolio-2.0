@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         <SoundProvider>
           <Progress />
           <SmoothScroll />

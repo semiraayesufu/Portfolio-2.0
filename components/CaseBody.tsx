@@ -12,7 +12,7 @@ function Render({ b }: { b: Block }) {
     case 'h3': return <h3 className="cs-h3">{b.text}</h3>;
     case 'list': return <ul className="cs-list">{b.items.map(i => <li key={i}>{i}</li>)}</ul>;
     case 'points': return (
-      <div className="cs-points">{b.items.map(i => <div key={i.title}><h4>{i.title}</h4><p>{i.body}</p></div>)}</div>
+      <div className="cs-points">{b.items.map(i => <div key={i.title}><h3>{i.title}</h3><p>{i.body}</p></div>)}</div>
     );
     case 'callout': return (
       <div className="cs-callout">
@@ -33,7 +33,7 @@ function Render({ b }: { b: Block }) {
     );
     case 'img': return (
       <figure className={`cs-fig${b.tall ? ' tall' : ''}`}>
-        <img src={b.src} alt={b.alt ?? b.caption ?? 'Case study image'} loading="lazy" decoding="async" />
+        <img src={b.src} alt={b.alt ?? b.caption ?? 'Case study image'} loading="lazy" decoding="async" tabIndex={0} />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );

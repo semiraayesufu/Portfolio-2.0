@@ -34,7 +34,7 @@ export default function Testimonials() {
     <div className="tm">
       <h2 className="tm-head">Testimonials</h2>
       <div className="tm-stage">
-        <div className="tm-track" ref={track} role="group" aria-roledescription="carousel" aria-label="Testimonials" data-lenis-prevent>
+        <div className="tm-track" ref={track} tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Testimonials" data-lenis-prevent>
           {voices.map((v, k) => (
             <figure key={v.name} className="tm-card" aria-label={`${k + 1} of ${n}`}>
               <blockquote>“{lit(v.quote)}”</blockquote>
