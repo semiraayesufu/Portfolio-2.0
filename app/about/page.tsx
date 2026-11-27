@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
-import { hobbies, passions, reads, screen, site } from '@/lib/content';
+import { awards, hobbies, passions, reads, screen, site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'About Semira Yesufu',
@@ -51,6 +51,20 @@ export default function About() {
             <div className="ab5-cell ab5-row2">
               <h2 className="ab5-k">Things I’m passionate about lately</h2>
               <ul className="ab5-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
+            </div>
+          </section>
+
+          {/* awards and fellowships, in the same archive layout */}
+          <section className="ab3-sec ab5-ruled" aria-labelledby="awards-h">
+            <div className="arch">
+              <div className="arch-intro">
+                <p className="ab3-k"><span className="hl hl-pink">Recognition</span></p>
+                <h2 id="awards-h" className="arch-title">Awards and fellowships</h2>
+                <p className="arch-blurb">Competitions I’ve won and programmes I’ve been chosen for.</p>
+              </div>
+              <ul className="ab-awards">
+                {awards.map(a => <li key={a.name}><b>{a.name}</b><span>{a.note}</span></li>)}
+              </ul>
             </div>
           </section>
 
