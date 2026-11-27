@@ -1,5 +1,5 @@
 'use client';
-/* Growth as a field of dots, after The Pudding's democracy story.
+/* Growth as a crowd of small people, after The Pudding's democracy story.
    Scrolling grows the field from the real starting figure to the real end figure,
    while short cards explain what drove it. Colours come from the site's own palette,
    matched to each project's card. Reduced motion shows the finished field. */
@@ -25,7 +25,7 @@ export const stories: Record<string, Story> = {
     hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'users', endLabel: '50,000+',
     axis: ['Start', 'Six months'],
     cards: [
-      <>Blue started with <b>500 users</b>. Each dot is 50 of them.</>,
+      <>Blue started with <b>500 users</b>. Each figure is 50 of them.</>,
       <>Paying by phone number meant anyone could receive money, even without Blue. That <b>broadened our reach</b>.</>,
       <>User testing put <b>Scan, Pay, Receive and Wallet</b> on the home screen, bringing our QR and barcode payments to the front.</>,
       <>The turning point was pitch decks that onboarded <b>retail businesses</b> onto BlueBusiness.</>,
@@ -37,7 +37,7 @@ export const stories: Record<string, Story> = {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',
     axis: ['Before', 'End of 2024'],
     cards: [
-      <>Before the redesign, Selar had <b>800,000 users</b>. Each dot is 1,500 of them.</>,
+      <>Before the redesign, Selar had <b>800,000 users</b>. Each dot here is a new user arriving.</>,
       <>New users were shown features that had nothing to do with them, and many <b>dropped off</b>.</>,
       <>I personalised onboarding. Creators, affiliates and customers each got <b>their own path and dashboard</b>.</>,
       <>A chat widget tailored to each journey cut <b>support costs by 50%</b> and new user drop-off by <b>20%</b>.</>,
@@ -46,20 +46,6 @@ export const stories: Record<string, Story> = {
     summary: 'Selar grew from 800,000 users to 1.5 million by the end of 2024. Personalised onboarding gave creators, affiliates and customers their own path and dashboard, and a tailored chat widget cut support costs by 50% and new user drop-off by 20%. The platform processed over $7 million in sales.',
   },
 };
-
-/* the same scatter on every load: a small seeded random */
-function seeded(n: number) {
-  let s = 20240501;
-  const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const pts: { x: number; y: number; r: number }[] = [];
-  for (let i = 0; i < n; i++) {
-    /* early dots gather near the middle, later ones spread out */
-    const spread = 0.12 + 0.88 * Math.sqrt(i / n);
-    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * spread;
-    pts.push({ x: 0.5 + Math.cos(a) * d * 0.5, y: 0.5 + Math.sin(a) * d * 0.46, r: 0.7 + r() * 0.9 });
-  }
-  return pts;
-}
 
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');
@@ -77,7 +63,24 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pts = seeded(MAX);
+    /* a grid of seats that fills from the middle outward, a little unevenly */
+    let cells: { x: number; y: number }[] = [], order: number[] = [], cell = 10;
+    const layout = () => {
+      const top = w < 700 ? 150 : Math.max(260, h * 0.28), bottom = w < 700 ? 120 : 140;
+      const aw = w * 0.92, ah = Math.max(120, h - top - bottom);
+      const cols = Math.max(10, Math.round(Math.sqrt(MAX * aw / ah))), rows = Math.ceil(MAX / cols);
+      cell = Math.min(aw / cols, ah / rows);
+      const ox = (w - cols * cell) / 2 + cell / 2, oy = top + (ah - rows * cell) / 2 + cell / 2;
+      cells = []; for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) cells.push({ x: ox + q * cell, y: oy + r * cell });
+      let sd = 7; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const cx = w / 2, cy = oy + (rows * cell) / 2;
+      order = cells.map((c, k) => [k, Math.hypot((c.x - cx) / aw, (c.y - cy) / ah) + rnd() * 0.18] as [number, number]).sort((a, b) => a[1] - b[1]).map(a => a[0]).slice(0, MAX);
+    };
+    /* a tiny person: a round head over rounded shoulders */
+    const person = (x: number, y: number, s: number) => {
+      ctx.beginPath(); ctx.arc(x, y - s * 0.2, s * 0.17, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x, y + s * 0.3, s * 0.29, s * 0.3, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    };
     const born = new Float32Array(MAX).fill(-1);
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, shown = 0, last = -1, col = [174, 151, 255], seen = 0;
@@ -88,6 +91,7 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layout();
     };
     const read = () => {
       if (reduce) return 1;
@@ -105,16 +109,16 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
       ctx.clearRect(0, 0, w, h);
       const [cr, cg, cb] = col;
       for (let i = 0; i < shown; i++) {
-        const age = (now - born[i]) / 1400; // new dots glow, then settle
-        const x = w / 2 + (pts[i].x - 0.5) * w * 0.94, y = h / 2 + 20 + ((pts[i].y - 0.5) / 0.46) * h * 0.7;
-        const rad = pts[i].r * (w < 600 ? 1.15 : 1.5);
+        const age = (now - born[i]) / 1400; // new people glow and pop in, then settle
+        const c = cells[order[i]]; if (!c) continue;
+        const pop = age < 1 ? 0.7 + 0.3 * Math.min(1, age * 3) : 1;
         if (age < 1) {
           const k = 1 - age;
-          ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.22 * k})`;
-          ctx.beginPath(); ctx.arc(x, y, rad * (2.4 + 2 * k), 0, 7); ctx.fill();
-          ctx.fillStyle = `rgba(${cr},${cg},${cb},${1 - 0.45 * age})`;
-        } else ctx.fillStyle = `rgba(${cr},${cg},${cb},.55)`;
-        ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.2 * k})`;
+          ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.62, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${1 - 0.4 * age})`;
+        } else ctx.fillStyle = `rgba(${cr},${cg},${cb},.6)`;
+        person(c.x, c.y, cell * 0.86 * pop);
       }
       raf = requestAnimationFrame(draw);
     };
@@ -143,8 +147,8 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
           <span>{s.unit}</span>
         </div>
         <ul className="dg-key">
-          <li><i className="k-old" />{fmt(s.perDot)} {s.unit}</li>
-          <li><i className="k-new" />Just joined</li>
+          <li><svg viewBox="0 0 10 10" className="k-old k-person"><circle cx="5" cy="3" r="1.8" /><path d="M1.9 10a3.1 3.1 0 0 1 6.2 0z" /></svg>{fmt(s.perDot)} {s.unit}</li>
+          <li><svg viewBox="0 0 10 10" className="k-new k-person"><circle cx="5" cy="3" r="1.8" /><path d="M1.9 10a3.1 3.1 0 0 1 6.2 0z" /></svg>Just joined</li>
         </ul>
         <div className="dg-axis">
           <span>{s.axis[0]}</span>
