@@ -109,9 +109,10 @@ export const passions = [
   'Applied AI that makes people, products and workforces ten times more effective',
   'Venture capital for female founders building for the problems women face every day',
   'Democratising access to AI and closing the gap for the people left out',
-  'The creator economy',
-  'Technology access for women in emerging markets',
-  'Mobile money and financial inclusion in emerging markets',
+  'Human-centred design and experiences',
+  'Healthcare that works for everyone, everywhere',
+  'Payment infrastructure that lets anyone, anywhere, sell to the world',
+  'Storytelling across films, books and music',
 ];
 
 export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey', 'Window shopping'];
