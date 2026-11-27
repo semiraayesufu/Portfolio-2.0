@@ -16,6 +16,7 @@ export type Block =
   | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
   | { t: 'stats'; items: { value: string; label: string }[] }
   | { t: 'callout'; title?: string; items: string[] }
+  | { t: 'dots' }
   | { t: 'verdicts'; items: { claim: string; finding: string; verdict: string; tone: 'no' | 'mixed' | 'yes' }[] };
 
 export type Section = { label: string; heading: string; blocks: Block[] };
@@ -537,6 +538,7 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'Launched on schedule in six months, with strong beta adoption',
         blocks: [
+          { t: 'dots' },
           { t: 'stats', items: [
             { value: '50,000+', label: 'Users, up from 500, after pitch decks that onboarded retail businesses' },
             { value: '50%', label: 'Lower recurring infrastructure costs through new vendors' },
