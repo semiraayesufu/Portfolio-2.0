@@ -3,7 +3,7 @@ import SiteHeader from '@/components/SiteHeader';
 import Fun from '@/components/Fun';
 import Footer from '@/components/Footer';
 
-export const metadata: Metadata = { title: 'Fun with Semira Yesufu' };
+export const metadata: Metadata = { title: 'Fun with Semira Yesufu', alternates: { canonical: '/fun/' } };
 
 export default function FunPage() {
   return (
