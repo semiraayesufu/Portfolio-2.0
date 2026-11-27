@@ -1676,3 +1676,5 @@ body{font-weight:420}
 .cover-foot .lenses .r-build,.cover-foot .lenses .r-design,.cover-foot .lenses .r-strat{font-weight:400}
 .cover-foot .lenses{max-width:46ch}
 @media (max-width:700px){.cover-foot .lenses,.cover-foot .hero-now dd{font-size:18px}}
+/* Hero foot lines up with the same content width as every section below */
+.cover-foot{width:100%;max-width:calc(var(--wrap) - 2 * var(--gut));margin-inline:auto;justify-self:center}
