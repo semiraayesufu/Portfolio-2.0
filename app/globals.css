@@ -1678,3 +1678,11 @@ body{font-weight:420}
 @media (max-width:700px){.cover-foot .lenses,.cover-foot .hero-now dd{font-size:18px}}
 /* Hero foot lines up with the same content width as every section below */
 .cover-foot{width:100%;max-width:calc(var(--wrap) - 2 * var(--gut));margin-inline:auto;justify-self:center}
+/* Give the lenses room: Currently moves to the right edge, beside the arrow */
+@media (min-width:901px){
+  .cover-foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(32px,4vw,64px);align-items:end}
+  .cover-foot .lenses{max-width:52ch}
+  .cover-foot .hero-now{justify-self:end;width:auto}
+}
+@media (min-width:901px){.cover .cover-foot .lenses{max-width:58ch;width:100%}}
+@media (min-width:901px){.cover .cover-foot{column-gap:40px}.cover .cover-foot .hero-now dd{white-space:nowrap}}
