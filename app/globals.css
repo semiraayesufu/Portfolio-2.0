@@ -1703,3 +1703,8 @@ body{font-weight:420}
 @media (min-width:901px){.cover .cover-foot .lenses{text-wrap:wrap}}
 @media (min-width:901px){.cover .cover-foot{grid-template-columns:minmax(0,1fr) auto;position:relative;padding-right:48px}.cover .cover-foot .down{position:absolute;right:0;bottom:4px}}
 @media (min-width:901px){.cover .cover-foot .lenses{text-wrap:pretty;max-width:none}.cover .cover-foot{column-gap:56px}}
+/* About: roles as the headline, a one-line intro under it */
+.ab5-roles{font-size:clamp(44px,7.4vw,112px);line-height:.98;text-wrap:balance}
+.ab5-roles .r-build{color:var(--c-green)}.ab5-roles .r-design{color:var(--c-pink)}.ab5-roles .r-strat{color:var(--c-violet)}
+.ab5-role{text-transform:none;letter-spacing:0;font-size:clamp(20px,1.7vw,24px);color:var(--ink);max-width:40ch;margin-inline:auto}
+@media (max-width:700px){.ab5-roles{font-size:40px}.ab5-role{font-size:19px}}
