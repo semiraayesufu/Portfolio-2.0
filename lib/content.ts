@@ -21,6 +21,7 @@ export const site = {
   email: 'ysemiraefe@gmail.com',
   linkedin: 'https://www.linkedin.com/in/semirayesufu',
   medium: 'https://medium.com/@semirayesufu',
+  github: 'https://github.com/semiraayesufu',
   instagram: 'https://www.instagram.com/semira.yesufu',
   resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?tab=t.0',
 };
@@ -115,11 +116,11 @@ export const passions = [
   'Storytelling across films, books and music',
 ];
 
-export const hobbies = ['Travelling', 'Watching films', 'Writing', 'Documenting my journey', 'Window shopping'];
+export const hobbies = ['Travelling', 'Watching movies', 'Writing', 'Documenting my journey', 'Window shopping'];
 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
-  { title: 'The Odyssey' },
+  { title: 'Breath of Life' },
   { title: 'Brooklyn Nine-Nine' },
   { title: 'Gossip Girl' },
   { title: 'Suits' },

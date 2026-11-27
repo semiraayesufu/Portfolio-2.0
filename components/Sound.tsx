@@ -4,7 +4,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 export type Bar = { bass: number; chord: number[]; melody: [number, number, number][] };
-type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void; chord: (freqs: number[]) => void; bar: (b: Bar) => void };
+type Ctx = { on: boolean; toggle: () => void; pluck: (freq: number) => void; piano: (freq: number) => void; chord: (freqs: number[]) => void; bar: (b: Bar, tap?: boolean) => void };
 const SoundCtx = createContext<Ctx>({ on: true, toggle: () => {}, pluck: () => {}, piano: () => {}, chord: () => {}, bar: () => {} });
 export const useSound = () => useContext(SoundCtx);
 
@@ -71,14 +71,19 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   }, [note]);
   const piano = useCallback((f: number) => chord([f]), [chord]);
   /* one bar of a waltz: bass on beat one, the chord on beat two, melody notes as [freq, beat, beats long] */
-  const bar = useCallback((b: Bar) => {
+  const bar = useCallback((b: Bar, tap = false) => {
     if (!onRef.current) return;
-    const c = ctx.current; if (!c || c.state !== 'running') return;
-    const beat = 0.62, t = c.currentTime + 0.03;
-    if (b.bass) note(c, b.bass, t, 0.07, 2.2);
-    b.chord.forEach((f, i) => note(c, f, t + beat + i * 0.012, 0.035, 1.6));
-    b.melody.forEach(([f, at, len]) => note(c, f, t + at * beat, 0.1, Math.max(1.2, len * beat + 0.8)));
-  }, [note]);
+    const c = tap ? ac() : ctx.current; if (!c) return;
+    const play = () => {
+      const beat = 0.62, t = c.currentTime + 0.03;
+      if (b.bass) note(c, b.bass, t, 0.07, 2.2);
+      b.chord.forEach((f, i) => note(c, f, t + beat + i * 0.012, 0.035, 1.6));
+      b.melody.forEach(([f, at, len]) => note(c, f, t + at * beat, 0.1, Math.max(1.2, len * beat + 0.8)));
+    };
+    /* a tap on a phone wakes the audio first, then plays */
+    if (c.state === 'running') play();
+    else if (tap) c.resume().then(play).catch(() => {});
+  }, [note, ac]);
 
   useEffect(() => {
     /* a click or key press only unlocks audio; the hero music is the site's only sound */
