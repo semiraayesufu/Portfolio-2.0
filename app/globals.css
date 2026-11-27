@@ -1287,9 +1287,11 @@ body{font-weight:420}
 
 /* Cogenthubcx.ai: deep navy with a glowing network mesh, after the company's own banner */
 .card-art.is-mesh{background:
-  radial-gradient(55% 35% at 40% 60%,rgba(110,90,255,.45),transparent 70%),
-  radial-gradient(45% 30% at 75% 45%,rgba(60,130,255,.35),transparent 70%),
-  linear-gradient(170deg,#03031A 0%,#080A3A 55%,#0D0B4A 100%)}
+  radial-gradient(42% 48% at 18% 24%,#2E97A2 0%,rgba(46,151,162,0) 72%),
+  radial-gradient(40% 42% at 86% 14%,#7FA7CC 0%,rgba(127,167,204,0) 72%),
+  radial-gradient(48% 50% at 88% 90%,#CDBDFF 0%,rgba(205,189,255,0) 72%),
+  radial-gradient(40% 40% at 12% 88%,#6A5ACF 0%,rgba(106,90,207,0) 72%),
+  linear-gradient(160deg,#4F7FBE 0%,#6873CC 55%,#8A74DC 100%)}
 .card-art.is-mesh .card-mark{position:relative;z-index:1}
 
 /* light mode keeps the film grain too: darken instead of lighten so it shows on white */

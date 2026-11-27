@@ -100,11 +100,21 @@ export default function Hero() {
     /* hovering the name plays the next bar of Für Elise */
     let barStep = 0, lastBar = 0;
     const hum = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
       if (!(e.target as HTMLElement).closest('.word, .pic')) return;
       const now = performance.now(); if (now - lastBar < 1700) return; lastBar = now;
       barRef.current(SCORE[barStep % SCORE.length]); barStep++;
     };
     n.addEventListener('pointerover', hum);
+    /* phones have no hover, so tapping the name plays the next bar */
+    let lastTap = 0;
+    const tap = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') return;
+      if (!(e.target as HTMLElement).closest('.word, .pic')) return;
+      const now = performance.now(); if (now - lastTap < 600) return; lastTap = now;
+      barRef.current(SCORE[barStep % SCORE.length], true); barStep++;
+    };
+    n.addEventListener('pointerup', tap);
     const leave = () => { prev = null; n.querySelectorAll<HTMLElement>('.ch[data-hit]').forEach(x => delete x.dataset.hit); };
     n.addEventListener('pointerover', over); n.addEventListener('pointerleave', leave);
 
@@ -126,7 +136,7 @@ export default function Hero() {
       timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
-      n.removeEventListener('pointerover', over); n.removeEventListener('pointerover', hum); n.removeEventListener('pointerleave', leave);
+      n.removeEventListener('pointerover', over); n.removeEventListener('pointerover', hum); n.removeEventListener('pointerup', tap); n.removeEventListener('pointerleave', leave);
     };
   }, []);
 
