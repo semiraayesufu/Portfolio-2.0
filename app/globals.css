@@ -1652,3 +1652,7 @@ body{font-weight:420}
 /* Hero portraits: black and white, colour on hover */
 .name .slot .frame img{filter:grayscale(1) contrast(1.05);transition:filter .5s ease,transform 1.4s var(--swap)}
 .name .pic:hover .slot .frame img{filter:none}
+/* Every photo in full colour */
+.name .slot .frame img,.name .pic:hover .slot .frame img,.ab5-pic img,.ab5-pic:hover img,.pl-photos .pl-tile img{filter:none}
+.ab3-banner{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.72) 100%),#0b0b0d url(/assets/places/travel-banner.webp) center 55%/cover no-repeat}
+.ab3-banner{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),#0b0b0d url(/assets/places/travel-banner.webp) center 55%/cover no-repeat}
