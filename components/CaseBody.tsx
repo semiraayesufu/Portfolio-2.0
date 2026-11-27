@@ -10,7 +10,7 @@ const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 function Render({ b }: { b: Block }) {
   switch (b.t) {
     case 'p': return <p className="cs-p">{b.text}</p>;
-    case 'dots': return <DotGrowth />;
+    case 'dots': return <DotGrowth story={b.story} />;
     case 'h3': return <h3 className="cs-h3">{b.text}</h3>;
     case 'list': return <ul className="cs-list">{b.items.map(i => <li key={i}>{i}</li>)}</ul>;
     case 'points': return (
