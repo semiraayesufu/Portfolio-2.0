@@ -38,16 +38,16 @@ export default function Hero() {
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
     const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
-    /* every switch plays the next bar of Erik Satie's Gymnopédie No. 1 (1888, public domain):
-       the waltz bass, the floating Gmaj7 and Dmaj7 chords, and its opening melody */
-    const G = { bass: 98.0, chord: [246.94, 293.66, 369.99] }, D = { bass: 146.83, chord: [220.0, 277.18, 369.99] };
+    /* hovering the name plays the opening of Beethoven's Für Elise (1810, public domain), one bar at a time */
+    const E5 = 659.26, Ds5 = 622.25, D5 = 587.33, C5 = 523.25, B4 = 493.88, A4 = 440, Gs4 = 415.3, E4 = 329.63, C4 = 261.63;
+    const Am = { bass: 110, chord: [164.81, 220] }, E = { bass: 82.41, chord: [164.81, 207.65] };
     const SCORE = [
-      { ...G, melody: [[739.99, 1, 1], [880.0, 2, 1]] },
-      { ...D, melody: [[783.99, 0, 1], [739.99, 1, 1], [554.37, 2, 1]] },
-      { ...G, melody: [[493.88, 0, 1], [554.37, 1, 1], [587.33, 2, 1]] },
-      { ...D, melody: [[440.0, 0, 3]] },
-      { ...G, melody: [[369.99, 0, 3]] },
-      { ...D, melody: [] },
+      { bass: 0, chord: [], melody: [[E5, 0, .5], [Ds5, .5, .5], [E5, 1, .5], [Ds5, 1.5, .5], [E5, 2, .5], [B4, 2.5, .5]] },
+      { ...Am, melody: [[D5, 0, .5], [C5, .5, .5], [A4, 1, 2]] },
+      { ...E, melody: [[C4, 0, .5], [E4, .5, .5], [A4, 1, .5], [B4, 1.5, 1.5]] },
+      { ...Am, melody: [[E4, 0, .5], [Gs4, .5, .5], [B4, 1, .5], [C5, 1.5, 1.5]] },
+      { bass: 0, chord: [], melody: [[E4, 0, .5], [E5, .5, .5], [Ds5, 1, .5], [E5, 1.5, .5], [Ds5, 2, .5], [E5, 2.5, .5]] },
+      { ...Am, melody: [[B4, 0, .5], [D5, .5, .5], [C5, 1, .5], [A4, 1.5, 1.5]] },
     ] as { bass: number; chord: number[]; melody: [number, number, number][] }[];
     let inView = true;
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
@@ -97,11 +97,11 @@ export default function Hero() {
       const i = [...n.querySelectorAll('.ch')].indexOf(ch);
       pluckRef.current(NOTES[Math.max(0, i) % NOTES.length]);
     };
-    /* hovering the name plays the next bar of the Gymnopédie, one bar at a time */
+    /* hovering the name plays the next bar of Für Elise */
     let barStep = 0, lastBar = 0;
     const hum = (e: PointerEvent) => {
       if (!(e.target as HTMLElement).closest('.word, .pic')) return;
-      const now = performance.now(); if (now - lastBar < 1100) return; lastBar = now;
+      const now = performance.now(); if (now - lastBar < 1700) return; lastBar = now;
       barRef.current(SCORE[barStep % SCORE.length]); barStep++;
     };
     n.addEventListener('pointerover', hum);
