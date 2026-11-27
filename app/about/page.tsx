@@ -19,8 +19,8 @@ export default function About() {
           {/* hero, after sequoiacap.com/people: centred name, then a ruled two-by-two frame */}
           <header className="ab5-hero">
             <p className="ab5-kick"><span className="hl">About</span></p>
-            <h1 className="ab5-name">Semira Yesufu</h1>
-            <p className="ab5-role">Builder, designer and strategist</p>
+            <h1 className="ab5-name ab5-roles"><span className="r-build">Builder</span>, <span className="r-design">designer</span> and <span className="r-strat">strategist</span></h1>
+            <p className="ab5-role">Hi, I’m Semira. I turn ideas into products people love and businesses that grow.</p>
             <ul className="ab5-social" aria-label="Find me elsewhere">
               <li><a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a></li>
               <li><a href={site.medium} target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.6" cy="12" rx="5.6" ry="5.8"/><ellipse cx="16.1" cy="12" rx="2.8" ry="5.4"/><ellipse cx="21.1" cy="12" rx="1" ry="4.9"/></svg></a></li>
@@ -45,7 +45,7 @@ export default function About() {
               <a className="ct-cv ab5-cv" href="https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></a>
             </div>
             <div className="ab5-cell ab5-row2">
-              <h2 className="ab5-k">Passionate about lately</h2>
+              <h2 className="ab5-k">Things I’m passionate about lately</h2>
               <ul className="ab5-list">{passions.map(p => <li key={p}>{p}</li>)}</ul>
             </div>
           </section>
