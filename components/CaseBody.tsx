@@ -5,13 +5,19 @@ import CaseToc from '@/components/CaseToc';
 import CaseZoom from '@/components/CaseZoom';
 import DotGrowth from '@/components/DotGrowth';
 import FlowStory from '@/components/FlowStory';
+import HeartStory from '@/components/HeartStory';
+import TimeRace from '@/components/TimeRace';
 
 const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function Render({ b }: { b: Block }) {
   switch (b.t) {
     case 'p': return <p className="cs-p">{b.text}</p>;
-    case 'dots': return b.story === 'selar' ? <FlowStory /> : <DotGrowth story={b.story} />;
+    case 'dots':
+      if (b.story === 'selar') return <FlowStory />;
+      if (b.story === 'show-love') return <HeartStory />;
+      if (b.story === 'nyt') return <TimeRace />;
+      return <DotGrowth story={b.story} />;
     case 'h3': return <h3 className="cs-h3">{b.text}</h3>;
     case 'list': return <ul className="cs-list">{b.items.map(i => <li key={i}>{i}</li>)}</ul>;
     case 'points': return (
