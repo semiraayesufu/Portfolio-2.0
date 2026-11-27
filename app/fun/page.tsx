@@ -9,7 +9,7 @@ export default function FunPage() {
   return (
     <>
       <SiteHeader current="Fun" />
-      <main className="ct-page">
+      <main id="main" className="ct-page">
         <div className="wrap">
           <Fun />
           <Footer />

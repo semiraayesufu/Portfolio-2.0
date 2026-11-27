@@ -60,7 +60,7 @@ function Noughts() {
           <span>You <b>{score.you}</b></span><span>Me <b>{score.me}</b></span><span>Draws <b>{score.draw}</b></span>
         </p>
       </div>
-      <div className="ttt" role="grid" aria-label="Noughts and crosses board">
+      <div className="ttt" role="group" aria-label="Noughts and crosses board">
         {board.map((v, i) => (
           <button key={i} type="button" className={`ttt-cell${w?.line.includes(i) ? ' win' : ''}${v ? ' ' + v.toLowerCase() : ''}`}
             onClick={() => play(i)} disabled={!!v || over || thinking} aria-label={v ? `Square ${i + 1}, ${v}` : `Square ${i + 1}, empty`}>

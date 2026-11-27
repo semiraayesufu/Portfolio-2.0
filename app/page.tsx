@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader home />
-      <main>
+      <main id="main">
         <Hero />
         <section className="rec-full" aria-label="Currently and the record">
           <div className="wrap"><Record /></div>

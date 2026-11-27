@@ -38,7 +38,7 @@ export default async function CasePage({ params }: Props) {
   return (
     <>
       <SiteHeader current="Projects" />
-      <main className="cs">
+      <main id="main" className="cs">
         <nav className="cs-crumb" aria-label="Breadcrumb">
           <Link href="/#work"><span aria-hidden="true">←</span> Projects</Link><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
         </nav>

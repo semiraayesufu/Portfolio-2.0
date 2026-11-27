@@ -14,7 +14,7 @@ export default function About() {
   return (
     <>
       <SiteHeader current="About" />
-      <main className="ab3">
+      <main id="main" className="ab3">
         <div className="wrap">
           {/* hero, after sequoiacap.com/people: centred name, then a ruled two-by-two frame */}
           <header className="ab5-hero">
