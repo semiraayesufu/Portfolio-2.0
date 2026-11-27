@@ -13,7 +13,7 @@ const services = [
 const elsewhere: { name: string; handle: string; hover?: string; href: string }[] = [
   { name: 'LinkedIn', handle: 'Semira Yesufu', hover: 'Notes from business school, product and applied AI', href: site.linkedin },
   { name: 'Medium', handle: '@semirayesufu', hover: 'Essays on AI, careers and personal growth', href: site.medium },
-  { name: 'GitHub', handle: '@semiraayesufu', hover: 'Prototypes, AI tools and this website', href: site.github },
+  { name: 'GitHub', handle: '@semiraayesufu', hover: 'Prototypes, experiments and more', href: site.github },
   { name: 'Press kit', handle: 'Bio and headshots', hover: 'For events and media', href: 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj' },
 ];
 
