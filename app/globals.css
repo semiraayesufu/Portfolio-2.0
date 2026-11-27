@@ -1699,3 +1699,4 @@ body{font-weight:420}
 .ab5-roles{font-size:clamp(40px,5.6vw,84px)}
 @media (max-width:700px){.ab5-roles{font-size:36px}}
 .ab5-roles{max-width:12ch;margin-inline:auto}
+.ab5-pic img{filter:grayscale(1) contrast(1.05);transition:filter .6s ease}.ab5-pic:hover img{filter:none}
