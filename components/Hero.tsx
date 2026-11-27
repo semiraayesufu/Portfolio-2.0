@@ -4,6 +4,7 @@
 import { useEffect, useRef } from 'react';
 import { heroPhotos, nameHome } from '@/lib/content';
 import { useSound } from './Sound';
+import Lines from './Lines';
 import WorkedWith from './WorkedWith';
 
 const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
@@ -148,12 +149,12 @@ export default function Hero() {
         <WorkedWith />
       </div>
       <div className="cover-foot">
-        <dl className="hero-facts">
-          <div><dt className="r-build">Builder</dt><dd>Turning ideas into working systems</dd></div>
-          <div><dt className="r-design">Designer</dt><dd>Making complex experiences feel simple</dd></div>
-          <div><dt className="r-strat">Strategist</dt><dd>Knowing what moves the business</dd></div>
-          <div><dt>Currently</dt><dd>MBA candidate, Kelley School of Business</dd></div>
-          <div><dt>Previously</dt><dd>AI Strategist, The New York Times</dd></div>
+        <Lines className="lenses" instant>
+          I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
+        </Lines>
+        <dl className="hero-now">
+          <div><dt>Currently</dt><dd>MBA candidate at Kelley School of Business</dd></div>
+          <div><dt>Previously</dt><dd>AI Strategist at The New York Times</dd></div>
         </dl>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>

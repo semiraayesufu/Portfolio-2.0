@@ -1656,21 +1656,6 @@ body{font-weight:420}
 .name .slot .frame img,.name .pic:hover .slot .frame img,.ab5-pic img,.ab5-pic:hover img,.pl-photos .pl-tile img{filter:none}
 .ab3-banner{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.72) 100%),#0b0b0d url(/assets/places/travel-banner.webp) center 55%/cover no-repeat}
 .ab3-banner{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),#0b0b0d url(/assets/places/travel-banner.webp) center 55%/cover no-repeat}
-/* Hero foot: one ruled row of short facts, matching The record and Worked with */
-.cover-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
-.hero-facts{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
-.hero-facts div{min-width:0;padding:16px 20px 0 0}
-.hero-facts dt{margin:0 0 6px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none}
-.hero-facts dt.r-build{color:var(--c-green)}.hero-facts dt.r-design{color:var(--c-pink)}.hero-facts dt.r-strat{color:var(--c-violet)}
-.hero-facts dd{margin:0;font-size:clamp(16px,1.25vw,18px);line-height:1.4}
-@media (max-width:900px){
-  .cover-foot{grid-template-columns:minmax(0,1fr)}
-  .cover-foot .down{display:none}
-  .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-  .hero-facts div{padding:14px 0 0}
-  .hero-facts div:nth-child(n+4){grid-column:span 1}
-  .hero-facts div:last-child{grid-column:1 / -1}
-}
 /* Mobile: one even type scale */
 @media (max-width:700px){
   :root{--t:18px}
@@ -1679,9 +1664,15 @@ body{font-weight:420}
   .ab5-quote p{font-size:24px}
   .pl-names button{font-size:30px}
   .rec-grid li:nth-child(-n+3) b,.rec-grid li:nth-child(n+4) b,.rec-grid b{font-size:30px}
-  .rec-grid span,.hero-facts dd,.ct-list span,.arch-what,.arch-tag{font-size:16px}
+  .rec-grid span,.cover-foot .hero-now dd,.ct-list span,.arch-what,.arch-tag{font-size:16px}
   .ct-lede,.arch-blurb,.ab5-row2 .ab3-text p,.ab5-list li,.ab3-index .ab3-cols li,.ct-list b,.arch-head .arch-name{font-size:18px}
   .ct-mail{display:block;font-size:20px}
   .ct-cv{display:inline-flex;margin-top:16px;font-size:17px}
   .ab3-banner-t{font-size:24px}
 }
+
+/* Hero foot: lenses and Currently share one size and one weight */
+.cover-foot .lenses,.cover-foot .hero-now dd{font-size:clamp(18px,1.5vw,21px);line-height:1.5;font-weight:400}
+.cover-foot .lenses .r-build,.cover-foot .lenses .r-design,.cover-foot .lenses .r-strat{font-weight:400}
+.cover-foot .lenses{max-width:46ch}
+@media (max-width:700px){.cover-foot .lenses,.cover-foot .hero-now dd{font-size:18px}}
