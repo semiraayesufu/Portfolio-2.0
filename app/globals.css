@@ -1719,7 +1719,7 @@ body{font-weight:420}
 .ab3-index .ab3-cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);row-gap:clamp(36px,4vw,56px)}
 @media (max-width:1000px){.ab3-index .ab3-cols>div:first-child{grid-column:auto}}
 @media (max-width:620px){.ab3-index .ab3-cols{grid-template-columns:minmax(0,1fr)}}
-.ab5-topics b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(19px,1.45vw,22px);line-height:1.3;margin-bottom:2px}
+.ab5-topics b{display:block;font-family:var(--f-body);font-weight:500;font-size:inherit;line-height:inherit;margin-bottom:2px}
 .ab5-topics li span{color:var(--muted)}
 .ab5-topics li b{color:var(--ink)}
 /* fellowships column is narrower than articles */
