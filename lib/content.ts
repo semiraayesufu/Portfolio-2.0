@@ -107,13 +107,13 @@ export const voices = [
 ];
 
 export const passions = [
-  'Applied AI that makes people, products and workforces ten times more effective',
-  'Venture capital for female founders building for the problems women face every day',
-  'Democratising access to AI and closing the gap for the people left out',
-  'Human-centred design and experiences',
-  'Healthcare that works for everyone, everywhere',
-  'Payment infrastructure that lets anyone, anywhere, sell to the world',
-  'Storytelling across films, books and music',
+  { topic: 'Applied AI', line: 'Making people, products and workforces ten times more effective' },
+  { topic: 'Venture capital', line: 'Backing female founders who solve the everyday problems women face' },
+  { topic: 'AI equity', line: 'Democratising access to AI and closing the gap for those left behind' },
+  { topic: 'Human-centred design', line: 'Crafting intuitive, meaningful experiences' },
+  { topic: 'Health tech', line: 'Using technology to widen access to care and unlock medical breakthroughs' },
+  { topic: 'Borderless payments', line: 'Infrastructure that lets anyone, anywhere, sell to the world' },
+  { topic: 'Storytelling', line: 'The stories that move us, across film, books and music' },
 ];
 
 /* Fellowships, listed in the personal index */
@@ -123,7 +123,7 @@ export const fellowships = [
   { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
 ];
 
-export const hobbies = ['Travelling', 'Watching movies', 'Writing', 'Documenting my journey', 'Window shopping'];
+export const hobbies = ['Yapping, because nothing beats a good conversation', 'Travelling', 'Watching movies', 'Writing', 'Documenting my journey', 'Window shopping'];
 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
