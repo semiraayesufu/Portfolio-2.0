@@ -459,6 +459,7 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'Strong adoption and a new revenue stream for Selar',
         blocks: [
+          { t: 'dots', story: 'show-love' },
           { t: 'stats', items: [
             { value: '23,000', label: 'Creators within 12 months of launch' },
             { value: '$30,000', label: 'Creators’ first-year earnings from tips' },
@@ -541,7 +542,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'dots', story: 'blue' },
           { t: 'stats', items: [
-            { value: '50,000+', label: 'Users, up from 500, after pitch decks that onboarded retail businesses' },
+            { value: '50,000+', label: 'Users, up from 500, after we secured partnerships with retail businesses' },
             { value: '50%', label: 'Lower recurring infrastructure costs through new vendors' },
             { value: '6 months', label: 'From idea to beta launch' },
           ] },
@@ -980,6 +981,7 @@ export const cases: CaseStudy[] = [
         label: 'Results',
         heading: 'Testing it with the team',
         blocks: [
+          { t: 'dots', story: 'nyt' },
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },

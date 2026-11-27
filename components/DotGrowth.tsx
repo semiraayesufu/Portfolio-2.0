@@ -28,10 +28,10 @@ export const stories: Record<string, Story> = {
       <>Blue started with <b>500 users</b>. Each figure is 50 of them.</>,
       <>Paying by phone number meant anyone could receive money, even without Blue. That <b>broadened our reach</b>.</>,
       <>User testing put <b>Scan, Pay, Receive and Wallet</b> on the home screen, bringing our QR and barcode payments to the front.</>,
-      <>The turning point was pitch decks that onboarded <b>retail businesses</b> onto BlueBusiness.</>,
+      <>The turning point came when we secured <b>partnerships with retail businesses</b>.</>,
     ],
     final: <>Within six months, Blue reached <b>more than 50,000 users</b>. That’s 100 times where it started.</>,
-    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch. Paying by phone number broadened its reach, user testing brought QR and barcode payments to the home screen, and pitch decks onboarded retail businesses onto BlueBusiness.',
+    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch. Paying by phone number broadened its reach, user testing brought QR and barcode payments to the home screen, and partnerships with retail businesses drove the growth.',
   },
   selar: {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',

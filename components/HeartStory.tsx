@@ -1,0 +1,176 @@
+'use client';
+/* Show Love's first year: creators join, and hearts float up from fans to them.
+   A companion to the Blue crowd and the Selar flow, in the green of the Show Love card.
+   Each figure is 100 creators. Reduced motion shows the finished picture. */
+import { useEffect, useRef, useState } from 'react';
+
+const PER = 100, END = 23000, MAX = END / PER; // 230 creators
+const TIPS = 30000;
+const CUR = ['₦', '$', '₵', 'R', 'KSh', '£', 'CFA'];
+
+const cards = [
+  <>Before Show Love, buying a product was the only way African fans could <b>support a creator</b>.</>,
+  <>Show Love let fans send a tip, from ₦500 to $10, in <b>more than ten African currencies</b>.</>,
+  <>Creators worried tips might look like begging, so I let them write <b>their own prompts and thank-you notes</b>.</>,
+  <>Every Show Love page also sent fans on to the creator’s <b>Selar storefront</b>.</>,
+];
+const final = <>Within 12 months, <b>23,000 creators</b> were on Show Love, earning <b>$30,000</b> in tips.</>;
+const summary = 'Show Love gave African fans a way to tip creators in more than ten African currencies, with personalised prompts and thank-you notes and a link to each creator’s Selar storefront. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
+
+const rgb = (hex: string) => {
+  const h = hex.trim().replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+type Heart = { sx: number; tx: number; ty: number; t: number; dur: number; sway: number; cur: string | null; to: number };
+
+export default function HeartStory() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = cv.getContext('2d')!;
+    let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0, carry = 0, col = [79, 211, 160], ink = [237, 237, 236];
+    let cells: { x: number; y: number }[] = [], order: number[] = [], cell = 20;
+    const glow = new Float32Array(MAX);
+    const hearts: Heart[] = [];
+    let sd = 5; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+    const tone = () => { const cs = getComputedStyle(el); col = rgb(cs.getPropertyValue('--c-green') || '#4FD3A0'); ink = rgb(cs.getPropertyValue('--ink') || '#EDEDEC'); };
+    const layout = () => {
+      const mobile = w < 700;
+      const top = mobile ? h * 0.36 : h * 0.4, bottom = mobile ? 130 : 140;
+      const aw = w * (mobile ? 0.92 : 0.7), ah = Math.max(100, h - top - bottom);
+      const cols = Math.max(8, Math.round(Math.sqrt(MAX * aw / ah))), rows = Math.ceil(MAX / cols);
+      cell = Math.min(aw / cols, ah / rows);
+      const ox = (w - cols * cell) / 2 + cell / 2, oy = top + (ah - rows * cell) / 2 + cell / 2;
+      cells = []; for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) cells.push({ x: ox + q * cell, y: oy + r * cell });
+      let s2 = 3; const r2 = () => ((s2 = (s2 * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const cx = w / 2, cy = oy + rows * cell / 2;
+      order = cells.map((c, k) => [k, Math.hypot((c.x - cx) / aw, (c.y - cy) / ah) + r2() * 0.25] as [number, number]).sort((a, b) => a[1] - b[1]).map(a => a[0]).slice(0, MAX);
+    };
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layout();
+    };
+    const read = () => {
+      if (reduce) return 1;
+      const r = el.getBoundingClientRect();
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    };
+    const person = (x: number, y: number, s: number) => {
+      ctx.beginPath(); ctx.arc(x, y - s * 0.2, s * 0.17, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x, y + s * 0.3, s * 0.29, s * 0.3, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    };
+    const heart = (x: number, y: number, s: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y + s * 0.35);
+      ctx.bezierCurveTo(x - s * 0.9, y - s * 0.2, x - s * 0.45, y - s * 0.85, x, y - s * 0.35);
+      ctx.bezierCurveTo(x + s * 0.45, y - s * 0.85, x + s * 0.9, y - s * 0.2, x, y + s * 0.35);
+      ctx.fill();
+    };
+    const shownAt = (prog: number) => Math.max(1, Math.round(MAX * Math.pow(prog, 1.4)));
+
+    const step = (dt: number, prog: number) => {
+      const shown = shownAt(prog);
+      /* tips only start once Show Love exists, after the first card */
+      const rate = prog < 0.2 ? 0 : (w < 700 ? 4 : 7) * (0.6 + prog);
+      carry += rate * dt;
+      while (carry >= 1 && cells.length) {
+        carry -= 1;
+        const to = Math.floor(rnd() * shown), c = cells[order[to]];
+        const cur = prog > 0.25 && rnd() < 0.35 ? CUR[Math.floor(rnd() * CUR.length)] : null;
+        hearts.push({ sx: c.x + (rnd() - 0.5) * w * 0.3, tx: c.x, ty: c.y - cell * 0.5, t: 0, dur: 1.6 + rnd() * 0.9, sway: (rnd() - 0.5) * 60, cur, to });
+      }
+      for (const hh of hearts) {
+        hh.t += dt / hh.dur;
+        if (hh.t >= 1 && hh.t - dt / hh.dur < 1) glow[hh.to] = 1;
+      }
+      for (let i = hearts.length - 1; i >= 0; i--) if (hearts[i].t >= 1) hearts.splice(i, 1);
+      for (let i = 0; i < MAX; i++) glow[i] = Math.max(0, glow[i] - dt * 1.2);
+    };
+    const paint = (prog: number) => {
+      ctx.clearRect(0, 0, w, h);
+      const [cr, cg, cb] = col, [ir, ig, ib] = ink;
+      const shown = shownAt(prog);
+      for (let i = 0; i < shown; i++) {
+        const c = cells[order[i]]; if (!c) continue;
+        const g = glow[i];
+        if (g > 0) { ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.25 * g})`; ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.6, 0, 7); ctx.fill(); }
+        ctx.fillStyle = g > 0 ? `rgba(${cr},${cg},${cb},${0.55 + 0.45 * g})` : `rgba(${ir},${ig},${ib},.32)`;
+        person(c.x, c.y, cell * 0.86);
+      }
+      const hs = w < 700 ? 9 : 12;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const hh of hearts) {
+        const t = hh.t, e = 1 - Math.pow(1 - t, 2);
+        const sy = h + 20;
+        const x = hh.sx + (hh.tx - hh.sx) * e + Math.sin(t * Math.PI) * hh.sway;
+        const y = sy + (hh.ty - sy) * e;
+        const a = t > 0.85 ? (1 - t) / 0.15 : 1;
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.9 * a})`;
+        heart(x, y, hs * (0.8 + 0.2 * Math.sin(t * 9)));
+        if (hh.cur) { ctx.fillStyle = `rgba(${ir},${ig},${ib},${0.75 * a})`; ctx.font = `${w < 700 ? 10 : 12}px system-ui, sans-serif`; ctx.fillText(hh.cur, x + hs * 1.4, y - hs * 0.2); }
+      }
+    };
+    const frame = (now: number) => {
+      if (now - seen > 500) { tone(); seen = now; }
+      const dt = Math.min(0.05, prev ? (now - prev) / 1000 : 0.016); prev = now;
+      const prog = read();
+      if (Math.abs(prog - last) > 0.002 || (prog === 1 && last !== 1)) { last = prog; setP(prog); }
+      step(dt, prog); paint(prog);
+      raf = requestAnimationFrame(frame);
+    };
+
+    tone(); size(); addEventListener('resize', size);
+    if (reduce) {
+      for (let i = 0; i < 90; i++) step(0.016, 1);
+      paint(1); setP(1);
+      return () => removeEventListener('resize', size);
+    }
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf); prev = 0;
+      if (e.isIntersecting) raf = requestAnimationFrame(frame);
+    }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', size); };
+  }, []);
+
+  const creators = Math.round(END * Math.pow(p, 1.4) / 100) * 100;
+  const tips = Math.round(TIPS * Math.pow(Math.max(0, (p - 0.2) / 0.8), 1.4) / 50) * 50;
+  const active = cards.reduce<number>((a, _c, i) => (p + 0.12 >= i / cards.length ? i : a), 0);
+
+  return (
+    <div className="dg dg-green dg-hearts" ref={wrap}>
+      <p className="sr-only">{summary}</p>
+      <div className="dg-stage" aria-hidden="true">
+        <canvas ref={canvas} className="dg-canvas" />
+        <div className="dg-count">
+          <b>{p >= 0.999 ? '23,000' : creators.toLocaleString('en-GB')}</b>
+          <span>creators</span>
+        </div>
+        <div className="dg-count dg-count2">
+          <b>${(p >= 0.999 ? TIPS : tips).toLocaleString('en-GB')}</b>
+          <span>in tips</span>
+        </div>
+        <div className="dg-axis">
+          <span>Launch</span>
+          <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
+          <span>12 months</span>
+        </div>
+        <p className="dg-note">Each figure is 100 creators. The start and end are real. The path between is illustrative.</p>
+      </div>
+      <div className="dg-steps" aria-hidden="true">
+        {cards.map((c, i) => (
+          <div key={i} className="dg-step"><p className={`dg-card${i === active ? ' on' : ''}`}>{c}</p></div>
+        ))}
+        <div className="dg-step dg-end"><p className={`dg-card dg-final${p > 0.97 ? ' on' : ''}`}>{final}</p></div>
+      </div>
+    </div>
+  );
+}
