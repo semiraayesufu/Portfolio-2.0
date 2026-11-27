@@ -33,7 +33,7 @@ function Render({ b }: { b: Block }) {
     );
     case 'img': return (
       <figure className={`cs-fig${b.tall ? ' tall' : ''}`}>
-        <img src={b.src} alt={b.caption ?? ''} loading="lazy" decoding="async" />
+        <img src={b.src} alt={b.alt ?? b.caption ?? 'Case study image'} loading="lazy" decoding="async" />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );
@@ -45,7 +45,7 @@ function Render({ b }: { b: Block }) {
     );
     case 'loop': return (
       <figure className="cs-fig">
-        <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" aria-label={b.caption ?? 'Product walkthrough'} />
+        <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" aria-label={b.alt ?? b.caption ?? 'Product walkthrough'} />
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );
@@ -60,7 +60,7 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
     <>
       <CaseZoom />
       <figure className="cs-hero">
-        <img src={c.hero} alt={c.heroCaption ?? ''} />
+        <img src={c.hero} alt={c.heroCaption ?? `${c.name} case study cover`} />
       </figure>
 
       <header className="cs-col cs-head">
