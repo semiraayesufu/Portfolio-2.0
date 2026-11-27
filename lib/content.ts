@@ -116,15 +116,11 @@ export const passions = [
   'Storytelling across films, books and music',
 ];
 
-/* Awards and fellowships, from the CV */
-export const awards = [
-  { name: 'John T. Chambers Innovation Fellow', note: 'Leading Indiana University’s cross-campus startup competition and venture analyst team' },
-  { name: 'Forté Fellow', note: 'MBA fellowship and scholarship for women leaders in business' },
-  { name: 'MBA Media Fellow', note: 'One of four MBA students nationally exploring AI in media with The New York Times, The Guardian, POLITICO and The Atlantic' },
-  { name: '1st Place, Kelley AI PM Hackathon', note: 'Built Jesa AI, a learning copilot for dense MBA coursework' },
-  { name: '1st Place, Elevate Ventures Competition', note: 'An independent investment thesis for an early-stage medtech company' },
-  { name: '2nd Place, Nexpring Health Case Competition', note: 'Market entry strategy across five IVF markets' },
-  { name: 'Top 10 Finalist, USC × Google Global Competition', note: 'A prototype autonomous AI purchasing agent on Google Cloud' },
+/* Fellowships, listed in the personal index */
+export const fellowships = [
+  { name: 'John T. Chambers Innovation Fellow', by: 'Indiana University' },
+  { name: 'Forté Fellow', by: 'Forté Foundation' },
+  { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
 ];
 
 export const hobbies = ['Travelling', 'Watching movies', 'Writing', 'Documenting my journey', 'Window shopping'];

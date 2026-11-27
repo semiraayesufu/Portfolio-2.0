@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
-import { awards, hobbies, passions, reads, screen, site } from '@/lib/content';
+import { fellowships, hobbies, passions, reads, screen, site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'About Semira Yesufu',
@@ -54,27 +54,13 @@ export default function About() {
             </div>
           </section>
 
-          {/* awards and fellowships, in the same archive layout */}
-          <section className="ab3-sec ab5-ruled" aria-labelledby="awards-h">
-            <div className="arch">
-              <div className="arch-intro">
-                <p className="ab3-k"><span className="hl hl-pink">Recognition</span></p>
-                <h2 id="awards-h" className="arch-title">Awards and fellowships</h2>
-                <p className="arch-blurb">Competitions I’ve won and programmes I’ve been chosen for.</p>
-              </div>
-              <ul className="ab-awards">
-                {awards.map(a => <li key={a.name}><b>{a.name}</b><span>{a.note}</span></li>)}
-              </ul>
-            </div>
-          </section>
-
           {/* personal index, in the site's own archive layout */}
           <section className="ab3-sec ab5-ruled" aria-labelledby="index-h">
             <div className="arch">
               <div className="arch-intro">
                 <p className="ab3-k"><span className="hl">Personal anecdotes</span></p>
                 <h2 id="index-h" className="arch-title">A personal index</h2>
-                <p className="arch-blurb">What I read, watch and do when I’m not working.</p>
+                <p className="arch-blurb">What I read, watch and do when I’m not working, and the fellowships that shaped me.</p>
               </div>
               <div className="ab3-index">
                 <div className="ab3-cols">
@@ -84,6 +70,12 @@ export default function About() {
                       {reads.map(r => (
                         <li key={r.title}><a href={r.href} target="_blank" rel="noopener"><span>{r.title}<em>{r.by}</em></span><Go /></a></li>
                       ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3>Fellowships</h3>
+                    <ul className="ab3-reads ab3-fellows">
+                      {fellowships.map(f => <li key={f.name}><span>{f.name}<em>{f.by}</em></span></li>)}
                     </ul>
                   </div>
                   <div>
