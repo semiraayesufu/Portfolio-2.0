@@ -1788,3 +1788,45 @@ body{font-weight:420}
 @media (max-width:900px){.tr-lanes{left:max(20px,5vw);top:46%}.tr-step em{display:none}.tr-step.cur em{display:block}.tr-step{font-size:13px}}
 .tr-work{position:absolute;top:0;bottom:0;left:50%;width:50%;border-radius:0 99px 99px 0;transform-origin:left;transform:scaleX(0);background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--hue) 45%,transparent) 0 6px,color-mix(in srgb,var(--hue) 20%,transparent) 6px 12px)}
 @media (max-width:700px){.dg-count2{top:148px}}
+
+/* Brand colours for each case study animation, matched to its project card and product.
+   These sections keep their brand look in both light and dark mode. */
+.dg-brand-blue{--bg:#131524;--ink:#EEF0FF;--muted:#A9AECF;--hue:#9AA2E6;--dot:#7781CC;--dot-new:#2EB9AC}
+.dg-brand-selar{--bg:#2A0724;--ink:#FCEFF7;--muted:#D9B4CC;--hue:#F0C4E4;--dot:#F0C4E4;--lane0:#F0C4E4;--lane1:#D58FE6;--lane2:#FFFFFF}
+.dg-brand-showlove{--bg:#FFF1EE;--ink:#3A1420;--muted:#7D4655;--hue:#B04A74;--dot:#FD9B98;--line:#B04A74;color-scheme:light}
+.dg-brand-nyt{--bg:#121212;--ink:#FFFFFF;--muted:#A3A3A8;--hue:#FFFFFF;color-scheme:dark}
+.dg[class*="dg-brand-"]{border-block-color:transparent}
+.dg-key .k-old{background:var(--dot,var(--hue))}
+.dg-key .k-new{background:var(--dot-new,var(--hue));box-shadow:0 0 10px var(--dot-new,var(--hue))}
+.dg-key svg.k-old{fill:var(--dot,var(--hue));background:none;box-shadow:none}
+.dg-key svg.k-new{fill:var(--dot-new,var(--hue));filter:drop-shadow(0 0 4px var(--dot-new,var(--hue)));background:none;box-shadow:none}
+.dg-brand-selar .dg-lane.lane-0{color:var(--lane0)}.dg-brand-selar .dg-lane.lane-1{color:var(--lane1)}.dg-brand-selar .dg-lane.lane-2{color:var(--lane2)}
+.dg-brand-selar .dg-key .k-new{background:var(--dot);box-shadow:0 0 10px var(--dot)}
+.dg-brand-selar .dg-key .k-ring{border-color:var(--lane1)}
+.dg-brand-showlove .dg-card{box-shadow:0 10px 30px rgba(176,74,116,.12)}
+.dg-brand-showlove .dg-fill{background:#B04A74}
+/* NYT: monochrome, with underlines in place of colour */
+.dg-brand-nyt .dg-card b{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.dg-brand-nyt .tr-hand .tr-fill{background:#6B6B72}
+.dg-brand-nyt .tr-kit .tr-fill{background:#FFFFFF}
+.dg-brand-nyt .tr-work{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.45) 0 6px,rgba(255,255,255,.15) 6px 12px)}
+.dg-brand-nyt .tr-flag{border-color:rgba(255,255,255,.5)}
+.dg-brand-nyt .dg-fill{background:#fff}
+.dg{z-index:5}
+
+/* Heritage: slate and gold, nested market squares drawn to scale */
+.dg-brand-heritage{--bg:#1B222B;--ink:#F3EFE4;--muted:#B8B19F;--hue:#D4AF57;color-scheme:dark}
+.dg-brand-heritage .dg-fill{background:#D4AF57}
+.mk-board{position:absolute;right:max(24px,6vw);top:54%;transform:translateY(-50%);width:min(44vw,62vh);aspect-ratio:1}
+.mk-sq{position:absolute;left:0;bottom:0;border:1px solid color-mix(in srgb,var(--hue) 70%,transparent);transform-origin:left bottom;transition:opacity .45s,transform .45s,background .45s}
+.mk-0{background:color-mix(in srgb,var(--hue) 6%,transparent)}
+.mk-1{background:color-mix(in srgb,var(--hue) 16%,transparent)}
+.mk-2{background:var(--hue);border-color:var(--hue)}
+.mk-sq.cur{box-shadow:0 0 0 1px var(--hue),0 0 40px color-mix(in srgb,var(--hue) 30%,transparent)}
+.mk-tag{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;color:var(--muted);max-width:22ch}
+.mk-tag b{font-family:var(--f-display);font-weight:400;font-size:clamp(20px,1.8vw,26px);color:var(--ink)}
+.mk-tag.out{left:calc(100% + 14px);top:auto;bottom:-2px;white-space:nowrap;max-width:none}
+.mk-tag.out b{color:var(--hue)}
+@media (min-width:901px){.dg-market .dg-step{justify-content:flex-start;padding-left:max(24px,5vw)}.dg-market .dg-card{max-width:min(380px,34vw)}}
+@media (max-width:900px){.mk-board{left:50%;right:auto;top:52%;transform:translate(-50%,-50%);width:min(82vw,46vh)}.mk-tag{font-size:12px;left:10px;top:8px}.mk-tag b{font-size:18px}.mk-tag.out{left:calc(100% + 8px)}}
+@media (min-width:901px){.dg-market .dg-count{left:calc(100% - max(24px,6vw) - min(44vw,62vh))}.dg-race .dg-count{left:46%}}
