@@ -1815,3 +1815,12 @@ body{font-weight:420}
 .dg{z-index:5}
 
 @media (min-width:901px){.dg-race .dg-count{left:46%}}
+/* Light mode: frame case images so screens with white backgrounds don't melt into the page */
+:root[data-theme="light"] .cs-hero img,
+:root[data-theme="light"] .cs-fig img,
+:root[data-theme="light"] .cs-fig video{border:1px solid rgba(20,20,20,.12);border-radius:10px;box-shadow:0 1px 2px rgba(20,20,20,.04),0 12px 32px rgba(20,20,20,.08);background:#F6F5F2}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .cs-hero img,:root:not([data-theme="dark"]) .cs-fig img,:root:not([data-theme="dark"]) .cs-fig video{border:1px solid rgba(20,20,20,.12);border-radius:10px;box-shadow:0 1px 2px rgba(20,20,20,.04),0 12px 32px rgba(20,20,20,.08);background:#F6F5F2}}
+/* Show Love: deep rose-black with softer coral, in line with the other dark brand sections */
+.dg-brand-showlove{--bg:#22121A;--ink:#FBEDEF;--muted:#CFA9B4;--hue:#F4A3A6;--dot:#EE8E92;--line:#E59AAE;color-scheme:dark}
+.dg-brand-showlove .dg-card{box-shadow:none}
+.dg-brand-showlove .dg-fill{background:#EE8E92}
