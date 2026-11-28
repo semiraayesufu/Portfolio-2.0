@@ -17,6 +17,9 @@ export type Block =
   | { t: 'stats'; items: { value: string; label: string }[] }
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'dots'; story?: string }
+  | { t: 'arch'; name: string }
+  | { t: 'quote'; text: string; who: string }
+  | { t: 'targets'; title: string; items: { value: string; label: string }[] }
   | { t: 'verdicts'; items: { claim: string; finding: string; verdict: string; tone: 'no' | 'mixed' | 'yes' }[] };
 
 export type Section = { label: string; heading: string; blocks: Block[] };
@@ -66,7 +69,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'MBA students are expected to absorb large volumes of complex information while balancing recruiting, networking, leadership responsibilities and coursework. As these demands increase, many turn to AI tools to summarise readings, lecture notes and case studies simply to keep up.' },
           { t: 'p', text: 'While AI helps students consume information faster, it rarely helps them understand, retain or apply that knowledge. Students often finish reading a summary without knowing whether they’ve truly mastered the underlying concepts. We framed this as a knowledge assimilation problem, and that’s the challenge we set out to solve with Jesa AI.' },
-          { t: 'img', src: img('xeZJSKuHp7K6Ks7jxGpPaxn5dI.png'), alt: 'Interview quote from a part-time working MBA student who relies on ChatGPT when coursework gets overwhelming' },
+          { t: 'quote', text: 'I juggle this with part-time work and it gets overwhelming. So most times I just don’t even bother to learn, I just ask ChatGPT to answer assignments for me.', who: 'MBA student, working part-time' },
         ],
       },
       {
@@ -79,7 +82,7 @@ export const cases: CaseStudy[] = [
             'Technical concepts that were particularly challenging for career-switchers and international students, who often needed additional context beyond lectures and readings.',
             'A fragmented learning experience, with students switching between multiple AI tools for summaries, flashcards, quizzes and video explanations instead of having one study workflow.',
           ] },
-          { t: 'img', src: img('ZckLmi9mc6dSj8Z8Y3JIBnVlVZs.png'), alt: 'Interview quote from an international MBA student who translates course terms before understanding them' },
+          { t: 'quote', text: 'English is my second language, so most times I have to understand the meaning of some words before translating it into the context it needs.', who: 'International MBA student' },
           { t: 'p', text: 'We also benchmarked existing solutions such as ChatGPT, NotebookLM and Quizlet. Each excelled at specific tasks. None combined grounded content generation, adaptive learning and multimodal study formats within a single workflow built around a student’s own course materials.' },
         ],
       },
@@ -97,8 +100,7 @@ export const cases: CaseStudy[] = [
         heading: 'Product and AI architecture',
         blocks: [
           { t: 'p', text: 'I led the product strategy, authored the PRD and defined the end-to-end AI system architecture to align technical implementation with the product vision.' },
-          { t: 'list', items: ['Document ingestion', 'Content preprocessing', 'AI generation', 'Post-processing and validation', 'User experience'] },
-          { t: 'img', src: img('Rw7uRa7XhgIhqZkM5OXWjelGhNM.png'), caption: 'AI system architecture of Jesa AI', tall: true },
+          { t: 'arch', name: 'jesa' },
           { t: 'points', items: [
             { title: 'Grounding responses with RAG', body: 'Every AI-generated output is grounded in the student’s uploaded course materials. This significantly reduced hallucinations and made explanations, quizzes and flashcards traceable to source content.' },
             { title: 'Adaptive learning', body: 'Instead of presenting identical questions to every student, Jesa adjusts quiz difficulty using IRT. As students show mastery, questions get harder. When they struggle, Jesa adds reinforcement.' },
@@ -135,7 +137,12 @@ export const cases: CaseStudy[] = [
       {
         label: 'Metrics',
         heading: 'The success metrics we designed for',
-        blocks: [{ t: 'img', src: img('uFdKz9gGhD5n998J6AibJVzsc.png'), alt: 'Jesa AI success targets: 60% less study time, 42% better learning outcomes, under 5% hallucinations and an NPS of 50 or more' }],
+        blocks: [{ t: 'targets', title: 'Targets for the MVP', items: [
+          { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
+          { value: '42%', label: 'Better learning outcomes from adaptive difficulty, based on research' },
+          { value: '<5%', label: 'Hallucination reports, held down by RAG grounding' },
+          { value: '50+', label: 'Net Promoter Score, benchmarked against Duolingo and Khan Academy' },
+        ] }],
       },
       {
         label: 'Reflection',
