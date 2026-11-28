@@ -14,14 +14,14 @@ const TIP_AMOUNTS = [
 ];
 
 const cards = [
-  <>African creators had <b>no structured way to receive tips</b> from their fans. Sales were the only real form of support.</>,
-  <>Research found creators <b>worried tipping might look like begging</b>. I designed prompts and thank-you notes they write in their own voice.</>,
-  <>Competitors limited tipping to one currency. We supported <b>more than ten African currencies</b>, from ₦500 to $10, for supporters across the continent.</>,
-  <>Every Show Love page also sends fans to the creator’s Selar storefront. A tip becomes <b>a path to a sale</b>.</>,
-  <>We reused Selar’s design components to <b>launch on time</b> for a marketing deadline, choosing function over polish.</>,
+  <>African creators earned only through sales. Fans had <b>no simple way to show appreciation</b> beyond buying a product.</>,
+  <>We saw an opportunity. Tipping could deepen creator–fan relationships and give Selar <b>a new revenue stream</b>.</>,
+  <>To stand out, we bet on <b>more than ten African currencies</b>, where competitors offered one.</>,
+  <>Research surfaced a barrier. Creators feared tipping would <b>look like begging</b>. We reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice.</>,
+  <>Every page also links to the creator’s Selar storefront, turning a tip into <b>a path to a sale</b>.</>,
 ];
 const final = <>Within 12 months, <b>23,000 creators</b> were on Show Love, earning <b>$30,000</b> in tips.</>;
-const summary = 'African creators had no structured way to receive tips from their fans, and sales were the only real form of support. Research found creators worried tipping might look like begging. Show Love lets them write prompts and thank-you notes in their own voice. It supports more than ten African currencies, and every page sends fans to the creator’s Selar storefront. We reused Selar’s design components to launch on time. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
+const summary = 'African creators earned only through sales, and fans had no simple way to show appreciation. Tipping could deepen creator and fan relationships and give Selar a new revenue stream. Show Love supports more than ten African currencies, where competitors offered one. Research showed creators feared tipping would look like begging. We reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice. Every page links to the creator’s Selar storefront. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
 
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');
