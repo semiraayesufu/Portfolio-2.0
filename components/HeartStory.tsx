@@ -1,7 +1,8 @@
 'use client';
-/* Show Love's first year: creators join, and hearts float up from fans to them.
+/* Show Love's first year: creators join as small hearts inside one big heart,
+   and tips float up from fans to fill them in.
    A companion to the Blue crowd and the Selar flow, in the green of the Show Love card.
-   Each figure is 100 creators. Reduced motion shows the finished picture. */
+   Each heart is 100 creators. Reduced motion shows the finished picture. */
 import { useEffect, useRef, useState } from 'react';
 
 const PER = 100, END = 23000, MAX = END / PER; // 230 creators
@@ -36,21 +37,32 @@ export default function HeartStory() {
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0, carry = 0, col = [79, 211, 160], ink = [237, 237, 236];
     let cells: { x: number; y: number }[] = [], order: number[] = [], cell = 20;
     const glow = new Float32Array(MAX);
+    const loved = new Uint8Array(MAX);
     const hearts: Heart[] = [];
     let sd = 5; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
 
     const tone = () => { const cs = getComputedStyle(el); col = rgb(cs.getPropertyValue('--c-green') || '#4FD3A0'); ink = rgb(cs.getPropertyValue('--ink') || '#EDEDEC'); };
+    /* seats inside one big heart, so the crowd of creators reads as love */
+    const inHeart = (x: number, y: number) => { const q = x * x + y * y - 1; return q * q * q - x * x * y * y * y <= 0; };
     const layout = () => {
       const mobile = w < 700;
-      const top = mobile ? h * 0.36 : h * 0.4, bottom = mobile ? 130 : 140;
-      const aw = w * (mobile ? 0.92 : 0.7), ah = Math.max(100, h - top - bottom);
-      const cols = Math.max(8, Math.round(Math.sqrt(MAX * aw / ah))), rows = Math.ceil(MAX / cols);
-      cell = Math.min(aw / cols, ah / rows);
-      const ox = (w - cols * cell) / 2 + cell / 2, oy = top + (ah - rows * cell) / 2 + cell / 2;
-      cells = []; for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) cells.push({ x: ox + q * cell, y: oy + r * cell });
+      const top = mobile ? h * 0.33 : h * 0.24, bottom = mobile ? 130 : 120;
+      const ah = Math.max(140, h - top - bottom), aw = Math.min(w * 0.9, ah * 1.15);
+      const cx = w / 2, cy = top + ah * 0.46;
+      const seats = (gap: number) => {
+        const out: { x: number; y: number }[] = [];
+        for (let y = top; y <= top + ah; y += gap * 0.9) for (let x = cx - aw / 2; x <= cx + aw / 2; x += gap) {
+          const ux = (x - cx) / (aw / 2.3), uy = -(y - cy) / (ah / 2.4);
+          if (inHeart(ux, uy)) out.push({ x, y });
+        }
+        return out;
+      };
+      let gap = Math.sqrt(aw * ah / MAX), pts = seats(gap);
+      for (let k = 0; k < 30 && pts.length < MAX; k++) { gap *= 0.97; pts = seats(gap); }
+      cell = gap;
+      cells = pts;
       let s2 = 3; const r2 = () => ((s2 = (s2 * 1664525 + 1013904223) >>> 0) / 4294967296);
-      const cx = w / 2, cy = oy + rows * cell / 2;
-      order = cells.map((c, k) => [k, Math.hypot((c.x - cx) / aw, (c.y - cy) / ah) + r2() * 0.25] as [number, number]).sort((a, b) => a[1] - b[1]).map(a => a[0]).slice(0, MAX);
+      order = cells.map((c, k) => [k, Math.hypot((c.x - cx) / aw, (c.y - cy) / ah) + r2() * 0.22] as [number, number]).sort((a, b) => a[1] - b[1]).map(a => a[0]).slice(0, MAX);
     };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -63,33 +75,32 @@ export default function HeartStory() {
       const r = el.getBoundingClientRect();
       return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
     };
-    const person = (x: number, y: number, s: number) => {
-      ctx.beginPath(); ctx.arc(x, y - s * 0.2, s * 0.17, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x, y + s * 0.3, s * 0.29, s * 0.3, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
-    };
-    const heart = (x: number, y: number, s: number) => {
+    const heartPath = (x: number, y: number, s: number) => {
       ctx.beginPath();
       ctx.moveTo(x, y + s * 0.35);
       ctx.bezierCurveTo(x - s * 0.9, y - s * 0.2, x - s * 0.45, y - s * 0.85, x, y - s * 0.35);
       ctx.bezierCurveTo(x + s * 0.45, y - s * 0.85, x + s * 0.9, y - s * 0.2, x, y + s * 0.35);
-      ctx.fill();
     };
+    const heart = (x: number, y: number, s: number) => { heartPath(x, y, s); ctx.fill(); };
     const shownAt = (prog: number) => Math.max(1, Math.round(MAX * Math.pow(prog, 1.4)));
 
     const step = (dt: number, prog: number) => {
       const shown = shownAt(prog);
       /* tips only start once Show Love exists, after the first card */
-      const rate = prog < 0.2 ? 0 : (w < 700 ? 4 : 7) * (0.6 + prog);
+      const rate = prog < 0.2 ? 0 : (w < 700 ? 7 : 12) * (0.6 + prog);
       carry += rate * dt;
       while (carry >= 1 && cells.length) {
         carry -= 1;
-        const to = Math.floor(rnd() * shown), c = cells[order[to]];
+        let to = Math.floor(rnd() * shown);
+        /* favour creators who haven't been loved yet */
+        for (let k = 0; k < 3 && loved[to]; k++) to = Math.floor(rnd() * shown);
+        const c = cells[order[to]];
         const cur = prog > 0.25 && rnd() < 0.35 ? CUR[Math.floor(rnd() * CUR.length)] : null;
         hearts.push({ sx: c.x + (rnd() - 0.5) * w * 0.3, tx: c.x, ty: c.y - cell * 0.5, t: 0, dur: 1.6 + rnd() * 0.9, sway: (rnd() - 0.5) * 60, cur, to });
       }
       for (const hh of hearts) {
         hh.t += dt / hh.dur;
-        if (hh.t >= 1 && hh.t - dt / hh.dur < 1) glow[hh.to] = 1;
+        if (hh.t >= 1 && hh.t - dt / hh.dur < 1) { glow[hh.to] = 1; loved[hh.to] = 1; }
       }
       for (let i = hearts.length - 1; i >= 0; i--) if (hearts[i].t >= 1) hearts.splice(i, 1);
       for (let i = 0; i < MAX; i++) glow[i] = Math.max(0, glow[i] - dt * 1.2);
@@ -98,12 +109,19 @@ export default function HeartStory() {
       ctx.clearRect(0, 0, w, h);
       const [cr, cg, cb] = col, [ir, ig, ib] = ink;
       const shown = shownAt(prog);
+      const cs = cell * 0.5;
       for (let i = 0; i < shown; i++) {
         const c = cells[order[i]]; if (!c) continue;
         const g = glow[i];
-        if (g > 0) { ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.25 * g})`; ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.6, 0, 7); ctx.fill(); }
-        ctx.fillStyle = g > 0 ? `rgba(${cr},${cg},${cb},${0.55 + 0.45 * g})` : `rgba(${ir},${ig},${ib},.32)`;
-        person(c.x, c.y, cell * 0.86);
+        if (g > 0) { ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.22 * g})`; ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.75, 0, 7); ctx.fill(); }
+        if (loved[i]) {
+          /* loved: a filled heart that pulses when a tip lands */
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.75 + 0.25 * g})`;
+          heart(c.x, c.y, cs * (1 + 0.45 * g));
+        } else {
+          ctx.strokeStyle = `rgba(${ir},${ig},${ib},.38)`; ctx.lineWidth = 1.1;
+          heartPath(c.x, c.y, cs); ctx.stroke();
+        }
       }
       const hs = w < 700 ? 9 : 12;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -130,6 +148,7 @@ export default function HeartStory() {
     tone(); size(); addEventListener('resize', size);
     if (reduce) {
       for (let i = 0; i < 90; i++) step(0.016, 1);
+      for (let i = 0; i < MAX; i++) if (rnd() < 0.85) loved[i] = 1;
       paint(1); setP(1);
       return () => removeEventListener('resize', size);
     }
@@ -163,7 +182,7 @@ export default function HeartStory() {
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
           <span>12 months</span>
         </div>
-        <p className="dg-note">Each figure is 100 creators. The start and end are real. The path between is illustrative.</p>
+        <p className="dg-note">Each heart is 100 creators. The start and end are real. The path between is illustrative.</p>
       </div>
       <div className="dg-steps" aria-hidden="true">
         {cards.map((c, i) => (
