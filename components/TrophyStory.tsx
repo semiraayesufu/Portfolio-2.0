@@ -7,12 +7,13 @@ import { useEffect, useRef, useState } from 'react';
 const TEAMS = 5, PER = 4, OURS = 2; // our team sits in the middle
 
 const cards = [
+  <>MBA students use AI to summarise readings just to keep up. It helps them consume information faster, but <b>rarely helps them understand or retain it</b>.</>,
   <>Twenty of us entered the Kelley AI PM Hackathon, in <b>five teams of four</b>.</>,
   <>My team focused on one moment, helping MBA students move from <b>passive reading to active learning</b>.</>,
   <>We built <b>Jesa AI</b>, a study copilot that turns dense coursework into adaptive learning.</>,
 ];
 const final = <>Jesa AI <b>won the Kelley AI PM Hackathon</b>, 2025.</>;
-const summary = 'Twenty people entered the Kelley AI PM Hackathon in five teams of four. My team focused on helping MBA students move from passive reading to active learning, and built Jesa AI, a study copilot that turns dense coursework into adaptive learning. Jesa AI won the Kelley AI PM Hackathon in 2025.';
+const summary = 'MBA students use AI to summarise readings just to keep up, but it rarely helps them understand or retain that knowledge. Twenty people entered the Kelley AI PM Hackathon in five teams of four. My team focused on helping MBA students move from passive reading to active learning, and built Jesa AI, a study copilot that turns dense coursework into adaptive learning. Jesa AI won the Kelley AI PM Hackathon in 2025.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {

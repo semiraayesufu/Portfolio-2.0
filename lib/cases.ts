@@ -42,6 +42,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ Jesa AI */
   {
     slug: 'jesa-ai',
+    lead: 'jesa',
     name: 'Jesa AI',
     title: 'Turning dense MBA coursework into personalised, adaptive learning',
     hero: img('cover.png'),
@@ -113,7 +114,6 @@ export const cases: CaseStudy[] = [
         label: 'Reflection',
         heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
-          { t: 'dots', story: 'jesa' },
           { t: 'p', text: 'Winning the Kelley AI PM Hackathon validated the approach, from how we researched the problem to how we designed the solution. Beyond the win, building Jesa sharpened how I think about AI product strategy in every project since.' },
           { t: 'points', items: [
             { title: 'Responsible AI is a product decision.', body: 'Privacy-first design, hallucination prevention through RAG and FERPA compliance were built into the architecture from day one.' },
@@ -130,6 +130,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ DigiLink */
   {
     slug: 'digilink',
+    lead: 'digilink',
     name: 'DigiLink',
     title: 'Driving digital transformation in Edo State through design thinking',
     hero: img('ArNqIlh4WesAj1mxqLbSNz6L6lk.jpg'),
@@ -188,7 +189,6 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'A tangible culture shift across government teams',
         blocks: [
-          { t: 'dots', story: 'digilink' },
           { t: 'stats', items: [
             { value: '100+', label: 'Civil servants equipped with practical design skills' },
             { value: '20+', label: 'Internal Digital Champions trained to lead sprints' },
@@ -203,6 +203,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ Selar Onboarding */
   {
     slug: 'selar-onboarding',
+    lead: 'selar',
     name: 'Selar Onboarding',
     title: 'Reimagining an erroneous onboarding experience',
     hero: img('UXxfZ43CKsJFJqjolDha8Lji4xk.png'),
@@ -280,7 +281,6 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'Growth in revenue and engagement by the end of 2024',
         blocks: [
-          { t: 'dots', story: 'selar' },
           { t: 'stats', items: [
             { value: '$7M+', label: 'Platform revenue (GMV) processed' },
             { value: '1.5M', label: 'Users, up from 800k' },
@@ -295,6 +295,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ Jobified */
   {
     slug: 'jobified',
+    lead: 'jobified',
     name: 'Jobified',
     title: 'Crafting a safe haven for hiring talent in Africa',
     hero: img('W5JV8GYb6Ec0FazQOUi7KMG0pmQ.png'),
@@ -387,7 +388,6 @@ export const cases: CaseStudy[] = [
         label: 'Reflection',
         heading: 'Top 10 finalists out of over 200 teams',
         blocks: [
-          { t: 'dots', story: 'jobified' },
           { t: 'p', text: 'This was my first hackathon, and an entirely new experience. Working at speed with tight deadlines taught me how to design and launch quickly, and how to manage a team to get there.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ibrahim Salami, Product Designer II', 'Sultan Ayodele, UX Researcher'] },
@@ -399,6 +399,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ Show Love */
   {
     slug: 'show-love',
+    lead: 'show-love',
     name: 'Show Love',
     title: 'Providing African creators an easy way to receive support',
     hero: img('d2BSIr9MUudggDWLO9on0lERL4.png'),
@@ -464,7 +465,6 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'Strong adoption and a new revenue stream for Selar',
         blocks: [
-          { t: 'dots', story: 'show-love' },
           { t: 'stats', items: [
             { value: '23,000', label: 'Creators within 12 months of launch' },
             { value: '$30,000', label: 'Creators’ first-year earnings from tips' },
@@ -927,6 +927,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ The New York Times (locked) */
   {
     slug: 'nyt',
+    lead: 'nyt',
     name: 'The New York Times',
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
@@ -986,7 +987,6 @@ export const cases: CaseStudy[] = [
         label: 'Results',
         heading: 'Testing it with the team',
         blocks: [
-          { t: 'dots', story: 'nyt' },
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },

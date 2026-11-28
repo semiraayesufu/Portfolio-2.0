@@ -1876,3 +1876,6 @@ main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.a
 .cs-more{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:17px;min-height:44px;transition:background-color .2s}
 .cs-more:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .cs-jump{gap:6px}
+/* skip link as a clear pill, not grey small print */
+.cs-jump{color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);font-size:16px;transition:background-color .2s}
+.cs-jump:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}

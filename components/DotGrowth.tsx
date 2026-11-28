@@ -25,25 +25,26 @@ export const stories: Record<string, Story> = {
     hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'users', endLabel: '50,000+',
     axis: ['Start', 'Six months'],
     cards: [
+      <>Nigeria still faced <b>fragmented payment flows</b> and limited digital payment options for small businesses.</>,
       <>Blue started with <b>500 users</b>. Each figure is 50 of them.</>,
       <>Paying by phone number meant anyone could receive money, even without Blue. That <b>broadened our reach</b>.</>,
       <>User testing put <b>Scan, Pay, Receive and Wallet</b> on the home screen, bringing our QR and barcode payments to the front.</>,
       <>The turning point came when we secured <b>partnerships with retail businesses</b>.</>,
     ],
     final: <>Within six months, Blue reached <b>more than 50,000 users</b>. That’s 100 times where it started.</>,
-    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch. Paying by phone number broadened its reach, user testing brought QR and barcode payments to the home screen, and partnerships with retail businesses drove the growth.',
+    summary: 'Nigeria still faced fragmented payment flows and limited digital payment options for small businesses. Blue grew from 500 users to more than 50,000 within six months of launch. Paying by phone number broadened its reach, user testing brought QR and barcode payments to the home screen, and partnerships with retail businesses drove the growth.',
   },
   selar: {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',
     axis: ['Before', 'End of 2024'],
     cards: [
-      <>Before the redesign, Selar had <b>800,000 users</b>. Each dot here is a new user arriving.</>,
-      <>New users were shown features that had nothing to do with them, and many <b>dropped off</b>.</>,
+      <>Before the redesign, Selar had <b>800,000 users</b>, and its <b>generic onboarding</b> caused many new users to drop off. Each dot is a new user arriving.</>,
+      <>New users were shown features irrelevant to their user type. Customers saw creator options like “add bank details” right after signing up.</>,
       <>I personalised onboarding. Creators, affiliates and customers each got <b>their own path and dashboard</b>.</>,
       <>A chat widget tailored to each journey cut <b>support costs by 50%</b> and new user drop-off by <b>20%</b>.</>,
     ],
     final: <>By the end of 2024, Selar reached <b>1.5 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar grew from 800,000 users to 1.5 million by the end of 2024. Personalised onboarding gave creators, affiliates and customers their own path and dashboard, and a tailored chat widget cut support costs by 50% and new user drop-off by 20%. The platform processed over $7 million in sales.',
+    summary: 'Selar’s generic onboarding caused many new users to drop off, because they were shown features irrelevant to their user type. Selar grew from 800,000 users to 1.5 million by the end of 2024. Personalised onboarding gave creators, affiliates and customers their own path and dashboard, and a tailored chat widget cut support costs by 50% and new user drop-off by 20%. The platform processed over $7 million in sales.',
   },
 };
 
