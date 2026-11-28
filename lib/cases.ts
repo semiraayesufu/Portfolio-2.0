@@ -16,7 +16,7 @@ export type Block =
   | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
   | { t: 'stats'; items: { value: string; label: string }[] }
   | { t: 'callout'; title?: string; items: string[] }
-  | { t: 'dots'; story?: string; data?: Record<string, unknown> }
+  | { t: 'dots'; story?: string }
   | { t: 'verdicts'; items: { claim: string; finding: string; verdict: string; tone: 'no' | 'mixed' | 'yes' }[] };
 
 export type Section = { label: string; heading: string; blocks: Block[] };
@@ -745,23 +745,6 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'I priced the product from the buyer’s point of view. A state transport department pays about $120 for a ton of asphalt that lasts ten years. If the polymer makes the road last longer, each year of road costs less. Heritage would charge half of that saving as a premium, leaving the other half with the buyer.' },
           { t: 'p', text: 'The polymer costs about $7.50 per ton in every scenario. That fixed cost makes the lab result decisive. With small improvements, Heritage loses money on each ton. With a significant result it keeps $3.52 a ton, and with an exceptional result it keeps $11.12.' },
           { t: 'img', src: img('slide-07.png'), caption: 'Value to the buyer and profit to Heritage at each lab result' },
-          { t: 'dots', story: 'heritage', data: {
-            brand: 'heritage',
-            tiers: [
-              { value: '$8.3B', label: 'All US asphalt sold each year', share: 1 },
-              { value: '$1.24B', label: 'The share that uses modified binder', share: 0.1494 },
-              { value: '$47.1M', label: 'What Heritage can reach first', share: 0.005675 },
-            ],
-            cards: [
-              'Every year, the US buys **$8.3 billion** of asphalt.',
-              'About **$1.24 billion** of it uses modified binder, which is where a polymer like this one would go.',
-              'Busy state highways ranked first. Through transport departments it already sells to, Heritage could reach **$47.1 million** first.',
-              'Nobody had shown the patent working in real asphalt yet. So we recommended **$150k of lab research** before any licence.',
-            ],
-            final: 'If the lab results are strong, Heritage could earn **$9M to $28M a year**. Roads need to last at least 15% longer to turn a profit.',
-            summary: 'All US asphalt sold each year is worth $8.3 billion. The share using modified binder is $1.24 billion, and Heritage could reach $47.1 million first through state highways. We recommended $150k of lab research before licensing. If results are strong, the opportunity is worth $9M to $28M a year, and roads need to last at least 15% longer for a profit.',
-            note: 'Squares are drawn to scale by market size.',
-          } },
           { t: 'stats', items: [
             { value: '$8.3B', label: 'All US asphalt sold each year' },
             { value: '$1.24B', label: 'The share that uses modified binder' },
