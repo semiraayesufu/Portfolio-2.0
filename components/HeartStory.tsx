@@ -14,13 +14,14 @@ const TIP_AMOUNTS = [
 ];
 
 const cards = [
-  <>Before Show Love, buying a product was the only way African fans could <b>support a creator</b>.</>,
-  <>Show Love let fans send a tip, from ₦500 to $10, in <b>more than ten African currencies</b>.</>,
-  <>Creators worried tips might look like begging, so I let them write <b>their own prompts and thank-you notes</b>.</>,
-  <>Every Show Love page also sent fans on to the creator’s <b>Selar storefront</b>.</>,
+  <>African creators had <b>no structured way to receive tips</b> from their fans. Sales were the only real form of support.</>,
+  <>Research found creators <b>worried tipping might look like begging</b>. I designed prompts and thank-you notes they write in their own voice.</>,
+  <>Competitors limited tipping to one currency. We supported <b>more than ten African currencies</b>, from ₦500 to $10, for supporters across the continent.</>,
+  <>Every Show Love page also sends fans to the creator’s Selar storefront. A tip becomes <b>a path to a sale</b>.</>,
+  <>We reused Selar’s design components to <b>launch on time</b> for a marketing deadline, choosing function over polish.</>,
 ];
 const final = <>Within 12 months, <b>23,000 creators</b> were on Show Love, earning <b>$30,000</b> in tips.</>;
-const summary = 'Show Love gave African fans a way to tip creators in more than ten African currencies, with personalised prompts and thank-you notes and a link to each creator’s Selar storefront. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
+const summary = 'African creators had no structured way to receive tips from their fans, and sales were the only real form of support. Research found creators worried tipping might look like begging. Show Love lets them write prompts and thank-you notes in their own voice. It supports more than ten African currencies, and every page sends fans to the creator’s Selar storefront. We reused Selar’s design components to launch on time. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
 
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');
