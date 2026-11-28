@@ -384,6 +384,7 @@ export const cases: CaseStudy[] = [
         label: 'Reflection',
         heading: 'Top 10 finalists out of over 200 teams',
         blocks: [
+          { t: 'dots', story: 'jobified' },
           { t: 'p', text: 'This was my first hackathon, and an entirely new experience. Working at speed with tight deadlines taught me how to design and launch quickly, and how to manage a team to get there.' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ibrahim Salami, Product Designer II', 'Sultan Ayodele, UX Researcher'] },

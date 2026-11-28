@@ -1846,3 +1846,7 @@ a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;pa
 .dg-brand-jesa .dg-fill{background:linear-gradient(90deg,#6E5EF0,#3FB8E8)}
 .dg-trophy .dg-step{align-items:flex-start;padding-top:clamp(110px,15vh,150px)}
 @media (max-width:700px){.dg-trophy .dg-step{padding-top:170px}}
+
+/* Jobified: blue and mint, top 10 of 200+ teams */
+.dg-brand-jobified{--bg:#0D1630;--ink:#EAF0FF;--muted:#A9B7D6;--hue:#9FD0C6;--dot:#5B8BF0;--dot-new:#9FD0C6;color-scheme:dark}
+.dg-brand-jobified .dg-fill{background:linear-gradient(90deg,#5B8BF0,#9FD0C6)}
