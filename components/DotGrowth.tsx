@@ -25,20 +25,20 @@ export const stories: Record<string, Story> = {
     hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'users', endLabel: '50,000+',
     axis: ['Start', 'Six months'],
     cards: [
-      <><b>500 users</b> at launch. Each figure stands for 50.</>,
-      <>Retail partnerships turned steady growth into a <b>surge</b>.</>,
+      <>Blue launched with <b>500 users</b>. Paying by phone number meant every transfer could introduce someone new.</>,
+      <>Then <b>retail partnerships</b> brought Blue into shops and businesses, and steady growth became a surge.</>,
     ],
-    final: <><b>50,000+ users</b> in six months, 100 times where we started.</>,
-    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch.',
+    final: <>Within six months, Blue reached <b>50,000+ users</b>, 100 times where it started. That growth strengthened investor confidence ahead of Series A.</>,
+    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch, which strengthened investor confidence ahead of Series A.',
   },
   selar: {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',
     axis: ['Before', 'End of 2024'],
     cards: [
-      <><b>800,000 users</b> before the redesign, and too many dropping off after sign-up.</>,
-      <>Tailored paths kept more people in. Drop-off fell <b>20%</b> and support costs fell <b>50%</b>.</>,
+      <>Before the redesign, <b>800,000 users</b> met the same onboarding whatever they came to do, and too many left after sign-up.</>,
+      <>Personalised paths changed that. New user drop-off fell <b>20%</b>, and support costs fell <b>50%</b> as a tailored chat widget answered questions in context.</>,
     ],
-    final: <><b>1.5 million users</b> by the end of 2024, and over <b>$7 million</b> in sales.</>,
+    final: <>By the end of 2024, Selar served <b>1.5 million users</b> and processed over <b>$7 million</b> in sales.</>,
     summary: 'Selar grew from 800,000 users to 1.5 million by the end of 2024. New user drop-off fell 20%, support costs fell 50%, and the platform processed over $7 million in sales.',
   },
 };

@@ -7,11 +7,11 @@ import { useEffect, useRef, useState } from 'react';
 const N = 200, FINAL = 10, OURS = 4; // Jobified sits in the middle of the final row
 
 const cards = [
-  <><b>200+ teams</b> entered.</>,
-  <>Judging narrowed the field to ten.</>,
+  <><b>200+ teams</b> took on the same challenge, using identity verification to build tools with real impact.</>,
+  <>We focused on remote hiring in Africa, where identity fraud and fake job listings hurt <b>employers and job seekers alike</b>.</>,
 ];
-const final = <>Jobified made the <b>top 10</b>.</>;
-const summary = 'Jobified made the top 10 out of more than 200 teams.';
+const final = <>Jobified made the <b>top 10</b>, a strong signal that one secure place to hire was worth building.</>;
+const summary = 'Jobified made the top 10 out of more than 200 teams, a strong signal that one secure place to hire was worth building.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
