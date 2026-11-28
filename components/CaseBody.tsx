@@ -71,6 +71,7 @@ function Render({ b }: { b: Block }) {
 }
 
 export default function CaseBody({ c }: { c: CaseStudy }) {
+  const first = c.sections.length ? `${id(c.sections[0].label)}-0` : '';
   return (
     <>
       <CaseZoom />
@@ -89,6 +90,19 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
           ))}
         </dl>
       </header>
+
+      {c.lead && (
+        <section className="cs-lead" aria-labelledby="cs-lead-t">
+          <div className="cs-col cs-lead-top">
+            <p className="cs-label" id="cs-lead-t">The story in brief</p>
+            <a className="cs-jump" href={`#${first}`}>Skip to the full case <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="cs-col"><Render b={{ t: 'dots', story: c.lead }} /></div>
+          <div className="cs-col cs-lead-end">
+            <a className="cs-more" href={`#${first}`}>Read the full case <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+      )}
 
       <div className="cs-body">
         <CaseToc items={c.sections.map((s, n) => ({ id: `${id(s.label)}-${n}`, label: s.label }))} />
