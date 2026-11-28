@@ -997,13 +997,13 @@ export const cases: CaseStudy[] = [
     name: 'The New York Times',
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
-    dek: 'As an AI strategist intern on the New AI Products and Platforms team, I designed a Context Kit. It gives AI tools the team knowledge they need to do useful work from the first prompt.',
+    dek: 'I designed a Context Kit, a structured knowledge layer that separates durable team knowledge from changing project context. It gives AI-enabled workflows what they need to do useful work from the first prompt.',
     hero: '/assets/cases/nyt/cover.webp',
     heroCaption: 'The New York Times',
     meta: [
-      { label: 'Team', value: ['New AI Products and Platforms'] },
-      { label: 'My role', value: ['AI Strategist, MBA Intern'] },
-      { label: 'Focus', value: ['Context engineering', 'Product discovery', 'AI enablement'] },
+      { label: 'Role', value: ['AI Strategist, Products & Platforms'] },
+      { label: 'Focus', value: ['Context engineering', 'Product discovery', 'AI enablement', 'Workflow design'] },
+      { label: 'Methods', value: ['Stakeholder interviews', 'Workflow mapping', 'Prototyping', 'Testing'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
