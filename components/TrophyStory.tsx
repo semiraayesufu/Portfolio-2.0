@@ -7,12 +7,11 @@ import { useEffect, useRef, useState } from 'react';
 const TEAMS = 5, PER = 4, OURS = 2; // our team sits in the middle
 
 const cards = [
-  <><b>20 people</b>, in five teams of four.</>,
-  <>Our team, with Jesa AI.</>,
-  <>The judges’ decision.</>,
+  <>Twenty people in five teams competed at the Kelley AI PM Hackathon, each pitching an AI product.</>,
+  <>Our team bet on one moment, helping MBA students move from <b>passive reading to active learning</b>.</>,
 ];
-const final = <><b>1st place.</b> Jesa AI won the Kelley AI PM Hackathon, 2025.</>;
-const summary = 'Jesa AI won first place at the Kelley AI PM Hackathon in 2025, out of five teams of four.';
+const final = <><b>Jesa AI took first place.</b> The win validated how we researched the problem and designed the solution.</>;
+const summary = 'Jesa AI took first place at the Kelley AI PM Hackathon in 2025, out of five teams of four. The win validated how the team researched the problem and designed the solution.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {

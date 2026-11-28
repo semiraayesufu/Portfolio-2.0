@@ -5,15 +5,15 @@
    Reduced motion shows the finished picture. */
 import { useEffect, useRef, useState } from 'react';
 
-const STAFF = 100, CHAMPS = 20, IDS = 1000;
+const STAFF = 100, CHAMPS = 20;
 const ROLES = ['Chief Pixel Pusher', 'Idea Activator', 'Sprint Lead', 'Problem Framer', 'Journey Mapper', 'Prototype Maker'];
 
 const cards = [
-  <><b>100+ civil servants</b>, now working with design skills.</>,
-  <><b>20+ Digital Champions</b>, ready to lead sprints on their own.</>,
+  <>We trained <b>100+ civil servants</b> in design thinking. They now design public services with residents in the room.</>,
+  <>From that group, <b>20+ Digital Champions</b> emerged. Trained to run sprints themselves, they carry this way of working across their agencies.</>,
 ];
-const final = <><b>1,000+ sign-ups</b> in the Edo Residency ID pilot.</>;
-const summary = 'DigiLink equipped over 100 civil servants with design skills, trained over 20 Digital Champions to lead sprints, and the Edo Residency ID pilot drew over 1,000 sign-ups.';
+const final = <>The change now lives inside government, led by its own people. Its first test, the Edo Residency ID pilot, drew 1,000+ sign-ups.</>;
+const summary = 'DigiLink trained over 100 civil servants in design thinking, so they now design public services with residents. Over 20 became Digital Champions, trained to run sprints themselves and spread the way of working across their agencies. The first test, the Edo Residency ID pilot, drew over 1,000 sign-ups.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
@@ -38,7 +38,6 @@ export default function BadgeStory() {
     const flipAt = new Float32Array(STAFF); order.forEach((k, i) => { flipAt[k] = i / STAFF; });
     const champs = new Set<number>(); while (champs.size < CHAMPS) champs.add(Math.floor(rnd() * STAFF));
     const role = Array.from({ length: STAFF }, () => ROLES[Math.floor(rnd() * ROLES.length)]);
-    const ids = Array.from({ length: IDS }, (_, i) => ({ from: i % STAFF, x: rnd(), y: rnd(), d: rnd(), i }));
 
     const label0 = (k: number) => champs.has(k) && lastCrown > 0 ? 'Digital Champion' : role[k];
     let lastCrown = 0;
@@ -58,33 +57,16 @@ export default function BadgeStory() {
     const paint = (prog: number) => {
       ctx.clearRect(0, 0, w, h);
       const mobile = w < 700;
-      const flip = ease(0.02, 0.4, prog), crown = ease(0.42, 0.62, prog), burst = ease(0.68, 0.96, prog);
+      const flip = ease(0.02, 0.4, prog), crown = ease(0.42, 0.62, prog), spread = ease(0.66, 0.95, prog);
       lastCrown = crown;
       const cols = 10, rows = 10;
-      const top = mobile ? h * 0.34 : h * 0.24, ah = h * (mobile ? 0.46 : 0.58);
+      const top = mobile ? h * 0.42 : h * 0.37, ah = h * (mobile ? 0.42 : 0.5);
       const aw = Math.min(w * (mobile ? 0.92 : 0.6), ah * 1.35);
       const cw = aw / cols, ch = ah / rows;
       const bw = cw * 0.8, bh = ch * 0.78;
       const ox = (w - aw) / 2, oy = top;
-      /* 3. ID cards burst outward from each badge */
-      if (burst > 0) {
-        for (const c of ids) {
-          const k = c.from, gx = ox + (k % cols + 0.5) * cw, gy = oy + (Math.floor(k / cols) + 0.5) * ch;
-          const t = Math.min(1, Math.max(0, (burst - c.d * 0.5) / 0.5));
-          if (t <= 0) continue;
-          const i = c.i, gc = mobile ? 25 : 50, gr = Math.ceil(IDS / gc);
-          const gw = Math.min(w * 0.9, mobile ? w * 0.92 : 1000), gh = h * (mobile ? 0.44 : 0.5), gtop = mobile ? h * 0.42 : h * 0.3;
-          const tx = (w - gw) / 2 + ((i % gc) + 0.5) * gw / gc, ty = gtop + (Math.floor(i / gc) + 0.5) * gh / gr;
-          const x = gx + (tx - gx) * t, y = gy + (ty - gy) * t;
-          const s = Math.min(mobile ? 9 : 14, (mobile ? w * 0.92 : 1000) / (mobile ? 25 : 50) * 0.72);
-          ctx.fillStyle = rgba(cream, 0.25 + 0.45 * t);
-          ctx.fillRect(x - s / 2, y - s * 0.32, s, s * 0.64);
-          ctx.fillStyle = rgba(clay, 0.7 * t);
-          ctx.fillRect(x - s / 2, y - s * 0.32, s * 0.3, s * 0.64);
-        }
-      }
       /* 1 and 2. the badge wall */
-      const fade = 1 - Math.min(1, burst * 1.6);
+      const fade = 1;
       for (let k = 0; k < STAFF; k++) {
         const cx = ox + (k % cols + 0.5) * cw, cy = oy + (Math.floor(k / cols) + 0.5) * ch;
         const f = Math.min(1, Math.max(0, (flip - flipAt[k] * 0.75) / 0.25)); // 0 grey side, 1 role side
@@ -126,6 +108,23 @@ export default function BadgeStory() {
           ctx.closePath(); ctx.fill();
         }
       }
+      /* 3. the way of working spreads: rings move out from each champion, warming nearby badges */
+      if (spread > 0) {
+        const reach = spread * cw * 3.6;
+        champs.forEach(k => {
+          const cx = ox + (k % cols + 0.5) * cw, cy = oy + (Math.floor(k / cols) + 0.5) * ch;
+          ctx.strokeStyle = rgba(clay, 0.45 * (1 - spread)); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(cx, cy, reach, 0, 7); ctx.stroke();
+        });
+        for (let k = 0; k < STAFF; k++) {
+          if (champs.has(k)) continue;
+          const cx = ox + (k % cols + 0.5) * cw, cy = oy + (Math.floor(k / cols) + 0.5) * ch;
+          let near = 1e9; champs.forEach(c => { const x = ox + (c % cols + 0.5) * cw, y = oy + (Math.floor(c / cols) + 0.5) * ch; near = Math.min(near, Math.hypot(x - cx, y - cy)); });
+          if (near > reach) continue;
+          ctx.strokeStyle = rgba(clay, 0.9); ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(cx - bw / 2 - 2, cy - bh / 2 - 2, bw + 4, bh + 4, Math.min(8, bw * 0.14)); ctx.stroke();
+        }
+      }
     };
     const frame = (now: number) => {
       if (now - seen > 500) { tone(); seen = now; }
@@ -145,7 +144,7 @@ export default function BadgeStory() {
   }, []);
 
   const active = cards.reduce<number>((a, _c, i) => (p + 0.12 >= i / cards.length ? i : a), 0);
-  const [big, small] = p >= 0.8 ? ['1,000+', 'Residency ID sign-ups'] : p >= 0.45 ? ['20+', 'Digital Champions'] : ['100+', 'civil servants equipped'];
+  const [big, small] = p >= 0.45 ? ['20+', 'Digital Champions'] : ['100+', 'civil servants equipped'];
 
   return (
     <div className="dg dg-trophy dg-brand-digilink" ref={wrap}>
@@ -154,9 +153,9 @@ export default function BadgeStory() {
         <canvas ref={canvas} className="dg-canvas" />
         <div className="dg-count"><b>{big}</b><span>{small}</span></div>
         <div className="dg-axis">
-          <span>Sprints</span>
+          <span>Training</span>
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
-          <span>Pilot</span>
+          <span>Spreading</span>
         </div>
       </div>
       <div className="dg-steps" aria-hidden="true">
