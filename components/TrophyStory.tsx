@@ -114,12 +114,11 @@ export default function TrophyStory() {
       ctx.fillStyle = metal(s * 0.38); ctx.beginPath(); ctx.roundRect(x - s * 0.38, y + s * 0.22, s * 0.76, s * 0.09, s * 0.03); ctx.fill();
       ctx.fillStyle = metal(s * 0.46); ctx.beginPath(); ctx.roundRect(x - s * 0.46, y + s * 0.3, s * 0.92, s * 0.2, s * 0.04); ctx.fill();
       ctx.fillStyle = rgba(light, a * 0.7); ctx.fillRect(x - s * 0.44, y + s * 0.31, s * 0.88, Math.max(1, s * 0.015));
-      /* a small star on the bowl */
-      ctx.fillStyle = rgba(ink, a * 0.92);
-      const sx = x, sy = y - s * 0.62, r1 = s * 0.13, r2 = s * 0.055;
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) { const rr = i % 2 ? r2 : r1, an = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(sx + Math.cos(an) * rr, sy + Math.sin(an) * rr); }
-      ctx.closePath(); ctx.fill();
+      /* a number one engraved on the bowl */
+      const disp = getComputedStyle(el).getPropertyValue('--f-display').trim() || 'Georgia, serif';
+      ctx.fillStyle = rgba(ink, a * 0.95); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `600 ${Math.round(s * 0.42)}px ${disp}`;
+      ctx.fillText('1', x, y - s * 0.6);
       ctx.restore();
     };
     const card = (x: number, y: number, s: number, a: number) => {
