@@ -1851,3 +1851,7 @@ a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;pa
 .dg-brand-jobified{--bg:#0D1630;--ink:#EAF0FF;--muted:#A9B7D6;--hue:#9FD0C6;--dot:#5B8BF0;--dot-new:#9FD0C6;color-scheme:dark}
 .dg-brand-jobified .dg-fill{background:linear-gradient(90deg,#5B8BF0,#9FD0C6)}
 
+
+/* DigiLink: clay and cream staff badges */
+.dg-brand-digilink{--bg:#1C1512;--ink:#F5EEE4;--muted:#C2B4A4;--hue:#E89A74;--dot:#D2784F;--dot-new:#EFE4D2;color-scheme:dark}
+.dg-brand-digilink .dg-fill{background:#D2784F}
