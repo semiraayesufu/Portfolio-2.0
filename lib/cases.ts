@@ -139,7 +139,7 @@ export const cases: CaseStudy[] = [
         heading: 'The success metrics we designed for',
         blocks: [{ t: 'targets', title: 'Targets for the MVP', items: [
           { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
-          { value: '42%', label: 'Better learning outcomes from adaptive difficulty, based on research' },
+          { value: '3×', label: 'More pre-class engagement' },
           { value: '<5%', label: 'Hallucination reports, held down by RAG grounding' },
           { value: '50+', label: 'Net Promoter Score, benchmarked against Duolingo and Khan Academy' },
         ] }],
@@ -171,13 +171,13 @@ export const cases: CaseStudy[] = [
     heroCaption: 'Usability testing results from the design sprint user research',
     meta: [
       { label: 'Industry', value: ['Government, civic tech'] },
-      { label: 'Deliverables', value: ['Design thinking facilitation', 'Playbook development', 'User research'] },
+      { label: 'Deliverables', value: ['Service design', 'Change management', 'Playbook development', 'User research'] },
       { label: 'Year', value: ['2023'] },
     ],
     sections: [
       {
         label: 'Overview',
-        heading: 'Bringing design thinking into government',
+        heading: 'Changing how government delivers services',
         blocks: [
           { t: 'p', text: 'With one of Nigeria’s youngest populations and over 70% internet penetration, Edo State had strong digital potential. Real change in governance demands a shift in how public services are designed, delivered and experienced.' },
           { t: 'p', text: 'The DigiLink project was launched to embed user-centred design into the heart of government operations, transforming how problems are approached and how citizens are served.' },
@@ -193,7 +193,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Challenge',
-        heading: 'Getting stakeholder buy-in',
+        heading: 'The real challenge was adoption',
         blocks: [
           { t: 'p', text: 'Public services in Edo State were often designed and implemented from the top down, leading to inefficiencies, low adoption and fragmented citizen experiences. Many digital initiatives failed to resonate because they weren’t built with the end user in mind.' },
           { t: 'p', text: 'At the same time, there was deep scepticism toward new methods like design thinking. Most civil servants had never taken part in a design sprint, and some saw it as “too techie” or irrelevant to their work. Getting buy-in meant reintroducing design as a practical tool for solving real, everyday problems.' },
@@ -202,7 +202,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Approach',
-        heading: 'Reframing design in government',
+        heading: 'Winning over sceptics in the first sprint',
         blocks: [
           { t: 'p', text: 'Our first sprint, especially Day 1, became a powerful turning point. Every detail, from the way sessions were facilitated to the co-creation exercises, was crafted to build confidence, foster collaboration and show how this approach could enhance existing workflows.' },
           { t: 'p', text: 'We began with team bonding exercises that helped break silos, then moved into collaborative problem-definition workshops. One highlight was a playful naming game where participants chose titles like “Chief Pixel Pusher” and “Idea Activator”. These lighthearted moments sparked energy and made the process feel approachable.' },
@@ -212,11 +212,23 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Edo Residency ID',
-        heading: 'A user-centred rollout of a state-wide resident identity system',
+        heading: 'Proof on a real state programme',
         blocks: [
           { t: 'p', text: 'One of the most impactful applications of our approach was the Edo Residency ID programme. I co-led the user research effort alongside civil servants, running field interviews and usability tests with parents, traders, students and public workers.' },
           { t: 'p', text: 'Their feedback shaped the product at every level. We rewrote the onboarding flow to match how people naturally moved through registration, and simplified the language for every literacy level. Many residents didn’t understand why the ID mattered, so we reworked the value proposition to show its everyday benefits.' },
           { t: 'img', src: img('ekvuDM6NccSYEDTMrARvKVg09R4.webp'), caption: 'Government officials who took part in the Residency ID design sprint' },
+        ],
+      },
+      {
+        label: 'Making it last',
+        heading: 'Building change that outlasts us',
+        blocks: [
+          { t: 'p', text: 'Training people is a programme. Change lasts when government teams can keep going without us. We built for that from the start.' },
+          { t: 'points', items: [
+            { title: 'Digital Champions', body: 'Of the 100+ civil servants we trained, 20+ became Digital Champions who now lead sprints themselves, without outside facilitators.' },
+            { title: 'A playbook to keep going', body: 'I co-developed the Edo State Design Sprint Playbook, a practical guide that lets civil servants run design-led problem-solving long after our engagement.' },
+            { title: 'Learning on live work', body: 'Civil servants ran field interviews and usability tests alongside us on the Residency ID, learning the method on a real programme.' },
+          ] },
         ],
       },
       {
@@ -452,16 +464,17 @@ export const cases: CaseStudy[] = [
     heroCaption: 'Show Love landing page',
     meta: [
       { label: 'Industry', value: ['Creator economy'] },
-      { label: 'Deliverables', value: ['Product design and strategy'] },
+      { label: 'Deliverables', value: ['Product strategy and design'] },
       { label: 'Year', value: ['2024'] },
     ],
     sections: [
       {
         label: 'Overview',
-        heading: 'Giving fans a way to support creators',
+        heading: 'A new way to support creators, and a new revenue stream for Selar',
         blocks: [
           { t: 'p', text: 'African creators had no structured way to receive tips or gifts from their fans. Sales were the only real form of support, leaving little room for small gestures of appreciation.' },
           { t: 'p', text: 'We built Show Love, a tool that makes it easy for creators to receive tips and tokens of gratitude. Whether it’s ₦500 or $10, audiences now have a way to say thanks beyond words.' },
+          { t: 'p', text: 'For Selar, Show Love opened a revenue stream beyond digital product sales.' },
         ],
       },
       {
@@ -474,31 +487,31 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Competitive edge',
-        heading: 'Spotting a competitive edge',
+        heading: 'A bet on African currencies',
         blocks: [
-          { t: 'p', text: 'Competitors often limited tipping to a single currency. Show Love supports multiple currencies, including over ten African currencies, to serve creators’ diverse supporters.' },
+          { t: 'p', text: 'Competitors often limited tipping to a single currency. We bet on supporting more than ten African currencies, to win creators whose supporters live across the continent.' },
           { t: 'img', src: img('3ZV34u2cf6ZomGrKCLtrIWTJT2I.png'), caption: 'The Show Love dashboard with multiple currencies' },
         ],
       },
       {
         label: 'Research',
-        heading: 'Breaking stereotypes',
+        heading: 'Research changed what we built',
         blocks: [
-          { t: 'p', text: 'User research showed creators worried that asking for tips might look like begging. I designed a feature that lets creators personalise their tipping prompts and write custom thank-you messages. Creators use their own tone and language, which strengthens the bond with their fans.' },
+          { t: 'p', text: 'User research found that creators worried asking for tips might look like begging. That insight shaped the product. I designed a feature that lets creators personalise their tipping prompts and write custom thank-you messages. Creators use their own tone and language, which strengthens the bond with their fans.' },
           { t: 'img', src: img('aWtzrOPNs5dRwCosaRhKcVrE8.png'), caption: 'A Show Love thank-you note' },
         ],
       },
       {
         label: 'Ecosystem',
-        heading: 'Branding synergy with Selar',
+        heading: 'Tips that also drive product sales',
         blocks: [
-          { t: 'p', text: 'Show Love is a Selar product, built to amplify creators’ monetisation and deepen their bond with audiences. A dedicated section on each Show Love page sends visitors to the creator’s Selar storefront.' },
+          { t: 'p', text: 'Show Love is a Selar product. Every Show Love page has a section that sends fans to the creator’s Selar storefront. A tip becomes a path to a sale, and the bond between creators and their audiences grows.' },
           { t: 'img', src: img('WrB3lZZ1udEa6fg6iEHZMYpBs.gif'), caption: 'A creator’s storefront section on a Show Love page' },
         ],
       },
       {
         label: 'Trade-offs',
-        heading: 'Rewarding trade-offs',
+        heading: 'Speed over polish to hit the launch',
         blocks: [
           { t: 'p', text: 'The dashboard would take time to build, and we were working to a marketing deadline. I prioritised function over polish by reusing Selar’s design components. This let engineering move faster and we launched on time.' },
           { t: 'img', src: img('P7faxcN6EBUIbwaErRc2fmv8.png'), caption: 'The Show Love dashboard built from Selar’s reusable components' },
