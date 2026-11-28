@@ -1814,19 +1814,4 @@ body{font-weight:420}
 .dg-brand-nyt .dg-fill{background:#fff}
 .dg{z-index:5}
 
-/* Heritage: slate and gold, nested market squares drawn to scale */
-.dg-brand-heritage{--bg:#1B222B;--ink:#F3EFE4;--muted:#B8B19F;--hue:#D4AF57;color-scheme:dark}
-.dg-brand-heritage .dg-fill{background:#D4AF57}
-.mk-board{position:absolute;right:max(24px,6vw);top:54%;transform:translateY(-50%);width:min(44vw,62vh);aspect-ratio:1}
-.mk-sq{position:absolute;left:0;bottom:0;border:1px solid color-mix(in srgb,var(--hue) 70%,transparent);transform-origin:left bottom;transition:opacity .45s,transform .45s,background .45s}
-.mk-0{background:color-mix(in srgb,var(--hue) 6%,transparent)}
-.mk-1{background:color-mix(in srgb,var(--hue) 16%,transparent)}
-.mk-2{background:var(--hue);border-color:var(--hue)}
-.mk-sq.cur{box-shadow:0 0 0 1px var(--hue),0 0 40px color-mix(in srgb,var(--hue) 30%,transparent)}
-.mk-tag{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;color:var(--muted);max-width:22ch}
-.mk-tag b{font-family:var(--f-display);font-weight:400;font-size:clamp(20px,1.8vw,26px);color:var(--ink)}
-.mk-tag.out{left:calc(100% + 14px);top:auto;bottom:-2px;white-space:nowrap;max-width:none}
-.mk-tag.out b{color:var(--hue)}
-@media (min-width:901px){.dg-market .dg-step{justify-content:flex-start;padding-left:max(24px,5vw)}.dg-market .dg-card{max-width:min(380px,34vw)}}
-@media (max-width:900px){.mk-board{left:50%;right:auto;top:52%;transform:translate(-50%,-50%);width:min(82vw,46vh)}.mk-tag{font-size:12px;left:10px;top:8px}.mk-tag b{font-size:18px}.mk-tag.out{left:calc(100% + 8px)}}
-@media (min-width:901px){.dg-market .dg-count{left:calc(100% - max(24px,6vw) - min(44vw,62vh))}.dg-race .dg-count{left:46%}}
+@media (min-width:901px){.dg-race .dg-count{left:46%}}
