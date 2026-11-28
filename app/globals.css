@@ -1926,3 +1926,4 @@ main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.a
 .dg-final{font-size:clamp(18px,1.4vw,20px)}
 @media (max-width:900px){.dg-race .dg-step{align-items:flex-end;padding-bottom:max(150px,19vh)}}
 @media (max-width:600px){.tr-flag{display:none}}
+.cs-sec h2{font-size:clamp(24px,2.3vw,30px);line-height:1.22}
