@@ -7,6 +7,7 @@ import DotGrowth from '@/components/DotGrowth';
 import FlowStory from '@/components/FlowStory';
 import HeartStory from '@/components/HeartStory';
 import TimeRace from '@/components/TimeRace';
+import TrophyStory from '@/components/TrophyStory';
 
 const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -17,6 +18,7 @@ function Render({ b }: { b: Block }) {
       if (b.story === 'selar') return <FlowStory />;
       if (b.story === 'show-love') return <HeartStory />;
       if (b.story === 'nyt') return <TimeRace />;
+      if (b.story === 'jesa') return <TrophyStory />;
       return <DotGrowth story={b.story} />;
     case 'h3': return <h3 className="cs-h3">{b.text}</h3>;
     case 'list': return <ul className="cs-list">{b.items.map(i => <li key={i}>{i}</li>)}</ul>;

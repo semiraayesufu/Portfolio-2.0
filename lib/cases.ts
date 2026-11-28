@@ -111,6 +111,7 @@ export const cases: CaseStudy[] = [
         label: 'Reflection',
         heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
+          { t: 'dots', story: 'jesa' },
           { t: 'p', text: 'Winning the Kelley AI PM Hackathon validated the approach, from how we researched the problem to how we designed the solution. Beyond the win, building Jesa sharpened how I think about AI product strategy in every project since.' },
           { t: 'points', items: [
             { title: 'Responsible AI is a product decision.', body: 'Privacy-first design, hallucination prevention through RAG and FERPA compliance were built into the architecture from day one.' },
