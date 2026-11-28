@@ -7,12 +7,13 @@ import { useEffect, useRef, useState } from 'react';
 const N = 200, FINAL = 10, OURS = 4; // Jobified sits in the middle of the final row
 
 const cards = [
+  <>African businesses hiring remotely faced <b>identity fraud</b>, recruitment scams and separate tools for verification, screening and assessment.</>,
   <>Over <b>200 teams</b> entered a hackathon on using identity verification to build impactful solutions.</>,
   <>My team took on <b>identity fraud in remote hiring</b> across Africa.</>,
   <>We designed <b>Jobified</b>, one place for verified businesses to verify, screen and assess applicants.</>,
 ];
 const final = <>Jobified made the <b>top 10</b>, out of more than 200 teams.</>;
-const summary = 'Over 200 teams entered a hackathon on using identity verification to build impactful solutions. My team took on identity fraud in remote hiring across Africa and designed Jobified, one place for verified businesses to verify, screen and assess applicants. Jobified made the top 10 out of more than 200 teams.';
+const summary = 'African businesses hiring remotely faced identity fraud, recruitment scams and separate tools for verification, screening and assessment. Over 200 teams entered a hackathon on using identity verification to build impactful solutions. My team took on identity fraud in remote hiring across Africa and designed Jobified, one place for verified businesses to verify, screen and assess applicants. Jobified made the top 10 out of more than 200 teams.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
