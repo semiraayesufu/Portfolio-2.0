@@ -1853,5 +1853,15 @@ a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;pa
 
 
 /* DigiLink: clay and cream staff badges */
-.dg-brand-digilink{--bg:#1C1512;--ink:#F5EEE4;--muted:#C2B4A4;--hue:#E89A74;--dot:#D2784F;--dot-new:#EFE4D2;color-scheme:dark}
-.dg-brand-digilink .dg-fill{background:#D2784F}
+.dg-brand-digilink{--bg:#14101F;--ink:#F1ECFF;--muted:#B7AED6;--hue:#AE97FF;--dot:#AE97FF;--dot-new:#E2D9FF;color-scheme:dark}
+.dg-brand-digilink .dg-fill{background:#AE97FF}
+/* One type scale across the site: body, secondary and sub-heading sizes */
+:root{--fs-body:21px;--fs-sub:18px;--fs-h3:24px}
+@media (max-width:700px){:root{--fs-body:19px;--fs-sub:17px;--fs-h3:22px}}
+.cs-p,.cs-list li,.ab3-text p,.arch-blurb,.ab5-list li,.rv-line,.hero-now dd{font-size:var(--fs-body)}
+.ab3-text p span,.ab3-text p b,.ab3-text p em{font-size:inherit}
+.card-line,.cs-stats dd,.cs-fig figcaption,.arch-text,.cs-points p,.ab5-topics li span{font-size:var(--fs-sub)}
+.card-cap,.cap-org,.cap-meta{font-size:calc(var(--fs-sub) + 2px)}
+.cs-h3,.cs-points h3{font-size:var(--fs-h3)}
+main .ab3-text p,main .arch-blurb,main .cs-p{font-size:var(--fs-body)}
+main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.ab3 .ab3-index .ab3-cols li{font-size:var(--fs-body)}

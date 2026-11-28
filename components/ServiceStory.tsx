@@ -2,7 +2,7 @@
 /* DigiLink: new ways of delivering public services.
    A tangled, top-down route between residents and government untangles into a clear journey
    as civil servants learn to design with residents, and champions reach in to reshape it.
-   Clay and cream palette. Reduced motion shows the finished picture. */
+   Violet palette, matching the case's stats. Reduced motion shows the finished picture. */
 import { useEffect, useRef, useState } from 'react';
 
 const STAFF = 100, CHAMPS = 20, PTS = 26;
@@ -32,14 +32,14 @@ export default function ServiceStory() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, t0 = 0;
-    let clay = [210, 120, 79], cream = [239, 228, 210], ink = [245, 238, 228];
+    let clay = [174, 151, 255], cream = [226, 217, 255], ink = [241, 236, 255];
     let sd = 41; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
     /* the tangled route: swings and back-tracks that ease out to a straight line */
     const wob = Array.from({ length: PTS }, (_, i) => ({ dx: i === 0 || i === PTS - 1 ? 0 : (rnd() - 0.5) * 0.9, dy: i === 0 || i === PTS - 1 ? 0 : (rnd() - 0.5) * 1.6 }));
     const staff = Array.from({ length: STAFF }, (_, i) => ({ u: (i % 50) / 49, side: i < 50 ? -1 : 1, row: rnd(), lit: rnd() }));
     const champs = new Set<number>(); while (champs.size < CHAMPS) champs.add(Math.floor(rnd() * STAFF));
 
-    const tone = () => { const cs = getComputedStyle(el); clay = rgb(cs.getPropertyValue('--dot') || '#D2784F'); cream = rgb(cs.getPropertyValue('--dot-new') || '#EFE4D2'); ink = rgb(cs.getPropertyValue('--ink') || '#F5EEE4'); };
+    const tone = () => { const cs = getComputedStyle(el); clay = rgb(cs.getPropertyValue('--dot') || '#AE97FF'); cream = rgb(cs.getPropertyValue('--dot-new') || '#E2D9FF'); ink = rgb(cs.getPropertyValue('--ink') || '#F1ECFF'); };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
@@ -85,7 +85,7 @@ export default function ServiceStory() {
       for (let s = 0; s <= 160; s++) { const [x, y] = route(s / 160); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke(); ctx.setLineDash([]);
       /* a resident travelling the route, quicker once it is clear */
-      const speed = 0.06 + 0.22 * clear;
+      const speed = 0.11 + 0.2 * clear;
       const u = reduce ? 0.98 : ((time / 1000) * speed) % 1;
       const [rx, ry] = route(u);
       ctx.fillStyle = rgba(cream, 0.95); ctx.beginPath(); ctx.arc(rx, ry, mobile ? 4 : 5, 0, 7); ctx.fill();
