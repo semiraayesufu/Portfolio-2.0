@@ -14,13 +14,11 @@ const TIP_AMOUNTS = [
 ];
 
 const cards = [
-  <>Before Show Love, buying a product was the only way African fans could <b>support a creator</b>.</>,
-  <>Show Love let fans send a tip, from ₦500 to $10, in <b>more than ten African currencies</b>.</>,
-  <>Creators worried tips might look like begging, so I let them write <b>their own prompts and thank-you notes</b>.</>,
-  <>Every Show Love page also sent fans on to the creator’s <b>Selar storefront</b>.</>,
+  <>Launch. Each heart is 100 creators.</>,
+  <>Tips poured in from fans, in <b>more than ten currencies</b>.</>,
 ];
-const final = <>Within 12 months, <b>23,000 creators</b> were on Show Love, earning <b>$30,000</b> in tips.</>;
-const summary = 'Show Love gave African fans a way to tip creators in more than ten African currencies, with personalised prompts and thank-you notes and a link to each creator’s Selar storefront. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
+const final = <><b>23,000 creators</b> and <b>$30,000</b> in tips within 12 months.</>;
+const summary = 'Within 12 months of launch, 23,000 creators joined Show Love and earned $30,000 in tips.';
 
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');

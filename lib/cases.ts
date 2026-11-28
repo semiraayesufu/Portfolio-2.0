@@ -186,7 +186,6 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'A tangible culture shift across government teams',
         blocks: [
-          { t: 'dots', story: 'digilink' },
           { t: 'stats', items: [
             { value: '100+', label: 'Civil servants equipped with practical design skills' },
             { value: '20+', label: 'Internal Digital Champions trained to lead sprints' },
