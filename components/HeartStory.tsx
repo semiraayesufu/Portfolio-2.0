@@ -7,7 +7,11 @@ import { useEffect, useRef, useState } from 'react';
 
 const PER = 100, END = 23000, MAX = END / PER; // 230 creators
 const TIPS = 30000;
-const CUR = ['₦', '$', '₵', 'R', 'KSh', '£', 'CFA'];
+/* example tip amounts across currencies; illustrative, as the note on screen says */
+const TIP_AMOUNTS = [
+  '₦500', '₦1,000', '₦2,000', '₦5,000', '$2', '$5', '$10', '$20', '₵10', '₵20', '₵50',
+  'R20', 'R50', 'R100', 'KSh 100', 'KSh 200', 'KSh 500', '£2', '£5', '£10', 'CFA 1,000', 'CFA 2,000', 'CFA 5,000',
+];
 
 const cards = [
   <>Before Show Love, buying a product was the only way African fans could <b>support a creator</b>.</>,
@@ -95,7 +99,7 @@ export default function HeartStory() {
         /* favour creators who haven't been loved yet */
         for (let k = 0; k < 3 && loved[to]; k++) to = Math.floor(rnd() * shown);
         const c = cells[order[to]];
-        const cur = prog > 0.25 && rnd() < 0.35 ? CUR[Math.floor(rnd() * CUR.length)] : null;
+        const cur = prog > 0.22 && rnd() < 0.6 ? TIP_AMOUNTS[Math.floor(rnd() * TIP_AMOUNTS.length)] : null;
         hearts.push({ sx: c.x + (rnd() - 0.5) * w * 0.3, tx: c.x, ty: c.y - cell * 0.5, t: 0, dur: 1.6 + rnd() * 0.9, sway: (rnd() - 0.5) * 60, cur, to });
       }
       for (const hh of hearts) {
@@ -133,7 +137,7 @@ export default function HeartStory() {
         const a = t > 0.85 ? (1 - t) / 0.15 : 1;
         ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.9 * a})`;
         heart(x, y, hs * (0.8 + 0.2 * Math.sin(t * 9)));
-        if (hh.cur) { ctx.fillStyle = `rgba(${ir},${ig},${ib},${0.75 * a})`; ctx.font = `${w < 700 ? 10 : 12}px system-ui, sans-serif`; ctx.fillText(hh.cur, x + hs * 1.4, y - hs * 0.2); }
+        if (hh.cur) { ctx.fillStyle = `rgba(${ir},${ig},${ib},${0.75 * a})`; ctx.font = `500 ${w < 700 ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.fillText(hh.cur, x + hs * 1.1, y - hs * 0.1); ctx.textAlign = 'center'; }
       }
     };
     const frame = (now: number) => {
@@ -182,7 +186,7 @@ export default function HeartStory() {
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
           <span>12 months</span>
         </div>
-        <p className="dg-note">Each heart is 100 creators. The start and end are real. The path between is illustrative.</p>
+        <p className="dg-note">Each heart is 100 creators. The start and end are real. Tip amounts and the path between are illustrative.</p>
       </div>
       <div className="dg-steps" aria-hidden="true">
         {cards.map((c, i) => (
