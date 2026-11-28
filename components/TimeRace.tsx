@@ -12,10 +12,10 @@ const cards = [
   <>The responses come back <b>generic</b>. The AI doesn’t know the team, the project or the decisions already made.</>,
   <>Every new session started the same way. People found the right background, checked which sources were current and <b>re-explained project history</b>.</>,
   <>That led to my question. What if a team’s context could be <b>structured once and reused</b> across every AI workflow?</>,
-  <>The Context Kit does that. It lives in Markdown on GitHub, and <b>every Claude skill draws on it</b>.</>,
+  <>The Context Kit does that. It lives in Markdown on GitHub, and <b>every AI-enabled workflow draws on it</b>.</>,
 ];
 const final = <>In pilots, teams spent <b>50% less time</b> gathering context for AI setup.</>;
-const summary = 'AI responses come back generic when the AI doesn’t know the team, the project or the decisions already made. Every new session, people found the right background, checked which sources were current and re-explained project history. The Context Kit structures a team’s context once, in Markdown on GitHub, and every Claude skill draws on it. In pilots, teams spent 50% less time gathering context for AI setup.';
+const summary = 'AI responses come back generic when the AI doesn’t know the team, the project or the decisions already made. Every new session, people found the right background, checked which sources were current and re-explained project history. The Context Kit structures a team’s context once, in Markdown on GitHub, and every AI-enabled workflow draws on it. In pilots, teams spent 50% less time gathering context for AI setup.';
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 

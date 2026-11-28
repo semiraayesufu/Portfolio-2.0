@@ -1044,9 +1044,9 @@ export const cases: CaseStudy[] = [
         label: 'Workflows',
         heading: 'Turning context into everyday workflows',
         blocks: [
-          { t: 'p', text: 'A knowledge base only matters if people use it. From my research and workflow mapping, I picked four recurring tasks and built a Claude skill for each, all drawing on the same Context Kit.' },
-          { t: 'img', src: img('skills.png'), caption: 'The Claude skills built on the Context Kit' },
-          { t: 'p', text: 'The kit is only useful if it stays current. I also built two maintenance skills that review recent activity and update the right layer on GitHub.' },
+          { t: 'p', text: 'A knowledge base only matters if people use it. From my research and workflow mapping, I picked four recurring tasks and built an AI-enabled workflow for each, all drawing on the same Context Kit.' },
+          { t: 'img', src: img('skills.png'), caption: 'The AI-enabled workflows built on the Context Kit' },
+          { t: 'p', text: 'The kit is only useful if it stays current. I also built two maintenance workflows that review recent activity and update the right layer on GitHub.' },
         ],
       },
       {
@@ -1059,7 +1059,7 @@ export const cases: CaseStudy[] = [
             { title: 'Link to sources, don’t copy them', body: 'The kit points to the team’s systems of record instead of reproducing them, which keeps one source of truth.' },
             { title: 'Constraints written down', body: 'A constraints file records non-negotiable technical limits, editorial boundaries and deprecated systems, so AI outputs respect them from the first prompt.' },
             { title: 'Every change is reviewed', body: 'Updates go through pull requests on GitHub. The team can see what changed, when and why.' },
-            { title: 'Drafts, not decisions', body: 'The skills produce drafts. A person is always the first reviewer of anything built with AI, and decision records keep what was rejected and why.' },
+            { title: 'Drafts, not decisions', body: 'The workflows produce drafts. A person is always the first reviewer of anything built with AI, and decision records keep what was rejected and why.' },
           ] },
         ],
       },
@@ -1082,7 +1082,7 @@ export const cases: CaseStudy[] = [
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },
-            { value: '6', label: 'Claude skills built on the kit' },
+            { value: '6', label: 'AI-enabled workflows built on the kit' },
           ] },
           { t: 'p', text: 'I tested the Context Kit in hands-on pilots with subject-matter experts, engineers and a senior stakeholder. They checked both the knowledge structure and the workflows end to end. Engineers reached usable outputs faster than with their usual process.' },
           { t: 'img', src: img('team.jpg'), caption: 'With the team on my presentation day' },
@@ -1095,7 +1095,7 @@ export const cases: CaseStudy[] = [
           { t: 'points', items: [
             { title: 'Replicate across teams', body: 'Adapt the structure for other teams in New AI Products and Platforms.' },
             { title: 'Strengthen documentation practices', body: 'Use consistent naming, metadata, ownership and source-of-truth rules so the kit stays current and authoritative.' },
-            { title: 'Build more workflows', body: 'Keep developing Claude skills that use the kit for recurring work and new use cases.' },
+            { title: 'Build more workflows', body: 'Keep developing AI-enabled workflows that use the kit for recurring work and new use cases.' },
           ] },
         ],
       },
