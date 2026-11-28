@@ -1851,7 +1851,3 @@ a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;pa
 .dg-brand-jobified{--bg:#0D1630;--ink:#EAF0FF;--muted:#A9B7D6;--hue:#9FD0C6;--dot:#5B8BF0;--dot-new:#9FD0C6;color-scheme:dark}
 .dg-brand-jobified .dg-fill{background:linear-gradient(90deg,#5B8BF0,#9FD0C6)}
 
-/* DigiLink: gold and deep green, change rippling outward */
-.dg-brand-digilink{--bg:#0F1A14;--ink:#F3EEDC;--muted:#B9B79F;--hue:#E9C25E;--dot:#E9B84A;--dot-new:#E9D38A;--line:#4D7A5A;color-scheme:dark}
-.dg-brand-digilink .dg-fill{background:linear-gradient(90deg,#4D7A5A,#E9B84A)}
-@media (max-width:700px){.dg-brand-digilink .dg-step{padding-top:230px}}

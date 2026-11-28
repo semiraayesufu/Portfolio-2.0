@@ -8,13 +8,11 @@ import { useEffect, useRef, useState } from 'react';
 const STEPS = ['Find the sources', 'Check what’s current', 'Explain the terms', 'Share the history'];
 
 const cards = [
-  <>Before an AI tool could help, people had to <b>gather context by hand</b>, in every new session.</>,
-  <>They found the sources, checked what was current, explained terms and shared project history. <b>Then</b> the work began.</>,
-  <>The Context Kit structures that context once, in Markdown on GitHub, and <b>every Claude skill draws on it</b>.</>,
-  <>In pilots, engineers reached <b>usable outputs faster</b> than with their usual process.</>,
+  <>The same setup, done two ways.</>,
+  <>With the Context Kit, the context is ready <b>before the work starts</b>.</>,
 ];
-const final = <>With the Context Kit, teams spent <b>50% less time</b> gathering context for AI setup.</>;
-const summary = 'Before the Context Kit, people gathered context by hand in every AI session: finding sources, checking what was current, explaining terms and sharing project history. The Context Kit structures that context once, and every Claude skill draws on it. In pilots, teams spent 50% less time gathering context for AI setup.';
+const final = <><b>50% less time</b> spent gathering context.</>;
+const summary = 'In pilots, the Context Kit cut the time spent gathering context for AI setup by 50%.';
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 

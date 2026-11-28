@@ -25,25 +25,21 @@ export const stories: Record<string, Story> = {
     hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'users', endLabel: '50,000+',
     axis: ['Start', 'Six months'],
     cards: [
-      <>Blue started with <b>500 users</b>. Each figure is 50 of them.</>,
-      <>Paying by phone number meant anyone could receive money, even without Blue. That <b>broadened our reach</b>.</>,
-      <>User testing put <b>Scan, Pay, Receive and Wallet</b> on the home screen, bringing our QR and barcode payments to the front.</>,
-      <>The turning point came when we secured <b>partnerships with retail businesses</b>.</>,
+      <><b>500 users</b> at launch. Each figure stands for 50.</>,
+      <>Retail partnerships turned steady growth into a <b>surge</b>.</>,
     ],
-    final: <>Within six months, Blue reached <b>more than 50,000 users</b>. That’s 100 times where it started.</>,
-    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch. Paying by phone number broadened its reach, user testing brought QR and barcode payments to the home screen, and partnerships with retail businesses drove the growth.',
+    final: <><b>50,000+ users</b> in six months, 100 times where we started.</>,
+    summary: 'Blue grew from 500 users to more than 50,000 within six months of launch.',
   },
   selar: {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',
     axis: ['Before', 'End of 2024'],
     cards: [
-      <>Before the redesign, Selar had <b>800,000 users</b>. Each dot here is a new user arriving.</>,
-      <>New users were shown features that had nothing to do with them, and many <b>dropped off</b>.</>,
-      <>I personalised onboarding. Creators, affiliates and customers each got <b>their own path and dashboard</b>.</>,
-      <>A chat widget tailored to each journey cut <b>support costs by 50%</b> and new user drop-off by <b>20%</b>.</>,
+      <><b>800,000 users</b> before the redesign, and too many dropping off after sign-up.</>,
+      <>Tailored paths kept more people in. Drop-off fell <b>20%</b> and support costs fell <b>50%</b>.</>,
     ],
-    final: <>By the end of 2024, Selar reached <b>1.5 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar grew from 800,000 users to 1.5 million by the end of 2024. Personalised onboarding gave creators, affiliates and customers their own path and dashboard, and a tailored chat widget cut support costs by 50% and new user drop-off by 20%. The platform processed over $7 million in sales.',
+    final: <><b>1.5 million users</b> by the end of 2024, and over <b>$7 million</b> in sales.</>,
+    summary: 'Selar grew from 800,000 users to 1.5 million by the end of 2024. New user drop-off fell 20%, support costs fell 50%, and the platform processed over $7 million in sales.',
   },
 };
 
