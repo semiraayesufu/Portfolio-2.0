@@ -106,6 +106,33 @@ export const cases: CaseStudy[] = [
         ],
       },
       {
+        label: 'Evaluation',
+        heading: 'How we planned to test quality before trusting it',
+        blocks: [
+          { t: 'p', text: 'We set acceptance thresholds before building. Summaries had to be 90% accurate, 70% of quizzes had to feel “just right” in difficulty, and translation errors had to stay under 5%.' },
+          { t: 'points', items: [
+            { title: 'Expert review', body: 'Before the pilot, Jefferson, our finance expert, would review 50 generated summaries against the source material to confirm 90% accuracy.' },
+            { title: 'Confidence scoring', body: 'Jesa reads the model’s log probabilities. Low-confidence answers carry a banner asking students to verify them against their course materials.' },
+            { title: 'Source matching', body: 'Each output is checked against the text of the uploaded document. If it drifts, students see a note that it may not match their materials.' },
+            { title: 'Translation checks', body: 'Back-translation tests, plus native-speaking MBA students reviewing translated summaries. Every translation is labelled as AI-generated, with a one-click feedback button.' },
+          ] },
+          { t: 'p', text: 'We planned validation in three phases. A closed MVP with 10 Kelley students tests accuracy and quiz calibration. A beta with 25 to 30 students tracks comprehension and study time. A pilot of 100 students runs an A/B test against traditional study.' },
+        ],
+      },
+      {
+        label: 'Guardrails',
+        heading: 'Guardrails for safety, privacy and cost',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Privacy before the model', body: 'Emails, phone numbers and card numbers are redacted before any text reaches the AI. Data is encrypted in transit and at rest, and OpenAI is set to zero data retention.' },
+            { title: 'Hallucination reporting', body: 'Students can report an incorrect explanation. Any topic with an error rate above 2% is flagged for review.' },
+            { title: 'Content filtering', body: 'Outputs are screened for profanity and bias. Anything flagged is regenerated.' },
+            { title: 'Cost controls', body: 'Free users get 5 videos a week, and every user is capped at 100 requests an hour. This keeps compute costs predictable.' },
+            { title: 'Graceful fallbacks', body: 'If a video fails, students get a text summary instead. FERPA and GDPR compliance means no student data is shared, and students can delete their data.' },
+          ] },
+        ],
+      },
+      {
         label: 'Metrics',
         heading: 'The success metrics we designed for',
         blocks: [{ t: 'img', src: img('uFdKz9gGhD5n998J6AibJVzsc.png'), alt: 'Jesa AI success targets: 60% less study time, 42% better learning outcomes, under 5% hallucinations and an NPS of 50 or more' }],
@@ -234,7 +261,7 @@ export const cases: CaseStudy[] = [
         label: 'Users',
         heading: 'Who are the users of Selar?',
         blocks: [
-          { t: 'p', text: 'To design a solution that truly served our users, I first needed to understand who they are, why they use Selar and how they interact with the platform.' },
+          { t: 'p', text: 'Selar serves three very different users, and the old onboarding treated them all the same.' },
           { t: 'points', items: [
             { title: 'Creators', body: 'The backbone of Selar. They showcase and sell digital products and services, upload their offerings and manage their storefront.' },
             { title: 'Affiliates', body: 'Marketers who promote creators’ products. Their goal is to drive sales and earn commissions.' },
@@ -275,6 +302,18 @@ export const cases: CaseStudy[] = [
           { t: 'img', src: img('14zatTiA0TpoA0PRotrK5qoKVs0.png'), caption: 'User journey map of the chat widget' },
           { t: 'p', text: 'The maps showed that the same how-to guides and contact buttons everywhere wasn’t working. I partnered with Romoke, Selar’s Head of Customer Service, to analyse user feedback and pinpoint common questions for each journey. With that data, I tailored the widget’s content to each persona and location.' },
           { t: 'img', src: img('j47Ux1FYWY7xKwd9aQYCrj1ABo.png'), caption: 'The new chat widget for receipts, landing pages and storefronts' },
+        ],
+      },
+      {
+        label: 'Decisions',
+        heading: 'The trade-offs behind the redesign',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Ask, don’t guess', body: 'An intent page adds one step to sign-up. In return, every user lands on the features that matter to them.' },
+            { title: 'Personalise without locking in', body: 'Users can switch between creator, affiliate and customer profiles from their dashboard, so a tailored start never becomes a trap.' },
+            { title: 'Improve the widget we had', body: 'Crisp, our third-party chat tool, limited customisation. Instead of replacing it, I tailored its content to each persona and location.' },
+            { title: 'Let support data choose the content', body: 'With Selar’s Head of Customer Service, I used real user questions to decide what the widget shows in each place.' },
+          ] },
         ],
       },
       {
@@ -503,6 +542,13 @@ export const cases: CaseStudy[] = [
         heading: 'My role',
         blocks: [
           { t: 'p', text: 'I led developers and a designer to conceptualise and build Blue’s core products, BluePersonal and BlueBusiness, from ideation to a successful beta launch. I drove strategy and feature prioritisation, oversaw the design of key features, built a design system for later iterations and kept the team working in agile cycles.' },
+          { t: 'h3', text: 'The calls that shaped Blue' },
+          { t: 'points', items: [
+            { title: 'Lead with QR and barcodes', body: 'Small businesses lacked easy ways to collect payments. Making QR and barcode payments the core of Blue gave us a clear edge over other P2P apps.' },
+            { title: 'Let anyone receive money', body: 'Paying by phone number meant people without Blue could still be paid. It added a step for recipients but widened our reach beyond existing users.' },
+            { title: 'Let testing reshape the home screen', body: 'When testing showed Send, Receive, Top-up and Withdraw hid our QR ecosystem, I changed them to Scan, Pay, Receive and Wallet.' },
+            { title: 'Cut costs without cutting scope', body: 'Moving to new vendors lowered recurring infrastructure costs by 50% while we still launched on schedule.' },
+          ] },
         ],
       },
       {
@@ -981,6 +1027,32 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'A knowledge base only matters if people use it. From my research and workflow mapping, I picked four recurring tasks and built a Claude skill for each, all drawing on the same Context Kit.' },
           { t: 'img', src: img('skills.png'), caption: 'The Claude skills built on the Context Kit' },
           { t: 'p', text: 'The kit is only useful if it stays current. I also built two maintenance skills that review recent activity and update the right layer on GitHub.' },
+        ],
+      },
+      {
+        label: 'Guardrails',
+        heading: 'Building trust into the kit',
+        blocks: [
+          { t: 'p', text: 'AI tools would read the kit and act on it, so every file had to be accurate and approved. I built guardrails into how the kit is written, changed and used.' },
+          { t: 'points', items: [
+            { title: 'People approve what goes in', body: 'Nothing entered the kit until the person who shared it had seen it. Anything they called off the record stayed out.' },
+            { title: 'Link to sources, don’t copy them', body: 'The kit points to the team’s systems of record instead of reproducing them, which keeps one source of truth.' },
+            { title: 'Constraints written down', body: 'A constraints file records non-negotiable technical limits, editorial boundaries and deprecated systems, so AI outputs respect them from the first prompt.' },
+            { title: 'Every change is reviewed', body: 'Updates go through pull requests on GitHub. The team can see what changed, when and why.' },
+            { title: 'Drafts, not decisions', body: 'The skills produce drafts. A person is always the first reviewer of anything built with AI, and decision records keep what was rejected and why.' },
+          ] },
+        ],
+      },
+      {
+        label: 'Evaluation',
+        heading: 'How I tested whether it worked',
+        blocks: [
+          { t: 'points', items: [
+            { title: 'Start where documentation is strongest', body: 'I piloted with one team that had mature documentation and clear systems of record. That made it a fair test before expanding to other teams.' },
+            { title: 'Fact-check with the team', body: 'Team members reviewed the stable layer to cross-check it and remove inaccuracies before any workflow drew on it.' },
+            { title: 'Test on real work', body: 'Engineers, an engineering manager and senior stakeholders used the kit on real tasks, like drafting a spec, checking a pull request against constraints and running a status report.' },
+            { title: 'Measure against a baseline', body: 'I recorded time saved against their usual process, then adjusted which files the kit included based on their feedback.' },
+          ] },
         ],
       },
       {
