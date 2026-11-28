@@ -1914,3 +1914,12 @@ main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.a
 .cs-targets dt{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.03em;background:linear-gradient(100deg,#9C8FFF,#5CC8F0);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums}
 .cs-targets dd{margin:10px 0 0;font-size:var(--fs-sub);line-height:1.45;color:#D9DBF2}
 @media (max-width:520px){.cs-targets dl{grid-template-columns:minmax(0,1fr)}}
+/* type scale alignment for the Jesa architecture, quotes, targets and the case opener links */
+.ja h3{font-family:var(--f-body);font-size:var(--fs-h3);letter-spacing:-.005em}
+.ja-stage{grid-template-columns:190px minmax(0,1fr)}
+.ja-head p,.ja-chips li,.ja-rail>p,.ja-rail li,.ja-loop,.ja figcaption{font-size:var(--fs-sub)}
+.cs-quote p{font-size:var(--fs-h3)}
+.cs-targets-t{font-size:17px}
+.cs-jump{font-size:17px}
+@media (max-width:820px){.ja-stage{grid-template-columns:minmax(0,1fr)}}
+.ja h3{font-weight:500}
