@@ -1,6 +1,6 @@
 'use client';
 /* Jesa AI: the Kelley AI PM Hackathon as five teams of four, ending on the win.
-   Our team brightens, builds Jesa, then a podium rises and a line-drawn trophy settles above it.
+   Our team brightens, builds Jesa, then a podium rises and a classic championship cup settles above it.
    In Jesa AI's own violet-to-cyan. Reduced motion shows the finished picture. */
 import { useEffect, useRef, useState } from 'react';
 
@@ -54,36 +54,73 @@ export default function TrophyStory() {
       ctx.beginPath(); ctx.arc(x, y - s * 0.2, s * 0.17, 0, 7); ctx.fill();
       ctx.beginPath(); ctx.ellipse(x, y + s * 0.3, s * 0.29, s * 0.3, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
     };
-    /* a clean line-drawn cup on a short stem and base */
+    /* a classic championship cup: flared bowl with an engraved band, scrolled handles,
+       a knotted stem and a stepped base, in polished Jesa violet and cyan */
     const trophy = (x: number, y: number, s: number, a: number, glow: number) => {
-      const g = ctx.createLinearGradient(x - s, y - s, x + s, y + s);
-      g.addColorStop(0, rgba(vio, a)); g.addColorStop(1, rgba(cya, a));
       if (glow > 0) {
-        const rg = ctx.createRadialGradient(x, y - s * 0.3, 0, x, y - s * 0.3, s * 2.2);
-        rg.addColorStop(0, rgba(cya, 0.28 * glow)); rg.addColorStop(1, rgba(cya, 0));
-        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y - s * 0.3, s * 2.2, 0, 7); ctx.fill();
+        const rg = ctx.createRadialGradient(x, y - s * 0.4, 0, x, y - s * 0.4, s * 2.3);
+        rg.addColorStop(0, rgba(cya, 0.3 * glow)); rg.addColorStop(1, rgba(cya, 0));
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y - s * 0.4, s * 2.3, 0, 7); ctx.fill();
       }
-      ctx.strokeStyle = g; ctx.lineWidth = Math.max(1.5, s * 0.07); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); // cup
-      ctx.moveTo(x - s * 0.62, y - s * 1.05);
-      ctx.lineTo(x + s * 0.62, y - s * 1.05);
-      ctx.bezierCurveTo(x + s * 0.62, y - s * 0.3, x + s * 0.3, y - s * 0.05, x, y - s * 0.05);
-      ctx.bezierCurveTo(x - s * 0.3, y - s * 0.05, x - s * 0.62, y - s * 0.3, x - s * 0.62, y - s * 1.05);
-      ctx.stroke();
-      ctx.beginPath(); // handles
-      ctx.moveTo(x - s * 0.6, y - s * 0.9); ctx.bezierCurveTo(x - s * 1.05, y - s * 0.9, x - s * 1.0, y - s * 0.4, x - s * 0.45, y - s * 0.38);
-      ctx.moveTo(x + s * 0.6, y - s * 0.9); ctx.bezierCurveTo(x + s * 1.05, y - s * 0.9, x + s * 1.0, y - s * 0.4, x + s * 0.45, y - s * 0.38);
-      ctx.stroke();
-      ctx.beginPath(); // stem and base
-      ctx.moveTo(x, y - s * 0.05); ctx.lineTo(x, y + s * 0.3);
-      ctx.moveTo(x - s * 0.32, y + s * 0.32); ctx.lineTo(x + s * 0.32, y + s * 0.32);
-      ctx.moveTo(x - s * 0.42, y + s * 0.48); ctx.lineTo(x + s * 0.42, y + s * 0.48);
-      ctx.stroke();
-      ctx.fillStyle = rgba(ink, a * 0.9); // a small star on the cup
-      const sx = x, sy = y - s * 0.62, r1 = s * 0.14, r2 = s * 0.06;
+      /* taller and slimmer than it is drawn, like a classic cup */
+      ctx.save(); ctx.translate(x, y); ctx.scale(0.8, 1.18); ctx.translate(-x, -y);
+      const dark = mixc(vio, [10, 8, 30], 0.45), light = mixc(cya, ink, 0.6);
+      /* metal: dark edges, a bright highlight left of centre */
+      const metal = (w: number) => {
+        const g = ctx.createLinearGradient(x - w, 0, x + w, 0);
+        g.addColorStop(0, rgba(dark, a)); g.addColorStop(0.26, rgba(light, a)); g.addColorStop(0.42, rgba(cya, a));
+        g.addColorStop(0.75, rgba(vio, a)); g.addColorStop(1, rgba(dark, a));
+        return g;
+      };
+      /* handles, behind the bowl */
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const d of [-1, 1]) {
+        ctx.strokeStyle = rgba(mixc(vio, cya, 0.5), a); ctx.lineWidth = Math.max(2, s * 0.085);
+        ctx.beginPath();
+        ctx.moveTo(x + d * s * 0.6, y - s * 0.98);
+        ctx.bezierCurveTo(x + d * s * 1.02, y - s * 1.14, x + d * s * 1.1, y - s * 0.78, x + d * s * 0.9, y - s * 0.56);
+        ctx.bezierCurveTo(x + d * s * 0.76, y - s * 0.4, x + d * s * 0.56, y - s * 0.42, x + d * s * 0.4, y - s * 0.3);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(1.5, s * 0.06); // scroll curls at each end
+        ctx.beginPath(); ctx.arc(x + d * s * 0.74, y - s * 1.0, s * 0.07, 0, 7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x + d * s * 0.88, y - s * 0.6, s * 0.05, 0, 7); ctx.stroke();
+      }
+      /* bowl */
+      ctx.fillStyle = metal(s * 0.66);
+      ctx.beginPath();
+      ctx.moveTo(x - s * 0.66, y - s * 1.12); ctx.lineTo(x + s * 0.66, y - s * 1.12);
+      ctx.bezierCurveTo(x + s * 0.62, y - s * 0.55, x + s * 0.42, y - s * 0.2, x + s * 0.12, y - s * 0.12);
+      ctx.lineTo(x - s * 0.12, y - s * 0.12);
+      ctx.bezierCurveTo(x - s * 0.42, y - s * 0.2, x - s * 0.62, y - s * 0.55, x - s * 0.66, y - s * 1.12);
+      ctx.closePath(); ctx.fill();
+      /* rim, opening and engraved band */
+      ctx.fillStyle = rgba(light, a); ctx.beginPath(); ctx.ellipse(x, y - s * 1.12, s * 0.68, s * 0.07, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = rgba(dark, a); ctx.beginPath(); ctx.ellipse(x, y - s * 1.12, s * 0.6, s * 0.045, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = rgba(dark, a * 0.55); ctx.fillRect(x - s * 0.64, y - s * 1.04, s * 1.28, s * 0.09);
+      ctx.fillStyle = rgba(light, a * 0.8);
+      for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(x - s * 0.52 + i * s * 0.13, y - s * 0.995, s * 0.018, 0, 7); ctx.fill(); }
+      /* a soft highlight down the bowl */
+      ctx.fillStyle = rgba(ink, a * 0.28);
+      ctx.beginPath(); ctx.moveTo(x - s * 0.42, y - s * 0.92); ctx.quadraticCurveTo(x - s * 0.44, y - s * 0.5, x - s * 0.2, y - s * 0.24);
+      ctx.quadraticCurveTo(x - s * 0.34, y - s * 0.52, x - s * 0.32, y - s * 0.92); ctx.closePath(); ctx.fill();
+      /* stem with a knot, flaring to the base */
+      ctx.fillStyle = metal(s * 0.12); ctx.fillRect(x - s * 0.06, y - s * 0.13, s * 0.12, s * 0.2);
+      ctx.fillStyle = metal(s * 0.18); ctx.beginPath(); ctx.ellipse(x, y + s * 0.06, s * 0.17, s * 0.07, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = metal(s * 0.3);
+      ctx.beginPath(); ctx.moveTo(x - s * 0.07, y + s * 0.1); ctx.lineTo(x + s * 0.07, y + s * 0.1);
+      ctx.quadraticCurveTo(x + s * 0.12, y + s * 0.2, x + s * 0.3, y + s * 0.23); ctx.lineTo(x - s * 0.3, y + s * 0.23);
+      ctx.quadraticCurveTo(x - s * 0.12, y + s * 0.2, x - s * 0.07, y + s * 0.1); ctx.closePath(); ctx.fill();
+      /* stepped base */
+      ctx.fillStyle = metal(s * 0.38); ctx.beginPath(); ctx.roundRect(x - s * 0.38, y + s * 0.22, s * 0.76, s * 0.09, s * 0.03); ctx.fill();
+      ctx.fillStyle = metal(s * 0.46); ctx.beginPath(); ctx.roundRect(x - s * 0.46, y + s * 0.3, s * 0.92, s * 0.2, s * 0.04); ctx.fill();
+      ctx.fillStyle = rgba(light, a * 0.7); ctx.fillRect(x - s * 0.44, y + s * 0.31, s * 0.88, Math.max(1, s * 0.015));
+      /* a small star on the bowl */
+      ctx.fillStyle = rgba(ink, a * 0.92);
+      const sx = x, sy = y - s * 0.62, r1 = s * 0.13, r2 = s * 0.055;
       ctx.beginPath();
       for (let i = 0; i < 10; i++) { const rr = i % 2 ? r2 : r1, an = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(sx + Math.cos(an) * rr, sy + Math.sin(an) * rr); }
       ctx.closePath(); ctx.fill();
+      ctx.restore();
     };
     const card = (x: number, y: number, s: number, a: number) => {
       const g = ctx.createLinearGradient(x - s, y, x + s, y);
@@ -128,7 +165,7 @@ export default function TrophyStory() {
           person(x, y, fig);
         }
         if (ours && build > 0) card(cx, groundY - fig * 1.9 - lift, fig * 0.6 * (0.8 + 0.2 * build), build * (1 - win));
-        if (ours && win > 0) trophy(cx, groundY - fig * 2.15 - lift - (1 - win) * 30, fig * 1.15, win, win);
+        if (ours && win > 0) { const ts = fig * (mobile ? 1.7 : 2.1); trophy(cx, groundY - fig * 1.35 - ts * 0.6 - lift - (1 - win) * 30, ts, win, win); }
       }
       /* confetti once we win */
       if (win > 0.6 && !reduce) {

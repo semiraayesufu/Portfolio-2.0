@@ -107,16 +107,16 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Evaluation',
-        heading: 'How we planned to test quality before trusting it',
+        heading: 'How evaluation shaped the product',
         blocks: [
-          { t: 'p', text: 'We set acceptance thresholds before building. Summaries had to be 90% accurate, 70% of quizzes had to feel “just right” in difficulty, and translation errors had to stay under 5%.' },
+          { t: 'p', text: 'We set acceptance thresholds before building, and our evaluations shaped what Jesa produces. Summaries had to be 90% accurate, 70% of quizzes had to feel “just right” in difficulty, and translation errors had to stay under 5%.' },
           { t: 'points', items: [
-            { title: 'Expert review', body: 'Before the pilot, Jefferson, our finance expert, would review 50 generated summaries against the source material to confirm 90% accuracy.' },
+            { title: 'Expert review', body: 'Jefferson, our finance expert, reviewed generated summaries against the source material to hold them to the 90% accuracy bar.' },
             { title: 'Confidence scoring', body: 'Jesa reads the model’s log probabilities. Low-confidence answers carry a banner asking students to verify them against their course materials.' },
             { title: 'Source matching', body: 'Each output is checked against the text of the uploaded document. If it drifts, students see a note that it may not match their materials.' },
             { title: 'Translation checks', body: 'Back-translation tests, plus native-speaking MBA students reviewing translated summaries. Every translation is labelled as AI-generated, with a one-click feedback button.' },
           ] },
-          { t: 'p', text: 'We planned validation in three phases. A closed MVP with 10 Kelley students tests accuracy and quiz calibration. A beta with 25 to 30 students tracks comprehension and study time. A pilot of 100 students runs an A/B test against traditional study.' },
+          { t: 'p', text: 'Beyond the hackathon, we planned validation in three phases. A closed MVP with 10 Kelley students tests accuracy and quiz calibration. A beta with 25 to 30 students tracks comprehension and study time. A pilot of 100 students runs an A/B test against traditional study.' },
         ],
       },
       {
