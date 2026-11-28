@@ -83,10 +83,11 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
     };
     const born = new Float32Array(MAX).fill(-1);
     const ctx = cv.getContext('2d')!;
-    let w = 0, h = 0, raf = 0, shown = 0, last = -1, col = [174, 151, 255], seen = 0;
+    let w = 0, h = 0, raf = 0, shown = 0, last = -1, col = [119, 129, 204], fresh = [46, 185, 172], seen = 0;
 
     /* the palette colour follows the light or dark theme */
-    const tone = () => { col = rgb(getComputedStyle(el).getPropertyValue(`--c-${s.hue}`) || '#AE97FF'); };
+    /* brand colours come from the section's own CSS: a main colour and a colour for new arrivals */
+    const tone = () => { const cs = getComputedStyle(el); col = rgb(cs.getPropertyValue('--dot') || '#7781CC'); fresh = rgb(cs.getPropertyValue('--dot-new') || cs.getPropertyValue('--dot') || '#2EB9AC'); };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
@@ -114,10 +115,11 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
         const pop = age < 1 ? 0.7 + 0.3 * Math.min(1, age * 3) : 1;
         if (age < 1) {
           const k = 1 - age;
-          ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.2 * k})`;
+          const [nr, ng, nb] = fresh.map((v, j) => Math.round(v + (col[j] - v) * age));
+          ctx.fillStyle = `rgba(${nr},${ng},${nb},${0.25 * k})`;
           ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.62, 0, 7); ctx.fill();
-          ctx.fillStyle = `rgba(${cr},${cg},${cb},${1 - 0.4 * age})`;
-        } else ctx.fillStyle = `rgba(${cr},${cg},${cb},.6)`;
+          ctx.fillStyle = `rgba(${nr},${ng},${nb},1)`;
+        } else ctx.fillStyle = `rgba(${cr},${cg},${cb},.8)`;
         person(c.x, c.y, cell * 0.86 * pop);
       }
       raf = requestAnimationFrame(draw);
@@ -138,7 +140,7 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
   const active = s.cards.reduce<number>((a, _c, i) => (p + 0.12 >= at(i) ? i : a), 0);
 
   return (
-    <div className={`dg dg-${s.hue}`} ref={wrap}>
+    <div className={`dg dg-${s.hue} dg-brand-${story}`} ref={wrap}>
       <p className="sr-only">{s.summary}</p>
       <div className="dg-stage" aria-hidden="true">
         <canvas ref={canvas} className="dg-canvas" />

@@ -17,7 +17,7 @@ const rgb = (hex: string) => {
 
 type Dot = { x: number; lane: number; jit: number; speed: number; drop: boolean; rescue: boolean; fall: number; vy: number; flash: number };
 const LANES = ['Creators', 'Affiliates', 'Customers'];
-const HUES = ['--c-green', '--c-pink', '--c-violet'];
+const HUES = ['--lane0', '--lane1', '--lane2'];
 
 export default function FlowStory() {
   const s = stories.selar;
@@ -30,11 +30,11 @@ export default function FlowStory() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0, carry = 0;
-    let cols: number[][] = [[79, 211, 160], [255, 126, 166], [174, 151, 255]];
+    let cols: number[][] = [[240, 196, 228], [199, 125, 219], [255, 255, 255]], pre = [240, 196, 228];
     let sd = 11; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
     const dots: Dot[] = [];
 
-    const tone = () => { const cs = getComputedStyle(el); cols = HUES.map(v => rgb(cs.getPropertyValue(v) || '#FF7EA6')); };
+    const tone = () => { const cs = getComputedStyle(el); cols = HUES.map(v => rgb(cs.getPropertyValue(v) || '#F0C4E4')); pre = rgb(cs.getPropertyValue('--dot') || '#F0C4E4'); };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
@@ -100,7 +100,7 @@ export default function FlowStory() {
       const r = g.mobile ? 1.9 : 2.4;
       for (const d of dots) {
         const y = laneY(g, d.lane, d.x, split, d.jit) + d.fall;
-        const base = d.x < g.gate || split < 0.05 ? cols[1] : mix(cols[1], cols[d.lane], split);
+        const base = d.x < g.gate || split < 0.05 ? pre : mix(pre, cols[d.lane], split);
         const fading = d.drop && !d.rescue && d.fall > 0 ? Math.max(0, 1 - d.fall / 160) : 1;
         ctx.fillStyle = `rgba(${base[0]},${base[1]},${base[2]},${0.85 * fading})`;
         ctx.beginPath(); ctx.arc(d.x, y, r, 0, 7); ctx.fill();
@@ -147,7 +147,7 @@ export default function FlowStory() {
   const split = Math.min(1, Math.max(0, (p - 0.32) / 0.18));
 
   return (
-    <div className="dg dg-pink dg-flow" ref={wrap}>
+    <div className="dg dg-flow dg-brand-selar" ref={wrap}>
       <p className="sr-only">{s.summary}</p>
       <div className="dg-stage" aria-hidden="true">
         <canvas ref={canvas} className="dg-canvas" />

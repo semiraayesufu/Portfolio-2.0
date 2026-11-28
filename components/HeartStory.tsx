@@ -45,7 +45,7 @@ export default function HeartStory() {
     const hearts: Heart[] = [];
     let sd = 5; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
 
-    const tone = () => { const cs = getComputedStyle(el); col = rgb(cs.getPropertyValue('--c-green') || '#4FD3A0'); ink = rgb(cs.getPropertyValue('--ink') || '#EDEDEC'); };
+    const tone = () => { const cs = getComputedStyle(el); col = rgb(cs.getPropertyValue('--dot') || '#FD9B98'); ink = rgb(cs.getPropertyValue('--line') || '#B04A74'); };
     /* seats inside one big heart, so the crowd of creators reads as love */
     const inHeart = (x: number, y: number) => { const q = x * x + y * y - 1; return q * q * q - x * x * y * y * y <= 0; };
     const layout = () => {
@@ -123,7 +123,7 @@ export default function HeartStory() {
           ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.75 + 0.25 * g})`;
           heart(c.x, c.y, cs * (1 + 0.45 * g));
         } else {
-          ctx.strokeStyle = `rgba(${ir},${ig},${ib},.38)`; ctx.lineWidth = 1.1;
+          ctx.strokeStyle = `rgba(${ir},${ig},${ib},.55)`; ctx.lineWidth = 1.2;
           heartPath(c.x, c.y, cs); ctx.stroke();
         }
       }
@@ -137,7 +137,7 @@ export default function HeartStory() {
         const a = t > 0.85 ? (1 - t) / 0.15 : 1;
         ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.9 * a})`;
         heart(x, y, hs * (0.8 + 0.2 * Math.sin(t * 9)));
-        if (hh.cur) { ctx.fillStyle = `rgba(${ir},${ig},${ib},${0.75 * a})`; ctx.font = `500 ${w < 700 ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.fillText(hh.cur, x + hs * 1.1, y - hs * 0.1); ctx.textAlign = 'center'; }
+        if (hh.cur) { ctx.fillStyle = `rgba(${ir},${ig},${ib},${0.95 * a})`; ctx.font = `500 ${w < 700 ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.fillText(hh.cur, x + hs * 1.1, y - hs * 0.1); ctx.textAlign = 'center'; }
       }
     };
     const frame = (now: number) => {
@@ -169,7 +169,7 @@ export default function HeartStory() {
   const active = cards.reduce<number>((a, _c, i) => (p + 0.12 >= i / cards.length ? i : a), 0);
 
   return (
-    <div className="dg dg-green dg-hearts" ref={wrap}>
+    <div className="dg dg-hearts dg-brand-showlove" ref={wrap}>
       <p className="sr-only">{summary}</p>
       <div className="dg-stage" aria-hidden="true">
         <canvas ref={canvas} className="dg-canvas" />

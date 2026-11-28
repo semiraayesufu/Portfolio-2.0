@@ -47,7 +47,7 @@ export default function TimeRace() {
   const active = cards.reduce<number>((a, _c, i) => (p + 0.12 >= i / cards.length ? i : a), 0);
 
   return (
-    <div className="dg dg-blue dg-race" ref={wrap}>
+    <div className="dg dg-race dg-brand-nyt" ref={wrap}>
       <p className="sr-only">{summary}</p>
       <div className="dg-stage" aria-hidden="true">
         <div className="dg-count">
