@@ -8,13 +8,13 @@ const TEAMS = 5, PER = 4, OURS = 2; // our team sits in the middle
 
 const cards = [
   <>MBA students juggle recruiting, leadership and coursework. Many turn to AI to <b>summarise readings just to keep up</b>.</>,
-  <>AI helps them consume information faster, but it <b>rarely helps them understand, retain or apply it</b>. We framed this as a knowledge assimilation problem.</>,
-  <>Ten student interviews confirmed it. One student told us, “Most times I just <b>don’t even bother to learn</b>.”</>,
+  <>AI helps them read faster, but rarely helps them understand, retain or apply what they read. We framed this as a <b>knowledge assimilation problem</b>.</>,
+  <>Ten student interviews confirmed it, and benchmarking revealed a gap. ChatGPT, NotebookLM and Quizlet each solved one piece, but <b>none combined grounded answers, adaptive learning and multimodal study</b>.</>,
   <>Twenty of us entered the Kelley AI PM Hackathon, in <b>five teams of four</b>.</>,
-  <>My team built <b>Jesa AI</b>. It turns a student’s own course materials into adaptive quizzes, flashcards and multilingual video explainers.</>,
+  <>My team built <b>Jesa AI</b> around two bets. RAG grounds every answer in the student’s own materials, and adaptive difficulty keeps each quiz at the right level.</>,
 ];
 const final = <>Jesa AI <b>won the Kelley AI PM Hackathon</b>, 2025.</>;
-const summary = 'MBA students juggle recruiting, leadership and coursework, and many turn to AI to summarise readings just to keep up. AI helps them consume information faster, but rarely helps them understand, retain or apply it. Ten student interviews confirmed the problem. Twenty people entered the Kelley AI PM Hackathon in five teams of four. My team built Jesa AI, which turns a student’s own course materials into adaptive quizzes, flashcards and multilingual video explainers. Jesa AI won the Kelley AI PM Hackathon in 2025.';
+const summary = 'MBA students juggle recruiting, leadership and coursework, and many turn to AI to summarise readings just to keep up. AI helps them read faster, but rarely helps them understand, retain or apply what they read. We framed this as a knowledge assimilation problem. Ten student interviews confirmed it, and benchmarking showed that ChatGPT, NotebookLM and Quizlet each solved one piece, but none combined grounded answers, adaptive learning and multimodal study. Twenty people entered the Kelley AI PM Hackathon in five teams of four. My team built Jesa AI around two bets, grounding every answer in the student’s own materials with RAG and keeping each quiz at the right level with adaptive difficulty. Jesa AI won the Kelley AI PM Hackathon in 2025.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
