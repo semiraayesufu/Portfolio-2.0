@@ -1824,3 +1824,19 @@ body{font-weight:420}
 .dg-brand-showlove{--bg:#22121A;--ink:#FBEDEF;--muted:#CFA9B4;--hue:#F4A3A6;--dot:#EE8E92;--line:#E59AAE;color-scheme:dark}
 .dg-brand-showlove .dg-card{box-shadow:none}
 .dg-brand-showlove .dg-fill{background:#EE8E92}
+/* Responsive fixes: personal index stacks on phones, and comfortable tap targets */
+@media (max-width:620px){.ab3-index .ab3-cols{grid-template-columns:minmax(0,1fr)}}
+.ab3-index .ab3-cols h3{overflow-wrap:anywhere}
+a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:4px;margin-inline:-4px}
+.tm-dots{gap:2px}
+.tm-dots button{width:28px;height:28px;border-radius:50%;background:none;display:grid;place-items:center;transform:none}
+.tm-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .2s,transform .2s}
+.tm-dots button.on{background:none;transform:none}
+.tm-dots button.on::before{background:var(--ink);transform:scale(1.15)}
+.lock-help a,.lock-msg a{display:inline-block;padding-block:6px}
+/* Responsive: email and CV always stack; card captions wrap as one line of text */
+.ct-mail,.ct-cv{display:block;width:fit-content}
+.ct-cv{margin-top:14px}
+.card-cap{display:block}
+.card-cap>*{display:inline}
+.card-cap>*+*{margin-left:6px}
