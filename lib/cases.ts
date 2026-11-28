@@ -31,6 +31,8 @@ export type CaseStudy = {
   dek?: string;
   locked?: boolean;
   teaser?: string;
+  /* an animation that opens the case, before the full story */
+  lead?: string;
   link?: { label: string; href: string };
   meta: { label: string; value: string[] }[];
   sections: Section[];
@@ -476,6 +478,7 @@ export const cases: CaseStudy[] = [
   /* ------------------------------------------------------------------ Blue */
   {
     slug: 'blue',
+    lead: 'blue',
     name: 'Blue',
     title: 'Redefining peer-to-peer payments in Nigeria',
     hero: img('xbwWtbPfhfgqUu2Tutr5vKAz1Q.png'),
@@ -543,7 +546,6 @@ export const cases: CaseStudy[] = [
         label: 'Result',
         heading: 'Launched on schedule in six months, with strong beta adoption',
         blocks: [
-          { t: 'dots', story: 'blue' },
           { t: 'stats', items: [
             { value: '50,000+', label: 'Users, up from 500, after we secured partnerships with retail businesses' },
             { value: '50%', label: 'Lower recurring infrastructure costs through new vendors' },

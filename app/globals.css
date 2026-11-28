@@ -1865,3 +1865,14 @@ a.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;pa
 .cs-h3,.cs-points h3{font-size:var(--fs-h3)}
 main .ab3-text p,main .arch-blurb,main .cs-p{font-size:var(--fs-body)}
 main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.ab3 .ab3-index .ab3-cols li{font-size:var(--fs-body)}
+/* Case opener: the animation tells the story first, with a way to skip and a way on */
+.cs-lead{padding-top:clamp(40px,5vw,64px)}
+.cs-lead-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cs-lead-top .cs-label{margin:0}
+.cs-jump{font-size:16px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.cs-jump:hover{color:var(--ink)}
+.cs-lead .dg{margin-top:20px;margin-bottom:0}
+.cs-lead-end{display:flex;justify-content:center;padding-block:clamp(28px,4vw,44px) 0}
+.cs-more{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:17px;min-height:44px;transition:background-color .2s}
+.cs-more:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.cs-jump{gap:6px}
