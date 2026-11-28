@@ -72,7 +72,7 @@ export default function ServiceStory() {
       const train = ease(0.22, 0.5, prog), champ = ease(0.5, 0.68, prog), clear = ease(0.6, 0.94, prog);
       const big = mobile ? 30 : 44;
       const x0 = w * (mobile ? 0.05 : 0.14) + big * 1.8, x1 = w * (mobile ? 0.95 : 0.86) - big * 2.1;
-      const cy = h * (mobile ? 0.78 : 0.6), amp = h * (mobile ? 0.04 : 0.12);
+      const cy = h * (mobile ? 0.68 : 0.6), amp = h * (mobile ? 0.055 : 0.12);
       const route = (u: number) => {
         const f = u * (PTS - 1), i = Math.min(PTS - 2, Math.floor(f)), t = f - i;
         const a = wob[i], b = wob[i + 1], k = 1 - clear;
@@ -92,11 +92,14 @@ export default function ServiceStory() {
       const [rx, ry] = route(u);
       ctx.fillStyle = rgba(cream, 0.95); ctx.beginPath(); ctx.arc(rx, ry, mobile ? 4 : 5, 0, 7); ctx.fill();
       /* the civil servants lining the route */
-      const fig = mobile ? 9 : 14;
+      const fig = mobile ? 11 : 14;
       for (let i = 0; i < STAFF; i++) {
         const s = staff[i];
-        const bx = x0 + (x1 - x0) * s.u;
-        const y = cy + s.side * (amp * 1.6 + (mobile ? 16 : 20) + s.row * (mobile ? 14 : 34));
+        /* on phones, four tidy rows of 25; on wider screens, a loose crowd along the route */
+        const mu = (i % 25) / 24, mr = Math.floor(i / 25), mside = mr < 2 ? -1 : 1, mring = mr % 2;
+        const su = mobile ? mu : s.u, side = mobile ? mside : s.side;
+        const bx = x0 + (x1 - x0) * su;
+        const y = mobile ? cy + side * (amp * 1.5 + 22 + mring * 24) : cy + side * (amp * 1.6 + 20 + s.row * 34);
         const lit = Math.min(1, Math.max(0, (train - s.lit * 0.7) / 0.3));
         const isChamp = champs.has(i);
         ctx.fillStyle = rgba(mixc(mixc(ink, [90, 85, 80], 0.55), isChamp && champ > 0 ? clay : cream, lit), 0.35 + 0.6 * lit);
@@ -105,14 +108,14 @@ export default function ServiceStory() {
           ctx.strokeStyle = rgba(clay, champ); ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.arc(bx, y + 1, fig * 0.62, 0, 7); ctx.stroke();
           ctx.setLineDash([2, 4]); ctx.strokeStyle = rgba(clay, 0.4 * champ);
-          const [px, py] = route(s.u);
-          ctx.beginPath(); ctx.moveTo(bx, y - s.side * fig * 0.7); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+          const [px, py] = route(su);
+          ctx.beginPath(); ctx.moveTo(bx, y - side * fig * 0.7); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
         }
       }
       /* ends: residents and government */
       ctx.fillStyle = rgba(cream, 0.95); person(x0 - big * 0.9, cy, big);
       building(x1 + big * 0.9, cy, big, mixc(cream, clay, clear * 0.6));
-      ctx.fillStyle = rgba(ink, 0.7); ctx.font = `${mobile ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'center';
+      ctx.fillStyle = rgba(ink, 0.75); ctx.font = `${mobile ? 13 : 14}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'center';
       ctx.fillText('Residents', x0 - big * 0.9, cy + big * 0.95);
       ctx.fillText('Government', x1 + big * 0.9, cy + big * 0.95);
     };

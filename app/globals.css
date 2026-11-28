@@ -1928,3 +1928,50 @@ main.ab3 .ab5-row2 .ab3-text p,main.ab3 .arch-blurb,main.ab3 .ab5-list li,main.a
 @media (max-width:600px){.tr-flag{display:none}}
 .cs-sec h2{font-size:clamp(24px,2.3vw,30px);line-height:1.22}
 .cs-head h1{font-size:clamp(28px,4vw,42px);line-height:1.14}
+
+/* ===== One type system. Every text role has one size on desktop and one on mobile. ===== */
+:root{--t-micro:14px;--t-label:15px;--t-sub:18px;--t-body:21px;--t-lead:24px;--t-h2:30px;--t-h1:42px;--t-display:48px;--t-stat:56px;--fs-body:var(--t-body);--fs-sub:var(--t-sub);--fs-h3:var(--t-lead)}
+@media (max-width:700px){:root{--t-micro:13px;--t-label:14px;--t-sub:17px;--t-body:19px;--t-lead:22px;--t-h2:24px;--t-h1:28px;--t-display:34px;--t-stat:40px}}
+
+/* micro: chart annotations inside the animations */
+html body .dg-note,html body .dg-gate,html body .dg-lane,html body .dg-axis span,html body .dg-key li,html body .tr-name,html body .tr-step,html body .dot-tip{font-size:var(--t-micro)}
+
+/* label: uppercase eyebrows and tags */
+html body .kick,html body .ww-label,html body .rec-k,html body .ct-kick,html body .ct-label,html body .ab3-k,html body .ab5-k,html body .ab3-banner-k,html body .pl-k,html body .ab3-cols h3,html body .ab3-lead h3,html body .rd-cat,html body .art-lock,html body .cover-foot .hero-now dt,html body .proj-tags-label,html body .card-meta,html body .p4h-kick,html body .ab3-tag,html body .arch-count,html body .tr-end,html body .tr-flag,html body .cs-callout-t{font-size:var(--t-label)}
+
+/* sub: navigation, meta, captions, small supporting text */
+html body .nav-links a,html body .pbar-tab,html body .ct-link,html body .ct-a,html body .ct-b,html body .ct-cv,html body .cs-crumb,html body .cs-crumb a,html body .cs-meta dt,html body .cs-meta dd,html body .cs-label,html body .cs-jump,html body .cs-more,html body .cs-targets-t,html body .cs-badge,html body .card-line,html body .arch-text,html body .arch-link,html body .arch-what,html body .arch-tag,html body .arch-credit,html body .foot,html body .skip,html body .fun-btn,html body .fun-score,html body .fun-count,html body .fun-status,html body .cs-fig figcaption,html body .cs-stats dd,html body .cs-next-cap,html body .cs-next-go,html body .cs-quote figcaption,html body .dg-count span,html body .tm-role,html body .poster-role,html body .cs-toc a{font-size:var(--t-sub)}
+
+/* body: reading text, card titles, animation cards, testimonials */
+html body .cs-p,html body .cs-list li,html body .ab3-text p,html body .arch-blurb,html body .ab5-list li,html body .rv-line,html body .hero-now dd,html body .cap-org,html body .cap-sep,html body .cap-meta,html body .card-cap,html body .dg-card,html body .dg-final,html body .tm-card,html body .tm-card p,html body .arch-name{font-size:var(--t-body)}
+
+/* lead: intros, sub-headings, quotes */
+html body .cs-dek,html body .ct-lede,html body .cs-h3,html body .cs-points h3,html body .ja h3,html body .cs-quote p{font-size:var(--t-lead)}
+
+/* h2: case section headings and medium headings */
+html body .cs-sec h2,html body .rd-q,html body .ct-mail,html body .fun-card-head{font-size:var(--t-h2)}
+
+/* h1: case titles, stats and big statements */
+html body .cs-head h1,html body .cs-stats dt,html body .cs-next-text,html body .dg-count b,html body .ab3-banner-t,html body .rec-stat b,html body .ab3-quote p{font-size:var(--t-h1)}
+
+/* display: page and section headings, travel places */
+html body .proj-heading,html body .arch-title,html body .tm-head,html body .ct-head,html body .pl-list button{font-size:var(--t-display)}
+
+/* stat: headline targets */
+html body .cs-targets dt{font-size:var(--t-stat)}
+/* the stragglers: older, more specific rules brought onto the same scale */
+html body .cover .ww-label{font-size:var(--t-label)}
+html body .arch-credit{font-size:var(--t-sub)!important}
+html body .tm-card figcaption span,html body .ct-list span,html body .ab3-reads em,html body .rec-grid span,html body .rd-cats .pbar-tab,html body .pbar-tab{font-size:var(--t-sub)}
+html body .tm-card figcaption b,html body .ct-list b{font-size:var(--t-sub)}
+html body .tm-card blockquote,html body .arch-name,html body .arch-head .arch-name,html body .wr-head .arch-name{font-size:var(--t-body)}
+html body .cs-next-text b,html body .rec-grid b,html body .ab5-quote p{font-size:var(--t-h1)}
+html body .pl-names button{font-size:var(--t-display)}
+html body .fun-card-head,html body h2.fun-card-head{font-size:var(--t-h2)}
+html body .fun-card .fun-card-head,html body h2.fun-card-head{font-size:var(--t-h2)!important}
+html body .rec b,html body .rec-grid li b{font-size:var(--t-h1)!important}
+html body .cover-foot .hero-now dd{font-size:var(--t-body)}
+html body .fun-card-head h2{font-size:var(--t-h2)}
+html body .ab3-index .ab3-cols h3{font-size:var(--t-label)}
+html body .ab3-k .hl,html body .ab5-k .hl,html body .ct-kick .hl{font-size:inherit}
+@media (max-width:700px){.dg-brand-digilink .dg-step{align-items:flex-start;padding-top:128px}}
