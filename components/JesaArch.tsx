@@ -1,9 +1,9 @@
 /* Jesa AI's system architecture as a flow: five stages from inputs to outputs,
-   guardrails running alongside every stage, and the quiz feedback loop that keeps difficulty right.
+   guardrails running alongside every stage, and a note that every output comes from the student’s own materials.
    Content comes from the team's AI system sketch. */
 
 const stages: { name: string; note: string; items: string[] }[] = [
-  { name: 'Inputs', note: 'What the student gives Jesa', items: ['Course files (PDF, DOCX, PPTX)', 'Subject and difficulty', 'Language, from six options', 'Quiz answers and flashcard ratings'] },
+  { name: 'Inputs', note: 'What the student gives Jesa', items: ['Course files (PDF, DOCX, PPTX)', 'Subject and difficulty', 'Language, from six options'] },
   { name: 'Pre-processing', note: 'Clean and prepare', items: ['Text extraction', 'Personal data removed', 'Course and difficulty context', 'Student ability score'] },
   { name: 'Models', note: 'Where the AI works', items: ['GPT-4 for reasoning', 'RAG grounding in the document', 'D-ID video explainers', 'IRT difficulty with scikit-learn'] },
   { name: 'Post-processing', note: 'Check before showing', items: ['Structured formatting', 'Confidence scoring', 'Profanity and bias filter', 'Source matching'] },
@@ -42,7 +42,7 @@ export default function JesaArch() {
           <ul>{guardrails.map(g => <li key={g}>{g}</li>)}</ul>
         </aside>
       </div>
-      <p className="ja-loop"><span aria-hidden="true">↺</span> Quiz answers and flashcard ratings flow back into the ability score, so the next quiz is pitched at the right difficulty.</p>
+      <p className="ja-loop"><span aria-hidden="true">↺</span> Everything Jesa produces comes from the course materials a student shares, so every quiz, flashcard and video stays relevant to what they are studying.</p>
       <figcaption>The AI system architecture of Jesa AI</figcaption>
     </figure>
   );

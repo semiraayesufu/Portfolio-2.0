@@ -42,10 +42,10 @@ export const stories: Record<string, Story> = {
       <>Yet onboarding was one-size-fits-all, and it was driving a <b>high drop-off rate</b> among new users.</>,
       <>The root cause was a segment mismatch. Customers were shown creator tasks like “add bank details” right after signing up.</>,
       <>I redesigned onboarding around <b>user intent</b>. New users state why they’re on Selar, and each segment gets its own path and dashboard.</>,
-      <>Journey mapping showed generic help content was failing too. I tailored it to each journey, cutting <b>support costs by 50%</b> and the new user <b>drop-off rate by 20%</b>.</>,
+      <>Journey mapping showed the chat widget served the same self-service content to every segment. I tailored it to each journey, cutting <b>support costs by 50%</b> and the new user <b>drop-off rate by 20%</b>.</>,
     ],
     final: <>By the end of 2024, Selar reached <b>1.5 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar had 800,000 users across three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored help content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar grew to 1.5 million users by the end of 2024 and processed over $7 million in sales.',
+    summary: 'Selar had 800,000 users across three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar grew to 1.5 million users by the end of 2024 and processed over $7 million in sales.',
   },
 };
 
