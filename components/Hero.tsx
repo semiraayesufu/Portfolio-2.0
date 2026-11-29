@@ -13,9 +13,8 @@ const chars = (t: string) => [...t].map((c, i) => `<span class="ch" style="--ci:
 export default function Hero() {
   const cover = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
-  const { pluck, bar } = useSound();
+  const { pluck } = useSound();
   const pluckRef = useRef(pluck); pluckRef.current = pluck;
-  const barRef = useRef(bar); barRef.current = bar;
 
   useEffect(() => {
     const c = cover.current!, n = name.current!;
@@ -38,17 +37,6 @@ export default function Hero() {
     };
     const fit = () => boxes.forEach((b, i) => { b.style.width = widthOf(b, cur[i]) + 'px'; });
     const ROLE_C: Record<string, string> = { Builder: 'var(--c-green)', Designer: 'var(--c-pink)', Strategist: 'var(--c-violet)' };
-    /* hovering the name plays the opening of Beethoven's Für Elise (1810, public domain), one bar at a time */
-    const E5 = 659.26, Ds5 = 622.25, D5 = 587.33, C5 = 523.25, B4 = 493.88, A4 = 440, Gs4 = 415.3, E4 = 329.63, C4 = 261.63;
-    const Am = { bass: 110, chord: [164.81, 220] }, E = { bass: 82.41, chord: [164.81, 207.65] };
-    const SCORE = [
-      { bass: 0, chord: [], melody: [[E5, 0, .5], [Ds5, .5, .5], [E5, 1, .5], [Ds5, 1.5, .5], [E5, 2, .5], [B4, 2.5, .5]] },
-      { ...Am, melody: [[D5, 0, .5], [C5, .5, .5], [A4, 1, 2]] },
-      { ...E, melody: [[C4, 0, .5], [E4, .5, .5], [A4, 1, .5], [B4, 1.5, 1.5]] },
-      { ...Am, melody: [[E4, 0, .5], [Gs4, .5, .5], [B4, 1, .5], [C5, 1.5, 1.5]] },
-      { bass: 0, chord: [], melody: [[E4, 0, .5], [E5, .5, .5], [Ds5, 1, .5], [E5, 1.5, .5], [Ds5, 2, .5], [E5, 2.5, .5]] },
-      { ...Am, melody: [[B4, 0, .5], [D5, .5, .5], [C5, 1, .5], [A4, 1.5, 1.5]] },
-    ] as { bass: number; chord: number[]; melody: [number, number, number][] }[];
     let inView = true;
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 });
     io.observe(c);
@@ -97,24 +85,6 @@ export default function Hero() {
       const i = [...n.querySelectorAll('.ch')].indexOf(ch);
       pluckRef.current(NOTES[Math.max(0, i) % NOTES.length]);
     };
-    /* hovering the name plays the next bar of Für Elise */
-    let barStep = 0, lastBar = 0;
-    const hum = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      if (!(e.target as HTMLElement).closest('.word, .pic')) return;
-      const now = performance.now(); if (now - lastBar < 1700) return; lastBar = now;
-      barRef.current(SCORE[barStep % SCORE.length]); barStep++;
-    };
-    n.addEventListener('pointerover', hum);
-    /* phones have no hover, so tapping the name plays the next bar */
-    let lastTap = 0;
-    const tap = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse') return;
-      if (!(e.target as HTMLElement).closest('.word, .pic')) return;
-      const now = performance.now(); if (now - lastTap < 600) return; lastTap = now;
-      barRef.current(SCORE[barStep % SCORE.length], true); barStep++;
-    };
-    n.addEventListener('pointerup', tap);
     const leave = () => { prev = null; n.querySelectorAll<HTMLElement>('.ch[data-hit]').forEach(x => delete x.dataset.hit); };
     n.addEventListener('pointerover', over); n.addEventListener('pointerleave', leave);
 
@@ -136,7 +106,7 @@ export default function Hero() {
       timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
-      n.removeEventListener('pointerover', over); n.removeEventListener('pointerover', hum); n.removeEventListener('pointerup', tap); n.removeEventListener('pointerleave', leave);
+      n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);
     };
   }, []);
 
