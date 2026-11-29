@@ -109,8 +109,6 @@ export const voices = [
 export const passions = [
   { topic: 'Applied AI', line: 'Making people, products and workforces ten times more productive' },
   { topic: 'Venture capital', line: 'Backing female founders who solve the everyday problems women face' },
-  { topic: 'AI equity', line: 'Democratising access to AI and closing the gap for those left behind' },
-  { topic: 'Human-centred design', line: 'Crafting intuitive, meaningful experiences' },
   { topic: 'Health tech', line: 'Using technology to widen access to care and unlock medical breakthroughs' },
   { topic: 'Borderless payments', line: 'Infrastructure that lets anyone, anywhere, sell to the world' },
   { topic: 'Storytelling', line: 'The stories that move us, across film, books and music' },
