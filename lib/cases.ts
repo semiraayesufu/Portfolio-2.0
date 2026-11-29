@@ -15,7 +15,7 @@ export type Block =
   | { t: 'video'; src: string; poster?: string; caption?: string; autoplay?: boolean }
   | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
   | { t: 'stats'; items: { value: string; label: string }[]; tone?: 'blue' | 'pink' | 'violet' | 'green' | 'sun' }
-  | { t: 'revenue'; title: string; items: { name: string; revenue: number; cost: number; note: string }[]; foot?: string }
+  | { t: 'ramp'; title: string; years: string[]; stages: string[]; series: { name: string; tone: 'blue' | 'pink' | 'violet' | 'green' | 'sun'; values: number[] }[]; foot?: string }
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'dots'; story?: string }
   | { t: 'arch'; name: string }
@@ -157,7 +157,7 @@ export const cases: CaseStudy[] = [
             { title: 'Narrow scope creates better products.', body: 'Rather than trying to reinvent studying, we focused on one critical moment, helping students move from passive reading to active learning. That focus let us address a clear user need within the constraints of a hackathon.' },
             { title: 'Product strategy is trade-off management.', body: 'We chose GPT-4 for answer quality despite higher costs, capped video generation to control compute expenses, and prioritised grounded responses over unrestricted generation to maximise user trust.' },
           ] },
-          { t: 'img', src: img('team-win.webp'), alt: 'Semira with teammates Samuel and Jefferson at the Kelley School of Business, wearing their first-place medals', caption: 'Our team after winning the Kelley AI PM Hackathon' },
+          { t: 'img', src: img('team-win.webp'), alt: 'Semira and four others smiling with first-place medals after the Kelley AI PM Hackathon', caption: 'Celebrating first place at the Kelley AI PM Hackathon' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Samuel Oduba, Software Engineer', 'Jefferson Aryettey, Financial Analyst'] },
         ],
@@ -760,10 +760,9 @@ export const cases: CaseStudy[] = [
   {
     slug: 'heritage',
     name: 'The Heritage Group',
-    locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
-    dek: 'The Heritage Group wanted to know whether a university patent for longer-lasting asphalt was worth licensing. I built the commercial case, sizing an $8.3B US market and showing how a staged $150k research bet could unlock $9M to $28M a year in profit.',
+    dek: 'The Heritage Group was weighing a licence for a university patent on longer-lasting asphalt. I built the commercial case, sizing an $8.3B US market and structuring a staged $150k research investment with $9M to $28M a year of profit upside.',
     hero: img('cover.png'),
     meta: [
       { label: 'Role', value: ['Commercialisation Lead'] },
@@ -836,10 +835,18 @@ export const cases: CaseStudy[] = [
             { value: '$47.1M', label: 'What Heritage can reach first' },
           ] },
           { t: 'img', src: img('slide-08.png'), caption: 'Market size and yearly profit at stake' },
-          { t: 'revenue', title: 'Revenue projection on the 2.53M tons Heritage can reach first, per year', items: [
-            { name: 'Exceptional result, $18.62 a ton', revenue: 47.1, cost: 19.0, note: '60% margin' },
-            { name: 'Significant result, $11.02 a ton', revenue: 27.9, cost: 19.0, note: '32% margin' },
-          ], foot: 'Polymer at $7.50 a ton (5 lb at $1.50 per lb). Before the LSU royalty.' },
+          { t: 'h3', text: 'Revenue projection' },
+          { t: 'p', text: 'I turned the go-to-market plan into a year-by-year revenue build. Nothing sells while the research and pilot run in years 0 to 2. Sales start in Indiana in year 3, then add neighbouring states, airports and a public-private concession, reaching all 2.53M tons by year 7.' },
+          { t: 'ramp', title: 'Projected revenue and profit by year, $M', years: ['0 to 2', '3', '4', '5', '6', '7+'], stages: ['Research and pilot', 'Indiana', '+2 to 3 states', '+Airports', '+P3', 'Full market'], series: [
+            { name: 'Revenue, exceptional result', tone: 'sun', values: [0, 3.1, 9.3, 19.2, 36.4, 47.1] },
+            { name: 'Profit, exceptional result', tone: 'green', values: [0, 1.7, 5.3, 10.9, 20.6, 26.7] },
+            { name: 'Profit, significant result', tone: 'blue', values: [0, 0.5, 1.6, 3.3, 6.2, 8.1] },
+          ], foot: 'Profit after polymer cost and a 3% royalty. The pace of the ramp is a team estimate.' },
+          { t: 'stats', items: [
+            { value: '$0.6M', label: 'Peak cash in, across research, pilot and licence fee' },
+            { value: 'Year 3 to 4', label: 'When Heritage turns cash positive' },
+            { value: '$21M to $71M', label: 'Ten-year net present value at a 10% discount rate' },
+          ] },
           { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk sits in the lab result, not the supply cost.' },
         ],
       },
@@ -892,10 +899,9 @@ export const cases: CaseStudy[] = [
   {
     slug: 'elevate',
     name: 'Elevate Ventures',
-    locked: true,
     teaser: 'Stress-testing a medtech investment thesis',
     title: 'Stress-testing a medtech investment thesis',
-    dek: 'A due diligence engagement for Elevate Ventures on PrecisionCare AI’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
+    dek: 'A due diligence engagement for Elevate Ventures on a medtech start-up’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
     hero: img('cover.png'),
     badge: 'Winner, Elevate Ventures Competition 2026',
     meta: [
