@@ -6,7 +6,7 @@ const record = [
   { n: '50%', d: 'Faster AI workflow setup at The New York Times' },
   { n: '$6.5B', d: 'Government investment portfolio moved onto digital workflows' },
   { n: '2,000+', d: 'Women and girls reached by Path4Her across five locations in Africa' },
-  { n: '4+ yrs', d: 'Building products across media, fintech, healthcare and enterprise' },
+  { n: '4+ yrs', d: 'Building products across media, fintech, healthcare and ecommerce' },
 ];
 
 export default function Record() {

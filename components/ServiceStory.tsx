@@ -14,8 +14,8 @@ const cards = [
   <>We trained <b>100+ civil servants</b> in design thinking. By Day 2, they had moved from passive participants to active problem solvers.</>,
   <>Of those, <b>20+ Digital Champions</b> now lead sprints themselves, bringing residents into how services are designed.</>,
 ];
-const final = <>Services are now shaped <b>with the people who use them</b>, a lasting shift in how government delivers for residents.</>;
-const summary = 'Public services in Edo State were designed from the top down, leaving residents with a fragmented journey. Civil servants were sceptical of design thinking, and some saw it as too techie. Our first sprint made the method feel approachable. DigiLink trained over 100 civil servants in design thinking, and over 20 Digital Champions now lead sprints themselves, bringing residents into how services are designed. Services are now shaped with the people who use them.';
+const final = <>Services are now <b>citizen-centred</b>, shaped with the people who use them. A lasting shift in how government delivers for residents.</>;
+const summary = 'Public services in Edo State were designed from the top down, leaving residents with a fragmented journey. Civil servants were sceptical of design thinking, and some saw it as too techie. Our first sprint made the method feel approachable. DigiLink trained over 100 civil servants in design thinking, and over 20 Digital Champions now lead sprints themselves, bringing residents into how services are designed. Services are now citizen-centred, shaped with the people who use them.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
@@ -149,7 +149,7 @@ export default function ServiceStory() {
         <div className="dg-axis">
           <span>Top-down</span>
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
-          <span>With residents</span>
+          <span>Citizen-centred</span>
         </div>
       </div>
       <div className="dg-steps" aria-hidden="true">

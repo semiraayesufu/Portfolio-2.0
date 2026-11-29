@@ -1975,3 +1975,4 @@ html body .fun-card-head h2{font-size:var(--t-h2)}
 html body .ab3-index .ab3-cols h3{font-size:var(--t-label)}
 html body .ab3-k .hl,html body .ab5-k .hl,html body .ct-kick .hl{font-size:inherit}
 @media (max-width:700px){.dg-brand-digilink .dg-step{align-items:flex-start;padding-top:128px}}
+@media (max-width:600px){html body .cs-stats{grid-template-columns:minmax(0,1fr)}}
