@@ -1984,3 +1984,10 @@ html body .cs-points h3,html body .cs-v-claim{font-size:var(--t-lead)}
 /* descriptions everywhere read at body size, not the smaller supporting size */
 html body .rec-grid span,html body .card-line,html body .arch-text,html body .ct-list span,html body .ct-b,html body .ab5-topics li span,html body .ab5-topics li,html body .ab3-index .ab3-cols li,html body .ab3-reads li{font-size:var(--t-body)}
 html body .ab3-reads em{font-size:var(--t-sub)}
+/* Contact: titles and descriptions at the sub size, matching the socials */
+html body .ct-list span,html body .ct-list b,html body .ct-a,html body .ct-b{font-size:var(--t-sub)}
+/* Jesa architecture: smaller text again, and stack when the column is narrow */
+html body .ja-chips li,html body .ja-rail li{font-size:var(--t-label)}
+html body .ja-head p,html body .ja-rail>p{font-size:var(--t-label)}
+.ja{container-type:inline-size}
+@container (max-width:780px){.ja-grid{grid-template-columns:minmax(0,1fr)}.ja-stage{grid-template-columns:minmax(0,1fr);gap:10px}}
