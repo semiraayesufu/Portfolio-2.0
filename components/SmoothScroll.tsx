@@ -1,12 +1,20 @@
 'use client';
-/* Lenis smooth scrolling, with in-page anchor links routed through it */
-import { useEffect } from 'react';
+/* Lenis smooth scrolling, with in-page anchor links routed through it.
+   Every new page, and every reload, starts at the top unless the link points to a section. */
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
 export default function SmoothScroll() {
+  const lenisRef = useRef<Lenis | null>(null);
+  const path = usePathname();
+
   useEffect(() => {
+    try { history.scrollRestoration = 'manual'; } catch {}
+    if (!location.hash) window.scrollTo(0, 0);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenisRef.current = lenis;
     let id = 0;
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
@@ -18,7 +26,15 @@ export default function SmoothScroll() {
       e.preventDefault(); lenis.scrollTo(t as HTMLElement, { offset: -72 });
     };
     document.addEventListener('click', click);
-    return () => { cancelAnimationFrame(id); document.removeEventListener('click', click); lenis.destroy(); };
+    return () => { cancelAnimationFrame(id); document.removeEventListener('click', click); lenis.destroy(); lenisRef.current = null; };
   }, []);
+
+  /* a new page starts fresh at the top */
+  useEffect(() => {
+    if (location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [path]);
+
   return null;
 }

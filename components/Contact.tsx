@@ -6,7 +6,7 @@ const CV_PDF = 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEO
 
 const services = [
   { name: 'Product management', note: 'Discovery, roadmaps and shipping 0 to 1 and 1 to n products' },
-  { name: 'AI strategy and enablement', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
+  { name: 'Applied AI', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
   { name: 'Business strategy and operations', note: 'Market sizing, due diligence and commercialisation' },
 ];
 
@@ -23,7 +23,7 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
     <div className="ct">
       <p className="ct-kick">Let’s work together</p>
       <H className="ct-head">Contact</H>
-      <p className="ct-lede">Open to 2027 full-time roles across product, applied AI, strategy and operations.</p>
+      <p className="ct-lede">Open to 2027 full-time roles across product, applied AI, business strategy and operations.</p>
       <div className="ct-cols">
         <div>
           <p className="ct-label">Email</p>

@@ -1,7 +1,7 @@
 /* The numbers behind the work. Sits between the hero and the projects. */
 
 const record = [
-  { n: '4+ yrs', d: 'Building products across media, fintech, healthcare and ecommerce' },
+  { n: '4+ yrs', d: 'Leading product development across media, fintech, healthcare and ecommerce' },
   { n: '100x', d: 'User growth from 500 to 50,000 as founding PM of a peer-to-peer payments platform' },
   { n: '$7M', d: 'Platform revenue at Selar, tripled with product experiences I helped launch' },
   { n: '50%', d: 'Faster AI workflow setup at The New York Times' },
