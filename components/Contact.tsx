@@ -2,7 +2,6 @@
    Links show a short summary of what you'll find there on hover or focus. */
 import { site } from '@/lib/content';
 
-const CV_PDF = 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf';
 
 const services = [
   { name: 'Product management', note: 'Discovery, roadmaps and shipping 0 to 1 and 1 to n products' },
@@ -28,7 +27,7 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
         <div>
           <p className="ct-label">Email</p>
           <a className="ct-mail" href={`mailto:${site.email}`}>{site.email}</a>
-          <a className="ct-cv" href={CV_PDF} target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></a>
+          <a className="ct-cv" href={site.resume} target="_blank" rel="noopener">View CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
         </div>
         <div>
           <p className="ct-label">What I do</p>
