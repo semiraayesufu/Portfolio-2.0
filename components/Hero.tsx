@@ -164,7 +164,7 @@ export default function Hero() {
         </Lines>
         <dl className="hero-now">
           <div><dt>Currently</dt><dd>MBA candidate at Kelley School of Business</dd></div>
-          <div><dt>Focus</dt><dd>Applied AI, Products and Strategy</dd></div>
+          <div><dt>Focus</dt><dd>Product, Applied AI, Strategy and Operations</dd></div>
         </dl>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
           <svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6" /></svg>

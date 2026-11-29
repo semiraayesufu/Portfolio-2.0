@@ -85,7 +85,7 @@ export const cases: CaseStudy[] = [
             'A fragmented learning experience, with students switching between multiple AI tools for summaries, flashcards, quizzes and video explanations instead of having one study workflow.',
           ] },
           { t: 'quote', text: 'English is my second language, so most times I have to understand the meaning of some words before translating it into the context it needs.', who: 'International MBA student' },
-          { t: 'p', text: 'We also benchmarked existing solutions such as ChatGPT, NotebookLM and Quizlet. Each excelled at specific tasks. None combined grounded content generation, adaptive learning and multimodal study formats within a single workflow built around a student’s own course materials.' },
+          { t: 'p', text: 'I also benchmarked existing solutions such as ChatGPT, NotebookLM and Quizlet. Each excelled at specific tasks. None combined grounded content generation, adaptive learning and multimodal study formats within a single workflow built around a student’s own course materials.' },
         ],
       },
       {
@@ -101,7 +101,7 @@ export const cases: CaseStudy[] = [
         label: 'Product and AI architecture',
         heading: 'Product and AI architecture',
         blocks: [
-          { t: 'p', text: 'I led the product strategy, authored the PRD and defined the end-to-end AI system architecture to align technical implementation with the product vision.' },
+          { t: 'p', text: 'I was the product manager on the team. I led the user research, competitive benchmarking and feature mapping, set the product strategy, authored the PRD and defined the end-to-end AI system architecture. Jefferson focused on financial viability, and Samuel shaped the technical implementation.' },
           { t: 'arch', name: 'jesa' },
           { t: 'points', items: [
             { title: 'Grounding responses with RAG', body: 'Every AI-generated output is grounded in the student’s uploaded course materials. This significantly reduced hallucinations and made explanations, quizzes and flashcards traceable to source content.' },
@@ -550,13 +550,13 @@ export const cases: CaseStudy[] = [
     lead: 'blue',
     name: 'Blue',
     title: 'Redefining peer-to-peer payments in Nigeria',
-    dek: 'As founding product manager, I took Blue from market research to beta launch in six months, then grew it 100 times through retail partnerships.',
+    dek: 'As founding product manager, I took Blue from idea to beta launch in six months, then grew it 100 times through retail partnerships.',
     hero: img('xbwWtbPfhfgqUu2Tutr5vKAz1Q.png'),
     heroCaption: 'BluePersonal screens',
     meta: [
       { label: 'Role', value: ['Founding Product Manager'] },
-      { label: 'Focus', value: ['Product strategy', 'Market research', 'Feature prioritisation', 'Partnerships'] },
-      { label: 'Methods', value: ['Competitive benchmarking', 'Feature mapping', 'User testing', 'Agile delivery'] },
+      { label: 'Focus', value: ['Product strategy', 'Feature prioritisation', 'Go-to-market', 'Partnerships'] },
+      { label: 'Methods', value: ['User testing', 'Design systems', 'Agile delivery'] },
       { label: 'Year', value: ['2024'] },
     ],
     sections: [
@@ -572,11 +572,10 @@ export const cases: CaseStudy[] = [
         label: 'My role',
         heading: 'My role',
         blocks: [
-          { t: 'p', text: 'I was the product manager for Blue. I led the market research, competitive benchmarking and feature mapping that defined what Blue would be, then led developers and a designer to take BluePersonal and BlueBusiness from ideation to beta launch. I owned strategy and feature prioritisation, oversaw the design of key features, built a design system for later iterations and ran the team in agile cycles.' },
-          { t: 'p', text: 'My colleagues focused on financial viability, and our engineering lead shaped the technical architecture.' },
+          { t: 'p', text: 'As Blue’s founding product manager, I led developers and a designer to take BluePersonal and BlueBusiness from ideation to beta launch. I owned product strategy and feature prioritisation, oversaw the design of key features, built a design system for later iterations and ran the team in agile cycles.' },
           { t: 'h3', text: 'The calls that shaped Blue' },
           { t: 'points', items: [
-            { title: 'Lead with QR and barcodes', body: 'Small businesses lacked easy ways to collect payments. My benchmarking showed this gap. Making QR and barcode payments the core of Blue gave it a clear edge over other P2P apps.' },
+            { title: 'Lead with QR and barcodes', body: 'Small businesses lacked easy ways to collect payments. Making QR and barcode payments the core of Blue gave it a clear edge over other P2P apps.' },
             { title: 'Let anyone receive money', body: 'Paying by phone number meant people without Blue could still be paid. It added a step for recipients but widened Blue’s reach beyond existing users.' },
             { title: 'Let testing reshape the home screen', body: 'When testing showed Send, Receive, Top-up and Withdraw hid our QR ecosystem, I changed them to Scan, Pay, Receive and Wallet.' },
             { title: 'Cut costs without cutting scope', body: 'Moving to new vendors lowered recurring infrastructure costs by 50%, and Blue still launched on schedule.' },
@@ -896,7 +895,7 @@ export const cases: CaseStudy[] = [
     meta: [
       { label: 'Role', value: ['Due diligence lead for unit economics, market sizing and go-to-market'] },
       { label: 'Focus', value: ['Venture due diligence', 'Market sizing', 'Unit economics', 'Go-to-market strategy'] },
-      { label: 'Methods', value: ['Clinician interviews', 'Site visits', 'Bottom-up market sizing', 'Financial modelling'] },
+      { label: 'Methods', value: ['Clinician interviews', 'Bottom-up market sizing', 'Financial modelling'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
@@ -906,7 +905,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'stats', items: [
             { value: 'Pass', label: 'On a $1.4M convertible note at a $4.0M cap' },
-            { value: '16', label: 'Clinician interviews and therapy site visits' },
+            { value: '12', label: 'Clinician interviews' },
             { value: '4', label: 'Milestones that would make the company investable' },
           ] },
           { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We did not stop at the pass. I proposed a new go-to-market pathway and helped define four milestones that would make PrecisionCare investable.' },
@@ -939,7 +938,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'I set out to test each claim against primary research and the company’s own financial model. I owned three workstreams, and the team’s customer research ran alongside them.' },
           { t: 'points', items: [
-            { title: 'Customer research', body: 'Our team ran 12 clinician interviews and 4 physical therapy site visits to test why patients actually stop care.' },
+            { title: 'Customer research', body: 'Our team ran 12 clinician interviews to test why patients actually stop care.' },
             { title: 'Market sizing', body: 'I replaced the top-down market figure with a bottom-up build from US practitioner counts.' },
             { title: 'Unit economics', body: 'I rebuilt customer acquisition cost and payback from the company’s own sales and marketing plan.' },
             { title: 'Go-to-market', body: 'I pressure-tested the sales plan and looked for the segment most likely to prove willingness to pay.' },
