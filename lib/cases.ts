@@ -909,7 +909,7 @@ export const cases: CaseStudy[] = [
             { value: '4', label: 'Milestones that would make the company investable' },
           ] },
           { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We did not stop at the pass. I proposed a new go-to-market pathway and helped define four milestones that would make Kinesa investable.' },
-          { t: 'img', src: img('slide-02.png'), alt: 'Executive recommendation to pass on Kinesa Health, which addresses only part of the patient dropout problem' },
+          { t: 'img', src: img('slide-02.png'), alt: 'Executive recommendation to pass, with four reasons and four dated milestones that would bring Elevate back' },
         ],
       },
       {
