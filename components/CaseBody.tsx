@@ -83,23 +83,28 @@ function Render({ b }: { b: Block }) {
     case 'stats': return (
       <dl className={`cs-stats${b.tone ? ` cs-tone cs-tone-${b.tone}` : ''}`}>{b.items.map(i => <div key={i.label}><dt>{i.value}</dt><dd>{i.label}</dd></div>)}</dl>
     );
-    case 'revenue': {
-      const max = Math.max(...b.items.map(i => i.revenue));
+    case 'ramp': {
+      const max = Math.max(...b.series.flatMap(x => x.values));
       return (
-        <figure className="cs-rev">
-          <figcaption className="cs-rev-t">{b.title}</figcaption>
-          <div className="cs-rev-key" aria-hidden="true"><span className="k-profit">Gross profit</span><span className="k-cost">Polymer cost</span></div>
-          {b.items.map(i => (
-            <div className="cs-rev-row" key={i.name}>
-              <p className="cs-rev-name">{i.name}</p>
-              <div className="cs-rev-bar" role="img" aria-label={`$${i.revenue}M revenue, $${i.cost}M polymer cost, $${(i.revenue - i.cost).toFixed(1)}M gross profit, ${i.note}`} style={{ width: `${(i.revenue / max) * 100}%` }}>
-                <span className="p" style={{ flex: i.revenue - i.cost }}>${(i.revenue - i.cost).toFixed(1)}M</span>
-                <span className="c" style={{ flex: i.cost }}>${i.cost.toFixed(1)}M</span>
+        <figure className="cs-ramp">
+          <figcaption className="cs-ramp-t">{b.title}</figcaption>
+          <div className="cs-ramp-key" aria-hidden="true">{b.series.map(x => <span key={x.name} className={`cs-tone-${x.tone}`}>{x.name}</span>)}</div>
+          <div className="cs-ramp-chart" role="img" aria-label={b.years.map((y, i) => `Year ${y}: ${b.series.map(x => `${x.name} $${x.values[i]}M`).join(', ')}`).join('. ')}>
+            {b.years.map((y, i) => (
+              <div className="cs-ramp-col" key={y}>
+                <div className="cs-ramp-bars">
+                  {b.series.map(x => (
+                    <span key={x.name} className={`cs-ramp-bar cs-tone-${x.tone}`} style={{ height: `${(x.values[i] / max) * 100}%` }}>
+                      {x.values[i] > 0 && <em>{x.values[i]}</em>}
+                    </span>
+                  ))}
+                </div>
+                <p className="cs-ramp-y">Year {y}</p>
+                <p className="cs-ramp-s">{b.stages[i]}</p>
               </div>
-              <p className="cs-rev-sum"><b>${i.revenue}M</b> revenue, {i.note}</p>
-            </div>
-          ))}
-          {b.foot && <p className="cs-rev-foot">{b.foot}</p>}
+            ))}
+          </div>
+          {b.foot && <p className="cs-ramp-foot">{b.foot}</p>}
         </figure>
       );
     }
