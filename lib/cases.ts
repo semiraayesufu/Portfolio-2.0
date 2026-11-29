@@ -760,6 +760,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'heritage',
     name: 'The Heritage Group',
+    locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
     dek: 'The Heritage Group was weighing a licence for a university patent on longer-lasting asphalt. I built the commercial case, sizing an $8.3B US market and structuring a staged $150k research investment with $9M to $28M a year of profit upside.',
@@ -899,6 +900,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'elevate',
     name: 'Elevate Ventures',
+    locked: true,
     teaser: 'Stress-testing a medtech investment thesis',
     title: 'Stress-testing a medtech investment thesis',
     dek: 'A due diligence engagement for Elevate Ventures on a medtech start-up’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
