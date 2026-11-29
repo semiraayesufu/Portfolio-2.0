@@ -640,16 +640,15 @@ export const cases: CaseStudy[] = [
   {
     slug: 'cogenthub',
     name: 'Cogenthubcx.ai',
-    locked: true,
     teaser: 'Designing an AI sales intelligence tool for health insurance',
     title: 'Designing an AI sales intelligence tool for health insurance',
-    dek: 'I designed an AI sales intelligence tool for CogentHubCX.ai’s move into health insurance, on the Anthropic API with retrieval over Salesforce and buyer research. I wrote the PRD and architecture, adding supervisor checks, simulated-buyer tests and human approval, for a projected 30% cut in buyer research time.',
+    dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
     hero: img('cover.png'),
     heroCaption: 'Cogenthubcx.ai',
     meta: [
       { label: 'Role', value: ['AI Product Manager'] },
       { label: 'Focus', value: ['AI product strategy', 'Sales intelligence', 'Product requirements'] },
-      { label: 'Methods', value: ['RAG architecture', 'LLM evaluation', 'PRD writing', 'Prototyping with Base44 and the Anthropic API'] },
+      { label: 'Methods', value: ['PRD writing', 'System architecture', 'Prototyping with Base44 and the Anthropic API'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
