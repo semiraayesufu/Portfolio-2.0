@@ -640,15 +640,16 @@ export const cases: CaseStudy[] = [
   {
     slug: 'cogenthub',
     name: 'Cogenthubcx.ai',
+    locked: true,
     teaser: 'Designing an AI sales intelligence tool for health insurance',
     title: 'Designing an AI sales intelligence tool for health insurance',
-    dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
+    dek: 'I designed an AI sales intelligence tool for CogentHubCX.ai’s move into health insurance, on the Anthropic API with retrieval over Salesforce and buyer research. I wrote the PRD and architecture, adding supervisor checks, simulated-buyer tests and human approval, for a projected 30% cut in buyer research time.',
     hero: img('cover.png'),
     heroCaption: 'Cogenthubcx.ai',
     meta: [
       { label: 'Role', value: ['AI Product Manager'] },
       { label: 'Focus', value: ['AI product strategy', 'Sales intelligence', 'Product requirements'] },
-      { label: 'Methods', value: ['PRD writing', 'System architecture', 'Prototyping with Base44 and the Anthropic API'] },
+      { label: 'Methods', value: ['RAG architecture', 'LLM evaluation', 'PRD writing', 'Prototyping with Base44 and the Anthropic API'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
@@ -1042,7 +1043,7 @@ export const cases: CaseStudy[] = [
     meta: [
       { label: 'Role', value: ['AI Strategist, Products & Platforms'] },
       { label: 'Focus', value: ['Context engineering', 'Product discovery', 'AI enablement', 'Workflow design'] },
-      { label: 'Methods', value: ['Stakeholder interviews', 'Workflow mapping', 'Prototyping', 'Testing'] },
+      { label: 'Methods', value: ['RAG', 'Context engineering', 'LLM evaluation', 'Stakeholder discovery'] },
       { label: 'Year', value: ['2026'] },
     ],
     sections: [
