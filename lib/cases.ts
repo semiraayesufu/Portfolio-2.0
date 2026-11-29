@@ -1038,7 +1038,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'A recurring challenge with AI-assisted work is getting the right information, in the right structure, at the right time. Before an AI tool can meaningfully support a task, people may need to:' },
           { t: 'list', items: ['locate relevant background information', 'determine which sources are current', 'explain terminology and constraints', 'provide project history and previous decisions', 'reintroduce the same context in every new session'] },
-          { t: 'p', text: 'This creates friction before the actual work even begins, and it caps the return on every AI tool a team adopts. Anthropic’s 2026 “Working with AI” study of 58 enterprise customers found the same pattern, naming missing context and shared infrastructure among the main bottlenecks to value from AI.' },
+          { t: 'p', text: 'This creates friction before the actual work even begins, and it caps the return on every AI tool a team adopts.' },
           { t: 'p', text: 'That led to the question behind my project. What if important organisational context could be structured once and reused across multiple AI workflows?' },
         ],
       },
