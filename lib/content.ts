@@ -121,7 +121,7 @@ export const fellowships = [
   { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
 ];
 
-export const hobbies = ['Yapping, because nothing beats a good conversation', 'Travelling', 'Watching movies', 'Writing', 'Documenting my journey'];
+export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Yapping, because nothing beats a good conversation'];
 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
