@@ -971,7 +971,7 @@ export const cases: CaseStudy[] = [
         heading: 'Acquisition costs outgrow the installed base',
         blocks: [
           { t: 'p', text: 'Using the company’s own figures, I found customer acquisition cost rises from $4,217 per site in 2027 to $14,058 in 2030. Recurring gross-profit payback stretches to 60.7 months on a device designed to last 36. The 2027 plan also needs about 150 new sites with less than one full-time salesperson, far above typical medtech sales productivity.' },
-          { t: 'img', src: img('slide-09.png'), alt: 'Revenue projections and unit economics showing customer acquisition costs outgrowing the installed base' },
+          { t: 'img', src: img('slide-09.png'), alt: 'Charts showing acquisition cost per site rising to $14,058, payback of 60.7 months against a 36-month device life, and 13.6 closes per rep against a norm of about 3' },
         ],
       },
       {
