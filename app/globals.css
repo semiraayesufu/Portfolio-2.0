@@ -2001,3 +2001,5 @@ html body .cover-foot .hero-now dd{font-size:var(--t-sub);line-height:1.45}
 /* Jesa architecture: Guardrails stay at the side; only stack on phones */
 @container (max-width:780px){.ja-grid{grid-template-columns:minmax(0,1fr) 190px;gap:14px}.ja-rail{padding:14px}}
 @container (max-width:520px){.ja-grid{grid-template-columns:minmax(0,1fr)}}
+/* Record descriptions and project card meta one step smaller */
+html body .rec-grid span,html body .cap-meta{font-size:var(--t-sub)}
