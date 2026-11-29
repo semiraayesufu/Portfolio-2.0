@@ -187,10 +187,9 @@ export const places: { city: string; country: string; photos: string[]; tall?: b
 export const articles = [
   { title: 'Teaching AI What Good Looks Like', mins: 8, year: '2026', href: 'https://semirayesufu.medium.com/teaching-ai-what-good-looks-like-d1beaa7a842e' },
   { title: 'Troubling the Universe', mins: 2, year: '2026', href: 'https://semirayesufu.medium.com/troubling-the-universe-702e54ee9b38' },
-  { title: 'How I’d Lead AI Adoption in a Business', mins: 2, year: '2026', href: 'https://lnkd.in/p/gEY-pT8t' },
+  { title: 'Building a Dollar Investment Portfolio as a Nigerian', mins: 4, year: '2025', href: 'https://semirayesufu.medium.com/building-a-dollar-investment-portfolio-as-a-nigerian-358949f942fd' },
   { title: 'My Path to Kelley MBA', mins: 12, year: '2025', href: 'https://semirayesufu.medium.com/my-path-to-kelley-mba-a-guide-for-non-traditional-applicants-0368e157f2e6' },
   { title: 'Crafting Compelling Case Studies Using Storytelling', mins: 4, year: '2024', href: 'https://semirayesufu.medium.com/storytelling-in-design-crafting-compelling-case-studies-0c6579ed8168' },
-  { title: 'A Product Designer’s Introduction to Service Design', mins: 5, year: '2023', href: 'https://semirayesufu.medium.com/crafting-holistic-experiences-a-product-designers-introduction-to-service-design-4075df8e0275' },
 ];
 
 export type Talk = { year: string; title: string; host: string };
@@ -267,5 +266,4 @@ export const projects: Project[] = [
   { org: 'Elevate Ventures', title: 'Stress-testing a medtech investment thesis for a venture committee', area: 'Strategy', kind: 'Due diligence', hue: 'pink', href: '/projects/elevate/', year: '2026', image: '/assets/projects/elevate.webp', ar: '16 / 10', bleed: true, locked: true },
   { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI product management', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
   { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/projects/digilink/', year: '2023', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },
-  { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: '/projects/jobified/', year: '2022', image: '/assets/projects/jobified.webp', ar: '1400 / 1036', bg: '#3B6FE0,#9FD0C6,#DFE7FF' },
 ];

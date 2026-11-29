@@ -68,7 +68,9 @@ function Render({ b }: { b: Block }) {
     );
     case 'video': return (
       <figure className="cs-fig">
-        <video src={b.src} poster={b.poster} controls playsInline preload="metadata" />
+        {b.autoplay
+          ? <video src={b.src} poster={b.poster} controls playsInline muted autoPlay loop preload="auto" />
+          : <video src={b.src} poster={b.poster} controls playsInline preload="metadata" />}
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
     );
@@ -79,8 +81,28 @@ function Render({ b }: { b: Block }) {
       </figure>
     );
     case 'stats': return (
-      <dl className="cs-stats">{b.items.map(i => <div key={i.label}><dt>{i.value}</dt><dd>{i.label}</dd></div>)}</dl>
+      <dl className={`cs-stats${b.tone ? ` cs-tone cs-tone-${b.tone}` : ''}`}>{b.items.map(i => <div key={i.label}><dt>{i.value}</dt><dd>{i.label}</dd></div>)}</dl>
     );
+    case 'revenue': {
+      const max = Math.max(...b.items.map(i => i.revenue));
+      return (
+        <figure className="cs-rev">
+          <figcaption className="cs-rev-t">{b.title}</figcaption>
+          <div className="cs-rev-key" aria-hidden="true"><span className="k-profit">Gross profit</span><span className="k-cost">Polymer cost</span></div>
+          {b.items.map(i => (
+            <div className="cs-rev-row" key={i.name}>
+              <p className="cs-rev-name">{i.name}</p>
+              <div className="cs-rev-bar" role="img" aria-label={`$${i.revenue}M revenue, $${i.cost}M polymer cost, $${(i.revenue - i.cost).toFixed(1)}M gross profit, ${i.note}`} style={{ width: `${(i.revenue / max) * 100}%` }}>
+                <span className="p" style={{ flex: i.revenue - i.cost }}>${(i.revenue - i.cost).toFixed(1)}M</span>
+                <span className="c" style={{ flex: i.cost }}>${i.cost.toFixed(1)}M</span>
+              </div>
+              <p className="cs-rev-sum"><b>${i.revenue}M</b> revenue, {i.note}</p>
+            </div>
+          ))}
+          {b.foot && <p className="cs-rev-foot">{b.foot}</p>}
+        </figure>
+      );
+    }
   }
 }
 

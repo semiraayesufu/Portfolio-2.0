@@ -12,9 +12,10 @@ export type Block =
   | { t: 'list'; items: string[] }
   | { t: 'points'; items: { title: string; body: string }[] }
   | { t: 'img'; src: string; caption?: string; alt?: string; tall?: boolean }
-  | { t: 'video'; src: string; poster?: string; caption?: string }
+  | { t: 'video'; src: string; poster?: string; caption?: string; autoplay?: boolean }
   | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
-  | { t: 'stats'; items: { value: string; label: string }[] }
+  | { t: 'stats'; items: { value: string; label: string }[]; tone?: 'blue' | 'pink' | 'violet' | 'green' | 'sun' }
+  | { t: 'revenue'; title: string; items: { name: string; revenue: number; cost: number; note: string }[]; foot?: string }
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'dots'; story?: string }
   | { t: 'arch'; name: string }
@@ -93,7 +94,7 @@ export const cases: CaseStudy[] = [
         heading: 'Our solution',
         blocks: [
           { t: 'p', text: 'Jesa AI ingests any course document (PDF, DOCX, PPTX) and transforms it into a complete, adaptive learning system.' },
-          { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI' },
+          { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI', autoplay: true },
           { t: 'p', text: 'The adaptive difficulty engine uses Item Response Theory (IRT) via scikit-learn to continuously calibrate quiz difficulty based on each student’s performance. The Retrieval-Augmented Generation (RAG) framework ensures the AI only cites content from the student’s own uploaded document. This removes the hallucination risk that makes general-purpose tools like ChatGPT a poor fit here.' },
         ],
       },
@@ -156,6 +157,7 @@ export const cases: CaseStudy[] = [
             { title: 'Narrow scope creates better products.', body: 'Rather than trying to reinvent studying, we focused on one critical moment, helping students move from passive reading to active learning. That focus let us address a clear user need within the constraints of a hackathon.' },
             { title: 'Product strategy is trade-off management.', body: 'We chose GPT-4 for answer quality despite higher costs, capped video generation to control compute expenses, and prioritised grounded responses over unrestricted generation to maximise user trust.' },
           ] },
+          { t: 'img', src: img('team-win.webp'), alt: 'Semira with teammates Samuel and Jefferson at the Kelley School of Business, wearing their first-place medals', caption: 'Our team after winning the Kelley AI PM Hackathon' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Samuel Oduba, Software Engineer', 'Jefferson Aryettey, Financial Analyst'] },
         ],
@@ -628,7 +630,7 @@ export const cases: CaseStudy[] = [
             { value: '50,000+', label: 'Users, up from 500, driven by the retail partnerships I identified' },
             { value: '50%', label: 'Lower recurring infrastructure costs through new vendors' },
             { value: '6 months', label: 'From idea to beta launch' },
-          ] },
+          ], tone: 'blue' },
           { t: 'p', text: 'Blue grew 100 times in six months. That traction strengthened investor confidence, and management is now pursuing Series A funding.' },
         ],
       },
@@ -761,7 +763,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
-    dek: 'The Heritage Group asked whether a university patent for a polymer-modified asphalt was worth licensing. I led the commercial work, from pricing and market sizing to the go-to-market plan.',
+    dek: 'The Heritage Group wanted to know whether a university patent for longer-lasting asphalt was worth licensing. I built the commercial case, sizing an $8.3B US market and showing how a staged $150k research bet could unlock $9M to $28M a year in profit.',
     hero: img('cover.png'),
     meta: [
       { label: 'Role', value: ['Commercialisation Lead'] },
@@ -834,6 +836,10 @@ export const cases: CaseStudy[] = [
             { value: '$47.1M', label: 'What Heritage can reach first' },
           ] },
           { t: 'img', src: img('slide-08.png'), caption: 'Market size and yearly profit at stake' },
+          { t: 'revenue', title: 'Revenue projection on the 2.53M tons Heritage can reach first, per year', items: [
+            { name: 'Exceptional result, $18.62 a ton', revenue: 47.1, cost: 19.0, note: '60% margin' },
+            { name: 'Significant result, $11.02 a ton', revenue: 27.9, cost: 19.0, note: '32% margin' },
+          ], foot: 'Polymer at $7.50 a ton (5 lb at $1.50 per lb). Before the LSU royalty.' },
           { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk sits in the lab result, not the supply cost.' },
         ],
       },
@@ -889,7 +895,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'Stress-testing a medtech investment thesis',
     title: 'Stress-testing a medtech investment thesis',
-    dek: 'A one-week due diligence engagement for Elevate Ventures on PrecisionCare AI’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
+    dek: 'A due diligence engagement for Elevate Ventures on PrecisionCare AI’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
     hero: img('cover.png'),
     badge: 'Winner, Elevate Ventures Competition 2026',
     meta: [
@@ -936,7 +942,7 @@ export const cases: CaseStudy[] = [
         label: 'Approach',
         heading: 'How I approached the diligence',
         blocks: [
-          { t: 'p', text: 'I set out to test each claim against primary research and the company’s own financial model. I owned three workstreams, and the team’s customer research ran alongside them.' },
+          { t: 'p', text: 'I set out to test each claim against primary research and the company’s own financial model. I owned three workstreams. Ansaf led the product assessment and Ayush led the financial analysis.' },
           { t: 'points', items: [
             { title: 'Customer research', body: 'Our team ran 12 clinician interviews to test why patients actually stop care.' },
             { title: 'Market sizing', body: 'I replaced the top-down market figure with a bottom-up build from US practitioner counts.' },
@@ -1008,7 +1014,7 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'Nothing replaces talking to customers. Our clinician interviews gave us a fuller picture than any market report, revealing why patients actually stop care and how little of that a device could change. It also showed me why staying close to customers is one of the strongest advantages a founder can build.' },
           { t: 'p', text: 'Our memo won the Elevate Ventures Competition.' },
           { t: 'h3', text: 'Team' },
-          { t: 'list', items: ['Ansaf Raza', 'Ayush Mishra'] },
+          { t: 'list', items: ['Ansaf Raza, Product assessment', 'Ayush Mishra, Finance'] },
         ],
       },
     ],
