@@ -1996,3 +1996,5 @@ html body .cover-foot .hero-now dd{font-size:clamp(18px,1.5vw,21px);line-height:
 @media (max-width:700px){html body .cover-foot .hero-now dd{font-size:18px}}
 /* Case intro (dek) one step down, to body size */
 html body .cs-dek{font-size:var(--t-body)}
+/* Hero: Foundation and Focus one step smaller than the lenses */
+html body .cover-foot .hero-now dd{font-size:var(--t-sub);line-height:1.45}
