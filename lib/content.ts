@@ -23,7 +23,7 @@ export const site = {
   medium: 'https://medium.com/@semirayesufu',
   github: 'https://github.com/semiraayesufu',
   instagram: 'https://www.instagram.com/semira.yesufu',
-  resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?tab=t.0',
+  resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing',
 };
 
 /* The hero name swaps one word at a time, in this order, then loops from the first pair */

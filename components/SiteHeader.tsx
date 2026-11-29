@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
+import { site } from '@/lib/content';
 
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/#work', label: 'Projects' },
@@ -9,6 +10,7 @@ const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/about/', label: 'About' },
   { href: '/#contact', label: 'Contact' },
   { href: '/fun/', label: 'Fun' },
+  { href: site.resume, label: 'CV', external: true },
 ];
 
 export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
