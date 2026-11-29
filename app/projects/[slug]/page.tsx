@@ -14,7 +14,8 @@ import { projects } from '@/lib/content';
 import { seal } from '@/lib/seal';
 
 export const dynamicParams = false;
-export function generateStaticParams() { return cases.map(c => ({ slug: c.slug })); }
+/* archived cases (no card on the home page) are not published */
+export function generateStaticParams() { return cases.filter(c => projects.some(p => p.href === `/projects/${c.slug}/`)).map(c => ({ slug: c.slug })); }
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,7 +45,7 @@ export default async function CasePage({ params }: Props) {
         </nav>
 
         {c.locked
-          ? <LockedCase sealed={await seal(c)} org={c.name} title={c.teaser ?? c.title} kind={card?.kind ?? ''} year={card?.year} />
+          ? <LockedCase sealed={await seal(c)} org={c.name} title={c.teaser ?? c.title} kind={card?.kind ?? ''} year={card?.year} preview={{ ...c, lead: undefined, sections: [] }} />
           : <CaseBody c={c} />}
 
         <div className="cs-next-wrap">

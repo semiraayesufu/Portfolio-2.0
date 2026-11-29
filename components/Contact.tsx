@@ -4,7 +4,7 @@ import { site } from '@/lib/content';
 
 
 const services = [
-  { name: 'Product management', note: 'Discovery, roadmaps and shipping 0 to 1 and 1 to n products' },
+  { name: 'Product management', note: 'Discovery, product design, roadmaps and shipping 0 to 1 and 1 to n products' },
   { name: 'Applied AI', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
   { name: 'Business strategy and operations', note: 'Market sizing, due diligence and commercialisation' },
 ];

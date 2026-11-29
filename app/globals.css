@@ -2008,3 +2008,36 @@ html body .arch-credit{margin:-47px 0 26px;max-width:calc(100% - 150px);line-hei
 /* Contact: email and lede one step smaller */
 html body .ct-mail{font-size:var(--t-lead)}
 html body .ct-lede{font-size:var(--t-body)}
+/* Locked cases: public intro, then a blurred placeholder body under the password card */
+.lock-tease{position:relative;max-width:var(--wrap);margin:0 auto;padding:8px var(--gut) 72px;min-height:900px;overflow:hidden}
+.lock-blur{filter:blur(7px);user-select:none;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
+.lock-blur h2{margin:6px 0 16px}
+.lock-blur-img{height:280px;margin:24px 0;border-radius:10px;background:linear-gradient(135deg,var(--rule),transparent)}
+.lock-over{position:absolute;inset:0;display:flex;justify-content:center;padding:40px var(--gut) 0}
+.lock-stick{position:sticky;top:110px;align-self:flex-start;width:100%;max-width:760px}
+html body .lock-h{margin:0 auto;max-width:22ch;font-family:var(--f-display);font-weight:400;font-size:var(--t-h2);line-height:1.15;letter-spacing:-.02em;color:#F3F1EC}
+/* Revenue projection bars */
+.cs-rev{margin:24px 0 32px}
+html body .cs-rev-t{margin:0 0 10px;font-size:var(--t-sub);color:var(--ink);font-weight:500}
+.cs-rev-key{display:flex;gap:18px;margin:0 0 14px;font-size:var(--t-label);color:var(--muted)}
+.cs-rev-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.cs-rev-key .k-profit::before{background:var(--c-green)}.cs-rev-key .k-cost::before{background:var(--rule)}
+.cs-rev-row{margin:0 0 18px}
+html body .cs-rev-name{margin:0 0 6px;font-size:var(--t-sub);color:var(--ink)}
+.cs-rev-bar{display:flex;min-width:220px;height:44px;border-radius:6px;overflow:hidden}
+.cs-rev-bar span{display:flex;align-items:center;padding:0 12px;font-size:var(--t-label);white-space:nowrap}
+.cs-rev-bar .p{background:var(--c-green);color:#fff}
+.cs-rev-bar .c{background:var(--rule);color:var(--ink)}
+html body .cs-rev-sum,html body .cs-rev-foot{margin:6px 0 0;font-size:var(--t-label);color:var(--muted)}
+.cs-rev-sum b{color:var(--ink);font-weight:600}
+/* Coloured stats in a project's brand colour */
+.cs-stats.cs-tone{gap:12px;background:none;border:0}
+.cs-stats.cs-tone div{border-radius:10px;border-top:4px solid var(--tone);background:color-mix(in srgb,var(--tone) 9%,var(--bg))}
+html body .cs-stats.cs-tone dt{color:var(--tone)}
+.cs-tone-blue{--tone:var(--c-blue)}.cs-tone-pink{--tone:var(--c-pink)}.cs-tone-violet{--tone:var(--c-violet)}.cs-tone-green{--tone:var(--c-green)}.cs-tone-sun{--tone:var(--c-sun)}
+/* Travel banner line in Newsreader */
+html body .ab3-banner-t{font-family:var(--f-body)}
+.cs-rev-bar .p{color:var(--bg);font-weight:600}
+.lock-over{padding-top:190px}
+@media (max-width:700px){.lock-over{padding-top:120px}.lock-tease{min-height:1000px}}
+.lock-tease{overflow:clip}
