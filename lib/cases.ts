@@ -1033,9 +1033,10 @@ export const cases: CaseStudy[] = [
     slug: 'nyt',
     lead: 'nyt',
     name: 'The New York Times',
+    locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
-    dek: 'I built a Context Kit, a structured institutional knowledge layer that gives AI-enabled workflows the context they need. It powers faster, more useful work from the first prompt.',
+    dek: 'At The New York Times, I built the Context Kit, a version-controlled, RAG-based knowledge layer that grounds the team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI tools built on top, cutting workflow setup time by 50% and reducing hallucinations.',
     hero: '/assets/cases/nyt/cover.webp',
     heroCaption: 'The New York Times',
     meta: [
