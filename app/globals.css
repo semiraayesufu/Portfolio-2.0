@@ -1976,3 +1976,8 @@ html body .ab3-index .ab3-cols h3{font-size:var(--t-label)}
 html body .ab3-k .hl,html body .ab5-k .hl,html body .ct-kick .hl{font-size:inherit}
 @media (max-width:700px){.dg-brand-digilink .dg-step{align-items:flex-start;padding-top:128px}}
 @media (max-width:600px){html body .cs-stats{grid-template-columns:minmax(0,1fr)}}
+/* title-and-description lists read at body size, with titles a step up */
+html body .cs-points p,html body .cs-v-find,html body .ja-chips li,html body .ja-rail li{font-size:var(--t-body)}
+html body .cs-points h3,html body .cs-v-claim{font-size:var(--t-lead)}
+/* wide figures and the Jesa diagram stay clear of the side navigation */
+@media (min-width:1181px){html body .cs-fig,html body .ja{margin-inline:0}}

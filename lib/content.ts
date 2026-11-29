@@ -107,7 +107,7 @@ export const voices = [
 ];
 
 export const passions = [
-  { topic: 'Applied AI', line: 'Making people, products and workforces ten times more effective' },
+  { topic: 'Applied AI', line: 'Making people, products and workforces ten times more productive' },
   { topic: 'Venture capital', line: 'Backing female founders who solve the everyday problems women face' },
   { topic: 'AI equity', line: 'Democratising access to AI and closing the gap for those left behind' },
   { topic: 'Human-centred design', line: 'Crafting intuitive, meaningful experiences' },
@@ -123,7 +123,7 @@ export const fellowships = [
   { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
 ];
 
-export const hobbies = ['Yapping, because nothing beats a good conversation', 'Travelling', 'Watching movies', 'Writing', 'Documenting my journey', 'Window shopping'];
+export const hobbies = ['Yapping, because nothing beats a good conversation', 'Travelling', 'Watching movies', 'Writing', 'Documenting my journey'];
 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
@@ -265,9 +265,9 @@ export const projects: Project[] = [
   { org: 'Blue Fintech', title: 'Fostering financial convenience for individuals and businesses', area: 'Products', kind: 'Product management', hue: 'violet', href: '/projects/blue/', year: '2024', image: '/assets/projects/blue.webp', ar: '1400 / 1277', bg: '#3D5BD9,#8FA4FF,#E6E9FF' },
   { org: 'Selar Onboarding', title: 'Reimagining an erroneous onboarding experience', area: 'Products', kind: 'Product design', hue: 'pink', href: '/projects/selar-onboarding/', year: '2024', image: '/assets/projects/selar.webp', ar: '1400 / 1058', bg: '#5A0B4D,#8E43AD,#F0C4E4' },
   { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product strategy', hue: 'green', href: '/projects/show-love/', year: '2024', image: '/assets/projects/showlove.webp', ar: '1400 / 1050', bg: '#B04A74,#F4C2A8,#E88AA6' },
-  { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI product management', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
-  { org: 'Elevate Ventures', title: 'Stress-testing a medtech investment thesis for a venture committee', area: 'Strategy', kind: 'Due diligence', hue: 'pink', href: '/projects/elevate/', year: '2026', image: '/assets/projects/elevate.webp', ar: '16 / 10', bleed: true, locked: true },
   { org: 'The Heritage Group', title: 'Patent due diligence and business case for a smart-polymer asphalt technology', area: 'Strategy', kind: 'Commercialisation', hue: 'sun', href: '/projects/heritage/', year: '2026', image: '/assets/projects/heritage.webp', ar: '16 / 10', bleed: true, locked: true },
+  { org: 'Elevate Ventures', title: 'Stress-testing a medtech investment thesis for a venture committee', area: 'Strategy', kind: 'Due diligence', hue: 'pink', href: '/projects/elevate/', year: '2026', image: '/assets/projects/elevate.webp', ar: '16 / 10', bleed: true, locked: true },
+  { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI product management', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
   { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/projects/digilink/', year: '2023', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },
   { org: 'Jobified', title: 'Crafting a safe haven for hiring in Africa', area: 'Products', kind: 'Product design', hue: 'green', href: '/projects/jobified/', year: '2022', image: '/assets/projects/jobified.webp', ar: '1400 / 1036', bg: '#3B6FE0,#9FD0C6,#DFE7FF' },
 ];

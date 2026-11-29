@@ -1,5 +1,5 @@
 /* Jesa AI's system architecture as a flow: five stages from inputs to outputs,
-   guardrails running alongside every stage, and a note that every output comes from the student’s own materials.
+   and guardrails running alongside every stage.
    Content comes from the team's AI system sketch. */
 
 const stages: { name: string; note: string; items: string[] }[] = [
@@ -42,7 +42,6 @@ export default function JesaArch() {
           <ul>{guardrails.map(g => <li key={g}>{g}</li>)}</ul>
         </aside>
       </div>
-      <p className="ja-loop"><span aria-hidden="true">↺</span> Everything Jesa produces comes from the course materials a student shares, so every quiz, flashcard and video stays relevant to what they are studying.</p>
       <figcaption>The AI system architecture of Jesa AI</figcaption>
     </figure>
   );
