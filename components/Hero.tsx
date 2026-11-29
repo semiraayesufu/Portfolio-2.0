@@ -163,7 +163,7 @@ export default function Hero() {
           I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
         </Lines>
         <dl className="hero-now">
-          <div><dt>Credentials</dt><dd>MBA, Kelley School of Business</dd><dd>BSc Computer Science, Summa Cum Laude</dd></div>
+          <div><dt>Foundation</dt><dd>MBA, Kelley School of Business</dd><dd>BSc Computer Science, Summa Cum Laude</dd></div>
           <div><dt>Focus</dt><dd>Product, Applied AI, Business Strategy and Operations</dd></div>
         </dl>
         <a className="down" data-enter="" href="#work" aria-label="Scroll to my work">
