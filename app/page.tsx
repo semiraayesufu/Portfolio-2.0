@@ -5,7 +5,6 @@ import SideNav from '@/components/SideNav';
 import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Projects from '@/components/Projects';
-import ResourcesPreview from '@/components/ResourcesPreview';
 import Testimonials from '@/components/Testimonials';
 import Writing from '@/components/Writing';
 import Record from '@/components/Record';
@@ -24,9 +23,6 @@ export default function Home() {
         </section>
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
-        </section>
-        <section className="builds-full" id="resources">
-          <div className="wrap"><ResourcesPreview /></div>
         </section>
         <section className="builds-full" id="writing">
           <div className="wrap"><Writing /></div>

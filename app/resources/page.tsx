@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { Carousel } from '@/components/Builds';
-import { builds, resourceGroups, p4hReasons } from '@/lib/content';
+import { builds, resourceGroups } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Resources | Semira Yesufu',
@@ -23,7 +23,7 @@ export default function ResourcesPage() {
           <header className="res-cover">
             <p className="ct-kick">Resources</p>
             <h1 className="res-h1">The shortcuts behind my work, <span className="hl">free for yours</span></h1>
-            <p className="res-lede">Five Claude skills that turn hours of repeat work into one request. The Notion templates I built to prepare for the GRE, pack for Umrah and run a job search. The MBA Playbook, my business school toolkit. And Path4Her, the community helping women and girls into tech.</p>
+            <p className="res-lede">Path4Her, the community I founded to help women and girls into tech. Five Claude skills that turn hours of repeat work into one request. The Notion templates I built to prepare for the GRE, pack for Umrah and run a job search. And The MBA Playbook, my business school toolkit.</p>
             <nav className="res-jump" aria-label="Resource categories">
               {resourceGroups.map(g => <a key={g.id} href={`#${g.id}`} className="pbar-tab">{g.title}</a>)}
             </nav>
@@ -34,22 +34,19 @@ export default function ResourcesPage() {
               <div className="res-intro">
                 <p className="ab3-k">{g.kicker}</p>
                 <h2 id={`${g.id}-h`} className="arch-title">{g.title}</h2>
-                <p className="arch-blurb">{g.blurb}</p>
+                <p className="arch-blurb">{g.id === 'path4her' ? <>The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached <span className="hl hl-pink">more than 2,000 women and girls</span> across five locations in Africa.</> : g.blurb}</p>
                 {g.id === 'workflows' && <p className="res-note">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p>}
               </div>
               {g.id === 'path4her' && p4h?.shots && (
-                <div className="res-p4h">
-                  <div className="res-p4h-car">
-                    <Carousel shots={p4h.shots} name="Path4Her" stickers={p4h.stickers} />
-                    {p4h.credit && <p className="arch-credit">{p4h.credit}</p>}
-                  </div>
-                  <div className="res-why">
-                    <h3>Why join the newsletter</h3>
-                    <ul>{p4hReasons.map(r => <li key={r.t}><b>{r.t}</b><span>{r.d}</span></li>)}</ul>
+                <div className="res-p4h-car">
+                  <Carousel shots={p4h.shots} name="Path4Her" stickers={p4h.stickers} />
+                  {p4h.credit && <p className="arch-credit">{p4h.credit}</p>}
+                  <div className="res-btns">
+                    {[...g.items].reverse().map(r => <a key={r.name} className={`res-btn${r.cta === 'Subscribe' ? ' solid' : ''}`} href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
                   </div>
                 </div>
               )}
-              <ul className={`res-grid${g.items.length === 2 ? ' two' : ''}`}>
+              {g.id !== 'path4her' && <ul className={`res-grid${g.items.length === 2 ? ' two' : ''}`}>
                 {g.items.map(r => (
                   <li key={r.name}>
                     <a className="res-card" href={r.href} target="_blank" rel="noopener">
@@ -60,7 +57,7 @@ export default function ResourcesPage() {
                     </a>
                   </li>
                 ))}
-              </ul>
+              </ul>}
             </section>
           ))}
         </div>
