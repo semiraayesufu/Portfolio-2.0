@@ -1,9 +1,7 @@
-import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import Hero from '@/components/Hero';
 import SideNav from '@/components/SideNav';
 import SiteFooter from '@/components/SiteFooter';
-import Arrow from '@/components/Arrow';
 import Projects from '@/components/Projects';
 import Testimonials from '@/components/Testimonials';
 import Beyond from '@/components/Beyond';
@@ -33,11 +31,7 @@ export default function Home() {
         <section className="tm-full" id="words">
           <div className="wrap"><Testimonials /></div>
         </section>
-        <SiteFooter>
-          <div className="pn" style={{ paddingTop: 'clamp(48px,6vw,72px)' }}>
-            <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About</b></div><span className="arrow"><Arrow /></span></Link>
-          </div>
-        </SiteFooter>
+        <SiteFooter />
         <SideNav />
       </main>
     </>
