@@ -41,7 +41,7 @@ export default function ResourcesPage() {
             <div className="rs-text">
               <p className="ab3-k">{g('path4her').kicker}</p>
               <h2 id="path4her-h" className="arch-title">Path4Her</h2>
-              <p className="arch-blurb">The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached <span className="hl hl-pink">more than 2,000 women and girls</span> across five locations in Africa.</p>
+              <p className="arch-blurb">A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached <span className="hl hl-pink">more than 2,000 women and girls</span> across five locations in Africa.</p>
               <div className="res-btns">
                 {[...g('path4her').items].reverse().map(r => <a key={r.name} className={`res-btn${r.cta === 'Subscribe' ? ' solid' : ''}`} href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
               </div>
