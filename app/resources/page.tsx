@@ -7,9 +7,9 @@ import { articles, builds, resourceGroups, site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Resources | Semira Yesufu',
-  description: 'Path4Her, my writing, free Claude skills, Notion templates and The MBA Playbook, the tools behind my work, shared for yours.',
+  description: 'Path4Her, my writing, free Claude skills and Notion templates, the tools behind my work, shared for yours.',
   alternates: { canonical: '/resources/' },
-  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, my writing, free Claude skills, Notion templates and The MBA Playbook, the tools behind my work, shared for yours.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
+  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, my writing, free Claude skills and Notion templates, the tools behind my work, shared for yours.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
 };
 
 const Go = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
@@ -49,11 +49,11 @@ export default function ResourcesPage() {
           </section>
 
           <section id="writing" className="rs-entry" aria-labelledby="writing-h">
-            <div className="rs-media"><ResCover kind="writing" /></div>
+            <div className="rs-media"><img src="/assets/builds/notes-polaroids.webp" alt="Three instant photos of Semira laughing and posing in a checked cardigan" loading="lazy" /></div>
             <div className="rs-text">
               <p className="ab3-k">Writing</p>
-              <h2 id="writing-h" className="arch-title">Notes on AI, money and careers</h2>
-              <p className="arch-blurb">I have <span className="hl hl-violet">over 7,000 followers</span> across LinkedIn and Medium, where I share insights on AI, financial literacy and personal growth.</p>
+              <h2 id="writing-h" className="arch-title">Notes on personal growth, AI and money</h2>
+              <p className="arch-blurb">Personal essays and practical notes on growing in your career, working with AI and managing your money. I share them with <span className="hl hl-violet">more than 7,000 followers</span> across LinkedIn and Medium.</p>
               <ul className="rs-links">
                 {articles.slice(0, 3).map(a => (
                   <li key={a.title}><a href={a.href} target="_blank" rel="noopener"><span><b>{a.title}</b><em>{a.mins} min read, {a.year}</em></span><Go /></a></li>
@@ -84,15 +84,6 @@ export default function ResourcesPage() {
             </div>
           </section>
 
-          <section id="playbook" className="rs-entry" aria-labelledby="playbook-h">
-            <div className="rs-media"><img src="/assets/builds/mba-playbook.webp" alt="The MBA Playbook, business school sketched out" loading="lazy" /></div>
-            <div className="rs-text">
-              <p className="ab3-k">{g('playbook').kicker}</p>
-              <h2 id="playbook-h" className="arch-title">{g('playbook').title}</h2>
-              <p className="arch-blurb">{g('playbook').blurb}</p>
-              <a className="rs-more" href={g('playbook').items[0].href} target="_blank" rel="noopener">Open the playbook <Go /></a>
-            </div>
-          </section>
         </div>
         <SiteFooter />
       </main>
