@@ -11,6 +11,13 @@ type Tone = 'a' | 'mute' | 'bad' | 'ghost';
 export type Scene = { axis?: string; big?: string; tilt?: boolean; grid?: { lit: number; tone: Tone }; groups?: { label: string; value: string; parts: { n: number; tone: Tone }[] }[] };
 /* one scene of a tracked opener: where the marker sits on the dotted axes, its tag and the chip under it */
 export type Track = { axis?: string; x: number; z: number; tag: string; chip?: string; big?: string; gate?: { x: number; label: string }; sites?: number; orbit?: boolean; ghost?: boolean };
+/* the big chart a scorecard question opens with, before it files into its row */
+export type Viz =
+  | { kind: 'shrink'; from: Num; to: Num; note: string }
+  | { kind: 'drain'; label: string; from: string; to: string; v: number }
+  | { kind: 'rerank'; items: { label: string; v: number; hit?: boolean }[]; note: string }
+  | { kind: 'overrun'; limit: number; value: number; max: number; limitLabel: string; show: string }
+  | { kind: 'seats'; n: number; label: string; end: string };
 export type ChapterData =
   | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
@@ -23,7 +30,7 @@ export type ChapterData =
   | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
   | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'track'; scenes: Track[] }
-  | { kind: 'scorecard'; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean }[]; verdict: string; sub: string }
+  | { kind: 'scorecard'; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -56,13 +63,25 @@ function ChapterScroll({ c }: { c: Chapter }) {
     steps.current.forEach(s => s && io.observe(s));
     return () => io.disconnect();
   }, []);
+  /* how far the reader is through the current card, from 0 to 1, for scenes that play in two beats */
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (c.data.kind !== 'scorecard') return;
+    const f = () => {
+      const el = steps.current[step]; if (!el) return;
+      const r = el.getBoundingClientRect(), mid = innerHeight * 0.5;
+      setT(Math.min(1, Math.max(0, (mid - r.top) / r.height)));
+    };
+    f(); addEventListener('scroll', f, { passive: true });
+    return () => removeEventListener('scroll', f);
+  }, [step, c.data.kind]);
   const units = c.data.kind === 'units' || c.data.kind === 'track';
   return (
     <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}`} aria-label={c.title}>
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
-        <div className="chap-vis"><Visual d={c.data} step={step} /></div>
+        <div className="chap-vis"><Visual d={c.data} step={step} t={t} /></div>
         {units
           ? <div className="chap-ruler">{c.steps.map((_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           : <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>}
@@ -80,7 +99,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
 
 const W = 640, H = 380;
 
-function Visual({ d, step }: { d: ChapterData; step: number }) {
+function Visual({ d, step, t = 1 }: { d: ChapterData; step: number; t?: number }) {
   switch (d.kind) {
     case 'pass': return <Pass d={d} step={step} />;
     case 'scale': return <Scale d={d} step={step} />;
@@ -93,7 +112,7 @@ function Visual({ d, step }: { d: ChapterData; step: number }) {
     case 'story': return <Story d={d} step={step} />;
     case 'units': return <Units d={d} step={step} />;
     case 'track': return <TrackScene d={d} step={step} />;
-    case 'scorecard': return <Scorecard d={d} step={step} />;
+    case 'scorecard': return <Scorecard d={d} step={step} t={t} />;
     case 'squares': return <Squares d={d} />;
   }
 }
@@ -431,26 +450,94 @@ function TrackScene({ d, step }: { d: Extract<ChapterData, { kind: 'track' }>; s
   );
 }
 
-/* the investment committee's questions, one row per card: what the founders pitched,
-   what the diligence found, both drawn to the same scale, and a verdict */
-function Scorecard({ d, step }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number }) {
+/* the investment committee's questions. Each question first opens as its own chart,
+   then files down into its row, and the table builds to the call */
+function Scorecard({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number; t: number }) {
   const done = step > d.rows.length;
+  const cur = step >= 1 && step <= d.rows.length ? step - 1 : -1;
+  const filing = cur >= 0 && t > 0.62;
+  const filed = (i: number) => step > i + 1 || (step === i + 1 && filing);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  const row = cur >= 0 ? rowRefs.current[cur] : null;
+  const oy = row && box.current ? row.offsetTop + row.offsetHeight / 2 : 0;
   return (
-    <div className="sc">
+    <div className="sc" ref={box}>
       <p className="sc-ask">{d.ask}</p>
       <div className="sc-row sc-head"><span>Question</span><span>They pitched</span><span>We found</span><span>Verdict</span></div>
       {d.rows.map((r, i) => {
-        const on = step >= i + 1, max = Math.max(r.tv, r.wv) || 1;
+        const on = filed(i), max = Math.max(r.tv, r.wv) || 1;
         return (
-          <div key={r.q} className={`sc-row${on ? ' on' : ''}${step === i + 1 ? ' now' : ''}`}>
+          <div key={r.q} ref={el => { rowRefs.current[i] = el; }} className={`sc-row${on ? ' on' : ''}${step === i + 1 && on ? ' now' : ''}`}>
             <span className="sc-q">{r.q}</span>
             <span className="sc-v"><em>{r.they}</em><i className="sc-bar they" style={{ width: on ? `${(r.tv / max) * 100}%` : 0 }} /></span>
             <span className="sc-v"><em>{r.we}</em><i className={`sc-bar we${r.worse ? ' worse' : ''}`} style={{ width: on ? `${Math.max(2, (r.wv / max) * 100)}%` : 0 }} /></span>
-            <span className="sc-verdict">{r.verdict}</span>
+            <span className={`sc-verdict${on ? ' in' : ''}`}>{r.verdict}</span>
           </div>
         );
       })}
       <div className={`sc-call${done ? ' on' : ''}`}><b>{d.verdict}</b><span>{d.sub}</span></div>
+      {cur >= 0 && d.rows[cur].viz && (
+        <div key={cur} className={`sc-zoom${filing ? ' filing' : ''}`} style={{ transformOrigin: `50% ${oy}px` }}>
+          <p className="sc-zq">{d.rows[cur].q}</p>
+          <ZoomViz v={d.rows[cur].viz!} />
+        </div>
+      )}
     </div>
   );
+}
+
+function ZoomViz({ v }: { v: Viz }) {
+  switch (v.kind) {
+    case 'shrink': {
+      const k = Math.sqrt(v.to.value / v.from.value);
+      return (
+        <div className="zv zv-shrink">
+          <div className="zv-sq big"><span>{v.from.label}</span><b>{v.from.show}</b></div>
+          <div className="zv-sq small" style={{ ['--k' as string]: k }} />
+          <div className="zv-lab"><span>{v.to.label}</span><b>{v.to.show}</b><em>{v.note}</em></div>
+        </div>
+      );
+    }
+    case 'drain': return (
+      <div className="zv zv-drain">
+        <p className="zv-cap">{v.label}</p>
+        <div className="zv-track"><i style={{ ['--w' as string]: `${v.v}%` }} /><span className="zv-from">{v.from}</span></div>
+        <p className="zv-big">{v.to}</p>
+      </div>
+    );
+    case 'rerank': {
+      const order = [...v.items].sort((a, b) => b.v - a.v);
+      return (
+        <div className="zv zv-rerank">
+          {v.items.map((it, i) => {
+            const to = order.indexOf(it);
+            return (
+              <div key={it.label} className={`zv-rr${it.hit ? ' hit' : ''}`} style={{ ['--from' as string]: i, ['--to' as string]: to }}>
+                <span className="zv-rr-n">{to + 1}</span><span className="zv-rr-l">{it.label}</span>
+                <span className="zv-rr-t"><i style={{ ['--w' as string]: `${it.v}%` }} /></span>
+              </div>
+            );
+          })}
+          <p className="zv-cap hit">{v.note}</p>
+        </div>
+      );
+    }
+    case 'overrun': {
+      const lim = (v.limit / v.max) * 100, val = (v.value / v.max) * 100;
+      return (
+        <div className="zv zv-over">
+          <div className="zv-track"><i className="ok" style={{ ['--w' as string]: `${lim}%` }} /><i className="bad" style={{ left: `${lim}%`, ['--w' as string]: `${val - lim}%` }} /><span className="zv-limit" style={{ left: `${lim}%` }}><em>{v.limitLabel}</em></span></div>
+          <p className="zv-big">{v.show}</p>
+        </div>
+      );
+    }
+    case 'seats': return (
+      <div className="zv zv-seats">
+        <p className="zv-cap">{v.label}</p>
+        <div className="zv-row">{Array.from({ length: v.n }).map((_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}</div>
+        <p className="zv-big">{v.end}</p>
+      </div>
+    );
+  }
 }
