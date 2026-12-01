@@ -2549,3 +2549,10 @@ html body .pp-desc{margin:clamp(18px,2vw,26px) auto 0;max-width:40ch;font-size:c
 html body .sp-title{font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;letter-spacing:normal}
 html body .sp-meta{font-size:17px;line-height:1.4}
 .sp-item{gap:2px;padding:14px 0}
+/* Resources: Path4Her leads, with two plain buttons */
+.res-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.res-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--rule);border-radius:999px;font-size:var(--t-label);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.res-btn:hover{border-color:var(--ink)}
+.res-btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.res-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

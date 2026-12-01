@@ -274,6 +274,14 @@ const SKILLS = 'https://github.com/semiraayesufu/AI-Workflows/tree/main';
 export type Resource = { name: string; type: string; body: string; href: string; cta: string; price?: string };
 export const resourceGroups: { id: string; title: string; kicker: string; blurb: string; items: Resource[] }[] = [
   {
+    id: 'path4her', kicker: 'Community', title: 'Path4Her',
+    blurb: 'The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.',
+    items: [
+      { name: 'Path4HerHQ newsletter', type: 'Substack', body: 'Programme updates, spotlights on female founders and resources for women building product and tech careers, straight to your inbox.', href: 'https://path4herhq.substack.com/', cta: 'Subscribe', price: 'Free' },
+      { name: 'Path4Her', type: 'Nonprofit', body: 'Workshops, mentoring and school outreach that help young women and girls take their first steps into tech.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her' },
+    ],
+  },
+  {
     id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
     blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
@@ -295,19 +303,6 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
       { name: 'The MBA Playbook', type: 'Website', body: '75 business tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.', href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook', price: 'Free' },
     ],
   },
-  {
-    id: 'path4her', kicker: 'Community', title: 'Path4Her',
-    blurb: 'The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.',
-    items: [
-      { name: 'Path4HerHQ newsletter', type: 'Substack', body: 'Programme updates, spotlights on female founders and resources for women building product and tech careers, straight to your inbox.', href: 'https://path4herhq.substack.com/', cta: 'Subscribe', price: 'Free' },
-      { name: 'Path4Her', type: 'Nonprofit', body: 'Workshops, mentoring and school outreach that help young women and girls take their first steps into tech.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her' },
-    ],
-  },
-];
-export const p4hReasons = [
-  { t: 'Learn from women a few steps ahead', d: 'Founders and operators share how they broke in, what they would do again and what they would skip.' },
-  { t: 'Resources you can use this week', d: 'Templates, guides and opportunities picked for women early in their tech careers.' },
-  { t: 'First to hear about programmes', d: 'Subscribers hear about new cohorts, workshops and volunteering roles before anyone else.' },
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
