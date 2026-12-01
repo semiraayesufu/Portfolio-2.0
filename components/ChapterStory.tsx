@@ -9,6 +9,8 @@ type Num = { label: string; value: number; show: string; sub?: string };
    or regroup into labelled stacks */
 type Tone = 'a' | 'mute' | 'bad' | 'ghost';
 export type Scene = { big?: string; tilt?: boolean; grid?: { lit: number; tone: Tone }; groups?: { label: string; value: string; parts: { n: number; tone: Tone }[] }[] };
+/* one scene of a tracked opener: where the marker sits on the dotted axes, its tag and the chip under it */
+export type Track = { x: number; z: number; tag: string; chip: string; big?: string; gate?: { x: number; label: string }; sites?: number; orbit?: boolean; ghost?: boolean };
 export type ChapterData =
   | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
@@ -20,6 +22,7 @@ export type ChapterData =
   | { kind: 'story'; panels: { kicker: string; value: string; line: string }[] }
   | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
   | { kind: 'units'; n: number; scenes: Scene[] }
+  | { kind: 'track'; scenes: Track[] }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -52,7 +55,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
     steps.current.forEach(s => s && io.observe(s));
     return () => io.disconnect();
   }, []);
-  const units = c.data.kind === 'units';
+  const units = c.data.kind === 'units' || c.data.kind === 'track';
   return (
     <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}`} aria-label={c.title}>
       <p className="sr-only">{c.summary}</p>
@@ -88,6 +91,7 @@ function Visual({ d, step }: { d: ChapterData; step: number }) {
     case 'ramp': return <Ramp d={d} step={step} />;
     case 'story': return <Story d={d} step={step} />;
     case 'units': return <Units d={d} step={step} />;
+    case 'track': return <TrackScene d={d} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
 }
@@ -382,6 +386,40 @@ function Units({ d, step }: { d: Extract<ChapterData, { kind: 'units' }>; step: 
         <div key={l.label + 'v'} className="cu-val" style={{ left: `${(l.x / UW) * 100}%`, top: `${(l.top / UH) * 100}%` }}>{l.value}</div>
       ))}
       {d.scenes.map((x, i) => x.big && <p key={i} className={`cu-big${i === step ? ' on' : ''}`}>{x.big}</p>)}
+    </div>
+  );
+}
+
+/* after visualrambling.space's "Moving objects in 3D": one object travels dotted axes,
+   a tag carries its value and a chip under it says what the move means */
+function TrackScene({ d, step }: { d: Extract<ChapterData, { kind: 'track' }>; step: number }) {
+  const i = Math.min(step, d.scenes.length - 1), sc = d.scenes[i];
+  const O = { x: 300, y: 262 }, SX = 20, SZ = 22, c30 = Math.cos(Math.PI / 6), s30 = 0.5;
+  /* time runs to the back right, value runs up */
+  const pt = (x: number, z: number) => ({ x: O.x + x * SX * c30, y: O.y - x * SX * s30 - z * SZ });
+  const at = pt(sc.x, sc.z);
+  const trail = d.scenes.slice(0, i + 1).map(t => pt(t.x, t.z));
+  const peak = d.scenes.slice(0, i + 1).filter(t => t.ghost).map(t => pt(t.x, t.z));
+  const cube = (k: number) => `M0,${-k} L${k * c30},${-k / 2} L0,0 L${-k * c30},${-k / 2} Z`;
+  const side = (k: number, dir: 1 | -1) => `M0,0 L${dir * k * c30},${-k / 2} L${dir * k * c30},${k / 2} L0,${k} Z`;
+  return (
+    <div className="ct">
+      <svg viewBox="0 0 640 360" className="cv-svg">
+        <line x1={O.x} y1={O.y + 60} x2={O.x} y2={14} className="ct-axis" />
+        <line x1={pt(-2, 0).x} y1={pt(-2, 0).y} x2={pt(14, 0).x} y2={pt(14, 0).y} className="ct-axis" />
+        <line x1={O.x - 150} y1={O.y - 86} x2={O.x + 150} y2={O.y + 86} className="ct-axis faint" />
+        {sc.gate && (() => { const g = pt(sc.gate.x, 0); return <g className="ct-gate"><line x1={g.x} y1={g.y + 16} x2={g.x} y2={g.y - 70} /><text x={g.x - 8} y={g.y + 30} textAnchor="end">{sc.gate.label}</text></g>; })()}
+        {peak.map((p, k) => <g key={k} className="ct-ghost" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(14)} /><path d={side(14, -1)} /><path d={side(14, 1)} /></g>)}
+        <polyline points={trail.map(p => `${p.x},${p.y}`).join(' ')} className="ct-trail" />
+        {sc.orbit && <ellipse cx={at.x} cy={at.y} rx={70} ry={30} className="ct-orbit" />}
+        {Array.from({ length: sc.sites ?? 0 }).map((_, k) => { const p = pt(sc.x - 2.4 - k * 1.8, 0); p.y += 26; return <g key={k} className="ct-site" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(8)} /><path d={side(8, -1)} /><path d={side(8, 1)} /></g>; })}
+        <g className="ct-obj" style={{ transform: `translate(${at.x}px,${at.y}px)` }}>
+          <path d={cube(16)} className="top" /><path d={side(16, -1)} className="l" /><path d={side(16, 1)} className="r" />
+          <g transform="translate(14,-40)"><rect width={Math.max(46, sc.tag.length * 9.5 + 16)} height={26} className="ct-tag" /><text x={8} y={18} className="ct-tag-t">{sc.tag}</text></g>
+        </g>
+      </svg>
+      {d.scenes.map((x, k) => <p key={k} className={`ct-chip${k === i ? ' on' : ''}`}>{x.chip}</p>)}
+      {d.scenes.map((x, k) => x.big && <p key={'b' + k} className={`cu-big${k === step ? ' on' : ''}`}>{x.big}</p>)}
     </div>
   );
 }
