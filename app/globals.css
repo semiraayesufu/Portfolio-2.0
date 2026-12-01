@@ -2617,3 +2617,17 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 .by-media img[src*="p4h-badge"]{object-fit:contain;background:#A9426F;padding:10%;box-sizing:border-box}
 .rs-media .rc-term li,.rs-media .rc-cur{font-size:clamp(15px,1.4vw,19px)}
 .rs-media .rc-term{padding:clamp(20px,2.4vw,32px);gap:16px}.rs-media .rc-term ul{gap:10px}
+/* Beyond the 9 to 5 as a bento: Path4Her large on the left, writing and tools stacked on the right */
+.by-bento{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(16px,2vw,24px)}
+.by-cell.lead{grid-row:1 / span 2}
+.by-bento .by-tile{height:100%;box-sizing:border-box;padding:clamp(14px,1.6vw,20px);border:1px solid var(--rule);border-radius:14px;transition:border-color .2s}
+.by-bento .by-tile:hover{border-color:var(--ink)}
+.by-cell:not(.lead) .by-tile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(14px,1.6vw,20px);align-items:center}
+.by-cell:not(.lead) .by-media{margin:0;aspect-ratio:4/3}
+.by-cell.lead .by-media{aspect-ratio:auto;height:clamp(240px,26vw,380px);margin-bottom:14px}
+.by-copy{display:flex;flex-direction:column;gap:8px}
+.by-cell.lead .by-name{font-size:clamp(24px,2.2vw,32px)}
+.by-go{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:var(--t-label);color:var(--ink)}
+.by-go .wr-go{width:14px;height:14px}
+.by-tile:hover .by-go .wr-go{transform:translate(3px,-3px)}
+@media (max-width:760px){.by-bento{grid-template-columns:minmax(0,1fr)}.by-cell.lead{grid-row:auto}.by-cell:not(.lead) .by-tile{grid-template-columns:minmax(0,1fr)}.by-cell.lead .by-media{height:auto;aspect-ratio:4/3}}
