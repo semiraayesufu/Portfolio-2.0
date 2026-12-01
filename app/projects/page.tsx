@@ -16,8 +16,8 @@ export default function ProjectsPage() {
       <main id="main" className="ct-page">
         <div className="wrap">
           <header className="ab5-hero pp-hero">
-            <p className="ab5-kick"><span className="hl">Selected work</span></p>
-            <h1 className="ab5-name">Projects</h1>
+            <p className="ab5-kick"><span className="hl">Projects</span></p>
+            <h1 className="ab5-name ab5-roles"><span className="r-build">Selected</span> <span className="r-design">work</span></h1>
             <p className="pp-desc">Case studies across applied AI, product and business strategy.</p>
           </header>
           <section className="work-full pp-grid" aria-label="All projects"><Projects full /></section>

@@ -2545,3 +2545,7 @@ html body .sp-h{display:block;white-space:normal}
 .sp-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .pp-hero{padding-bottom:clamp(28px,4vw,48px)}
 html body .pp-desc{margin:clamp(18px,2vw,26px) auto 0;max-width:40ch;font-size:clamp(19px,1.5vw,22px);line-height:1.55;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+/* talks match the fellowships and articles: body-size title, 17px muted subtitle */
+html body .sp-title{font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;letter-spacing:normal}
+html body .sp-meta{font-size:17px;line-height:1.4}
+.sp-item{gap:2px;padding:14px 0}

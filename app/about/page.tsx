@@ -100,8 +100,8 @@ export default function About() {
               <div className="arch-intro">
                 <p className="ab3-k"><span className="hl hl-pink">Speaking</span></p>
                 <h2 id="speak-h" className="arch-title sp-h">A committed<br />yapper</h2>
-                <p className="arch-blurb">I’ve given {talks.length} talks since 2022, at universities, conferences and community events across Africa and the US.</p>
-                <p className="arch-blurb">To book me as a speaker, or for my bio and headshots, see my <a className="sp-link" href={pressKit} target="_blank" rel="noopener">press kit</a>.</p>
+                <p className="arch-blurb">I’ve given 30+ talks since 2022, at universities, conferences and community events across Africa and the US.</p>
+                <p className="arch-blurb">For my bio and speaker headshots, see my <a className="sp-link" href={pressKit} target="_blank" rel="noopener">press kit</a>.</p>
               </div>
               <div>
                 <ul className="sp-list">
