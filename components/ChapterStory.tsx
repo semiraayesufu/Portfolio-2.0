@@ -13,6 +13,8 @@ export type ChapterData =
   | { kind: 'bars'; line: Num; items: Num[]; max: number; win: string; lose: string }
   | { kind: 'tree'; start: Num; gate: string; yes: Num; then: Num; no: Num; yesLabel: string; noLabel: string }
   | { kind: 'stack'; segments: Num[]; total: string; totalLabel: string }
+  | { kind: 'story'; panels: { kicker: string; value: string; line: string }[] }
+  | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -76,6 +78,8 @@ function Visual({ d, step }: { d: ChapterData; step: number }) {
     case 'tree': return <Tree d={d} step={step} />;
     case 'stack': return <Stack d={d} step={step} />;
     case 'ramp': return <Ramp d={d} step={step} />;
+    case 'story': return <Story d={d} step={step} />;
+    case 'squares': return <Squares d={d} />;
   }
 }
 
@@ -275,6 +279,53 @@ function Ramp({ d, step }: { d: Extract<ChapterData, { kind: 'ramp' }>; step: nu
         </g>
       ))}
       <g className="cv-key">{d.series.map((s, j) => <g key={s.name} transform={`translate(${L + j * 200},10)`}><rect width={12} height={12} rx={3} className={`cv-rb-k cv-rb-${j}`} /><text x={18} y={11} className="cv-ax">{s.name}</text></g>)}</g>
+    </svg>
+  );
+}
+
+/* the opener: one scene per card, each with its context, the figure and what it means */
+function Story({ d, step }: { d: Extract<ChapterData, { kind: 'story' }>; step: number }) {
+  const last = d.panels.length - 1;
+  return (
+    <div className="cv-story">
+      <div className="cv-story-track">
+        {d.panels.map((p, i) => (
+          <div key={i} className={`cv-story-p${i === Math.min(step, last) ? ' on' : ''}${i < step ? ' past' : ''}${i === last ? ' end' : ''}`}>
+            <em>{p.kicker}</em><b>{p.value}</b><span>{p.line}</span>
+          </div>
+        ))}
+      </div>
+      <ol className="cv-story-idx">
+        {d.panels.map((p, i) => <li key={i} className={i <= step ? 'on' : ''}>{p.kicker}</li>)}
+      </ol>
+    </div>
+  );
+}
+
+/* the claim as one square, ours drawn to the same scale in its corner */
+function Squares({ d }: { d: Extract<ChapterData, { kind: 'squares' }> }) {
+  const S = 340, x0 = 20, y0 = 20;
+  const side = (v: number) => S * Math.sqrt(v / d.claim.value);
+  return (
+    <svg viewBox={`0 0 ${W} ${S + 40}`} className="cv-svg">
+      <rect x={x0} y={y0} width={S} height={S} className="cv-sq-claim" />
+      <text x={x0 + 18} y={y0 + 34} className="cv-sq-k">{d.claim.label}</text>
+      <text x={x0 + 18} y={y0 + 78} className="cv-sq-v">{d.claim.show}</text>
+      {d.ours.map((o, i) => {
+        const a = side(o.value);
+        return <rect key={o.label} x={x0} y={y0 + S - a} width={a} height={a} className={`cv-sq cv-sq-${i}`} />;
+      })}
+      {d.ours.map((o, i) => {
+        const a = side(o.value), ty = y0 + S - 96 + i * 44 - 40;
+        return (
+          <g key={o.label} className="cv-sq-lab">
+            <path d={`M${x0 + a},${y0 + S - a + 6} L${x0 + a + 14},${y0 + S - a + 6} L${S + 70},${ty + 30}`} className="cv-tick" />
+            <text x={S + 78} y={ty + 26} className="cv-sq-ov">{o.show}</text>
+            <text x={S + 78 + 96} y={ty + 26} className="cv-ax">{o.label}</text>
+          </g>
+        );
+      })}
+      <text x={S + 78} y={y0 + 40} className="cv-cap">{d.ratio}</text>
     </svg>
   );
 }

@@ -2227,3 +2227,101 @@ html body .cs-tl-meta{margin:0 0 8px;font-size:var(--t-label);line-height:1.4;co
   .cs-tl-bar{display:none}
 }
 html body .cv-pass-i em+b{font-size:clamp(26px,3.2vw,40px);line-height:1.05}
+/* every chart and table in a case sits in the same bordered card */
+.cs-card{border:1px solid var(--rule);border-radius:14px;padding:22px;margin:20px 0 28px}
+.cs-card.cs-matrix{overflow-x:auto}
+.cs-card.cs-tl{padding:22px 22px 8px}
+html body .cs-card-k{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html body .cs-read{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--f-display);font-size:var(--t-sub);line-height:1.45;color:var(--ink)}
+.cs-read em{display:block;font-style:normal;font-family:var(--f-body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3AB587;margin-bottom:6px}
+/* Heritage: the four lab tests */
+.cs-ts-row{display:grid;grid-template-columns:minmax(70px,.6fr) minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:var(--t-label);line-height:1.4;color:var(--ink)}
+.cs-ts-head span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cs-ts-name{font-family:var(--f-display);font-size:var(--t-lead)}
+.cs-ts-bar{color:#F2B705;font-weight:600}
+.cs-ts-foot{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.cs-ts-foot ul{margin:0;padding-left:18px}
+html body .cs-ts-foot li,html body .cs-ts-foot p:not(.cs-card-k){margin:0 0 4px;font-size:var(--t-label);line-height:1.45;color:var(--ink)}
+/* Heritage: market size as a narrowing funnel, each tier named inside its block */
+.cs-funnel{display:grid;gap:10px}
+.cs-fn-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}
+.cs-fn-block{display:flex;align-items:baseline;gap:14px;padding:16px 20px;border-radius:10px;color:#1A1405;margin-right:auto}
+.cs-fn-0 .cs-fn-block{width:100%;background:color-mix(in srgb,#F2B705 40%,var(--bg))}
+.cs-fn-1 .cs-fn-block{width:82%;margin-left:9%;background:color-mix(in srgb,#F2B705 70%,var(--bg))}
+.cs-fn-2 .cs-fn-block{width:64%;margin-left:18%;background:#F2B705}
+.cs-fn-0 .cs-fn-block{color:var(--ink)}
+.cs-fn-k{font-size:12px;letter-spacing:.14em;font-weight:600}
+.cs-fn-block b{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,2.6vw,32px);line-height:1}
+html body .cs-fn-v{margin:0;font-size:var(--t-label);line-height:1.4;color:var(--ink)}
+.cs-fn-v em{display:block;font-style:normal;color:var(--muted)}
+/* Elevate: why patients stop */
+.cs-reasons{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px}
+.cs-reasons .cs-read{grid-column:1/-1}
+.cs-rs-stats{display:grid;gap:12px}
+.cs-rs-stats>div,.cs-tile{padding:16px 18px;border:1px solid var(--rule);border-radius:10px}
+.cs-rs-stats b,.cs-tile b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.05;color:var(--ink)}
+.cs-rs-stats span,.cs-tile span{display:block;margin-top:4px;font-size:var(--t-label);color:var(--muted)}
+html body .cs-rs-t{margin:0 0 14px;font-size:var(--t-label);color:var(--muted)}
+.cs-rs-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:6px 14px;align-items:center;margin-bottom:14px;font-size:var(--t-label);color:var(--ink)}
+.cs-rs-track{height:26px;border-radius:5px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden}
+.cs-rs-track i{display:block;height:100%;background:color-mix(in srgb,var(--ink) 38%,transparent);border-radius:5px}
+.cs-rs-row.hit .cs-rs-track i{background:#3AB587}
+.cs-rs-note{grid-column:2;font-weight:600;color:#3AB587}
+/* Elevate: the solution */
+.cs-solution{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.cs-solution .cs-read{grid-column:1/-1}
+.cs-sol-steps{list-style:none;margin:0;padding:0}
+.cs-sol-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cs-sol-steps li:first-child{padding-top:0}
+.cs-sol-n{font-family:var(--f-display);font-size:30px;line-height:1;color:#3AB587}
+html body .cs-sol-steps p{margin:0;font-size:var(--t-label);line-height:1.5;color:var(--ink)}
+.cs-sol-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.cs-sol-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.cs-sol-shots span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+/* Elevate: the ask and our decision */
+.cs-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 24px}
+.cs-tile.pick{border-color:#3AB587}.cs-tile.pick b{color:#3AB587}
+/* Elevate: milestones on a dated line */
+.cs-ms-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.8fr)}
+.cs-ms-i{position:relative;padding-right:14px}
+html body .cs-ms-when{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cs-ms-mark{display:block;position:relative;height:2px;background:#3AB587;margin:0 -14px 14px 0}
+.cs-ms-mark::before{content:"";position:absolute;left:0;top:-6px;width:14px;height:14px;background:var(--bg);border:2px solid #3AB587;transform:rotate(45deg)}
+.cs-ms-end .cs-ms-mark{margin-right:0;background:linear-gradient(90deg,#3AB587,transparent)}
+.cs-ms-end .cs-ms-mark::before{background:#3AB587}
+html body .cs-ms-t{margin:0 0 6px;font-family:var(--f-display);font-size:clamp(18px,1.7vw,22px);line-height:1.2;color:var(--ink)}
+.cs-ms-end .cs-ms-t{color:#3AB587}
+html body .cs-ms-b{margin:0;font-size:var(--t-label);line-height:1.45;color:var(--muted)}
+/* openers: one scene at a time */
+.cv-story{display:grid;gap:18px}
+.cv-story-track{position:relative;min-height:clamp(220px,34svh,320px)}
+.cv-story-p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:26px 28px;border:1px solid var(--rule);border-radius:14px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.cv-story-p.on{opacity:1;transform:none;border-color:var(--a)}
+.cv-story-p.past{transform:translateY(-18px)}
+.cv-story-p em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.cv-story-p b{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;color:var(--ink);margin:10px 0 12px}
+.cv-story-p span{font-size:var(--t-sub);line-height:1.45;color:var(--muted);max-width:34ch}
+.cv-story-p.end{background:var(--a);border-color:var(--a)}
+.cv-story-p.end em,.cv-story-p.end b,.cv-story-p.end span{color:#0E1A17}
+.cv-story-idx{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.cv-story-idx li{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.45;transition:opacity .4s,color .4s}
+.cv-story-idx li.on{opacity:1;color:var(--ink)}
+/* claim against our market, to scale */
+.cv-sq-claim{fill:color-mix(in srgb,var(--ink) 5%,transparent);stroke:var(--rule);stroke-width:1.5}
+.cv-sq-k{font-size:14px;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
+.cv-sq-v{font-family:var(--f-display);font-size:46px;fill:var(--ink)}
+.cv-sq{stroke:var(--bg);stroke-width:1.5}
+.cv-sq-0{fill:var(--a2)}.cv-sq-1{fill:color-mix(in srgb,var(--a) 70%,var(--bg))}.cv-sq-2{fill:var(--a)}
+.cv-sq-ov{font-family:var(--f-display);font-size:30px;fill:var(--ink)}
+@media (max-width:700px){
+  .cs-ts-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
+  .cs-ts-head{display:none}
+  .cs-ts-foot,.cs-reasons,.cs-solution{grid-template-columns:minmax(0,1fr)}
+  .cs-fn-row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .cs-fn-block{padding:12px 14px}
+  .cs-fn-2 .cs-fn-block{width:70%;margin-left:15%}
+  .cs-tiles{grid-template-columns:1fr 1fr}
+  .cs-ms-line{grid-template-columns:minmax(0,1fr);border-left:2px solid #3AB587;padding-left:18px}
+  .cs-ms-i{padding:0 0 16px}.cs-ms-mark{display:none}
+  .cs-rs-row{grid-template-columns:minmax(0,1fr)}.cs-rs-note{grid-column:1}
+}
