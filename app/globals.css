@@ -2541,3 +2541,7 @@ html.dlg-open{overflow:hidden}
 @media (max-width:640px){.sp-yr{grid-template-columns:minmax(0,1fr);gap:0}.sp-yr h3{padding-top:0}}
 /* Projects intro: same size as before, focus words highlighted */
 html body .pp-lede{font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:normal;text-transform:none;color:inherit;max-width:44ch}
+html body .sp-h{display:block;white-space:normal}
+.sp-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pp-hero{padding-bottom:clamp(28px,4vw,48px)}
+html body .pp-desc{margin:clamp(18px,2vw,26px) auto 0;max-width:40ch;font-size:clamp(19px,1.5vw,22px);line-height:1.55;color:color-mix(in srgb,var(--ink) 74%,transparent)}

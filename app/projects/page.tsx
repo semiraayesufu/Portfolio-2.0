@@ -15,10 +15,10 @@ export default function ProjectsPage() {
       <SiteHeader current="Projects" />
       <main id="main" className="ct-page">
         <div className="wrap">
-          <header className="pp-head">
-            <p className="ct-kick">Selected work</p>
-            <h1 className="ct-head">Projects</h1>
-            <p className="ct-lede pp-lede">Case studies across <span className="hl">applied AI</span>, <span className="hl hl-violet">product</span> and <span className="hl hl-pink">business strategy</span>.</p>
+          <header className="ab5-hero pp-hero">
+            <p className="ab5-kick"><span className="hl">Selected work</span></p>
+            <h1 className="ab5-name">Projects</h1>
+            <p className="pp-desc">Case studies across applied AI, product and business strategy.</p>
           </header>
           <section className="work-full pp-grid" aria-label="All projects"><Projects full /></section>
         </div>
