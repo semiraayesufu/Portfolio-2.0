@@ -15,6 +15,10 @@ export type Block =
   | { t: 'video'; src: string; poster?: string; caption?: string; autoplay?: boolean }
   | { t: 'loop'; src: string; poster: string; caption?: string; alt?: string }
   | { t: 'stats'; items: { value: string; label: string }[]; tone?: 'blue' | 'pink' | 'violet' | 'green' | 'sun' }
+  | { t: 'chapter'; c: import('@/components/ChapterStory').Chapter }
+  | { t: 'phases'; items: { name: string; when: string; goal: string; owner: string; exit: string }[] }
+  | { t: 'matrix'; cols: string[]; rows: { name: string; scores: number[]; verdict: string; pick?: boolean }[]; foot?: string }
+  | { t: 'sizes'; items: { tier: string; value: string; label: string; note: string; share: number }[]; foot?: string }
   | { t: 'ramp'; title: string; years: string[]; stages: string[]; series: { name: string; tone: 'blue' | 'pink' | 'violet' | 'green' | 'sun'; values: number[] }[]; foot?: string }
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'dots'; story?: string }
@@ -811,7 +815,6 @@ export const cases: CaseStudy[] = [
         heading: 'Granted, but not yet proven',
         blocks: [
           { t: 'p', text: 'The patent runs until June 2039 and covers the US only. It lists one inventor, and his spin-out company appears inactive. Four standard lab tests would show whether the polymer works. To be profitable, it has to work at 5 lb of polymer per ton of asphalt or less. Heritage would also need a new supplier for the polymer.' },
-          { t: 'img', src: img('slide-04.png'), alt: 'Patent snapshot showing what the asphalt technology claims, what is proven and what is not yet shown' },
           { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the result each needs to reach' },
         ],
       },
@@ -820,7 +823,13 @@ export const cases: CaseStudy[] = [
         heading: 'Where to sell first',
         blocks: [
           { t: 'p', text: 'Busy state highways ranked first. Road failures there are expensive, and Heritage already sells to state transport departments. Airports and roads in disaster-prone areas came next. Racing tracks buy too little asphalt to matter, and state agencies will not accept track results as proof for public roads.' },
-          { t: 'img', src: img('slide-06.png'), alt: 'Application concepts compared by failure cost, channel fit, speed and tonnage, with high-stress DOT roads first' },
+          { t: 'matrix', cols: ['Failure cost', 'Channel fit', 'Speed', 'Tonnage'], rows: [
+            { name: 'High-stress roads', scores: [2, 2, 1, 2], verdict: 'Build first', pick: true },
+            { name: 'Airports', scores: [2, 1, 0, 1], verdict: 'Phase 2' },
+            { name: 'Disaster-prone roads', scores: [2, 1, 0, 1], verdict: 'Phase 2' },
+            { name: 'Public-private concessions', scores: [2, 0, 0, 0], verdict: 'Phase 3' },
+            { name: 'Racing surfaces', scores: [0, 1, 2, 0], verdict: 'Marketing only' },
+          ], foot: 'Three bars mean strong for Heritage, one means weak. Ratings are team judgement.' },
         ],
       },
       {
@@ -829,25 +838,17 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'I priced the product from the buyer’s point of view. A state transport department pays about $120 for a ton of asphalt that lasts ten years. If the polymer makes the road last longer, each year of road costs less. Heritage would charge half of that saving as a premium, leaving the other half with the buyer.' },
           { t: 'p', text: 'The polymer costs about $7.50 per ton in every scenario. That fixed cost makes the lab result decisive. With small improvements, Heritage loses money on each ton. With a significant result it keeps $3.52 a ton, and with an exceptional result it keeps $11.12.' },
-          { t: 'img', src: img('slide-07.png'), caption: 'Value to the buyer and profit to Heritage at each lab result' },
-          { t: 'stats', items: [
-            { value: '$8.3B', label: 'All US asphalt sold each year' },
-            { value: '$1.24B', label: 'The share that uses modified binder' },
-            { value: '$47.1M', label: 'What Heritage can reach first' },
-          ] },
-          { t: 'img', src: img('slide-08.png'), caption: 'Market size and yearly profit at stake' },
+          { t: 'chapter', c: {"tone": "heritage", "title": "Pricing the patent at each lab result", "steps": ["Every ton needs about **$7.50 of polymer**, whatever the lab result. The premium has to clear that line.", "**No better.** The road lasts about 2.5% longer. Heritage could charge $1.46 a ton and loses $6.04.", "**Incremental.** About 10% longer. The $5.45 premium still loses $2.05 a ton.", "**Significant.** About 22.5% longer. The $11.02 premium keeps **$3.52 a ton**, a 32% margin.", "**Exceptional.** About 45% longer. The $18.62 premium keeps **$11.12 a ton**, a 60% margin."], "summary": "Heritage charges half the saving it creates for the buyer. Against a fixed $7.50 polymer cost, only significant and exceptional results make a profit.", "data": {"kind": "bars", "line": {"label": "Polymer cost", "value": 7.5, "show": "$7.50"}, "max": 20, "win": "Profit", "lose": "Loss", "items": [{"label": "No better", "value": 1.46, "show": "$1.46"}, {"label": "Incremental", "value": 5.45, "show": "$5.45"}, {"label": "Significant", "value": 11.02, "show": "$11.02"}, {"label": "Exceptional", "value": 18.62, "show": "$18.62"}]}} },
+          { t: 'h3', text: 'Market size' },
+          { t: 'sizes', items: [
+            { tier: 'TAM', value: '$8.3B', label: 'All US asphalt mix a year', note: '443.5M tons', share: 1 },
+            { tier: 'SAM', value: '$1.24B', label: 'The 15% that uses modified binder', note: '66.5M tons', share: 0.149 },
+            { tier: 'SOM', value: '$47.1M', label: 'What Heritage can reach first', note: '2.53M tons', share: 0.0057 },
+          ], foot: 'Annual premium at the exceptional price of $18.62 a ton. Bars to scale.' },
           { t: 'h3', text: 'Revenue projection' },
           { t: 'p', text: 'I turned the go-to-market plan into a year-by-year revenue build. Nothing sells while the research and pilot run in years 0 to 2. Sales start in Indiana in year 3, then add neighbouring states, airports and a public-private concession, reaching all 2.53M tons by year 7.' },
-          { t: 'ramp', title: 'Projected revenue and profit by year, $M', years: ['0 to 2', '3', '4', '5', '6', '7+'], stages: ['Research and pilot', 'Indiana', '+2 to 3 states', '+Airports', '+P3', 'Full market'], series: [
-            { name: 'Revenue, exceptional result', tone: 'sun', values: [0, 3.1, 9.3, 19.2, 36.4, 47.1] },
-            { name: 'Profit, exceptional result', tone: 'green', values: [0, 1.7, 5.3, 10.9, 20.6, 26.7] },
-            { name: 'Profit, significant result', tone: 'blue', values: [0, 0.5, 1.6, 3.3, 6.2, 8.1] },
-          ], foot: 'Profit after polymer cost and a 3% royalty. The pace of the ramp is a team estimate.' },
-          { t: 'stats', items: [
-            { value: '$0.6M', label: 'Peak cash in, across research, pilot and licence fee' },
-            { value: 'Year 3 to 4', label: 'When Heritage turns cash positive' },
-            { value: '$21M to $71M', label: 'Ten-year net present value at a 10% discount rate' },
-          ] },
+{ t: 'chapter', c: {"tone": "heritage", "title": "Projected revenue and profit by year", "steps": ["Nothing sells in **years 0 to 2** while the research and road pilot run.", "Sales start in **Indiana in year 3**, about $3.1M of revenue once the state approves the binder.", "Two or three neighbouring states and then airports take revenue to **$19.2M by year 5**.", "A public-private concession and the full market reach **$47.1M a year by year 7**, with $26.7M of profit at an exceptional result and $8.1M at a significant one."], "summary": "Revenue at an exceptional result ramps from zero in years 0 to 2 to $3.1M in year 3, $19.2M in year 5 and $47.1M by year 7. Profit reaches $26.7M, or $8.1M at a significant result.", "data": {"kind": "ramp", "unit": "$", "reveal": [0, 1, 3, 5], "years": ["0 to 2", "3", "4", "5", "6", "7+"], "series": [{"name": "Revenue", "values": [0, 3.1, 9.3, 19.2, 36.4, 47.1]}, {"name": "Profit, exceptional", "values": [0, 1.7, 5.3, 10.9, 20.6, 26.7]}, {"name": "Profit, significant", "values": [0, 0.5, 1.6, 3.3, 6.2, 8.1]}]}} },
+          { t: 'p', text: 'Profit is after polymer cost and a 3% royalty, and the pace of the ramp is a team estimate. Heritage turns cash positive in year 3 or 4, with a ten-year net present value of $21M to $71M at a 10% discount rate.' },
           { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk sits in the lab result, not the supply cost.' },
         ],
       },
@@ -870,7 +871,11 @@ export const cases: CaseStudy[] = [
         heading: 'Prove it, qualify it, then scale it',
         blocks: [
           { t: 'p', text: 'The plan has three phases. First, lab tests show which result level the polymer reaches. Next, a road trial with Indiana’s transport department earns a place on its approved list. Finally, Heritage sells the premium binder through its existing asphalt terminals.' },
-          { t: 'img', src: img('slide-09.png'), alt: 'Three-phase go-to-market plan to prove the technology in the lab, qualify it with INDOT, then scale through AMI' },
+          { t: 'phases', items: [
+            { name: 'Prove', when: 'Months 1 to 9', goal: 'Show which result level the polymer reaches', owner: 'HRG lab and LSU', exit: 'Significant or better' },
+            { name: 'Qualify', when: 'Months 10 to 30', goal: 'Prove it on a real road and win approval', owner: 'Milestone and AMI', exit: 'On INDOT’s approved list' },
+            { name: 'Scale', when: 'Year 3 onward', goal: 'Sell premium binder at volume', owner: 'AMI terminals', exit: '$9M to $28M profit a year' },
+          ] },
         ],
       },
       {
@@ -883,7 +888,8 @@ export const cases: CaseStudy[] = [
             { title: 'Check the second gate', body: 'If results are significant or better, run a $300k to $400k road pilot. If not, pass.' },
             { title: 'Then license', body: 'An upfront fee plus a 2 to 5% royalty, which still leaves Heritage $8M to $27M a year.' },
           ] },
-          { t: 'img', src: img('slide-11.png'), alt: 'Pathway recommendation to fund focused research first, then pilot or license based on the results' },
+          { t: 'chapter', c: {"tone": "heritage", "title": "The initial investment", "steps": ["Heritage starts with **$150k of sponsored research** at LSU, six to nine months to learn the result level and the dose.", "If the gate clears, a **$350k road pilot** on a Milestone job tests real rutting and cracking.", "A **$100k licence fee** placeholder secures the rights. Peak cash in is about **$0.6M**."], "summary": "The initial investment is about $0.6M: $150k of research, a $350k pilot and a $100k licence fee.", "data": {"kind": "stack", "total": "$0.6M", "totalLabel": "Peak cash in", "segments": [{"label": "Sponsored research", "value": 0.15, "show": "$150k", "sub": "6 to 9 months"}, {"label": "Road pilot", "value": 0.35, "show": "$350k", "sub": "2 years"}, {"label": "Licence fee", "value": 0.1, "show": "$100k", "sub": "placeholder"}]}} },
+          { t: 'chapter', c: {"tone": "heritage", "title": "The continuation gate", "steps": ["Every pathway starts with **sponsored research**, about $150k.", "The lab result is the **gate**. No money for a pilot moves until it is known.", "**Significant or better** leads to a $300k to $400k road pilot.", "A successful pilot leads to a **licence**, an upfront fee plus a 2 to 5% royalty, which still leaves Heritage $8M to $27M a year.", "**Incremental or below** loses money on every ton. Heritage passes and keeps the evidence."], "summary": "Research first. If the lab result is significant or better, pilot and then license. If it is incremental or below, pass.", "data": {"kind": "tree", "start": {"label": "Research", "value": 150, "show": "$150k", "sub": "6 to 9 months"}, "gate": "Gate", "yesLabel": "Significant or better", "noLabel": "Incremental or below", "yes": {"label": "Road pilot", "value": 350, "show": "$300k to $400k", "sub": "2 years"}, "then": {"label": "Licence", "value": 0, "show": "Fee + 2 to 5%", "sub": "US to 2039"}, "no": {"label": "Pass", "value": 0, "show": "Keep the evidence", "sub": "Revisit later"}}} },
         ],
       },
       {
@@ -923,7 +929,7 @@ export const cases: CaseStudy[] = [
             { value: '4', label: 'Milestones that would make the company investable' },
           ] },
           { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We did not stop at the pass. I proposed a new go-to-market pathway and helped define four milestones that would make PrecisionCare investable.' },
-          { t: 'img', src: img('slide-02.png'), alt: 'Executive recommendation to pass, with four reasons and four dated milestones that would bring Elevate back' },
+          { t: 'chapter', c: {"tone": "elevate", "title": "Why we pass", "steps": ["**Demand.** Patients mostly stop therapy over cost and scheduling, which a measurement device can’t fix.", "**Evidence.** No customer has paid yet. The only proof is a two-site pilot.", "**Economics.** Payback runs 60.7 months on a device built to last 36.", "**Timing.** The round would fund sales and manufacturing before demand is proven.", "Four reasons, one call. We recommended **passing on the $1.4M note**, and staying close."], "summary": "We passed on the $1.4M note for four reasons: demand, evidence, economics and timing.", "data": {"kind": "pass", "items": [{"label": "Demand", "line": "Patients stop for reasons it can’t fix"}, {"label": "Evidence", "line": "No paying customer yet"}, {"label": "Economics", "line": "60.7-month payback on a 36-month device"}, {"label": "Timing", "line": "Funds scale before demand"}], "verdict": "Pass", "sub": "On a $1.4M note at a $4.0M cap, and stay close"}} },
         ],
       },
       {
@@ -977,7 +983,7 @@ export const cases: CaseStudy[] = [
         heading: 'A real market, but a niche one',
         blocks: [
           { t: 'p', text: 'I built the market from 246,076 addressable physical therapists, chiropractors and athletic trainers at $3,333 a year each, for an $820M TAM. Excluding solo and small practices that do not fit an enterprise sales motion left a $598M SAM. Applying the share of each segment that fits the ideal customer profile gave a $212M SOM, reachable in three years.' },
-          { t: 'img', src: img('slide-06.png'), caption: 'My bottom-up market sizing, built from practitioner counts' },
+          { t: 'chapter', c: {"tone": "elevate", "title": "Market size, drawn to scale", "steps": ["The founders pitched a **$17.8B** market, sized from the top down.", "I rebuilt it bottom-up from practitioner counts. Our total market is **$820M**, about 22 times smaller.", "Zoom in, and the $820M comes from **246,076 practitioners** at about $3,333 a year each.", "Taking out solo and small practices leaves a **$598M** serviceable market.", "Clinics that fit the ideal customer profile and are in reach in three years come to **$212M**. Real, and a niche."], "summary": "Management pitched $17.8B. My bottom-up rebuild found a $820M total market, a $598M serviceable market and a $212M obtainable market.", "data": {"kind": "scale", "claim": {"label": "Management’s top-down claim", "value": 17800, "show": "$17.8B"}, "rings": [{"label": "TAM, bottom-up", "value": 820, "show": "$820M"}, {"label": "SAM", "value": 598, "show": "$598M"}, {"label": "SOM", "value": 212, "show": "$212M"}]}} },
         ],
       },
       {
@@ -985,7 +991,9 @@ export const cases: CaseStudy[] = [
         heading: 'Acquisition costs outgrow the installed base',
         blocks: [
           { t: 'p', text: 'Using the company’s own figures, I found customer acquisition cost rises from $4,217 per site in 2027 to $14,058 in 2030. Recurring gross-profit payback stretches to 60.7 months on a device designed to last 36. The 2027 plan also needs about 150 new sites with less than one full-time salesperson, far above typical medtech sales productivity.' },
-          { t: 'img', src: img('slide-09.png'), alt: 'A line chart of acquisition cost per site rising to $14,058, payback of 60.7 months against a 36-month device life, and 13.6 closes per rep against a norm of about 3' },
+          { t: 'chapter', c: {"tone": "elevate", "title": "Cost to win a new site", "steps": ["I rebuilt acquisition cost from the company’s own sales and marketing plan. In 2027 a new site costs **$4,217**.", "By 2028 it more than doubles to **$8,835**.", "In 2029 it reaches **$11,084**.", "By 2030 each new site costs **$14,058**, more than three times the 2027 figure."], "summary": "Acquisition cost per new site rises from $4,217 in 2027 to $8,835, $11,084 and $14,058 in 2030.", "data": {"kind": "line", "unit": "$", "max": 16000, "points": [{"label": "2027", "value": 4217, "show": "$4,217"}, {"label": "2028", "value": 8835, "show": "$8,835"}, {"label": "2029", "value": 11084, "show": "$11,084"}, {"label": "2030", "value": 14058, "show": "$14,058"}]}} },
+          { t: 'chapter', c: {"tone": "elevate", "title": "Payback against device life", "steps": ["A device is built to last **36 months**. Payback has to land inside that line.", "At 2030 acquisition costs, a site only reaches the line at month 36 and still owes money.", "Payback runs to **60.7 months**, two years past the device’s life."], "summary": "Payback in 2030 runs 60.7 months against a 36-month device life.", "data": {"kind": "threshold", "limit": {"label": "device life", "value": 36, "show": "36 mo"}, "bar": {"label": "Months to earn back the cost of a new site, 2030", "value": 60.7, "show": "60.7 mo"}, "max": 66, "overLabel": "24.7 months past the device’s life"}} },
+          { t: 'chapter', c: {"tone": "elevate", "title": "The sales plan behind it", "steps": ["A typical medtech rep closes about **3 sites a month**.", "The 2027 plan needs around 150 new sites with less than one full-time salesperson.", "That means **13.6 closes per rep a month**, more than four times the norm."], "summary": "The plan needs 13.6 closes per rep a month against a medtech norm of about 3.", "data": {"kind": "threshold", "limit": {"label": "typical rep", "value": 3, "show": "3"}, "bar": {"label": "Sites each rep must close a month", "value": 13.6, "show": "13.6"}, "max": 15, "overLabel": "More than four times the norm"}} },
         ],
       },
       {
@@ -1012,7 +1020,7 @@ export const cases: CaseStudy[] = [
             { title: 'Clear milestones', body: 'One signed enterprise contract with a named budget owner, Phase III results from 100+ patients, ten paying sites with payback under 18 months, and repeat orders from existing customers.' },
           ] },
           { t: 'p', text: 'We also gave the committee a smaller option. Elevate could invest $250K ring-fenced to the clinical trial, with a right of first refusal on the next round and a board observer seat.' },
-          { t: 'img', src: img('slide-10.png'), caption: 'Progress so far and the milestones ahead' },
+          { t: 'chapter', c: {"tone": "elevate", "title": "Four milestones that would bring us back", "steps": ["**Q1 2027, a buyer pays.** One signed enterprise agreement and purchase order.", "**Q2 2027, the mechanism works.** Phase III shows device patients finish care more often, across 100+ patients.", "**Q2 2027, the price clears acquisition cost.** Ten paying sites with payback under 18 months.", "**Q3 2027, demand repeats.** Larger and repeat orders from commercial chains.", "Clear the first and the last, and PrecisionCare becomes **investable** on an enterprise-tools thesis."], "summary": "Four dated milestones would make the company investable: a paying buyer, Phase III results, payback under 18 months and repeat demand.", "data": {"kind": "pass", "items": [{"label": "A buyer pays", "line": "Q1 2027"}, {"label": "The mechanism works", "line": "Q2 2027"}, {"label": "The price clears CAC", "line": "Q2 2027"}, {"label": "Demand repeats", "line": "Q3 2027"}], "verdict": "Investable", "sub": "On an enterprise-tools thesis"}} },
         ],
       },
       {
@@ -1036,7 +1044,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
-    dek: 'At The New York Times, I built the Context Kit, a version-controlled, RAG-based knowledge layer that grounds the team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI tools built on top, cutting workflow setup time by 50% and reducing hallucinations.',
+    dek: 'At The New York Times, I built the Context Kit, a version-controlled, RAG-based knowledge layer that grounds the news app’s Products and Platforms team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI-enabled workflows built on top, cutting workflow setup time by 50% and reducing hallucinations.',
     hero: '/assets/cases/nyt/cover.webp',
     heroCaption: 'The New York Times',
     meta: [
@@ -1083,15 +1091,18 @@ export const cases: CaseStudy[] = [
         label: 'Workflows',
         heading: 'Turning context into everyday workflows',
         blocks: [
-          { t: 'p', text: 'A knowledge base only creates value if people use it in everyday work. From my research and workflow mapping, I picked four recurring tasks and built an AI-enabled workflow for each, all drawing on the same Context Kit.' },
+          { t: 'p', text: 'A knowledge base only creates value if people use it in everyday work. From my research and workflow mapping, I picked the recurring tasks the team spent the most time on and built an AI-enabled workflow for each, all drawing on the same Context Kit.' },
           { t: 'points', items: [
             { title: 'Product brief creation', body: 'Turns early project discussions into structured briefs, bringing relevant existing context into the draft.' },
+            { title: 'PRD drafting', body: 'Expands an approved brief into a product requirements document, grounded in the team’s goals, users and technical constraints.' },
+            { title: 'Spike write-ups', body: 'Frames a technical spike around its open question, the options and the findings, so the team can decide quickly.' },
             { title: 'Decision capture', body: 'Records important decisions, their rationale and the surrounding context in one consistent format.' },
-            { title: 'Testing and evaluation support', body: 'Uses existing product information to structure test scenarios grounded in real requirements.' },
+            { title: 'Test case creation', body: 'Uses existing product information to structure test scenarios grounded in real requirements.' },
             { title: 'Project synthesis', body: 'Turns distributed project context into a concise, stakeholder-ready view of current work.' },
+            { title: 'Context adjustment', body: 'Reviews recent activity and updates the right layer of the kit on GitHub, keeping it current.' },
           ] },
           { t: 'img', src: img('skills.png'), caption: 'The AI-enabled workflows built on the Context Kit' },
-          { t: 'p', text: 'The kit is only useful if it stays current. I also built two maintenance workflows that review recent activity and update the right layer on GitHub.' },
+          { t: 'p', text: 'The kit is only useful if it stays current, which is why the adjustment workflow runs alongside the others.' },
         ],
       },
       {

@@ -9,7 +9,7 @@ import { Analytics } from '@vercel/analytics/next';
 export const metadata: Metadata = {
   metadataBase: new URL('https://semirayesufu.com'),
   title: 'Semira Yesufu | Builder, Designer and Strategist',
-  description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
+  description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
   alternates: { canonical: '/' },
   authors: [{ name: 'Semira Yesufu', url: 'https://semirayesufu.com' }],
   creator: 'Semira Yesufu',
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     url: 'https://semirayesufu.com',
     siteName: 'Semira Yesufu',
     title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
+    description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Semira Yesufu, builder, designer and strategist' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I'm Semira Yesufu, a builder, designer and strategist. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times, building across AI, fintech and media.",
+    description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
     images: ['/og.jpg'],
   },
 };

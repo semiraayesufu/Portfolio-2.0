@@ -2,13 +2,12 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import Hero from '@/components/Hero';
 import SideNav from '@/components/SideNav';
-import Footer from '@/components/Footer';
+import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Projects from '@/components/Projects';
-import Builds from '@/components/Builds';
+import ResourcesPreview from '@/components/ResourcesPreview';
 import Testimonials from '@/components/Testimonials';
 import Writing from '@/components/Writing';
-import Contact from '@/components/Contact';
 import Record from '@/components/Record';
 
 
@@ -25,8 +24,8 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
-        <section className="builds-full" id="builds">
-          <div className="wrap"><Builds /></div>
+        <section className="builds-full" id="resources">
+          <div className="wrap"><ResourcesPreview /></div>
         </section>
         <section className="builds-full" id="writing">
           <div className="wrap"><Writing /></div>
@@ -34,15 +33,11 @@ export default function Home() {
         <section className="tm-full" id="words">
           <div className="wrap"><Testimonials /></div>
         </section>
-        <section className="ct-full" id="contact">
-          <div className="wrap">
-            <Contact />
-            <div className="pn" style={{ paddingTop: 'clamp(48px,6vw,72px)' }}>
-              <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About</b></div><span className="arrow"><Arrow /></span></Link>
-            </div>
-            <Footer />
+        <SiteFooter>
+          <div className="pn" style={{ paddingTop: 'clamp(48px,6vw,72px)' }}>
+            <Link className="next solo" href="/about/"><div><span className="kick">Next</span><b>About</b></div><span className="arrow"><Arrow /></span></Link>
           </div>
-        </section>
+        </SiteFooter>
         <SideNav />
       </main>
     </>

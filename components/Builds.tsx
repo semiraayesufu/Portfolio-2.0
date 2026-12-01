@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { builds, type Shot } from '@/lib/content';
 import Arrow from '@/components/Arrow';
 
-function Carousel({ shots, name, stickers }: { shots: Shot[]; name: string; stickers?: { src: string; pos: string; photosOnly?: boolean }[] }) {
+export function Carousel({ shots, name, stickers }: { shots: Shot[]; name: string; stickers?: { src: string; pos: string; photosOnly?: boolean }[] }) {
   const [i, setI] = useState(0);
   const n = shots.length;
   const go = (d: number) => setI(v => (v + d + n) % n);

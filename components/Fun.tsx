@@ -188,10 +188,17 @@ const RIDDLES: Riddle[] = [
   { cat: 'Food', q: 'What has an eye but cannot see, and grows underground?', a: 'A potato', k: ['potato'] },
   { cat: 'Food', q: 'Which small red fruit is often on top of a cake or an ice cream sundae?', a: 'A cherry', k: ['cherry', 'cherries'] },
 ];
-const CATS = ['All', 'Movies', 'Comedy', 'General knowledge', 'Wordplay', 'Food'];
+const CATS = ['All', 'Movies', 'Comedy', 'General knowledge', 'Wordplay', 'Food', 'Geography', 'Animals', 'Numbers'];
 
 function Riddles() {
   const [cat, setCat] = useState('All');
+  /* the built-in deck renders first; the full set of 1,000+ loads after mount */
+  const [deck, setDeck] = useState<Riddle[]>(RIDDLES);
+  useEffect(() => {
+    let live = true;
+    fetch('/riddles.json').then(r => r.ok ? r.json() : []).then((more: Riddle[]) => { if (live && Array.isArray(more) && more.length) setDeck([...RIDDLES, ...more]); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [order, setOrder] = useState<number[]>(() => RIDDLES.map((_, i) => i));
   const [at, setAt] = useState(0);
   const [shown, setShown] = useState(false);
@@ -200,12 +207,12 @@ function Riddles() {
 
   /* shuffle after mount so the first render matches the static page */
   useEffect(() => {
-    const pool = RIDDLES.map((r, i) => i).filter(i => cat === 'All' || RIDDLES[i].cat === cat);
+    const pool = deck.map((r, i) => i).filter(i => cat === 'All' || deck[i].cat === cat);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     setOrder(pool); setAt(0); setShown(false); setGuess(''); setVerdict('');
-  }, [cat]);
+  }, [cat, deck]);
 
-  const r = RIDDLES[order[at] ?? 0];
+  const r = deck[order[at] ?? 0] ?? RIDDLES[0];
   const next = () => {
     /* at the end of the deck, shuffle again so the riddles never run out */
     if (at + 1 >= order.length) {
@@ -257,7 +264,7 @@ export default function Fun() {
   return (
     <div className="fun">
       <h1 className="ct-head">Fun</h1>
-      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then have a go at a few easy riddles.</p>
+      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then have a go at more than 1,000 easy riddles.</p>
       <div className="fun-grid">
         <Noughts />
         <Riddles />

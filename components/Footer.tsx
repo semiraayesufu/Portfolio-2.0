@@ -1,7 +1,13 @@
+'use client';
+import { useEffect, useState } from 'react';
+
+/* the year is read in the browser, so the copyright rolls over on its own each January */
 export default function Footer({ style }: { style?: React.CSSProperties }) {
+  const [year, setYear] = useState(2026);
+  useEffect(() => { setYear(new Date().getFullYear()); }, []);
   return (
     <footer className="foot" style={style}>
-      <span>© {new Date().getFullYear()} Semira Yesufu</span>
+      <span>© {year} Semira Yesufu</span>
     </footer>
   );
 }

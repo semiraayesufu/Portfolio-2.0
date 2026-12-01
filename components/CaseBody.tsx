@@ -1,5 +1,6 @@
 /* The body of a case study: hero, title, meta, then labelled sections.
    Shared by open pages (rendered at build) and locked pages (rendered after decryption). */
+import ChapterStory from './ChapterStory';
 import type { Block, CaseStudy } from '@/lib/cases';
 import CaseToc from '@/components/CaseToc';
 import CaseZoom from '@/components/CaseZoom';
@@ -82,6 +83,44 @@ function Render({ b }: { b: Block }) {
     );
     case 'stats': return (
       <dl className={`cs-stats${b.tone ? ` cs-tone cs-tone-${b.tone}` : ''}`}>{b.items.map(i => <div key={i.label}><dt>{i.value}</dt><dd>{i.label}</dd></div>)}</dl>
+    );
+    case 'chapter': return <ChapterStory c={b.c} />;
+    case 'phases': return (
+      <div className="cs-phases">
+        {b.items.map((it, i) => (
+          <div key={it.name} className={`cs-ph cs-ph-${i}`}>
+            <p className="cs-ph-k">{it.name}<span>{it.when}</span></p>
+            <p><em>Goal</em>{it.goal}</p>
+            <p><em>Owner</em>{it.owner}</p>
+            <p className="cs-ph-exit"><em>Exit test</em>{it.exit}</p>
+          </div>
+        ))}
+      </div>
+    );
+    case 'matrix': return (
+      <figure className="cs-matrix">
+        <div className="cs-mx-row cs-mx-head"><span>Use</span>{b.cols.map(c => <span key={c}>{c}</span>)}<span>Verdict</span></div>
+        {b.rows.map(r => (
+          <div key={r.name} className={`cs-mx-row${r.pick ? ' pick' : ''}`}>
+            <span className="cs-mx-name">{r.name}</span>
+            {r.scores.map((sc, i) => <span key={i} className="cs-mx-meter" aria-label={`${b.cols[i]}: ${['weak', 'moderate', 'strong'][sc]}`}><i className={sc >= 0 ? 'on' : ''} /><i className={sc >= 1 ? 'on' : ''} /><i className={sc >= 2 ? 'on' : ''} /></span>)}
+            <span className="cs-mx-v">{r.verdict}</span>
+          </div>
+        ))}
+        {b.foot && <figcaption className="cs-ramp-foot">{b.foot}</figcaption>}
+      </figure>
+    );
+    case 'sizes': return (
+      <figure className="cs-sizes">
+        {b.items.map(it => (
+          <div key={it.tier} className="cs-sz-row">
+            <p className="cs-sz-k">{it.tier}</p>
+            <div className="cs-sz-bar"><span style={{ width: `${Math.max(2, it.share * 100)}%` }} /></div>
+            <p className="cs-sz-v"><b>{it.value}</b>{it.label}<em>{it.note}</em></p>
+          </div>
+        ))}
+        {b.foot && <figcaption className="cs-ramp-foot">{b.foot}</figcaption>}
+      </figure>
     );
     case 'ramp': {
       const max = Math.max(...b.series.flatMap(x => x.values));
