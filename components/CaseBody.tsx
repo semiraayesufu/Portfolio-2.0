@@ -86,16 +86,18 @@ function Render({ b }: { b: Block }) {
     );
     case 'chapter': return <ChapterStory c={b.c} />;
     case 'phases': return (
-      <div className="cs-phases">
+      <ol className="cs-tl">
         {b.items.map((it, i) => (
-          <div key={it.name} className={`cs-ph cs-ph-${i}`}>
-            <p className="cs-ph-k">{it.name}<span>{it.when}</span></p>
-            <p><em>Goal</em>{it.goal}</p>
-            <p><em>Owner</em>{it.owner}</p>
-            <p className="cs-ph-exit"><em>Exit test</em>{it.exit}</p>
-          </div>
+          <li key={it.name} className={`cs-tl-i cs-tl-${i}`}>
+            <p className="cs-tl-when">{it.when}</p>
+            <p className="cs-tl-name">{it.name}</p>
+            <div className="cs-tl-bar" aria-hidden="true"><span className="cs-tl-gate" /></div>
+            <p className="cs-tl-goal">{it.goal}</p>
+            <p className="cs-tl-meta"><em>Owner</em>{it.owner}</p>
+            <p className="cs-tl-meta"><em>{i === b.items.length - 1 ? 'Target' : 'Gate to pass'}</em>{it.exit}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     );
     case 'matrix': return (
       <figure className="cs-matrix">
