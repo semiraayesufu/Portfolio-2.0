@@ -9,6 +9,7 @@ import ResourcesPreview from '@/components/ResourcesPreview';
 import Testimonials from '@/components/Testimonials';
 import Writing from '@/components/Writing';
 import Record from '@/components/Record';
+import Speaking from '@/components/Speaking';
 
 
 
@@ -30,6 +31,9 @@ export default function Home() {
         <section className="builds-full" id="writing">
           <div className="wrap"><Writing /></div>
         </section>
+        <div className="builds-full" id="speaking">
+          <div className="wrap"><Speaking /></div>
+        </div>
         <section className="tm-full" id="words">
           <div className="wrap"><Testimonials /></div>
         </section>

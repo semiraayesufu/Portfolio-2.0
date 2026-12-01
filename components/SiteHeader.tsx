@@ -7,7 +7,7 @@ const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/projects/', label: 'Projects' },
   { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
-  { href: '#contact', label: 'Contact', external: true },
+  { href: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing', label: 'CV', external: true },
   { href: '/fun/', label: 'Fun' },
 ];
 
@@ -36,7 +36,7 @@ export default function SiteHeader({ home = false, current }: { home?: boolean; 
           <span className="nav-links" id="nav-links">
             {links.map(l => (
               l.external
-                ? <a key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+                ? <a key={l.label} href={l.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}>{l.label}</a>
                 : <Link key={l.label} href={l.href} onClick={() => setOpen(false)} aria-current={!home && l.label === (current ?? 'About') ? 'page' : undefined}>{l.label}</Link>
             ))}
           </span>
