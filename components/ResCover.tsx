@@ -10,10 +10,12 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
     </div>
   );
   const skills = resourceGroups.find(g => g.id === 'workflows')?.items ?? [];
+  const slug = (n: string) => '/' + n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   return (
-    <div className="rc rc-workflows" aria-hidden="true">
-      <span className="rc-k">Claude skills</span>
-      <ul>{skills.map(s => <li key={s.name}>{s.name}</li>)}</ul>
+    <div className="rc rc-term" aria-hidden="true">
+      <span className="rc-bar">~/.claude/skills</span>
+      <ul>{skills.map((s, i) => <li key={s.name} style={{ ['--i' as string]: i }}><span className="rc-p">&gt;</span>{slug(s.name)}</li>)}</ul>
+      <span className="rc-cur">&gt; <b /></span>
     </div>
   );
 }

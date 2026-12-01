@@ -302,23 +302,16 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
       { name: 'Job search tracker', type: 'Notion template', body: 'Every application, stage and deadline in one view, with notes for each interview.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
     ],
   },
-  {
-    id: 'playbook', kicker: 'Toolkit', title: 'The MBA Playbook',
-    blurb: 'My business school toolkit in one place. It holds 75 tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.',
-    items: [
-      { name: 'The MBA Playbook', type: 'Website', body: '75 business tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.', href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook', price: 'Free' },
-    ],
-  },
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
 /* Home: Beyond the 9 to 5, one tile for each kind of resource */
 export const beyond = [
-  { id: 'path4her', name: 'Path4Her', line: 'The nonprofit I founded. It has reached more than 2,000 women and girls in tech across Africa.', image: '/assets/builds/p4h-group.webp' },
-  { id: 'writing', name: 'Writing', line: 'Insights on AI, money and careers for more than 7,000 followers on LinkedIn and Medium.', cover: 'writing' },
+  { id: 'path4her', name: 'Path4Her', line: 'The nonprofit I founded. It has reached more than 2,000 women and girls in tech across Africa.', image: '/assets/builds/p4h-badge.webp' },
+  { id: 'writing', name: 'Notes on growth, AI and money', line: 'Personal essays and practical notes for more than 7,000 followers on LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp' },
   { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request.', cover: 'workflows' },
-  { id: 'templates', name: 'Templates and The MBA Playbook', line: 'The Notion templates and business school toolkit I use, free to make your own.', image: '/assets/builds/mba-playbook.webp', fit: 'contain' },
-];
+  { id: 'templates', name: 'Notion templates', line: 'The planners and trackers I built for exams, travel and recruiting, free to make your own.', image: '/assets/builds/job-bundle.webp' },
+]
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
   'Your Marketing Career in the AI Era',
