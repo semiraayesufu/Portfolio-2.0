@@ -2631,3 +2631,15 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 .by-go .wr-go{width:14px;height:14px}
 .by-tile:hover .by-go .wr-go{transform:translate(3px,-3px)}
 @media (max-width:760px){.by-bento{grid-template-columns:minmax(0,1fr)}.by-cell.lead{grid-row:auto}.by-cell:not(.lead) .by-tile{grid-template-columns:minmax(0,1fr)}.by-cell.lead .by-media{height:auto;aspect-ratio:4/3}}
+/* Beyond the 9 to 5: carousel in the right column, scrolling like the testimonials */
+.by-car{min-width:0}
+.by-track{list-style:none;margin:0;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.by-track::-webkit-scrollbar{display:none}
+.by-card{flex:0 0 min(78%,460px);scroll-snap-align:start}
+.by-card .by-tile{height:100%;box-sizing:border-box;padding:16px;border:1px solid var(--rule);border-radius:14px;transition:border-color .2s}
+.by-card .by-tile:hover{border-color:var(--ink)}
+.by-card .by-media{aspect-ratio:4/3;margin-bottom:10px}
+.by-card .by-name{font-size:clamp(21px,1.8vw,26px)}
+.by-car .tm-nav.prev{left:-12px}.by-car .tm-nav.next{right:-12px}
+.by-all{margin-top:24px}
+@media (max-width:640px){.by-card{flex-basis:88%}}
