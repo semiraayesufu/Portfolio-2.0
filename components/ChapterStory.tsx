@@ -1,0 +1,265 @@
+'use client';
+/* Scroll chapters for the case studies. A chart stays pinned while short cards scroll past it,
+   and each card moves the chart one step. Every word and number arrives as data from the case,
+   so a locked case keeps its content inside the sealed payload, never in this file. */
+import { useEffect, useRef, useState } from 'react';
+
+type Num = { label: string; value: number; show: string; sub?: string };
+export type ChapterData =
+  | { kind: 'pass'; items: { label: string; line: string }[]; verdict: string; sub: string }
+  | { kind: 'scale'; claim: Num; rings: Num[] }
+  | { kind: 'line'; points: Num[]; max: number; unit: string }
+  | { kind: 'threshold'; limit: Num; bar: Num; max: number; overLabel: string }
+  | { kind: 'bars'; line: Num; items: Num[]; max: number; win: string; lose: string }
+  | { kind: 'tree'; start: Num; gate: string; yes: Num; then: Num; no: Num; yesLabel: string; noLabel: string }
+  | { kind: 'stack'; segments: Num[]; total: string; totalLabel: string }
+  | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
+
+export type Chapter = { tone: 'elevate' | 'heritage'; title: string; steps: string[]; summary: string; data: ChapterData };
+
+/* **bold** in card copy */
+const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x));
+
+export default function ChapterStory({ c }: { c: Chapter }) {
+  const [step, setStep] = useState(0);
+  const steps = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.i)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.current.forEach(s => s && io.observe(s));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <figure className={`chs chs-${c.tone}`} aria-label={c.title}>
+      <p className="sr-only">{c.summary}</p>
+      <div className="chap-stage" aria-hidden="true">
+        <p className="chap-t">{c.title}</p>
+        <div className="chap-vis"><Visual d={c.data} step={step} /></div>
+        <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>
+      </div>
+      <div className="chap-steps" aria-hidden="true">
+        {c.steps.map((s, i) => (
+          <div key={i} className="chap-step" data-i={i} ref={el => { steps.current[i] = el; }}>
+            <p className={`chap-card${i === step ? ' on' : ''}`}>{rich(s)}</p>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+const W = 640, H = 380;
+
+function Visual({ d, step }: { d: ChapterData; step: number }) {
+  switch (d.kind) {
+    case 'pass': return <Pass d={d} step={step} />;
+    case 'scale': return <Scale d={d} step={step} />;
+    case 'line': return <Line d={d} step={step} />;
+    case 'threshold': return <Threshold d={d} step={step} />;
+    case 'bars': return <Bars d={d} step={step} />;
+    case 'tree': return <Tree d={d} step={step} />;
+    case 'stack': return <Stack d={d} step={step} />;
+    case 'ramp': return <Ramp d={d} step={step} />;
+  }
+}
+
+/* four reasons light up in turn, then the verdict lands */
+function Pass({ d, step }: { d: Extract<ChapterData, { kind: 'pass' }>; step: number }) {
+  const done = step >= d.items.length;
+  return (
+    <div className="cv-pass">
+      <div className="cv-pass-grid">
+        {d.items.map((it, i) => (
+          <div key={it.label} className={`cv-pass-i${i <= step ? ' on' : ''}${i === step ? ' is-now' : ''}`}>
+            <b>{it.label}</b><span>{it.line}</span>
+          </div>
+        ))}
+      </div>
+      <div className={`cv-stamp${done ? ' on' : ''}`}><b>{d.verdict}</b><span>{d.sub}</span></div>
+    </div>
+  );
+}
+
+/* the claim first, then our figure to scale inside it, then a zoom into ours */
+function Scale({ d, step }: { d: Extract<ChapterData, { kind: 'scale' }>; step: number }) {
+  const cx = W / 2, Rc = 170, cyc = H / 2;
+  const r = (v: number) => Rc * Math.sqrt(v / d.claim.value);
+  const rings = d.rings.map(x => ({ ...x, r: r(x.value) }));
+  const base = cyc + Rc; // every circle sits on the claim circle's lowest point
+  const zoom = step >= 2 ? (Rc * 0.95) / rings[0].r : 1;
+  const fy = base - rings[0].r; // focus on our TAM
+  const tf = step >= 2 ? `translate(${cx}px, ${cyc}px) scale(${zoom}) translate(${-cx}px, ${-fy}px)` : 'none';
+  const tx = (y: number) => (step >= 2 ? cyc + (y - fy) * zoom : y);
+  return (
+    <div className="cv-wrap cv-wrap-scale">
+      <svg viewBox={`0 0 ${W} ${H + 20}`} className="cv-svg">
+        <g className="cv-zoom" style={{ transform: tf }}>
+          <circle cx={cx} cy={cyc} r={Rc} className={`cv-claim${step >= 2 ? ' dim' : ''}`} />
+          {rings.map((x, i) => (
+            <circle key={x.label} cx={cx} cy={base - x.r} r={x.r} className={`cv-ring cv-ring-${i}${step >= Math.max(1, i + 2) ? ' on' : ''}`} />
+          ))}
+        </g>
+      </svg>
+      <div className={`cv-lab cv-lab-claim${step < 2 ? ' on' : ''}`} style={{ top: `${((cyc - Rc * 0.45) / (H + 20)) * 100}%` }}><b>{d.claim.show}</b><span>{d.claim.label}</span></div>
+      {rings.map((x, i) => {
+        const on = i === 0 ? step >= 1 : step >= i + 2;
+        const top = step >= 2 ? tx(base - 2 * x.r) + (i === 2 ? 1.0 * x.r * zoom : 6) : base - 2 * x.r - 44;
+        /* once zoomed, the two outer rings are labelled at the sides so their figures never collide */
+        const side = step >= 2 && i < 2 ? (i === 0 ? ' at-l' : ' at-r') : '';
+        return <div key={x.label} className={`cv-lab cv-lab-${i}${side}${on ? ' on' : ''}`} style={{ top: `${(top / (H + 20)) * 100}%` }}><b>{x.show}</b><span>{x.label}</span></div>;
+      })}
+    </div>
+  );
+}
+
+/* a line draws itself point by point */
+function Line({ d, step }: { d: Extract<ChapterData, { kind: 'line' }>; step: number }) {
+  const L = 70, R = 30, T = 40, B = 50;
+  const px = (i: number) => L + 30 + i * ((W - L - R - 60) / (d.points.length - 1));
+  const py = (v: number) => T + (H - T - B) * (1 - v / d.max);
+  const shown = Math.min(step, d.points.length - 1);
+  const path = d.points.slice(0, shown + 1).map((p, i) => `${i ? 'L' : 'M'}${px(i)},${py(p.value)}`).join(' ');
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => f * d.max);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      {ticks.map(t => <g key={t}><line x1={L} x2={W - R} y1={py(t)} y2={py(t)} className="cv-grid" /><text x={L - 10} y={py(t) + 5} className="cv-ax" textAnchor="end">{d.unit}{Math.round(t / 1000)}K</text></g>)}
+      {d.points.map((p, i) => <text key={p.label} x={px(i)} y={H - 18} className="cv-ax" textAnchor="middle">{p.label}</text>)}
+      <path d={`${path} L${px(shown)},${py(0)} L${px(0)},${py(0)} Z`} className="cv-area" />
+      <path d={path} className="cv-line" />
+      {d.points.map((p, i) => (
+        <g key={p.label} className={`cv-pt${i <= shown ? ' on' : ''}`}>
+          <circle cx={px(i)} cy={py(p.value)} r={i === shown ? 9 : 6} className={i === shown ? 'now' : ''} />
+          <text x={px(i)} y={py(p.value) - 18} textAnchor="middle" className="cv-val">{p.show}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* a bar grows to a limit, then past it */
+function Threshold({ d, step }: { d: Extract<ChapterData, { kind: 'threshold' }>; step: number }) {
+  const L = 20, R = 110, y = 170, h = 64;
+  const sx = (v: number) => L + (W - L - R) * (v / d.max);
+  const v = step === 0 ? 0 : step === 1 ? d.limit.value : d.bar.value;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      <text x={L} y={y - 72} className="cv-cap">{d.bar.label}</text>
+      <rect x={L} y={y} width={W - L - R} height={h} rx={6} className="cv-track" />
+      <rect x={L} y={y} width={Math.max(0, sx(Math.min(v, d.limit.value)) - L)} height={h} rx={6} className="cv-fill" />
+      <rect x={sx(d.limit.value)} y={y} width={Math.max(0, sx(v) - sx(d.limit.value))} height={h} className="cv-over" />
+      <line x1={sx(d.limit.value)} x2={sx(d.limit.value)} y1={y - 12} y2={y + h + 40} className="cv-limit" />
+      <text x={sx(d.limit.value)} y={y + h + 64} textAnchor="middle" className="cv-ax">{d.limit.show} {d.limit.label}</text>
+      <text x={sx(v) + 12} y={y + h / 2 + 8} className={`cv-big${step >= 1 ? ' on' : ''}`}>{step >= 2 ? d.bar.show : step === 1 ? d.limit.show : ''}</text>
+      <text x={(sx(d.limit.value) + sx(d.bar.value)) / 2} y={y - 22} textAnchor="middle" className={`cv-warn${step >= 2 ? ' on' : ''}`}>{d.overLabel}</text>
+    </svg>
+  );
+}
+
+/* one cost line, then a bar per result: above the line wins, below it loses */
+function Bars({ d, step }: { d: Extract<ChapterData, { kind: 'bars' }>; step: number }) {
+  const L = 20, R = 20, T = 40, B = 70, n = d.items.length;
+  const bw = (W - L - R) / n;
+  const py = (v: number) => T + (H - T - B) * (1 - v / d.max);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      {d.items.map((it, i) => {
+        const on = step >= i + 1, ok = it.value > d.line.value;
+        const x = L + i * bw + bw * 0.2, w = bw * 0.6;
+        return (
+          <g key={it.label} className={`cv-bar${on ? ' on' : ''}${ok ? ' win' : ' lose'}`}>
+            <rect x={x} y={on ? py(it.value) : py(0)} width={w} height={on ? py(0) - py(it.value) : 0} rx={4} />
+            <text x={x + w / 2} y={(on ? py(it.value) : py(0)) - 10} textAnchor="middle" className="cv-val">{on ? it.show : ''}</text>
+            <text x={x + w / 2} y={H - B + 26} textAnchor="middle" className="cv-ax">{it.label}</text>
+            <text x={x + w / 2} y={H - B + 48} textAnchor="middle" className={`cv-tag${on ? ' on' : ''}`}>{on ? (ok ? d.win : d.lose) : ''}</text>
+          </g>
+        );
+      })}
+      <line x1={L} x2={W - R} y1={py(d.line.value)} y2={py(d.line.value)} className="cv-limit" />
+      <text x={W - R} y={py(d.line.value) - 10} textAnchor="end" className="cv-ax">{d.line.label}, {d.line.show}</text>
+    </svg>
+  );
+}
+
+/* the staged decision: research, a gate, then pilot and licence, or pass */
+function Tree({ d, step }: { d: Extract<ChapterData, { kind: 'tree' }>; step: number }) {
+  const box = (x: number, y: number, n: Num, on: boolean, cls: string) => (
+    <g className={`cv-node ${cls}${on ? ' on' : ''}`}>
+      <rect x={x} y={y} width={150} height={92} rx={8} />
+      <text x={x + 14} y={y + 30} className="cv-node-t">{n.label}</text>
+      <text x={x + 14} y={y + 56} className="cv-node-v">{n.show}</text>
+      {n.sub && <text x={x + 14} y={y + 78} className="cv-node-s">{n.sub}</text>}
+    </g>
+  );
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      <path d="M160,190 L196,190" className={`cv-edge${step >= 1 ? ' on' : ''}`} />
+      <path d="M236,160 L236,92 L284,92" className={`cv-edge yes${step >= 2 ? ' on' : ''}`} />
+      <path d="M434,92 L476,92" className={`cv-edge yes${step >= 3 ? ' on' : ''}`} />
+      <path d="M236,220 L236,288 L284,288" className={`cv-edge no${step >= 4 ? ' on' : ''}`} />
+      {box(10, 144, d.start, true, 'start')}
+      <g className={`cv-gate${step >= 1 ? ' on' : ''}`}><rect x={208} y={162} width={56} height={56} transform="rotate(45 236 190)" /><text x={236} y={196} textAnchor="middle">{d.gate}</text></g>
+      <text x={244} y={130} className={`cv-cond yes${step >= 2 ? ' on' : ''}`}>{d.yesLabel}</text>
+      <text x={244} y={258} className={`cv-cond no${step >= 4 ? ' on' : ''}`}>{d.noLabel}</text>
+      {box(284, 46, d.yes, step >= 2, 'yes')}
+      {box(476, 46, d.then, step >= 3, 'yes')}
+      {box(284, 242, d.no, step >= 4, 'no')}
+    </svg>
+  );
+}
+
+/* the money going in, block by block, with a running total */
+function Stack({ d, step }: { d: Extract<ChapterData, { kind: 'stack' }>; step: number }) {
+  const total = d.segments.reduce((a, s) => a + s.value, 0);
+  const T = 30, B = 40, x = 120, w = 150, hh = H - T - B;
+  let acc = 0;
+  const run = d.segments.slice(0, step + 1).reduce((a, s) => a + s.value, 0);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      <rect x={x} y={T} width={w} height={hh} rx={8} className="cv-track" />
+      {d.segments.map((s, i) => {
+        const h = hh * (s.value / total), y = T + hh - (acc + s.value) / total * hh; acc += s.value;
+        const on = i <= step;
+        return (
+          <g key={s.label} className={`cv-seg cv-seg-${i}${on ? ' on' : ''}`}>
+            <rect x={x} y={on ? y : T + hh} width={w} height={on ? h : 0} />
+            <line x1={x + w + 8} x2={x + w + 34} y1={y + h / 2} y2={y + h / 2} className="cv-tick" />
+            <text x={x + w + 42} y={y + h / 2 - 2} className="cv-node-t">{s.label}</text>
+            <text x={x + w + 42} y={y + h / 2 + 22} className="cv-node-v">{s.show}{s.sub ? `, ${s.sub}` : ''}</text>
+          </g>
+        );
+      })}
+      <text x={x + w / 2} y={T - 8} textAnchor="middle" className="cv-ax">{step >= d.segments.length - 1 ? `${d.totalLabel}, ${d.total}` : `$${Math.round(run * 1000)}k so far`}</text>
+    </svg>
+  );
+}
+
+/* revenue builds year by year */
+function Ramp({ d, step }: { d: Extract<ChapterData, { kind: 'ramp' }>; step: number }) {
+  const L = 20, R = 20, T = 40, B = 46, n = d.years.length, k = d.series.length;
+  const max = Math.max(...d.series.flatMap(s => s.values));
+  const cw = (W - L - R) / n, bw = (cw * 0.7) / k;
+  const upto = d.reveal[Math.min(step, d.reveal.length - 1)];
+  const py = (v: number) => T + (H - T - B) * (1 - v / max);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cv-svg">
+      <line x1={L} x2={W - R} y1={py(0)} y2={py(0)} className="cv-grid" />
+      {d.years.map((y, i) => (
+        <g key={y}>
+          {d.series.map((s, j) => {
+            const on = i <= upto, v = s.values[i];
+            const x = L + i * cw + cw * 0.15 + j * bw;
+            return (
+              <g key={s.name} className={`cv-rb cv-rb-${j}${on ? ' on' : ''}`}>
+                <rect x={x} y={on ? py(v) : py(0)} width={bw - 2} height={on ? py(0) - py(v) : 0} rx={2} />
+                {on && v > 0 && j === 0 && <text x={x + bw / 2} y={py(v) - 8} textAnchor="middle" className="cv-val sm">{d.unit}{v}M</text>}
+              </g>
+            );
+          })}
+          <text x={L + i * cw + cw / 2} y={H - 18} textAnchor="middle" className="cv-ax">Year {y}</text>
+        </g>
+      ))}
+      <g className="cv-key">{d.series.map((s, j) => <g key={s.name} transform={`translate(${L + j * 200},10)`}><rect width={12} height={12} rx={3} className={`cv-rb-k cv-rb-${j}`} /><text x={18} y={11} className="cv-ax">{s.name}</text></g>)}</g>
+    </svg>
+  );
+}

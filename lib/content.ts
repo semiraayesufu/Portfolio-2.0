@@ -107,7 +107,7 @@ export const voices = [
 ];
 
 export const passions = [
-  { topic: 'Applied AI', line: 'Making people, products and workforces ten times more productive' },
+  { topic: 'Applied AI', line: 'Making people, products and workforces ten times more effective' },
   { topic: 'Venture capital', line: 'Backing female founders who solve the everyday problems women face' },
   { topic: 'Health tech', line: 'Using technology to widen access to care and unlock medical breakthroughs' },
   { topic: 'Borderless payments', line: 'Infrastructure that lets anyone, anywhere, sell to the world' },
@@ -195,6 +195,7 @@ export const articles = [
 export type Talk = { year: string; title: string; host: string };
 
 export const talks: Talk[] = [
+  { year: '2026', title: 'Your Marketing Career in the AI Era', host: 'Guest lecture, Kelley School of Business' },
   { year: '2025', title: 'Resume and LinkedIn Optimization', host: 'Women TechMakers × Path4Her' },
   { year: '2025', title: 'Breaking Into the UI/UX Industry: Career Paths and Growth Strategies', host: 'Haut Institute' },
   { year: '2025', title: 'Personal Finance: Halal Edition', host: 'Beyond the Stereotypes' },
@@ -266,4 +267,61 @@ export const projects: Project[] = [
   { org: 'Show Love', title: 'Providing African creators an easy way to receive support', area: 'Products', kind: 'Product strategy', hue: 'green', href: '/projects/show-love/', year: '2024', image: '/assets/projects/showlove.webp', ar: '1400 / 1050', bg: '#B04A74,#F4C2A8,#E88AA6' },
   { org: 'Cogenthubcx.ai', title: 'Designing an AI sales intelligence tool for health insurance', area: 'Applied AI', kind: 'AI product management', hue: 'violet', href: '/projects/cogenthub/', year: '2026', ar: '4 / 5', bg: '#06072E,#2B36D9,#7A5CFF', mesh: true },
   { org: 'DigiLink', title: 'Transforming public service delivery through design', area: 'Strategy', kind: 'Digital transformation', hue: 'sun', href: '/projects/digilink/', year: '2023', image: '/assets/projects/digilink.webp', ar: '1400 / 864', bg: '#C98F00,#E9D38A,#4D7A5A' },
+];
+
+/* Resources: free tools, templates and Path4Her. Shown in full on /resources and as a preview on the home page. */
+const SKILLS = 'https://github.com/semiraayesufu/AI-Workflows/tree/main';
+export type Resource = { name: string; type: string; body: string; href: string; cta: string; price?: string };
+export const resourceGroups: { id: string; title: string; kicker: string; blurb: string; items: Resource[] }[] = [
+  {
+    id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
+    blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
+    items: [
+      { name: 'Deck builder', type: 'Claude skill', body: 'Builds decks on the Minto Pyramid Principle. The answer comes first, action titles carry the argument on their own and every number has a source.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Editorial design', type: 'Claude skill', body: 'Gives pages, posters and slides a magazine feel, with type-led layouts, one accent colour and small editorial details in place of the default AI look.', href: `${SKILLS}/editorial-design`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth or data story into a scroll animation for your website. It picks the right visual for your numbers and exports a GIF for your deck.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of updates and metrics into an executive-level summary for key stakeholders. It covers what moved, why it matters and what needs a decision.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
+      { name: 'File cleanup', type: 'Claude skill', body: 'Organises Notion, Google Drive and computer folders in one pass, with clear names, the right folders, duplicates flagged and admin documents backed up.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
+    ],
+  },
+  {
+    id: 'templates', kicker: 'Notion templates and playbooks', title: 'Templates and playbooks',
+    blurb: 'The planners and trackers I built for exams, travel and recruiting, plus The MBA Playbook, my business school toolkit in one place.',
+    items: [
+      { name: 'GRE weekly planner', type: 'Notion template', body: 'A week-by-week study plan that balances quant, verbal and practice tests around a full schedule.', href: 'https://selar.com/m/semirayesufu', cta: 'Get the template' },
+      { name: 'Umrah travel list', type: 'Google Docs checklist', body: 'Everything a woman needs to prepare and pack for Umrah, from travel documents to what to wear.', href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list', price: 'Free' },
+      { name: 'Coffee chat tracker', type: 'Notion template', body: 'Track who you met, what you learned and when to follow up, turning conversations into referrals.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
+      { name: 'Job search tracker', type: 'Notion template', body: 'Every application, stage and deadline in one view, with notes for each interview.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
+      { name: 'The MBA Playbook', type: 'Website', body: '75 business tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.', href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook', price: 'Free' },
+    ],
+  },
+  {
+    id: 'path4her', kicker: 'Community', title: 'Path4Her',
+    blurb: 'The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.',
+    items: [
+      { name: 'Path4HerHQ newsletter', type: 'Substack', body: 'Programme updates, spotlights on female founders and resources for women building product and tech careers, straight to your inbox.', href: 'https://path4herhq.substack.com/', cta: 'Subscribe', price: 'Free' },
+      { name: 'Path4Her', type: 'Nonprofit', body: 'Workshops, mentoring and school outreach that help young women and girls take their first steps into tech.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her' },
+    ],
+  },
+];
+export const p4hReasons = [
+  { t: 'Learn from women a few steps ahead', d: 'Founders and operators share how they broke in, what they would do again and what they would skip.' },
+  { t: 'Resources you can use this week', d: 'Templates, guides and opportunities picked for women early in their tech careers.' },
+  { t: 'First to hear about programmes', d: 'Subscribers hear about new cohorts, workshops and volunteering roles before anyone else.' },
+];
+
+/* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
+export const speakingTopics = ['Applied AI and marketing', 'Product and design careers', 'Financial literacy for women', 'Women in tech'];
+export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
+export const featuredTalks = [
+  'Your Marketing Career in the AI Era',
+  'Personal Finance: Halal Edition',
+  'Resume and LinkedIn Optimization',
+  'How to Manage your Finance as a Creator',
+  'Remote Work and Digital Nomadism',
+  'Financial Literacy for Women in Tech',
+  'Key Takeaways from Figma Config 2024',
+  'The Power of Digital Transformation in Gender, Advocacy and Policy',
+  'The Future of UI/UX Design: Trends and Predictions',
+  'How Product Designers Can Earn Extra Money Selling Digital Products',
 ];

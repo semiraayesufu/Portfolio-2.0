@@ -27,7 +27,6 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
         <div>
           <p className="ct-label">Email</p>
           <a className="ct-mail" href={`mailto:${site.email}`}>{site.email}</a>
-          <a className="ct-cv" href={site.resume} target="_blank" rel="noopener">View CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
         </div>
         <div>
           <p className="ct-label">What I do</p>

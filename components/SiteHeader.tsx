@@ -2,14 +2,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
-import { site } from '@/lib/content';
 
 const links: { href: string; label: string; external?: boolean }[] = [
-  { href: '/#work', label: 'Projects' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '#contact', label: 'Contact', external: true },
   { href: '/fun/', label: 'Fun' },
-  { href: site.resume, label: 'CV', external: true },
 ];
 
 export default function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
@@ -37,7 +36,7 @@ export default function SiteHeader({ home = false, current }: { home?: boolean; 
           <span className="nav-links" id="nav-links">
             {links.map(l => (
               l.external
-                ? <a key={l.label} href={l.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}>{l.label}</a>
+                ? <a key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
                 : <Link key={l.label} href={l.href} onClick={() => setOpen(false)} aria-current={!home && l.label === (current ?? 'About') ? 'page' : undefined}>{l.label}</Link>
             ))}
           </span>

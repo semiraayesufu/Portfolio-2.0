@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import Fun from '@/components/Fun';
-import Footer from '@/components/Footer';
+import SiteFooter from '@/components/SiteFooter';
 
 export const metadata: Metadata = { title: 'Fun with Semira Yesufu', alternates: { canonical: '/fun/' } };
 
@@ -12,8 +12,8 @@ export default function FunPage() {
       <main id="main" className="ct-page">
         <div className="wrap">
           <Fun />
-          <Footer />
         </div>
+        <SiteFooter />
       </main>
     </>
   );

@@ -1,5 +1,5 @@
 'use client';
-/* Jesa AI: the Kelley AI PM Hackathon as five teams of four, ending on the win.
+/* Jesa AI: the Kelley AI PM Hackathon as five teams, ours of three (me, Jeff and Sam) and four of four, ending on the win.
    Our team brightens, builds Jesa, then a podium rises and a classic championship cup settles above it.
    In Jesa AI's own violet-to-cyan. Reduced motion shows the finished picture. */
 import { useEffect, useRef, useState } from 'react';
@@ -10,11 +10,11 @@ const cards = [
   <>MBA students juggle recruiting, leadership and coursework. Many turn to AI to <b>summarise readings just to keep up</b>.</>,
   <>AI helps them read faster, but rarely helps them understand, retain or apply what they read. We framed this as a <b>knowledge assimilation problem</b>.</>,
   <>Ten student interviews confirmed it, and benchmarking revealed a gap. ChatGPT, NotebookLM and Quizlet each solved one piece, but <b>none combined grounded answers, adaptive learning and multimodal study</b>.</>,
-  <>Twenty of us entered the Kelley AI PM Hackathon, in <b>five teams of four</b>.</>,
+  <>Nineteen of us entered the Kelley AI PM Hackathon in five teams. The others had four people. <b>Mine had three</b>, me, Jeff and Sam.</>,
   <>My team built <b>Jesa AI</b> around two bets. RAG grounds every answer in the student’s own materials, and adaptive difficulty keeps each quiz at the right level.</>,
 ];
 const final = <>Jesa AI <b>won the Kelley AI PM Hackathon</b>, 2025.</>;
-const summary = 'MBA students juggle recruiting, leadership and coursework, and many turn to AI to summarise readings just to keep up. AI helps them read faster, but rarely helps them understand, retain or apply what they read. We framed this as a knowledge assimilation problem. Ten student interviews confirmed it, and benchmarking showed that ChatGPT, NotebookLM and Quizlet each solved one piece, but none combined grounded answers, adaptive learning and multimodal study. Twenty people entered the Kelley AI PM Hackathon in five teams of four. My team built Jesa AI around two bets, grounding every answer in the student’s own materials with RAG and keeping each quiz at the right level with adaptive difficulty. Jesa AI won the Kelley AI PM Hackathon in 2025.';
+const summary = 'MBA students juggle recruiting, leadership and coursework, and many turn to AI to summarise readings just to keep up. AI helps them read faster, but rarely helps them understand, retain or apply what they read. We framed this as a knowledge assimilation problem. Ten student interviews confirmed it, and benchmarking showed that ChatGPT, NotebookLM and Quizlet each solved one piece, but none combined grounded answers, adaptive learning and multimodal study. Nineteen people entered the Kelley AI PM Hackathon in five teams. The others had four people, and mine had three, me, Jeff and Sam. We built Jesa AI around two bets, grounding every answer in the student’s own materials with RAG and keeping each quiz at the right level with adaptive difficulty. Jesa AI won the Kelley AI PM Hackathon in 2025.';
 
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
@@ -152,9 +152,11 @@ export default function TrophyStory() {
           ctx.strokeStyle = rgba(cya, 0.5 * win); ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(cx - pw / 2, groundY + fig * 0.62 - ph); ctx.lineTo(cx + pw / 2, groundY + fig * 0.62 - ph); ctx.stroke();
         }
-        for (let k = 0; k < PER; k++) {
-          const col = k % 2, row = Math.floor(k / 2);
-          const x = cx + (col - 0.5) * fig * 0.95 + (row ? fig * 0.48 : 0) - fig * 0.24;
+        const per = ours ? 3 : PER;
+        for (let k = 0; k < per; k++) {
+          const col = k % 2, row = ours ? 0 : Math.floor(k / 2);
+          /* our team of three stands in one row, each named */
+          const x = ours ? cx + (k - 1) * fig * 0.85 : cx + (col - 0.5) * fig * 0.95 + (row ? fig * 0.48 : 0) - fig * 0.24;
           const y = groundY - row * fig * 0.55 - lift;
           const appear = Math.min(1, enter * 1.4 - t * 0.08);
           if (appear <= 0) continue;
@@ -163,6 +165,11 @@ export default function TrophyStory() {
           const c = ours ? mixc(ink, mixc(vio, cya, k / 3), focus) : ink;
           ctx.fillStyle = rgba(c, ours ? Math.max(a, focus * 0.95) : a);
           person(x, y, fig);
+          if (ours && focus > 0.4 && win < 0.5) {
+            ctx.fillStyle = rgba(ink, Math.min(1, (focus - 0.4) * 2.5) * (1 - win * 2));
+            ctx.font = `${mobile ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`; ctx.textAlign = 'center';
+            ctx.fillText(['Jeff', 'Me', 'Sam'][k], x, y + fig * 0.95);
+          }
         }
         if (ours && build > 0) card(cx, groundY - fig * 1.9 - lift, fig * 0.6 * (0.8 + 0.2 * build), build * (1 - win));
         if (ours && win > 0) { const ts = fig * (mobile ? 1.7 : 2.1); trophy(cx, groundY - fig * 1.35 - ts * 0.6 - lift - (1 - win) * 30, ts, win, win); }
@@ -210,7 +217,7 @@ export default function TrophyStory() {
         <canvas ref={canvas} className="dg-canvas" />
         <div className="dg-count">
           <b>{p >= 0.82 ? '1st' : '5'}</b>
-          <span>{p >= 0.82 ? 'place, out of five teams' : 'teams, 20 people'}</span>
+          <span>{p >= 0.82 ? 'place, out of five teams' : 'teams, 19 people'}</span>
         </div>
         <div className="dg-axis">
           <span>Kick-off</span>

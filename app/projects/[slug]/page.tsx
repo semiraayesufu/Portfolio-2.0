@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
-import Footer from '@/components/Footer';
+import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import CaseBody from '@/components/CaseBody';
 import LockedCase from '@/components/LockedCase';
@@ -59,7 +59,7 @@ export default async function CasePage({ params }: Props) {
             </span>
           </Link>
         </div>
-        <div className="cs-col"><Footer /></div>
+        <SiteFooter />
       </main>
     </>
   );

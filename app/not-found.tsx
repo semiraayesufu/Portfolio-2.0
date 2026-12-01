@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
-import Footer from '@/components/Footer';
+import SiteFooter from '@/components/SiteFooter';
 
 export const metadata = { title: 'Page not found' };
 
@@ -13,8 +13,8 @@ export default function NotFound() {
           <h1 className="ct-head">Page not found</h1>
           <p className="ct-lede">This page has moved or never existed. Head back home to explore my work.</p>
           <p><Link href="/" className="ct-cv">Back to home</Link></p>
-          <Footer />
         </div>
+        <SiteFooter />
       </main>
     </>
   );

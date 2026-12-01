@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
-import Footer from '@/components/Footer';
+import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
-import { fellowships, hobbies, passions, reads, screen, site } from '@/lib/content';
+import { fellowships, hobbies, passions, reads, screen, site, talks, speakingTopics, featuredTalks, pressKit } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'About Semira Yesufu',
@@ -92,23 +92,45 @@ export default function About() {
           </section>
         </div>
 
+        {/* speaking: topics, the press kit and a short list of standout talks */}
+        <div className="wrap">
+          <section className="ab3-sec ab5-ruled" aria-labelledby="speak-h">
+            <div className="arch">
+              <div className="arch-intro">
+                <p className="ab3-k"><span className="hl">Speaking</span></p>
+                <h2 id="speak-h" className="arch-title">On stage and in the classroom</h2>
+                <p className="arch-blurb">I’ve given {talks.length} talks since 2022, at universities, conferences and community events across Africa and the US.</p>
+                <ul className="sp-topics">{speakingTopics.map(t => <li key={t}>{t}</li>)}</ul>
+                <a className="arch-link wr-more" href={pressKit} target="_blank" rel="noopener">Press kit, bio and headshots <svg className="wr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
+              </div>
+              <div>
+                <ul className="arch-list">
+                  {featuredTalks.map(n => talks.find(t => t.title === n)!).map(t => (
+                    <li key={t.title} className="arch-row">
+                      <div className="arch-head wr-head sp-row">
+                        <span className="arch-name">{t.title}</span>
+                        <span className="arch-what">{t.host}</span>
+                        <span className="arch-tag">{t.year}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
         {/* travel, after dnbls.com: a full-width banner, then places */}
         <section aria-labelledby="travel-h">
           <div className="ab3-banner">
             <div className="wrap">
-              <p className="ab3-banner-k" id="travel-h">Travel</p>
+              <p className="ab3-banner-k" id="travel-h"><span className="hl">Travel</span></p>
               <p className="ab3-banner-t">I travel for the people, the food and the stories. Every city adds a new way of seeing the world.</p>
             </div>
           </div>
           <div className="wrap"><Places /></div>
         </section>
-
-        <div className="wrap">
-          <div className="pn" style={{ paddingTop: 24 }}>
-            <Link className="next solo" href="/#work"><div><span className="kick">Next</span><b>Selected projects</b></div><span className="arrow"><Arrow /></span></Link>
-          </div>
-          <Footer />
-        </div>
+        <SiteFooter />
       </main>
     </>
   );

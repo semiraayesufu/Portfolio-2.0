@@ -13,7 +13,7 @@ const bgVars = (bg?: string) => {
 
 const AREAS: ('All' | Area)[] = ['All', 'Applied AI', 'Products', 'Strategy'];
 
-export default function Projects() {
+export default function Projects({ full = false }: { full?: boolean }) {
   const [area, setArea] = useState<'All' | Area>('All');
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
@@ -31,7 +31,7 @@ export default function Projects() {
     .filter(p => area === 'All' || p.area === area)
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
   /* the full list shows only a few until "View more"; filters and search always show every match */
-  const capped = area === 'All' && !needle && !all && matches.length > LIMIT;
+  const capped = !full && area === 'All' && !needle && !all && matches.length > LIMIT;
   const list = capped ? matches.slice(0, LIMIT) : matches;
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
@@ -64,7 +64,7 @@ export default function Projects() {
 
   return (
     <div className="projects">
-      <h2 className="proj-heading">Selected projects</h2>
+      {!full && <h2 className="proj-heading">Selected projects</h2>}
       <div className={`pbar${searching ? ' is-search' : ''}`}>
         <div className="pbar-tabs" role="group" aria-label="Filter projects">
           {AREAS.map(a => (
@@ -110,7 +110,7 @@ export default function Projects() {
       </div>
       {capped && (
         <div className="proj-more">
-          <button type="button" className="fun-btn ghost" onClick={() => setAll(true)}>View all {matches.length} projects</button>
+          <Link className="fun-btn ghost" href="/projects/">View all {projects.length} projects</Link>
         </div>
       )}
       <div className="card-tag" ref={tag} aria-hidden="true" />
