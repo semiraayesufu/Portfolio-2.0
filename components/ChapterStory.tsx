@@ -5,6 +5,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Num = { label: string; value: number; show: string; sub?: string };
+/* one scene of a units opener: the same squares either fill a grid (lit ones in colour, flat or tilted)
+   or regroup into labelled stacks */
+type Tone = 'a' | 'mute' | 'bad' | 'ghost';
+export type Scene = { big?: string; tilt?: boolean; grid?: { lit: number; tone: Tone }; groups?: { label: string; value: string; parts: { n: number; tone: Tone }[] }[] };
 export type ChapterData =
   | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
@@ -15,6 +19,7 @@ export type ChapterData =
   | { kind: 'stack'; segments: Num[]; total: string; totalLabel: string }
   | { kind: 'story'; panels: { kicker: string; value: string; line: string }[] }
   | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
+  | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -47,13 +52,16 @@ function ChapterScroll({ c }: { c: Chapter }) {
     steps.current.forEach(s => s && io.observe(s));
     return () => io.disconnect();
   }, []);
+  const units = c.data.kind === 'units';
   return (
-    <figure className={`chs chs-${c.tone}`} aria-label={c.title}>
+    <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}`} aria-label={c.title}>
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
         <div className="chap-vis"><Visual d={c.data} step={step} /></div>
-        <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>
+        {units
+          ? <div className="chap-ruler">{c.steps.map((_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
+          : <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>}
       </div>
       <div className="chap-steps" aria-hidden="true">
         {c.steps.map((s, i) => (
@@ -79,6 +87,7 @@ function Visual({ d, step }: { d: ChapterData; step: number }) {
     case 'stack': return <Stack d={d} step={step} />;
     case 'ramp': return <Ramp d={d} step={step} />;
     case 'story': return <Story d={d} step={step} />;
+    case 'units': return <Units d={d} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
 }
@@ -327,5 +336,52 @@ function Squares({ d }: { d: Extract<ChapterData, { kind: 'squares' }> }) {
       })}
       <text x={S + 78} y={y0 + 40} className="cv-cap">{d.ratio}</text>
     </svg>
+  );
+}
+
+/* after visualrambling.space: one set of squares that morphs scene to scene, so the reader
+   watches the same material become each new figure */
+const UW = 640, UH = 360, CELL = 13, GAP = 3;
+function Units({ d, step }: { d: Extract<ChapterData, { kind: 'units' }>; step: number }) {
+  const sc = d.scenes[Math.min(step, d.scenes.length - 1)];
+  const P = CELL + GAP;
+  type C = { x: number; y: number; tone: Tone; on: boolean };
+  const cells: C[] = [];
+  const labels: { x: number; top: number; base: number; label: string; value: string }[] = [];
+  if (sc.groups) {
+    const w = 6, gw = w * P, gap = 34;
+    const total = sc.groups.length * gw + (sc.groups.length - 1) * gap;
+    const x0 = (UW - total) / 2, base = UH - 56;
+    sc.groups.forEach((g, gi) => {
+      const gx = x0 + gi * (gw + gap);
+      let k = 0;
+      g.parts.forEach(pt => { for (let j = 0; j < pt.n; j++, k++) cells.push({ x: gx + (k % w) * P, y: base - (Math.floor(k / w) + 1) * P, tone: pt.tone, on: true }); });
+      labels.push({ x: gx + gw / 2, top: base - Math.ceil(k / w) * P, base, label: g.label, value: g.value });
+    });
+  } else {
+    const cols = 24, rows = Math.ceil(d.n / cols), x0 = (UW - cols * P) / 2, y0 = (UH - rows * P) / 2;
+    for (let i = 0; i < d.n; i++) {
+      const on = !!sc.grid && i < sc.grid.lit;
+      cells.push({ x: x0 + (i % cols) * P, y: y0 + Math.floor(i / cols) * P, tone: on ? sc.grid!.tone : 'ghost', on: true });
+    }
+  }
+  /* squares a scene does not use gather in the middle and fade out */
+  while (cells.length < d.n) cells.push({ x: UW / 2, y: UH / 2, tone: 'ghost', on: false });
+  return (
+    <div className="cu">
+      <div className={`cu-plane${sc.tilt ? ' tilt' : ''}`}>
+        {cells.map((c, i) => (
+          <i key={i} className={`cu-c t-${c.tone}${c.on ? '' : ' off'}`}
+            style={{ left: `${(c.x / UW) * 100}%`, top: `${(c.y / UH) * 100}%`, transitionDelay: `${(i % 60) * 6}ms` }} />
+        ))}
+      </div>
+      {labels.map(l => (
+        <div key={l.label} className="cu-lab" style={{ left: `${(l.x / UW) * 100}%`, top: `${(l.base / UH) * 100}%` }}>{l.label}</div>
+      ))}
+      {labels.map(l => (
+        <div key={l.label + 'v'} className="cu-val" style={{ left: `${(l.x / UW) * 100}%`, top: `${(l.top / UH) * 100}%` }}>{l.value}</div>
+      ))}
+      {d.scenes.map((x, i) => x.big && <p key={i} className={`cu-big${i === step ? ' on' : ''}`}>{x.big}</p>)}
+    </div>
   );
 }

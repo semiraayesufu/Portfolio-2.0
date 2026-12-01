@@ -2325,3 +2325,40 @@ html body .cs-ms-b{margin:0;font-size:var(--t-label);line-height:1.45;color:var(
   .cs-ms-i{padding:0 0 16px}.cs-ms-mark{display:none}
   .cs-rs-row{grid-template-columns:minmax(0,1fr)}.cs-rs-note{grid-column:1}
 }
+/* units openers, after visualrambling.space: full-width stage, morphing squares, caption chips and a tick ruler */
+.chs-units{width:100vw;margin-left:calc(50% - 50vw);z-index:3}
+.chs-units .chap-stage{background:var(--bg);padding:12px max(16px,env(safe-area-inset-right,0px)) 0;align-items:center}
+.chs-units .chap-t{align-self:center}
+.chs-units .chap-vis{max-height:none;flex:1;width:min(1100px,100%);display:flex;align-items:center}
+.cu{position:relative;width:100%;aspect-ratio:640/360;max-height:calc(100svh - 190px);margin:0 auto;perspective:1400px}
+.cu-plane{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.65,0,.2,1)}
+.cu-plane.tilt{transform:rotateX(52deg) rotateZ(-32deg) scale(1.05)}
+.cu-c{position:absolute;width:calc(13 / 640 * 100%);aspect-ratio:1;border-radius:2px;transition:left 1s cubic-bezier(.65,0,.2,1),top 1s cubic-bezier(.65,0,.2,1),background-color .6s,opacity .6s,transform .6s}
+.cu-c.t-a{background:var(--a)}
+.cu-c.t-mute{background:color-mix(in srgb,var(--ink) 42%,transparent)}
+.cu-c.t-bad{background:#E5484D}
+.cu-c.t-ghost{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.cu-c.off{opacity:0;transform:scale(.2)}
+.cu-lab,.cu-val{position:absolute;transform:translate(-50%,0);white-space:nowrap;text-align:center;animation:cu-in .6s .7s both}
+.cu-lab{margin-top:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cu-val{transform:translate(-50%,-130%);font-family:var(--f-display);font-size:clamp(16px,2vw,24px);color:var(--ink)}
+@keyframes cu-in{from{opacity:0}to{opacity:1}}
+.cu-big{position:absolute;left:0;top:0;margin:0;font-family:var(--f-display);font-size:clamp(34px,6vw,84px);line-height:1;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s;pointer-events:none}
+.cu-big.on{opacity:1;transform:none}
+.chap-ruler{display:flex;gap:6px;justify-content:center;padding:6px 0 14px}
+.chap-ruler i{width:2px;height:12px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .3s,height .3s}
+.chap-ruler i.on{background:var(--ink)}
+.chs-units .chap-steps{display:flex;flex-direction:column;align-items:center}
+html body .chs-units .chap-card{display:inline;max-width:none;padding:3px 8px;border:0;border-radius:0;background:var(--ink);color:var(--bg);backdrop-filter:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-size:var(--t-sub);line-height:1.75;opacity:.5;transition:opacity .3s}
+html body .chs-units .chap-card.on{opacity:1}
+.chs-units .chap-card b{color:var(--a)}
+.chs-units .chap-step{width:min(560px,calc(100% - 32px));text-align:left}
+/* the ask tiles and the milestones need room, so they stack */
+.cs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-ms-line{grid-template-columns:minmax(0,1fr)!important;border-left:2px solid #3AB587;margin-left:6px!important;padding-left:24px!important}
+.cs-ms-i{display:grid;grid-template-columns:90px minmax(0,1fr);gap:2px 16px;padding:0 0 18px!important}
+.cs-ms-i .cs-ms-when{grid-row:span 2;margin:4px 0 0}
+.cs-ms-mark{position:absolute!important;left:-32px;top:6px;height:0!important;margin:0!important;background:none!important;display:block!important}
+@media (max-width:700px){.cs-ms-i{grid-template-columns:minmax(0,1fr)}.cs-ms-i .cs-ms-when{grid-row:auto}.cu-lab{font-size:10px}}
+.chs-units{overflow-x:clip}
+html body .chs-units .chap-card b{color:#111;background:var(--a);padding:0 3px}
