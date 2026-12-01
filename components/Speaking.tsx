@@ -1,0 +1,26 @@
+/* Speaking: five standout talks, the press kit and every talk in a dialog */
+import TalksDialog from '@/components/TalksDialog';
+import { talks, featuredTalks, pressKit } from '@/lib/content';
+
+export default function Speaking() {
+  return (
+    <section className="ab3-sec ab5-ruled" aria-labelledby="speak-h">
+    <div className="arch">
+      <div className="arch-intro">
+        <p className="ab3-k"><span className="hl hl-pink">Speaking</span></p>
+        <h2 id="speak-h" className="arch-title sp-h">A committed<br />yapper</h2>
+        <p className="arch-blurb">I’ve given 30+ talks since 2022, at universities, conferences and community events across Africa and the US.</p>
+        <p className="arch-blurb">For my bio and speaker headshots, see my <a className="sp-link" href={pressKit} target="_blank" rel="noopener">press kit</a>.</p>
+      </div>
+      <div>
+        <ul className="sp-list">
+          {featuredTalks.map(n => talks.find(t => t.title === n)!).map(t => (
+            <li key={t.title} className="sp-item"><span className="sp-title">{t.title}</span><span className="sp-meta">{t.host}, {t.year}</span></li>
+          ))}
+        </ul>
+        <TalksDialog talks={talks} />
+      </div>
+    </div>
+          </section>
+  );
+}
