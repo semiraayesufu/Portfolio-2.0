@@ -8,9 +8,9 @@ type Num = { label: string; value: number; show: string; sub?: string };
 /* one scene of a units opener: the same squares either fill a grid (lit ones in colour, flat or tilted)
    or regroup into labelled stacks */
 type Tone = 'a' | 'mute' | 'bad' | 'ghost';
-export type Scene = { big?: string; tilt?: boolean; grid?: { lit: number; tone: Tone }; groups?: { label: string; value: string; parts: { n: number; tone: Tone }[] }[] };
+export type Scene = { axis?: string; big?: string; tilt?: boolean; grid?: { lit: number; tone: Tone }; groups?: { label: string; value: string; parts: { n: number; tone: Tone }[] }[] };
 /* one scene of a tracked opener: where the marker sits on the dotted axes, its tag and the chip under it */
-export type Track = { x: number; z: number; tag: string; chip: string; big?: string; gate?: { x: number; label: string }; sites?: number; orbit?: boolean; ghost?: boolean };
+export type Track = { axis?: string; x: number; z: number; tag: string; chip?: string; big?: string; gate?: { x: number; label: string }; sites?: number; orbit?: boolean; ghost?: boolean };
 export type ChapterData =
   | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
@@ -23,6 +23,7 @@ export type ChapterData =
   | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
   | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'track'; scenes: Track[] }
+  | { kind: 'scorecard'; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean }[]; verdict: string; sub: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -92,6 +93,7 @@ function Visual({ d, step }: { d: ChapterData; step: number }) {
     case 'story': return <Story d={d} step={step} />;
     case 'units': return <Units d={d} step={step} />;
     case 'track': return <TrackScene d={d} step={step} />;
+    case 'scorecard': return <Scorecard d={d} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
 }
@@ -353,7 +355,8 @@ function Units({ d, step }: { d: Extract<ChapterData, { kind: 'units' }>; step: 
   const cells: C[] = [];
   const labels: { x: number; top: number; base: number; label: string; value: string }[] = [];
   if (sc.groups) {
-    const w = 6, gw = w * P, gap = 34;
+    const most = Math.max(...sc.groups.map(g => g.parts.reduce((a, x) => a + x.n, 0)));
+    const w = most > 100 ? 9 : 6, gw = w * P, gap = 34;
     const total = sc.groups.length * gw + (sc.groups.length - 1) * gap;
     const x0 = (UW - total) / 2, base = UH - 56;
     sc.groups.forEach((g, gi) => {
@@ -385,7 +388,7 @@ function Units({ d, step }: { d: Extract<ChapterData, { kind: 'units' }>; step: 
       {labels.map(l => (
         <div key={l.label + 'v'} className="cu-val" style={{ left: `${(l.x / UW) * 100}%`, top: `${(l.top / UH) * 100}%` }}>{l.value}</div>
       ))}
-      {d.scenes.map((x, i) => x.big && <p key={i} className={`cu-big${i === step ? ' on' : ''}`}>{x.big}</p>)}
+      {d.scenes.map((x, i) => x.axis && <p key={i} className={`cu-axis${i === step ? ' on' : ''}`}>{x.axis}</p>)}
     </div>
   );
 }
@@ -403,23 +406,51 @@ function TrackScene({ d, step }: { d: Extract<ChapterData, { kind: 'track' }>; s
   const cube = (k: number) => `M0,${-k} L${k * c30},${-k / 2} L0,0 L${-k * c30},${-k / 2} Z`;
   const side = (k: number, dir: 1 | -1) => `M0,0 L${dir * k * c30},${-k / 2} L${dir * k * c30},${k / 2} L0,${k} Z`;
   return (
-    <div className="ct">
+    <div className="trk">
       <svg viewBox="0 0 640 360" className="cv-svg">
-        <line x1={O.x} y1={O.y + 60} x2={O.x} y2={14} className="ct-axis" />
-        <line x1={pt(-2, 0).x} y1={pt(-2, 0).y} x2={pt(14, 0).x} y2={pt(14, 0).y} className="ct-axis" />
-        <line x1={O.x - 150} y1={O.y - 86} x2={O.x + 150} y2={O.y + 86} className="ct-axis faint" />
-        {sc.gate && (() => { const g = pt(sc.gate.x, 0); return <g className="ct-gate"><line x1={g.x} y1={g.y + 16} x2={g.x} y2={g.y - 70} /><text x={g.x - 8} y={g.y + 30} textAnchor="end">{sc.gate.label}</text></g>; })()}
-        {peak.map((p, k) => <g key={k} className="ct-ghost" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(14)} /><path d={side(14, -1)} /><path d={side(14, 1)} /></g>)}
-        <polyline points={trail.map(p => `${p.x},${p.y}`).join(' ')} className="ct-trail" />
-        {sc.orbit && <ellipse cx={at.x} cy={at.y} rx={70} ry={30} className="ct-orbit" />}
-        {Array.from({ length: sc.sites ?? 0 }).map((_, k) => { const p = pt(sc.x - 2.4 - k * 1.8, 0); p.y += 26; return <g key={k} className="ct-site" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(8)} /><path d={side(8, -1)} /><path d={side(8, 1)} /></g>; })}
-        <g className="ct-obj" style={{ transform: `translate(${at.x}px,${at.y}px)` }}>
+        <line x1={O.x} y1={O.y + 60} x2={O.x} y2={14} className="trk-axis" />
+        <text x={O.x - 10} y={24} textAnchor="end" className="trk-ax-t">Market size ↑</text>
+        <text x={pt(4, 0).x} y={pt(4, 0).y + 30} textAnchor="middle" className="trk-ax-t">Months →</text>
+        {i >= 1 && <g className="trk-tick"><line x1={O.x - 6} x2={O.x + 6} y1={pt(0, 10).y} y2={pt(0, 10).y} /><text x={O.x - 12} y={pt(0, 10).y + 4} textAnchor="end">$17.8B pitched</text></g>}
+        {i >= 2 && <g className="trk-tick"><line x1={O.x - 6} x2={O.x + 6} y1={pt(0, 0.46).y} y2={pt(0, 0.46).y} /><text x={O.x - 12} y={pt(0, 0.46).y + 4} textAnchor="end">$820M real</text></g>}
+        <line x1={pt(-2, 0).x} y1={pt(-2, 0).y} x2={pt(14, 0).x} y2={pt(14, 0).y} className="trk-axis" />
+        
+        {sc.gate && (() => { const g = pt(sc.gate.x, 0); return <g className="trk-gate"><line x1={g.x} y1={g.y + 16} x2={g.x} y2={g.y - 70} /><text x={g.x} y={g.y - 80} textAnchor="middle">{sc.gate.label}</text></g>; })()}
+        {peak.map((p, k) => <g key={k} className="trk-ghost" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(14)} /><path d={side(14, -1)} /><path d={side(14, 1)} /></g>)}
+        <polyline points={trail.map(p => `${p.x},${p.y}`).join(' ')} className="trk-trail" />
+        {sc.orbit && <ellipse cx={at.x} cy={at.y} rx={70} ry={30} className="trk-orbit" />}
+        {Array.from({ length: sc.sites ?? 0 }).map((_, k) => { const p = pt(sc.x - 2.4 - k * 1.8, 0); p.y += 26; return <g key={k} className="trk-site" style={{ transform: `translate(${p.x}px,${p.y}px)` }}><path d={cube(8)} /><path d={side(8, -1)} /><path d={side(8, 1)} /></g>; })}
+        {(sc.sites ?? 0) > 0 && (() => { const p = pt(sc.x - 3.3, 0); return <text x={p.x} y={p.y + 58} textAnchor="middle" className="trk-ax-t">Pilot sites</text>; })()}
+        <g className="trk-obj" style={{ transform: `translate(${at.x}px,${at.y}px)` }}>
           <path d={cube(16)} className="top" /><path d={side(16, -1)} className="l" /><path d={side(16, 1)} className="r" />
-          <g transform="translate(14,-40)"><rect width={Math.max(46, sc.tag.length * 9.5 + 16)} height={26} className="ct-tag" /><text x={8} y={18} className="ct-tag-t">{sc.tag}</text></g>
+          <g transform="translate(14,-40)"><rect width={Math.max(46, sc.tag.length * 9.5 + 16)} height={26} className="trk-tag" /><text x={8} y={18} className="trk-tag-t">{sc.tag}</text></g>
         </g>
       </svg>
-      {d.scenes.map((x, k) => <p key={k} className={`ct-chip${k === i ? ' on' : ''}`}>{x.chip}</p>)}
-      {d.scenes.map((x, k) => x.big && <p key={'b' + k} className={`cu-big${k === step ? ' on' : ''}`}>{x.big}</p>)}
+      {d.scenes.map((x, k) => x.axis && <p key={k} className={`cu-axis${k === i ? ' on' : ''}`}>{x.axis}</p>)}
+    </div>
+  );
+}
+
+/* the investment committee's questions, one row per card: what the founders pitched,
+   what the diligence found, both drawn to the same scale, and a verdict */
+function Scorecard({ d, step }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number }) {
+  const done = step > d.rows.length;
+  return (
+    <div className="sc">
+      <p className="sc-ask">{d.ask}</p>
+      <div className="sc-row sc-head"><span>Question</span><span>They pitched</span><span>We found</span><span>Verdict</span></div>
+      {d.rows.map((r, i) => {
+        const on = step >= i + 1, max = Math.max(r.tv, r.wv) || 1;
+        return (
+          <div key={r.q} className={`sc-row${on ? ' on' : ''}${step === i + 1 ? ' now' : ''}`}>
+            <span className="sc-q">{r.q}</span>
+            <span className="sc-v"><em>{r.they}</em><i className="sc-bar they" style={{ width: on ? `${(r.tv / max) * 100}%` : 0 }} /></span>
+            <span className="sc-v"><em>{r.we}</em><i className={`sc-bar we${r.worse ? ' worse' : ''}`} style={{ width: on ? `${Math.max(2, (r.wv / max) * 100)}%` : 0 }} /></span>
+            <span className="sc-verdict">{r.verdict}</span>
+          </div>
+        );
+      })}
+      <div className={`sc-call${done ? ' on' : ''}`}><b>{d.verdict}</b><span>{d.sub}</span></div>
     </div>
   );
 }
