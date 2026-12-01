@@ -21,6 +21,11 @@ export type Block =
   | { t: 'sizes'; items: { tier: string; value: string; label: string; note: string; share: number }[]; foot?: string }
   | { t: 'ramp'; title: string; years: string[]; stages: string[]; series: { name: string; tone: 'blue' | 'pink' | 'violet' | 'green' | 'sun'; values: number[] }[]; foot?: string }
   | { t: 'callout'; title?: string; items: string[] }
+  | { t: 'tests'; rows: { test: string; guards: string; checks: string; bar: string }[]; must: string[]; lacks: string; foot?: string }
+  | { t: 'reasons'; stats: { label: string; value: string; line: string }[]; title: string; bars: { label: string; value: number; note?: string }[]; read: string }
+  | { t: 'solution'; steps: { title: string; body: string }[]; shots: { src: string; caption: string }[]; read: string }
+  | { t: 'tiles'; items: { label: string; value: string; line: string; pick?: boolean }[] }
+  | { t: 'milestones'; items: { when: string; title: string; body: string }[]; end: { title: string; line: string } }
   | { t: 'dots'; story?: string }
   | { t: 'arch'; name: string }
   | { t: 'quote'; text: string; who: string }
@@ -53,7 +58,7 @@ export const cases: CaseStudy[] = [
     lead: 'jesa',
     name: 'Jesa AI',
     title: 'Turning dense MBA coursework into personalised, adaptive learning',
-    dek: 'As AI product manager, I helped shape Jesa AI, a study copilot that turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. It won the Kelley AI PM Hackathon.',
+    dek: 'As AI product manager, I helped shape Jesa AI, a study copilot that turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. My team won the Kelley AI PM Hackathon.',
     hero: img('cover.png'),
     badge: 'Winner, Kelley AI PM Hackathon 2025',
     meta: [
@@ -785,7 +790,7 @@ export const cases: CaseStudy[] = [
         label: 'Summary',
         heading: 'Our recommendation',
         blocks: [
-          { t: 'chapter', c: {"tone": "heritage", "title": "The case at a glance", "steps": ["**$150k of lab research** comes first. The patent is granted, but nobody has shown it working in real asphalt.", "Roads have to last **at least 15% longer**. Below that, Heritage loses money on every ton.", "Priced on the value it creates, a strong result keeps **$3.52 to $11.12 a ton** after the $7.50 polymer.", "Sales start in Indiana in year 3 and reach **$47.1M a year by year 7**.", "Our call is to **commit in stages**, for $9M to $28M a year of profit if the lab results are strong."], "summary": "Research first for $150k. Roads must last 15% longer. A strong result keeps $3.52 to $11.12 a ton and revenue reaches $47.1M a year by year 7. Commit in stages.", "data": {"kind": "pass", "items": [{"label": "Research", "value": "$150k", "line": "Lab tests before any licence"}, {"label": "The bar", "value": "15%", "line": "Extra road life needed to profit"}, {"label": "Pricing", "value": "$3.52 to $11.12", "line": "Profit a ton at a strong result"}, {"label": "Revenue", "value": "$47.1M", "line": "A year by year 7"}], "verdict": "Commit in stages", "sub": "$9M to $28M a year of profit if the lab results are strong"}} },
+          { t: 'chapter', c: {"tone": "heritage", "title": "The case at a glance", "steps": ["Heritage, a family-owned asphalt company, asked whether to license an **LSU patent** on a polymer that helps roads resist summer rutting and winter cracking.", "The patent is granted, but **nobody has shown it working** in real asphalt. Any money committed now is a bet on results no one has seen.", "I priced the polymer on the value it creates for the buyer. Roads have to last **at least 15% longer**, or Heritage loses money on every ton.", "Clear that bar and the premium pays. A significant or exceptional result keeps **$3.52 to $11.12 a ton** after the $7.50 polymer.", "Sales start in Indiana in year 3 and reach **$47.1M a year by year 7**, across 2.53M tons of premium binder.", "Our call was to **commit in stages**. Fund $150k of lab research first, then pilot and license only if the results clear the bar."], "summary": "Heritage asked whether to license an unproven LSU asphalt patent. Roads must last 15% longer to profit, a strong result keeps $3.52 to $11.12 a ton and revenue reaches $47.1M a year by year 7. We recommended committing in stages, starting with $150k of research.", "data": {"kind": "story", "panels": [{"kicker": "The question", "value": "License it?", "line": "An LSU patent for asphalt that resists rutting and cracking"}, {"kicker": "The catch", "value": "Unproven", "line": "Granted, but never shown working in real asphalt"}, {"kicker": "The bar", "value": "15%", "line": "Extra road life needed before Heritage makes a profit"}, {"kicker": "The upside", "value": "$3.52 to $11.12", "line": "Profit a ton at a significant or exceptional result"}, {"kicker": "The market", "value": "$47.1M", "line": "Revenue a year by year 7, starting in Indiana"}, {"kicker": "Our call", "value": "Commit in stages", "line": "$150k of research first, for $9M to $28M a year of profit upside"}]}} },
           { t: 'p', text: 'We recommended that Heritage fund about $150k of lab research before committing to a licence. The patent is granted, but nobody has shown it working in real asphalt yet. If the lab results show roads lasting at least 15% longer, the opportunity is worth $9M to $28M a year in profit. Below that level, Heritage would lose money on every ton sold.' },
           { t: 'img', src: img('slide-01.png'), alt: 'Title slide, Shape memory polymer asphalt patent evaluation and recommendation, with a close-up of the patent plaque' },
         ],
@@ -816,7 +821,12 @@ export const cases: CaseStudy[] = [
         heading: 'Granted, but not yet proven',
         blocks: [
           { t: 'p', text: 'The patent runs until June 2039 and covers the US only. It lists one inventor, and his spin-out company appears inactive. Four standard lab tests would show whether the polymer works. To be profitable, it has to work at 5 lb of polymer per ton of asphalt or less. Heritage would also need a new supplier for the polymer.' },
-          { t: 'img', src: img('slide-05.png'), caption: 'The four lab tests and the result each needs to reach' },
+          { t: 'tests', rows: [
+            { test: 'MSCR', guards: 'Summer rutting', checks: 'Does it spring back after hot, heavy loading?', bar: '50%+ more recovery' },
+            { test: 'BBR', guards: 'Winter cracking', checks: 'Does it stay flexible in the cold?', bar: '30%+ lower stiffness' },
+            { test: 'Storage', guards: 'Separation', checks: 'Does the polymer stay mixed in a hot tank?', bar: 'Near-zero separation' },
+            { test: 'LAS', guards: 'Fatigue', checks: 'How many load cycles before it cracks?', bar: '3x fatigue life' },
+          ], must: ['Works at 5 lb or less per ton of road', 'Blends with plain or SBS binder', 'Polymer at or below $1.50 per lb'], lacks: 'A supplier of crosslinked cis-polybutadiene. Making it in-house would need capital.', foot: 'Bars measured against standard polymer-modified binder (PG 76-22). Sources: Heritage technical expert, AASHTO T 350, T 313 and TP 101, ASTM D7173.' },
         ],
       },
       {
@@ -845,7 +855,7 @@ export const cases: CaseStudy[] = [
             { tier: 'TAM', value: '$8.3B', label: 'All US asphalt mix a year', note: '443.5M tons', share: 1 },
             { tier: 'SAM', value: '$1.24B', label: 'The 15% that uses modified binder', note: '66.5M tons', share: 0.149 },
             { tier: 'SOM', value: '$47.1M', label: 'What Heritage can reach first', note: '2.53M tons', share: 0.0057 },
-          ], foot: 'Annual premium at the exceptional price of $18.62 a ton. Bars to scale.' },
+          ], foot: 'Annual premium at the exceptional price of $18.62 a ton.' },
           { t: 'h3', text: 'Revenue projection' },
           { t: 'p', text: 'I turned the go-to-market plan into a year-by-year revenue build. Nothing sells while the research and pilot run in years 0 to 2. Sales start in Indiana in year 3, then add neighbouring states, airports and a public-private concession, reaching all 2.53M tons by year 7.' },
 { t: 'chapter', c: {"static": true, "tone": "heritage", "title": "Projected revenue and profit by year", "steps": ["Nothing sells in **years 0 to 2** while the research and road pilot run.", "Sales start in **Indiana in year 3**, about $3.1M of revenue once the state approves the binder.", "Two or three neighbouring states and then airports take revenue to **$19.2M by year 5**.", "A public-private concession and the full market reach **$47.1M a year by year 7**, with $26.7M of profit at an exceptional result and $8.1M at a significant one."], "summary": "Revenue at an exceptional result ramps from zero in years 0 to 2 to $3.1M in year 3, $19.2M in year 5 and $47.1M by year 7. Profit reaches $26.7M, or $8.1M at a significant result.", "data": {"kind": "ramp", "unit": "$", "reveal": [0, 1, 3, 5], "years": ["0 to 2", "3", "4", "5", "6", "7+"], "series": [{"name": "Revenue", "values": [0, 3.1, 9.3, 19.2, 36.4, 47.1]}, {"name": "Profit, exceptional", "values": [0, 1.7, 5.3, 10.9, 20.6, 26.7]}, {"name": "Profit, significant", "values": [0, 0.5, 1.6, 3.3, 6.2, 8.1]}]}} },
@@ -924,7 +934,7 @@ export const cases: CaseStudy[] = [
         label: 'Summary',
         heading: 'A pass today, with a path to yes',
         blocks: [
-          { t: 'chapter', c: {"tone": "elevate", "title": "The case at a glance", "steps": ["The founders pitched a $17.8B market. My bottom-up rebuild found **$820M**.", "Winning a new site costs **$4,217** in 2027 and **$14,058** by 2030.", "Payback runs **60.7 months** on a device built to last 36.", "No customer has paid yet. The only proof is a **two-site pilot**.", "We recommended **passing on the $1.4M note**, with four milestones that would bring us back."], "summary": "An $820M market, acquisition cost rising to $14,058, a 60.7-month payback and no paying customer. We passed on the $1.4M note.", "data": {"kind": "pass", "items": [{"label": "Market", "value": "$820M", "line": "Bottom-up, against a $17.8B claim"}, {"label": "Acquisition cost", "value": "$14,058", "line": "Per new site by 2030, from $4,217"}, {"label": "Payback", "value": "60.7 mo", "line": "On a device built to last 36"}, {"label": "Evidence", "value": "2 sites", "line": "A pilot, with no paying customer"}], "verdict": "Pass", "sub": "On a $1.4M note at a $4.0M cap, and stay close"}} },
+          { t: 'chapter', c: {"tone": "elevate", "title": "The case at a glance", "steps": ["A pre-revenue medtech start-up asked Elevate for **$1.4M** to fund sales and manufacturing for its therapy-measurement device.", "The founders pitched a **$17.8B** market and a software business. We tested each claim against interviews and their own model.", "My bottom-up rebuild put the market at **$820M**, about 22 times smaller than the pitch.", "Acquisition cost climbs from $4,217 to $14,058 a site. Payback runs **60.7 months** on a device built to last 36.", "No customer has paid yet. The only proof is a **two-site pilot**.", "We recommended **passing on the note**, with four milestones that would bring Elevate back."], "summary": "A medtech start-up asked for $1.4M on a $17.8B market claim. The market rebuilt to $820M, payback ran 60.7 months on a 36-month device and no customer had paid. We passed, with four milestones to come back.", "data": {"kind": "story", "panels": [{"kicker": "The ask", "value": "$1.4M", "line": "A convertible note at a $4.0M cap"}, {"kicker": "The claim", "value": "$17.8B", "line": "The market the founders pitched"}, {"kicker": "The market", "value": "$820M", "line": "My bottom-up rebuild, about 22 times smaller"}, {"kicker": "The economics", "value": "60.7 mo", "line": "Payback on a device built to last 36"}, {"kicker": "The evidence", "value": "2 sites", "line": "A pilot, with no paying customer"}, {"kicker": "Our call", "value": "Pass", "line": "With four milestones that would bring us back"}]}} },
           { t: 'p', text: 'We recommended that Elevate pass on this round. The team and technology are strong. The issue is timing, because the money would fund sales and manufacturing before any customer has paid. We did not stop at the pass. I proposed a new go-to-market pathway and helped define four milestones that would make PrecisionCare investable.' },
         ],
       },
@@ -933,7 +943,17 @@ export const cases: CaseStudy[] = [
         heading: 'What PrecisionCare AI does',
         blocks: [
           { t: 'p', text: 'PrecisionCare AI is a pre-revenue medical device company in Indianapolis. Its handheld device measures the force, motion, angle and stroke of soft-tissue therapy. Each session is saved in the cloud, and clinicians see reports and dashboards. The company has a granted US patent, $1.2M of NIH funding and five clinical trial sites confirmed.' },
-          { t: 'img', src: img('slide-04.png'), alt: 'The handheld device and four-step workflow for capturing treatment data' },
+          { t: 'solution', steps: [
+            { title: 'Treat', body: 'The therapist applies the Q1L or Q2D device during treatment.' },
+            { title: 'Measure', body: 'The system captures force, motion, angle, area and stroke pattern.' },
+            { title: 'Record', body: 'Each session is stored in the cloud with patient and treatment history.' },
+            { title: 'Learn', body: 'Clinician reports, dashboards and future AI models use the data.' },
+          ], shots: [
+            { src: img('sol-use.webp'), caption: 'Device in clinical use' },
+            { src: img('sol-kit.webp'), caption: 'Production kit, ISO 13485' },
+            { src: img('sol-live.webp'), caption: 'Live force data' },
+            { src: img('sol-dash.webp'), caption: 'Enterprise dashboard' },
+          ], read: 'A capability no EMR or manual technique offers, built to an ISO 13485 production standard.' },
         ],
       },
       {
@@ -971,7 +991,14 @@ export const cases: CaseStudy[] = [
             { claim: 'The market is $17.8B', finding: 'My bottom-up build puts the TAM at about $820M, with a $598M SAM and $212M SOM.', verdict: 'Overstated', tone: 'mixed' },
             { claim: 'The product stands out', finding: 'No competitor records treatment as structured data. The sensors can be copied, though, and the data and workflow moat is not yet proven.', verdict: 'Partly holds', tone: 'mixed' },
           ] },
-          { t: 'img', src: img('slide-03.png'), caption: 'Why patients stop therapy, from our interviews' },
+          { t: 'reasons', stats: [
+            { label: 'Company claim', value: '35%', line: 'of patients drop out of care' },
+            { label: 'Revenue at risk', value: '$1,680', line: 'per patient who stops' },
+          ], title: 'Why patients actually stop, ranked by how often each reason came up in 12 clinician interviews', bars: [
+            { label: 'Affordability', value: 100 },
+            { label: 'Scheduling', value: 74 },
+            { label: 'No visible progress', value: 44, note: 'The device reaches only this' },
+          ], read: 'The company’s case is a subset of a subset. The share of the 35% that measurement can fix is unknown and may be small.' },
         ],
       },
       {
@@ -979,7 +1006,7 @@ export const cases: CaseStudy[] = [
         heading: 'A real market, but a niche one',
         blocks: [
           { t: 'p', text: 'I built the market from 246,076 addressable physical therapists, chiropractors and athletic trainers at $3,333 a year each, for an $820M TAM. Excluding solo and small practices that do not fit an enterprise sales motion left a $598M SAM. Applying the share of each segment that fits the ideal customer profile gave a $212M SOM, reachable in three years.' },
-          { t: 'chapter', c: {"static": true, "tone": "elevate", "title": "Market size, drawn to scale", "steps": ["The founders pitched a **$17.8B** market, sized from the top down.", "I rebuilt it bottom-up from practitioner counts. Our total market is **$820M**, about 22 times smaller.", "Zoom in, and the $820M comes from **246,076 practitioners** at about $3,333 a year each.", "Taking out solo and small practices leaves a **$598M** serviceable market.", "Clinics that fit the ideal customer profile and are in reach in three years come to **$212M**. Real, and a niche."], "summary": "Management pitched $17.8B. My bottom-up rebuild found a $820M total market, a $598M serviceable market and a $212M obtainable market.", "data": {"kind": "scale", "claim": {"label": "Management’s top-down claim", "value": 17800, "show": "$17.8B"}, "rings": [{"label": "TAM, bottom-up", "value": 820, "show": "$820M"}, {"label": "SAM", "value": 598, "show": "$598M"}, {"label": "SOM", "value": 212, "show": "$212M"}]}} },
+          { t: 'chapter', c: {"static": true, "tone": "elevate", "title": "The pitch against the market, drawn to scale", "steps": ["x"], "summary": "Each square is drawn to scale. Management’s $17.8B claim dwarfs the $820M total market I rebuilt, the $598M serviceable market and the $212M in reach within three years.", "data": {"kind": "squares", "ratio": "About 22 times smaller", "claim": {"label": "Management’s claim", "value": 17800, "show": "$17.8B"}, "ours": [{"label": "TAM, bottom-up", "value": 820, "show": "$820M"}, {"label": "SAM", "value": 598, "show": "$598M"}, {"label": "SOM", "value": 212, "show": "$212M"}]}} },
         ],
       },
       {
@@ -996,13 +1023,19 @@ export const cases: CaseStudy[] = [
         label: 'Recommendation',
         heading: 'Why we recommended passing',
         blocks: [
+          { t: 'tiles', items: [
+            { label: 'Their ask', value: '$1.4M', line: 'Convertible note' },
+            { label: 'Pre-money cap', value: '$4.0M', line: '6% interest, 20% discount' },
+            { label: 'Already circled', value: '$600K+', line: 'Reported by the company' },
+            { label: 'Our decision', value: 'Pass', line: 'And stay close', pick: true },
+          ] },
           { t: 'points', items: [
             { title: 'Demand', body: 'The main reasons patients stop are outside what the device can change.' },
             { title: 'Evidence', body: 'There are no paying customers yet. The pilot covered two sites and four clinicians.' },
             { title: 'Economics', body: 'Payback takes 60.7 months on a product that lasts 36.' },
             { title: 'Timing', body: 'The round funds scale before demand is proven.' },
           ] },
-          { t: 'img', src: img('slide-12.png'), caption: 'The ask, our reasons and what would change them' },
+
         ],
       },
       {
@@ -1016,7 +1049,12 @@ export const cases: CaseStudy[] = [
             { title: 'Clear milestones', body: 'One signed enterprise contract with a named budget owner, Phase III results from 100+ patients, ten paying sites with payback under 18 months, and repeat orders from existing customers.' },
           ] },
           { t: 'p', text: 'We also gave the committee a smaller option. Elevate could invest $250K ring-fenced to the clinical trial, with a right of first refusal on the next round and a board observer seat.' },
-          { t: 'chapter', c: {"static": true, "tone": "elevate", "title": "Four milestones that would bring us back", "steps": ["**Q1 2027, a buyer pays.** One signed enterprise agreement and purchase order.", "**Q2 2027, the mechanism works.** Phase III shows device patients finish care more often, across 100+ patients.", "**Q2 2027, the price clears acquisition cost.** Ten paying sites with payback under 18 months.", "**Q3 2027, demand repeats.** Larger and repeat orders from commercial chains.", "Clear the first and the last, and PrecisionCare becomes **investable** on an enterprise-tools thesis."], "summary": "Four dated milestones would make the company investable: a paying buyer, Phase III results, payback under 18 months and repeat demand.", "data": {"kind": "pass", "items": [{"label": "A buyer pays", "line": "Q1 2027"}, {"label": "The mechanism works", "line": "Q2 2027"}, {"label": "The price clears CAC", "line": "Q2 2027"}, {"label": "Demand repeats", "line": "Q3 2027"}], "verdict": "Investable", "sub": "On an enterprise-tools thesis"}} },
+          { t: 'milestones', items: [
+            { when: 'Q1 2027', title: 'A buyer pays', body: 'One signed enterprise agreement and purchase order, with a named budget owner.' },
+            { when: 'Q2 2027', title: 'The mechanism works', body: 'Phase III shows device patients finish care more often, across 100+ patients.' },
+            { when: 'Q2 2027', title: 'The price clears CAC', body: 'Ten paying sites with payback under 18 months.' },
+            { when: 'Q3 2027', title: 'Demand repeats', body: 'Larger and repeat orders from commercial chains.' },
+          ], end: { title: 'Investable', line: 'On an enterprise-tools thesis' } },
         ],
       },
       {
@@ -1040,7 +1078,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
-    dek: 'At The New York Times, I built the Context Kit, a version-controlled knowledge layer that grounds the news app’s Products and Platforms team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI-enabled workflows built on top, cutting workflow setup time by 50% and reducing hallucinations.',
+    dek: 'At The New York Times, I built the Context Kit, a version-controlled knowledge layer that grounds the news app’s Products and Platforms team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI-enabled workflows built on top, cutting workflow setup time by 50%.',
     hero: '/assets/cases/nyt/cover.webp',
     heroCaption: 'The New York Times',
     meta: [
@@ -1166,6 +1204,7 @@ const local = (slug: string, f: string) => `/assets/cases/${slug}/${f.replace(/^
 for (const c of cases) {
   if (c.hero.startsWith('@')) c.hero = local(c.slug, c.hero) + '.webp';
   for (const s of c.sections) s.blocks = s.blocks.map(b => {
+    if (b.t === 'solution') return { ...b, shots: b.shots.map(x => (x.src.startsWith('@') ? { ...x, src: local(c.slug, x.src) + '.webp' } : x)) };
     if (b.t !== 'img' || !b.src.startsWith('@')) return b;
     const base = local(c.slug, b.src);
     return b.src.endsWith('.gif') ? { t: 'loop', src: base + '.mp4', poster: base + '.webp', caption: b.caption, alt: b.alt } : { ...b, src: base + '.webp' };

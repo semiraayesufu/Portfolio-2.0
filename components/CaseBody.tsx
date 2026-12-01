@@ -86,7 +86,7 @@ function Render({ b }: { b: Block }) {
     );
     case 'chapter': return <ChapterStory c={b.c} />;
     case 'phases': return (
-      <ol className="cs-tl">
+      <ol className="cs-card cs-tl">
         {b.items.map((it, i) => (
           <li key={it.name} className={`cs-tl-i cs-tl-${i}`}>
             <p className="cs-tl-when">{it.when}</p>
@@ -99,8 +99,62 @@ function Render({ b }: { b: Block }) {
         ))}
       </ol>
     );
+    case 'tests': return (
+      <figure className="cs-card cs-tests">
+        <div className="cs-ts-row cs-ts-head"><span>Test</span><span>Guards against</span><span>What it checks</span><span>The bar</span></div>
+        {b.rows.map(r => (
+          <div key={r.test} className="cs-ts-row">
+            <span className="cs-ts-name">{r.test}</span><span>{r.guards}</span><span>{r.checks}</span><span className="cs-ts-bar">{r.bar}</span>
+          </div>
+        ))}
+        <div className="cs-ts-foot">
+          <div><p className="cs-card-k">What must be true</p><ul>{b.must.map(m => <li key={m}>{m}</li>)}</ul></div>
+          <div><p className="cs-card-k">What Heritage lacks</p><p>{b.lacks}</p></div>
+        </div>
+        {b.foot && <figcaption className="cs-ramp-foot">{b.foot}</figcaption>}
+      </figure>
+    );
+    case 'reasons': {
+      const max = Math.max(...b.bars.map(x => x.value));
+      return (
+        <figure className="cs-card cs-reasons">
+          <div className="cs-rs-stats">{b.stats.map(x => <div key={x.label}><p className="cs-card-k">{x.label}</p><b>{x.value}</b><span>{x.line}</span></div>)}</div>
+          <div className="cs-rs-bars">
+            <p className="cs-rs-t">{b.title}</p>
+            {b.bars.map(x => (
+              <div key={x.label} className={`cs-rs-row${x.note ? ' hit' : ''}`}>
+                <span className="cs-rs-l">{x.label}</span>
+                <span className="cs-rs-track"><i style={{ width: `${(x.value / max) * 100}%` }} /></span>
+                {x.note && <span className="cs-rs-note">{x.note}</span>}
+              </div>
+            ))}
+          </div>
+          <p className="cs-read"><em>Our read</em>{b.read}</p>
+        </figure>
+      );
+    }
+    case 'solution': return (
+      <figure className="cs-card cs-solution">
+        <ol className="cs-sol-steps">{b.steps.map((x, i) => <li key={x.title}><span className="cs-sol-n">{i + 1}</span><p><b>{x.title}.</b> {x.body}</p></li>)}</ol>
+        <div className="cs-sol-shots">{b.shots.map(x => <div key={x.caption}><img src={x.src} alt={x.caption} loading="lazy" /><span>{x.caption}</span></div>)}</div>
+        <p className="cs-read"><em>Our read</em>{b.read}</p>
+      </figure>
+    );
+    case 'tiles': return (
+      <div className="cs-tiles">{b.items.map(x => <div key={x.label} className={`cs-tile${x.pick ? ' pick' : ''}`}><p className="cs-card-k">{x.label}</p><b>{x.value}</b><span>{x.line}</span></div>)}</div>
+    );
+    case 'milestones': return (
+      <figure className="cs-card cs-ms">
+        <ol className="cs-ms-line">
+          {b.items.map(x => (
+            <li key={x.title} className="cs-ms-i"><p className="cs-ms-when">{x.when}</p><span className="cs-ms-mark" aria-hidden="true" /><p className="cs-ms-t">{x.title}</p><p className="cs-ms-b">{x.body}</p></li>
+          ))}
+          <li className="cs-ms-i cs-ms-end"><p className="cs-ms-when">Then</p><span className="cs-ms-mark" aria-hidden="true" /><p className="cs-ms-t">{b.end.title}</p><p className="cs-ms-b">{b.end.line}</p></li>
+        </ol>
+      </figure>
+    );
     case 'matrix': return (
-      <figure className="cs-matrix">
+      <figure className="cs-card cs-matrix">
         <div className="cs-mx-row cs-mx-head"><span>Use</span>{b.cols.map(c => <span key={c}>{c}</span>)}<span>Verdict</span></div>
         {b.rows.map(r => (
           <div key={r.name} className={`cs-mx-row${r.pick ? ' pick' : ''}`}>
@@ -113,12 +167,11 @@ function Render({ b }: { b: Block }) {
       </figure>
     );
     case 'sizes': return (
-      <figure className="cs-sizes">
-        {b.items.map(it => (
-          <div key={it.tier} className="cs-sz-row">
-            <p className="cs-sz-k">{it.tier}</p>
-            <div className="cs-sz-bar"><span style={{ width: `${Math.max(2, it.share * 100)}%` }} /></div>
-            <p className="cs-sz-v"><b>{it.value}</b>{it.label}<em>{it.note}</em></p>
+      <figure className="cs-card cs-funnel">
+        {b.items.map((it, i) => (
+          <div key={it.tier} className={`cs-fn-row cs-fn-${i}`}>
+            <div className="cs-fn-block"><span className="cs-fn-k">{it.tier}</span><b>{it.value}</b></div>
+            <p className="cs-fn-v">{it.label}<em>{it.note}</em></p>
           </div>
         ))}
         {b.foot && <figcaption className="cs-ramp-foot">{b.foot}</figcaption>}
