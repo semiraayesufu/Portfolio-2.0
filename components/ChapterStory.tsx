@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 type Num = { label: string; value: number; show: string; sub?: string };
 export type ChapterData =
-  | { kind: 'pass'; items: { label: string; line: string }[]; verdict: string; sub: string }
+  | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
   | { kind: 'line'; points: Num[]; max: number; unit: string }
   | { kind: 'threshold'; limit: Num; bar: Num; max: number; overLabel: string }
@@ -15,12 +15,27 @@ export type ChapterData =
   | { kind: 'stack'; segments: Num[]; total: string; totalLabel: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
-export type Chapter = { tone: 'elevate' | 'heritage'; title: string; steps: string[]; summary: string; data: ChapterData };
+/* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
+export type Chapter = { static?: boolean; tone: 'elevate' | 'heritage'; title: string; steps: string[]; summary: string; data: ChapterData };
 
 /* **bold** in card copy */
 const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x));
 
 export default function ChapterStory({ c }: { c: Chapter }) {
+  return c.static ? <ChapterStill c={c} /> : <ChapterScroll c={c} />;
+}
+
+function ChapterStill({ c }: { c: Chapter }) {
+  return (
+    <figure className={`chs chs-${c.tone} chs-still`} aria-label={c.title}>
+      <p className="chap-t">{c.title}</p>
+      <div className="chap-vis"><Visual d={c.data} step={c.steps.length - 1} /></div>
+      <figcaption className="chs-cap">{c.summary}</figcaption>
+    </figure>
+  );
+}
+
+function ChapterScroll({ c }: { c: Chapter }) {
   const [step, setStep] = useState(0);
   const steps = useRef<(HTMLDivElement | null)[]>([]);
   useEffect(() => {
@@ -72,7 +87,7 @@ function Pass({ d, step }: { d: Extract<ChapterData, { kind: 'pass' }>; step: nu
       <div className="cv-pass-grid">
         {d.items.map((it, i) => (
           <div key={it.label} className={`cv-pass-i${i <= step ? ' on' : ''}${i === step ? ' is-now' : ''}`}>
-            <b>{it.label}</b><span>{it.line}</span>
+            {it.value ? <><em>{it.label}</em><b>{it.value}</b></> : <b>{it.label}</b>}<span>{it.line}</span>
           </div>
         ))}
       </div>
@@ -176,7 +191,7 @@ function Bars({ d, step }: { d: Extract<ChapterData, { kind: 'bars' }>; step: nu
         );
       })}
       <line x1={L} x2={W - R} y1={py(d.line.value)} y2={py(d.line.value)} className="cv-limit" />
-      <text x={W - R} y={py(d.line.value) - 10} textAnchor="end" className="cv-ax">{d.line.label}, {d.line.show}</text>
+      <text x={L} y={py(d.line.value) - 10} className="cv-ax">{d.line.label}, {d.line.show}</text>
     </svg>
   );
 }
@@ -199,8 +214,8 @@ function Tree({ d, step }: { d: Extract<ChapterData, { kind: 'tree' }>; step: nu
       <path d="M236,220 L236,288 L284,288" className={`cv-edge no${step >= 4 ? ' on' : ''}`} />
       {box(10, 144, d.start, true, 'start')}
       <g className={`cv-gate${step >= 1 ? ' on' : ''}`}><rect x={208} y={162} width={56} height={56} transform="rotate(45 236 190)" /><text x={236} y={196} textAnchor="middle">{d.gate}</text></g>
-      <text x={244} y={130} className={`cv-cond yes${step >= 2 ? ' on' : ''}`}>{d.yesLabel}</text>
-      <text x={244} y={258} className={`cv-cond no${step >= 4 ? ' on' : ''}`}>{d.noLabel}</text>
+      <text x={226} y={112} textAnchor="end" className={`cv-cond yes${step >= 2 ? ' on' : ''}`}>{d.yesLabel}</text>
+      <text x={226} y={280} textAnchor="end" className={`cv-cond no${step >= 4 ? ' on' : ''}`}>{d.noLabel}</text>
       {box(284, 46, d.yes, step >= 2, 'yes')}
       {box(476, 46, d.then, step >= 3, 'yes')}
       {box(284, 242, d.no, step >= 4, 'no')}
@@ -236,7 +251,7 @@ function Stack({ d, step }: { d: Extract<ChapterData, { kind: 'stack' }>; step: 
 
 /* revenue builds year by year */
 function Ramp({ d, step }: { d: Extract<ChapterData, { kind: 'ramp' }>; step: number }) {
-  const L = 20, R = 20, T = 40, B = 46, n = d.years.length, k = d.series.length;
+  const L = 20, R = 20, T = 72, B = 46, n = d.years.length, k = d.series.length;
   const max = Math.max(...d.series.flatMap(s => s.values));
   const cw = (W - L - R) / n, bw = (cw * 0.7) / k;
   const upto = d.reveal[Math.min(step, d.reveal.length - 1)];

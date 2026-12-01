@@ -2200,3 +2200,30 @@ html body .cs-sz-v{margin:0;font-size:var(--t-label);color:var(--muted)}
 .cs-sz-v b{font-family:var(--f-display);font-weight:400;font-size:var(--t-lead);color:var(--ink);margin-right:10px}
 .cs-sz-v em{font-style:normal;margin-left:8px;opacity:.8}
 @media (max-width:700px){.cs-phases{grid-template-columns:minmax(0,1fr)}}
+
+/* still chapters: the finished chart, its title and a one-line caption */
+.chs-still{padding:22px 22px 18px;border:1px solid var(--rule);border-radius:14px}
+.chs-still .chap-vis{max-height:none;margin-top:12px}
+html body .chs-cap{margin:12px 0 0;font-size:var(--t-label);line-height:1.5;color:var(--muted)}
+/* opener tiles that lead with a figure */
+html body .cv-pass-i em{display:block;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+/* go-to-market as a timeline */
+.cs-tl{list-style:none;padding:0;margin:24px 0 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-tl-i{padding-right:18px}
+html body .cs-tl-when{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html body .cs-tl-name{margin:2px 0 12px;font-family:var(--f-display);font-size:var(--t-lead);color:var(--ink)}
+.cs-tl-bar{position:relative;height:8px;margin:0 -18px 16px 0;background:#F2B705}
+.cs-tl-0 .cs-tl-bar{border-radius:4px 0 0 4px;background:color-mix(in srgb,#F2B705 45%,var(--bg))}
+.cs-tl-1 .cs-tl-bar{background:color-mix(in srgb,#F2B705 72%,var(--bg))}
+.cs-tl-2 .cs-tl-bar{border-radius:0 4px 4px 0;margin-right:0;background:linear-gradient(90deg,#F2B705 70%,transparent)}
+.cs-tl-gate{position:absolute;right:-8px;top:50%;width:14px;height:14px;background:var(--bg);border:2px solid var(--ink);transform:translate(0,-50%) rotate(45deg)}
+.cs-tl-2 .cs-tl-gate{display:none}
+html body .cs-tl-goal{margin:0 0 12px;font-size:var(--t-label);line-height:1.45;color:var(--ink)}
+html body .cs-tl-meta{margin:0 0 8px;font-size:var(--t-label);line-height:1.4;color:var(--ink)}
+.cs-tl-meta em{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:700px){
+  .cs-tl{grid-template-columns:minmax(0,1fr);border-left:6px solid #F2B705;padding-left:18px}
+  .cs-tl-i{padding:0 0 18px}
+  .cs-tl-bar{display:none}
+}
+html body .cv-pass-i em+b{font-size:clamp(26px,3.2vw,40px);line-height:1.05}
