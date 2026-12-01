@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 const items = [
   { id: 'work', label: 'Projects' },
   { id: 'builds', label: 'Beyond the 9 to 5' },
-  { id: 'writing', label: 'Writing' },
   { id: 'speaking', label: 'Speaking' },
   { id: 'words', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },

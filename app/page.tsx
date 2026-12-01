@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Projects from '@/components/Projects';
 import Testimonials from '@/components/Testimonials';
-import Writing from '@/components/Writing';
+import Beyond from '@/components/Beyond';
 import Record from '@/components/Record';
 import Speaking from '@/components/Speaking';
 
@@ -24,8 +24,8 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
-        <section className="builds-full" id="writing">
-          <div className="wrap"><Writing /></div>
+        <section className="builds-full" id="builds">
+          <div className="wrap"><Beyond /></div>
         </section>
         <div className="builds-full" id="speaking">
           <div className="wrap"><Speaking /></div>
