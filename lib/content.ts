@@ -292,16 +292,6 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
       { name: 'File cleanup', type: 'Claude skill', body: 'Organises Notion, Google Drive and computer folders in one pass, with clear names, the right folders, duplicates flagged and admin documents backed up.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
     ],
   },
-  {
-    id: 'templates', kicker: 'Templates', title: 'Notion templates',
-    blurb: 'The planners and trackers I built for exams, travel and recruiting, ready to duplicate and make your own.',
-    items: [
-      { name: 'GRE weekly planner', type: 'Notion template', body: 'A week-by-week study plan that balances quant, verbal and practice tests around a full schedule.', href: 'https://selar.com/m/semirayesufu', cta: 'Get the template' },
-      { name: 'Umrah travel list', type: 'Google Docs checklist', body: 'Everything a woman needs to prepare and pack for Umrah, from travel documents to what to wear.', href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list', price: 'Free' },
-      { name: 'Coffee chat tracker', type: 'Notion template', body: 'Track who you met, what you learned and when to follow up, turning conversations into referrals.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
-      { name: 'Job search tracker', type: 'Notion template', body: 'Every application, stage and deadline in one view, with notes for each interview.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
-    ],
-  },
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
@@ -309,7 +299,7 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
 export const beyond = [
   { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.', image: '/assets/builds/p4h-badge.webp', tone: 'pink' },
   { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for [more than 7,000 followers] across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', tone: 'violet' },
-  { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request, plus the Notion templates I use.', cover: 'workflows', tone: 'green' },
+  { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
 ];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [

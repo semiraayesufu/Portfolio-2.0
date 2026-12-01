@@ -7,9 +7,9 @@ import { articles, builds, resourceGroups, site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Resources | Semira Yesufu',
-  description: 'Path4Her, my writing, free Claude skills and Notion templates, the tools behind my work, shared for yours.',
+  description: 'Path4Her, Semira’s Notes and free Claude skills, the communities, notes and tools I’m building to help others grow.',
   alternates: { canonical: '/resources/' },
-  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, my writing, free Claude skills and Notion templates, the tools behind my work, shared for yours.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
+  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, Semira’s Notes and free Claude skills, the communities, notes and tools I’m building to help others grow.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
 };
 
 const Go = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
@@ -74,15 +74,6 @@ export default function ResourcesPage() {
             </div>
           </section>
 
-          <section id="templates" className="rs-entry" aria-labelledby="templates-h">
-            <div className="rs-media"><img src="/assets/builds/job-bundle.webp" alt="The job search bundle in Notion" loading="lazy" /></div>
-            <div className="rs-text">
-              <p className="ab3-k">{g('templates').kicker}</p>
-              <h2 id="templates-h" className="arch-title">{g('templates').title}</h2>
-              <p className="arch-blurb">{g('templates').blurb}</p>
-              {links('templates')}
-            </div>
-          </section>
 
         </div>
         <SiteFooter />
