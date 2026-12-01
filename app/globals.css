@@ -2649,3 +2649,6 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 /* home sections share one rhythm: a full-width rule on top, like Testimonials */
 .home-sec{border-top:1px solid var(--rule)}
 .home-sec .ab3-sec{padding-block:0;border-top:0}
+/* Beyond cards: no border, just the picture and words, like the testimonials' quiet cards */
+.by-card .by-tile{border:0;padding:0}
+.by-card .by-tile:hover .by-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
