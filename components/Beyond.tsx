@@ -30,9 +30,11 @@ export default function Beyond() {
     t.scrollTo({ left: c.offsetLeft - t.offsetLeft, behavior: 'smooth' });
   };
   return (
+    <section className="ab3-sec ab5-ruled" aria-labelledby="by-h">
     <div className="arch">
       <div className="arch-intro">
-        <h2 className="arch-title sp-h">Beyond the<br />9 to 5</h2>
+        <p className="ab3-k"><span className="hl">Resources</span></p>
+        <h2 id="by-h" className="arch-title sp-h">Beyond the<br />9 to 5</h2>
         <p className="arch-blurb">Beyond building products and processes, I want to be a beacon of hope for others to do more and be more. These are the ways I share what I know.</p>
         <Link className="arch-link wr-more by-all" href="/resources/">See all resources <Go /></Link>
       </div>
@@ -58,5 +60,6 @@ export default function Beyond() {
         </div>
       </div>
     </div>
+    </section>
   );
 }

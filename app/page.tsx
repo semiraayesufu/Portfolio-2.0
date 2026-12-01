@@ -24,10 +24,10 @@ export default function Home() {
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
-        <section className="builds-full" id="builds">
+        <section className="builds-full home-sec" id="builds">
           <div className="wrap"><Beyond /></div>
         </section>
-        <div className="builds-full" id="speaking">
+        <div className="builds-full home-sec" id="speaking">
           <div className="wrap"><Speaking /></div>
         </div>
         <section className="tm-full" id="words">

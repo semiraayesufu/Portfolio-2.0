@@ -2643,3 +2643,9 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 .by-car .tm-nav.prev{left:-12px}.by-car .tm-nav.next{right:-12px}
 .by-all{margin-top:24px}
 @media (max-width:640px){.by-card{flex-basis:88%}}
+/* the Path4Her card uses the same branded badge panel as its carousel */
+.by-m-path4her{background:#94345E;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:44px 44px;display:grid!important;place-items:center}
+.by-m-path4her img[src*="p4h-badge"]{width:56%!important;height:auto!important;padding:0!important;background:none!important;object-fit:contain;filter:drop-shadow(6px 6px 0 #2a0f1c)}
+/* home sections share one rhythm: a full-width rule on top, like Testimonials */
+.home-sec{border-top:1px solid var(--rule)}
+.home-sec .ab3-sec{padding-block:0;border-top:0}
