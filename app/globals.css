@@ -2652,3 +2652,7 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 /* Beyond cards: no border, just the picture and words, like the testimonials' quiet cards */
 .by-card .by-tile{border:0;padding:0}
 .by-card .by-tile:hover .by-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* Beyond cards use the same text sizes as the talks and the personal index */
+html body .by-card .by-name{font-family:var(--f-body);font-weight:400;font-size:var(--t-body);line-height:1.45;letter-spacing:normal}
+html body .by-card .by-line{font-size:17px;line-height:1.45;color:var(--muted)}
+html body .by-card .by-go{font-size:17px}
