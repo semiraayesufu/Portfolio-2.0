@@ -35,7 +35,7 @@ export default function Beyond() {
       <div className="arch-intro">
         <p className="ab3-k"><span className="hl">Resources</span></p>
         <h2 id="by-h" className="arch-title sp-h">Beyond the<br />9 to 5</h2>
-        <p className="arch-blurb">Beyond building products and processes, I want to be a beacon of hope for others to do more and be more. These are the ways I share what I know.</p>
+        <p className="arch-blurb">Beyond building products and processes, I want to be a beacon of hope for others to do more and be more. These are the little ways I live out that belief.</p>
         <Link className="arch-link wr-more by-all" href="/resources/">See all resources <Go /></Link>
       </div>
       <div className="by-car">
