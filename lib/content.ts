@@ -293,19 +293,32 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
     ],
   },
   {
-    id: 'templates', kicker: 'Notion templates and playbooks', title: 'Templates and playbooks',
-    blurb: 'The planners and trackers I built for exams, travel and recruiting, plus The MBA Playbook, my business school toolkit in one place.',
+    id: 'templates', kicker: 'Templates', title: 'Notion templates',
+    blurb: 'The planners and trackers I built for exams, travel and recruiting, ready to duplicate and make your own.',
     items: [
       { name: 'GRE weekly planner', type: 'Notion template', body: 'A week-by-week study plan that balances quant, verbal and practice tests around a full schedule.', href: 'https://selar.com/m/semirayesufu', cta: 'Get the template' },
       { name: 'Umrah travel list', type: 'Google Docs checklist', body: 'Everything a woman needs to prepare and pack for Umrah, from travel documents to what to wear.', href: 'https://selar.com/umrahtravelist-docs', cta: 'Get the list', price: 'Free' },
       { name: 'Coffee chat tracker', type: 'Notion template', body: 'Track who you met, what you learned and when to follow up, turning conversations into referrals.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
       { name: 'Job search tracker', type: 'Notion template', body: 'Every application, stage and deadline in one view, with notes for each interview.', href: 'https://selar.com/jobsearch', cta: 'Get the template' },
+    ],
+  },
+  {
+    id: 'playbook', kicker: 'Toolkit', title: 'The MBA Playbook',
+    blurb: 'My business school toolkit in one place. It holds 75 tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.',
+    items: [
       { name: 'The MBA Playbook', type: 'Website', body: '75 business tools across eight playbooks, from market sizing to negotiation, each with clear steps, a worked example and a glossary.', href: 'https://semiraayesufu.github.io/playbook/', cta: 'Open the playbook', price: 'Free' },
     ],
   },
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
+/* Home: Beyond the 9 to 5, one tile for each kind of resource */
+export const beyond = [
+  { id: 'path4her', name: 'Path4Her', line: 'The nonprofit I founded. It has reached more than 2,000 women and girls in tech across Africa.', image: '/assets/builds/p4h-group.webp' },
+  { id: 'writing', name: 'Writing', line: 'Insights on AI, money and careers for more than 7,000 followers on LinkedIn and Medium.', cover: 'writing' },
+  { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request.', cover: 'workflows' },
+  { id: 'templates', name: 'Templates and The MBA Playbook', line: 'The Notion templates and business school toolkit I use, free to make your own.', image: '/assets/builds/mba-playbook.webp', fit: 'contain' },
+];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
   'Your Marketing Career in the AI Era',

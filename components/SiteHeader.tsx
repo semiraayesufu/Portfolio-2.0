@@ -5,8 +5,8 @@ import Logo from './Logo';
 
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/projects/', label: 'Projects' },
-  { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
+  { href: '/resources/', label: 'Resources' },
   { href: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing', label: 'CV', external: true },
   { href: '/fun/', label: 'Fun' },
 ];
