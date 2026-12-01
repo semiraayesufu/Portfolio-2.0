@@ -18,6 +18,15 @@ export type Viz =
   | { kind: 'rerank'; items: { label: string; v: number; hit?: boolean }[]; note: string }
   | { kind: 'overrun'; limit: number; value: number; max: number; limitLabel: string; show: string }
   | { kind: 'seats'; n: number; label: string; end: string };
+/* Heritage's road opener: every scene is a chart drawn as road */
+export type RoadData = {
+  problem: { ruts: string; cracks: string };
+  unproven: { lane: string; note: string };
+  life: { today: Num; better: Num; label: string };
+  price: { cost: Num; items: Num[]; win: string; lose: string };
+  ramp: { items: Num[]; label: string };
+  gates: { items: Num[]; note: string };
+};
 export type ChapterData =
   | { kind: 'pass'; items: { label: string; line: string; value?: string }[]; verdict: string; sub: string }
   | { kind: 'scale'; claim: Num; rings: Num[] }
@@ -30,6 +39,7 @@ export type ChapterData =
   | { kind: 'squares'; claim: Num; ours: Num[]; ratio: string }
   | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'track'; scenes: Track[] }
+  | { kind: 'road'; road: RoadData }
   | { kind: 'scorecard'; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
@@ -76,8 +86,10 @@ function ChapterScroll({ c }: { c: Chapter }) {
     return () => removeEventListener('scroll', f);
   }, [step, c.data.kind]);
   const units = c.data.kind === 'units' || c.data.kind === 'track';
+  /* these scenes keep their caption inside the stage, under the chart, so nothing scrolls over it */
+  const pinned = c.data.kind === 'scorecard' || c.data.kind === 'road';
   return (
-    <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}`} aria-label={c.title}>
+    <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}${pinned ? ' chs-pinned' : ''}${c.data.kind === 'road' ? ' chs-road' : ''}`} aria-label={c.title}>
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
@@ -85,6 +97,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
         {units
           ? <div className="chap-ruler">{c.steps.map((_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           : <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>}
+        {pinned && <div className="chap-pin">{c.steps.map((x, i) => <p key={i} className={i === step ? 'on' : ''}>{rich(x)}</p>)}</div>}
       </div>
       <div className="chap-steps" aria-hidden="true">
         {c.steps.map((s, i) => (
@@ -113,6 +126,7 @@ function Visual({ d, step, t = 1 }: { d: ChapterData; step: number; t?: number }
     case 'units': return <Units d={d} step={step} />;
     case 'track': return <TrackScene d={d} step={step} />;
     case 'scorecard': return <Scorecard d={d} step={step} t={t} />;
+    case 'road': return <Road r={d.road} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
 }
@@ -540,4 +554,87 @@ function ZoomViz({ v }: { v: Viz }) {
       </div>
     );
   }
+}
+
+/* a road seen in perspective, then strips of road as bars, then checkpoints on one road */
+function Road({ r, step }: { r: RoadData; step: number }) {
+  const on = (i: number) => `rd-s${step === i ? ' on' : ''}`;
+  const strip = (x: number, y: number, w: number, h: number, cls = '') => (
+    <g className={`rd-strip ${cls}`}>
+      <rect x={x} y={y} width={w} height={h} rx={3} className="rd-tar" style={{ ['--w' as string]: `${w}px` }} />
+      <line x1={x + 8} x2={x + w - 8} y1={y + h / 2} y2={y + h / 2} className="rd-dash" />
+    </g>
+  );
+  const lifeMax = r.life.better.value * 1.08, LW = 400;
+  const rampMax = Math.max(...r.ramp.items.map(x => x.value));
+  const pMax = Math.max(...r.price.items.map(x => x.value)) * 1.1, PH = 220, py = (v: number) => 300 - (v / pMax) * PH;
+  return (
+    <div className="rd">
+      <svg viewBox="0 0 640 360" className="cv-svg">
+        {/* 0 and 1: the road in perspective */}
+        <g className={`rd-s rd-persp${step <= 1 ? ' on' : ''}`}>
+          <path d="M250,40 L390,40 L600,340 L40,340 Z" className="rd-surface" />
+          {[0, 1, 2, 3, 4, 5].map(i => { const y0 = 52 + i * 48, y1 = y0 + 24; const xa = 320, w0 = 1 + (y0 - 40) / 300 * 4, w1 = 1 + (y1 - 40) / 300 * 4; return <path key={i} d={`M${xa - w0},${y0} L${xa + w0},${y0} L${xa + w1},${y1} L${xa - w1},${y1} Z`} className="rd-centre" />; })}
+          <g className={`rd-flaws${step === 0 ? ' on' : ''}`}>
+            <path d="M200,330 C215,250 245,150 270,60" className="rd-rut" /><path d="M150,330 C170,250 225,150 258,60" className="rd-rut" />
+            <path d="M420,300 l14,-10 l-6,-12 l16,-8 l-4,-14 l14,-6" className="rd-crack" /><path d="M470,240 l10,-8 l-2,-12 l12,-6" className="rd-crack" />
+            <text x={120} y={200} className="rd-lab" textAnchor="end">{r.problem.ruts}</text>
+            <text x={470} y={210} className="rd-lab">{r.problem.cracks}</text>
+          </g>
+          <g className={`rd-lane${step === 1 ? ' on' : ''}`}>
+            <path d="M322,40 L390,40 L600,340 L322,340 Z" className="rd-ghost" />
+            <text x={470} y={150} className="rd-lab y">{r.unproven.lane}</text>
+            <text x={470} y={172} className="rd-lab">{r.unproven.note}</text>
+          </g>
+        </g>
+        {/* 2: road life, as two strips of road */}
+        <g className={on(2)}>
+          <text x={60} y={92} className="rd-cap">{r.life.label}</text>
+          <text x={60} y={140} className="rd-lab">{r.life.today.label}</text>
+          {strip(60, 150, (r.life.today.value / lifeMax) * LW, 34, 'grey')}
+          <text x={60 + (r.life.today.value / lifeMax) * LW + 10} y={173} className="rd-val">{r.life.today.show}</text>
+          <text x={60} y={232} className="rd-lab">{r.life.better.label}</text>
+          {strip(60, 242, (r.life.better.value / lifeMax) * LW, 34, 'gold')}
+          <text x={60 + (r.life.better.value / lifeMax) * LW + 10} y={265} className="rd-val y">{r.life.better.show}</text>
+          <line x1={60 + (r.life.today.value / lifeMax) * LW} x2={60 + (r.life.today.value / lifeMax) * LW} y1={140} y2={290} className="rd-marker" />
+        </g>
+        {/* 3: price per ton against the polymer cost */}
+        <g className={on(3)}>
+          <line x1={40} x2={600} y1={py(r.price.cost.value)} y2={py(r.price.cost.value)} className="rd-cost" />
+          <text x={40} y={py(r.price.cost.value) - 10} className="rd-lab">{r.price.cost.label}, {r.price.cost.show}</text>
+          {r.price.items.map((it, i) => { const x = 220 + i * 140, ok = it.value > r.price.cost.value; return (
+            <g key={it.label} className={`rd-col ${ok ? 'win' : 'lose'}`} style={{ ['--d' as string]: `${i * 0.18}s` }}>
+              <rect x={x} y={py(it.value)} width={80} height={300 - py(it.value)} rx={3} style={{ transformOrigin: `0 300px` }} />
+              <text x={x + 40} y={Math.min(py(it.value), py(r.price.cost.value)) - 10} textAnchor="middle" className="rd-val">{it.show}</text>
+              <text x={x + 40} y={322} textAnchor="middle" className="rd-lab">{it.label}</text>
+              <text x={x + 40} y={342} textAnchor="middle" className={`rd-tag ${ok ? 'y' : 'r'}`}>{ok ? r.price.win : r.price.lose}</text>
+            </g>); })}
+        </g>
+        {/* 4: revenue, one strip of road per year */}
+        <g className={on(4)}>
+          <text x={60} y={42} className="rd-cap">{r.ramp.label}</text>
+          {r.ramp.items.map((it, i) => { const y = 62 + i * 56, w = Math.max(18, (it.value / rampMax) * 430); return (
+            <g key={it.label} className="rd-yr" style={{ ['--d' as string]: `${i * 0.15}s` }}>
+              <text x={60} y={y + 24} className="rd-lab">{it.label}</text>
+              {strip(140, y, w, 32, 'gold')}
+              <text x={140 + w + 10} y={y + 22} className="rd-val">{it.show}</text>
+            </g>); })}
+        </g>
+        {/* 5: three checkpoints on one road */}
+        <g className={on(5)}>
+          <rect x={30} y={210} width={580} height={46} rx={4} className="rd-tar-flat" />
+          <line x1={40} x2={600} y1={233} y2={233} className="rd-dash" />
+          {r.gates.items.map((g, i) => { const x = 120 + i * 190, open = i === 0; return (
+            <g key={g.label} className={`rd-gate${open ? ' open' : ''}`}>
+              <rect x={x - 5} y={150} width={10} height={60} className="rd-post" />
+              <rect x={x} y={150} width={100} height={9} rx={2} className="rd-arm" style={{ transformOrigin: `${x}px 154px` }} />
+              <text x={x} y={284} textAnchor="middle" className="rd-lab">{g.label}</text>
+              <text x={x} y={310} textAnchor="middle" className="rd-val">{g.show}</text>
+              {g.sub && <text x={x} y={332} textAnchor="middle" className="rd-sub">{g.sub}</text>}
+            </g>); })}
+          <text x={320} y={40} textAnchor="middle" className="rd-lab y">{r.gates.note}</text>
+        </g>
+      </svg>
+    </div>
+  );
 }
