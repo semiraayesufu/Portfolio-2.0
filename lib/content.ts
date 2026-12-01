@@ -286,7 +286,6 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
     blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
       { name: 'Deck builder', type: 'Claude skill', body: 'Builds decks on the Minto Pyramid Principle. The answer comes first, action titles carry the argument on their own and every number has a source.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Editorial design', type: 'Claude skill', body: 'Gives pages, posters and slides a magazine feel, with type-led layouts, one accent colour and small editorial details in place of the default AI look.', href: `${SKILLS}/editorial-design`, cta: 'Get the skill', price: 'Free' },
       { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth or data story into a scroll animation for your website. It picks the right visual for your numbers and exports a GIF for your deck.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
       { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of updates and metrics into an executive-level summary for key stakeholders. It covers what moved, why it matters and what needs a decision.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
       { name: 'File cleanup', type: 'Claude skill', body: 'Organises Notion, Google Drive and computer folders in one pass, with clear names, the right folders, duplicates flagged and admin documents backed up.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
@@ -299,7 +298,7 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
 export const beyond = [
   { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.', image: '/assets/builds/p4h-badge.webp', tone: 'pink' },
   { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for [more than 7,000 followers] across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', tone: 'violet' },
-  { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
+  { id: 'workflows', name: 'AI-enabled workflows', line: 'Four Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
 ];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
