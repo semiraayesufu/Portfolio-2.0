@@ -33,7 +33,7 @@ export default function ResourcesPage() {
           <header className="ab5-hero pp-hero">
             <p className="ab5-kick"><span className="hl">Resources</span></p>
             <h1 className="ab5-name ab5-roles"><span className="r-build">Do more,</span> <span className="r-design">be more</span></h1>
-            <p className="pp-desc">The community, writing, workflows and templates behind my work, shared for yours.</p>
+            <p className="pp-desc">The communities, notes and tools I’m actively building to help others grow.</p>
           </header>
 
           <section id="path4her" className="rs-entry" aria-labelledby="path4her-h">
