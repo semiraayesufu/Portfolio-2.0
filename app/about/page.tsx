@@ -4,7 +4,8 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
-import { fellowships, hobbies, passions, reads, screen, site, talks, speakingTopics, featuredTalks, pressKit } from '@/lib/content';
+import TalksDialog from '@/components/TalksDialog';
+import { fellowships, hobbies, passions, reads, screen, site, talks, featuredTalks, pressKit } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'About Semira Yesufu',
@@ -92,29 +93,23 @@ export default function About() {
           </section>
         </div>
 
-        {/* speaking: topics, the press kit and a short list of standout talks */}
+        {/* speaking: five standout talks, the rest in a dialog, and how to book me */}
         <div className="wrap">
           <section className="ab3-sec ab5-ruled" aria-labelledby="speak-h">
             <div className="arch">
               <div className="arch-intro">
-                <p className="ab3-k"><span className="hl">Speaking</span></p>
-                <h2 id="speak-h" className="arch-title">On stage and in the classroom</h2>
+                <p className="ab3-k"><span className="hl hl-pink">Speaking</span></p>
+                <h2 id="speak-h" className="arch-title">A committed yapper</h2>
                 <p className="arch-blurb">I’ve given {talks.length} talks since 2022, at universities, conferences and community events across Africa and the US.</p>
-                <ul className="sp-topics">{speakingTopics.map(t => <li key={t}>{t}</li>)}</ul>
-                <a className="arch-link wr-more" href={pressKit} target="_blank" rel="noopener">Press kit, bio and headshots <svg className="wr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
+                <p className="sp-book">To book me as a speaker, email <a href={`mailto:${site.email}`}>{site.email}</a>. For my bio and headshots, see the <a href={pressKit} target="_blank" rel="noopener">press kit</a>.</p>
               </div>
               <div>
-                <ul className="arch-list">
+                <ul className="sp-list">
                   {featuredTalks.map(n => talks.find(t => t.title === n)!).map(t => (
-                    <li key={t.title} className="arch-row">
-                      <div className="arch-head wr-head sp-row">
-                        <span className="arch-name">{t.title}</span>
-                        <span className="arch-what">{t.host}</span>
-                        <span className="arch-tag">{t.year}</span>
-                      </div>
-                    </li>
+                    <li key={t.title} className="sp-item"><span className="sp-title">{t.title}</span><span className="sp-meta">{t.host}, {t.year}</span></li>
                   ))}
                 </ul>
+                <TalksDialog talks={talks} />
               </div>
             </div>
           </section>

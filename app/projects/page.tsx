@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           <header className="pp-head">
             <p className="ct-kick">Selected work</p>
             <h1 className="ct-head">Projects</h1>
-            <p className="ct-lede pp-lede">Case studies across applied AI, product and business strategy.</p>
+            <p className="ct-lede pp-lede">Case studies across <span className="hl">applied AI</span>, <span className="hl hl-violet">product</span> and <span className="hl hl-pink">business strategy</span>.</p>
           </header>
           <section className="work-full pp-grid" aria-label="All projects"><Projects full /></section>
         </div>

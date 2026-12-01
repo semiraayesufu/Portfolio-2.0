@@ -311,17 +311,11 @@ export const p4hReasons = [
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
-export const speakingTopics = ['Applied AI and marketing', 'Product and design careers', 'Financial literacy for women', 'Women in tech'];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
   'Your Marketing Career in the AI Era',
-  'Personal Finance: Halal Edition',
-  'Resume and LinkedIn Optimization',
   'How to Manage your Finance as a Creator',
-  'Remote Work and Digital Nomadism',
   'Financial Literacy for Women in Tech',
-  'Key Takeaways from Figma Config 2024',
   'The Power of Digital Transformation in Gender, Advocacy and Policy',
-  'The Future of UI/UX Design: Trends and Predictions',
-  'How Product Designers Can Earn Extra Money Selling Digital Products',
+  'Remote Work and Digital Nomadism',
 ];
