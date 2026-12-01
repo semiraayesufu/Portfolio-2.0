@@ -52,8 +52,8 @@ export default function ResourcesPage() {
             <div className="rs-media"><img src="/assets/builds/notes-polaroids.webp" alt="Three instant photos of Semira laughing and posing in a checked cardigan" loading="lazy" /></div>
             <div className="rs-text">
               <p className="ab3-k">Writing</p>
-              <h2 id="writing-h" className="arch-title">Notes on personal growth, AI and money</h2>
-              <p className="arch-blurb">Personal essays and practical notes on growing in your career, working with AI and managing your money. I share them with <span className="hl hl-violet">more than 7,000 followers</span> across LinkedIn and Medium.</p>
+              <h2 id="writing-h" className="arch-title">Semira’s Notes</h2>
+              <p className="arch-blurb">On finance, AI and personal growth. Personal essays and practical notes I share with <span className="hl hl-violet">more than 7,000 followers</span> across LinkedIn and Medium.</p>
               <ul className="rs-links">
                 {articles.slice(0, 3).map(a => (
                   <li key={a.title}><a href={a.href} target="_blank" rel="noopener"><span><b>{a.title}</b><em>{a.mins} min read, {a.year}</em></span><Go /></a></li>
