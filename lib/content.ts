@@ -309,7 +309,7 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
 export const beyond = [
   { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.', image: '/assets/builds/p4h-badge.webp', tone: 'pink' },
   { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for [more than 7,000 followers] across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', tone: 'violet' },
-  { id: 'workflows', name: 'Tools I share', line: 'Five Claude skills and the Notion templates I built, free to make your own.', cover: 'workflows', tone: 'green' },
+  { id: 'workflows', name: 'AI-enabled workflows', line: 'Five Claude skills that turn hours of repeat work into one request, plus the Notion templates I use.', cover: 'workflows', tone: 'green' },
 ];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
