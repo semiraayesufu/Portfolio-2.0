@@ -57,7 +57,8 @@ function ChapterStill({ c }: { c: Chapter }) {
   return (
     <figure className={`chs chs-${c.tone} chs-still`} aria-label={c.title}>
       <p className="chap-t">{c.title}</p>
-      <div className="chap-vis"><Visual d={c.data} step={c.steps.length - 1} /></div>
+      <div className="chap-vis" tabIndex={0} role="region" aria-label={`${c.title} chart`}><Visual d={c.data} step={c.steps.length - 1} /></div>
+      <p className="chs-hint" aria-hidden="true">Swipe the chart to see all of it →</p>
       <figcaption className="chs-cap">{c.summary}</figcaption>
     </figure>
   );
@@ -578,13 +579,13 @@ function Road({ r, step }: { r: RoadData; step: number }) {
           <g className={`rd-flaws${step === 0 ? ' on' : ''}`}>
             <path d="M200,330 C215,250 245,150 270,60" className="rd-rut" /><path d="M150,330 C170,250 225,150 258,60" className="rd-rut" />
             <path d="M420,300 l14,-10 l-6,-12 l16,-8 l-4,-14 l14,-6" className="rd-crack" /><path d="M470,240 l10,-8 l-2,-12 l12,-6" className="rd-crack" />
-            <text x={120} y={200} className="rd-lab" textAnchor="end">{r.problem.ruts}</text>
-            <text x={470} y={210} className="rd-lab">{r.problem.cracks}</text>
+            <text x={12} y={116} className="rd-lab">{r.problem.ruts}</text>
+            <text x={628} y={116} textAnchor="end" className="rd-lab">{r.problem.cracks}</text>
           </g>
           <g className={`rd-lane${step === 1 ? ' on' : ''}`}>
             <path d="M322,40 L390,40 L600,340 L322,340 Z" className="rd-ghost" />
-            <text x={470} y={150} className="rd-lab y">{r.unproven.lane}</text>
-            <text x={470} y={172} className="rd-lab">{r.unproven.note}</text>
+            <text x={628} y={100} textAnchor="end" className="rd-lab y">{r.unproven.lane}</text>
+            <text x={628} y={128} textAnchor="end" className="rd-sub">{r.unproven.note}</text>
           </g>
         </g>
         {/* 2: road life, as two strips of road */}
@@ -601,7 +602,7 @@ function Road({ r, step }: { r: RoadData; step: number }) {
         {/* 3: price per ton against the polymer cost */}
         <g className={on(3)}>
           <line x1={40} x2={600} y1={py(r.price.cost.value)} y2={py(r.price.cost.value)} className="rd-cost" />
-          <text x={40} y={py(r.price.cost.value) - 10} className="rd-lab">{r.price.cost.label}, {r.price.cost.show}</text>
+          <text x={40} y={py(r.price.cost.value) - 34} className="rd-lab">{r.price.cost.label}</text><text x={40} y={py(r.price.cost.value) - 10} className="rd-lab">{r.price.cost.show}</text>
           {r.price.items.map((it, i) => { const x = 220 + i * 140, ok = it.value > r.price.cost.value; return (
             <g key={it.label} className={`rd-col ${ok ? 'win' : 'lose'}`} style={{ ['--d' as string]: `${i * 0.18}s` }}>
               <rect x={x} y={py(it.value)} width={80} height={300 - py(it.value)} rx={3} style={{ transformOrigin: `0 300px` }} />
@@ -613,7 +614,7 @@ function Road({ r, step }: { r: RoadData; step: number }) {
         {/* 4: revenue, one strip of road per year */}
         <g className={on(4)}>
           <text x={60} y={42} className="rd-cap">{r.ramp.label}</text>
-          {r.ramp.items.map((it, i) => { const y = 62 + i * 56, w = Math.max(18, (it.value / rampMax) * 430); return (
+          {r.ramp.items.map((it, i) => { const y = 62 + i * 56, w = Math.max(18, (it.value / rampMax) * 370); return (
             <g key={it.label} className="rd-yr" style={{ ['--d' as string]: `${i * 0.15}s` }}>
               <text x={60} y={y + 24} className="rd-lab">{it.label}</text>
               {strip(140, y, w, 32, 'gold')}
