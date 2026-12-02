@@ -1070,12 +1070,11 @@ export const cases: CaseStudy[] = [
     ],
   },
 
-  /* ------------------------------------------------------------------ The New York Times (locked) */
+  /* ------------------------------------------------------------------ The New York Times */
   {
     slug: 'nyt',
     lead: 'nyt',
     name: 'The New York Times',
-    locked: true,
     teaser: 'Structuring institutional knowledge for AI-enabled workflows',
     title: 'Improving AI workflows with better context',
     dek: 'At The New York Times, I built the Context Kit, a version-controlled knowledge layer that grounds the news app’s Products and Platforms team’s AI tools in attributed source content. I led it end to end, from discovery with 8 stakeholders to the AI-enabled workflows built on top, cutting workflow setup time by 50%.',

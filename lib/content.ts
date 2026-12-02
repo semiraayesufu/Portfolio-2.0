@@ -85,7 +85,7 @@ export type Build = { name: string; what: string; tag: string; body: string[]; h
 export const builds: Build[] = [
   {
     name: 'Path4Her', what: 'Nonprofit for girls in tech', tag: 'Founder',
-    body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.'],
+    body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
       { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
@@ -296,9 +296,9 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
 /* Home: Beyond the 9 to 5, one tile for each kind of resource */
 export const beyond = [
-  { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached [more than 2,000 women and girls] across five locations in Africa.', image: '/assets/builds/p4h-badge.webp', tone: 'pink' },
+  { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.', image: '/assets/builds/p4h-badge.webp', tone: 'pink' },
   { id: 'workflows', name: 'AI-enabled workflows', line: 'Four Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
-  { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for [more than 7,000 followers] across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', tone: 'violet' },
+  { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for more than 7,000 followers across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', tone: 'violet' },
 ];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
 export const featuredTalks = [
