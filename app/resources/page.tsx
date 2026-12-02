@@ -39,7 +39,7 @@ export default function ResourcesPage() {
           <section id="path4her" className="rs-entry" aria-labelledby="path4her-h">
             <div className="rs-media">{p4h?.shots && <Carousel shots={p4h.shots} name="Path4Her" stickers={p4h.stickers} />}{p4h?.credit && <p className="arch-credit">{p4h.credit}</p>}</div>
             <div className="rs-text">
-              <p className="ab3-k">{g('path4her').kicker}</p>
+              <p className="ab3-k"><span className="hl hl-pink">{g('path4her').kicker}</span></p>
               <h2 id="path4her-h" className="arch-title">Path4Her</h2>
               <p className="arch-blurb">A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached <span className="hl hl-pink">more than 2,000 women and girls</span> across five locations in Africa.</p>
               <div className="res-btns">
@@ -49,19 +49,18 @@ export default function ResourcesPage() {
           </section>
 
           <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
-            <div className="rs-media"><ResCover kind="workflows" /></div>
+            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p></div>
             <div className="rs-text">
-              <p className="ab3-k">{g('workflows').kicker}</p>
+              <p className="ab3-k"><span className="hl">{g('workflows').kicker}</span></p>
               <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
               <p className="arch-blurb">{g('workflows').blurb}</p>
               {links('workflows')}
-              <p className="res-note">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p>
             </div>
           </section>
           <section id="writing" className="rs-entry" aria-labelledby="writing-h">
             <div className="rs-media"><img src="/assets/builds/notes-polaroids.webp" alt="Three instant photos of Semira laughing and posing in a checked cardigan" loading="lazy" /></div>
             <div className="rs-text">
-              <p className="ab3-k">Writing</p>
+              <p className="ab3-k"><span className="hl hl-violet">Writing</span></p>
               <h2 id="writing-h" className="arch-title">Semira’s Notes</h2>
               <p className="arch-blurb">On finance, AI and personal growth. Personal essays and practical notes I share with <span className="hl hl-violet">more than 7,000 followers</span> across LinkedIn and Medium.</p>
               <ul className="rs-links">
