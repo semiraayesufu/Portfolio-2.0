@@ -285,10 +285,10 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
     id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
     blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
-      { name: 'Deck builder', type: 'Claude skill', body: 'Builds decks on the Minto Pyramid Principle. The answer comes first, action titles carry the argument on their own and every number has a source.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth or data story into a scroll animation for your website. It picks the right visual for your numbers and exports a GIF for your deck.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of updates and metrics into an executive-level summary for key stakeholders. It covers what moved, why it matters and what needs a decision.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
-      { name: 'File cleanup', type: 'Claude skill', body: 'Organises Notion, Google Drive and computer folders in one pass, with clear names, the right folders, duplicates flagged and admin documents backed up.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Deck builder', type: 'Claude skill', body: 'Builds answer-first decks on the Minto Pyramid Principle.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth or data story into a scroll animation and a GIF.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of updates into a one-page executive summary.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
+      { name: 'File cleanup', type: 'Claude skill', body: 'Tidies Notion, Google Drive and your computer in one pass.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
     ],
   },
 ];
