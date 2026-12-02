@@ -70,7 +70,7 @@ function Render({ b }: { b: Block }) {
     case 'video': return (
       <figure className="cs-fig">
         {b.autoplay
-          ? <video src={b.src} poster={b.poster} controls playsInline muted autoPlay loop preload="auto" />
+          ? <video src={b.src} poster={b.poster} controls playsInline muted autoPlay loop preload="metadata" />
           : <video src={b.src} poster={b.poster} controls playsInline preload="metadata" />}
         {b.caption && <figcaption>{b.caption}</figcaption>}
       </figure>
@@ -159,7 +159,7 @@ function Render({ b }: { b: Block }) {
         {b.rows.map(r => (
           <div key={r.name} className={`cs-mx-row${r.pick ? ' pick' : ''}`}>
             <span className="cs-mx-name">{r.name}</span>
-            {r.scores.map((sc, i) => <span key={i} className="cs-mx-meter" aria-label={`${b.cols[i]}: ${['weak', 'moderate', 'strong'][sc]}`}><i className={sc >= 0 ? 'on' : ''} /><i className={sc >= 1 ? 'on' : ''} /><i className={sc >= 2 ? 'on' : ''} /></span>)}
+            {r.scores.map((sc, i) => <span key={i} className="cs-mx-meter" role="img" data-k={b.cols[i]} aria-label={`${b.cols[i]}: ${['weak', 'moderate', 'strong'][sc]}`}><i className={sc >= 0 ? 'on' : ''} /><i className={sc >= 1 ? 'on' : ''} /><i className={sc >= 2 ? 'on' : ''} /></span>)}
             <span className="cs-mx-v">{r.verdict}</span>
           </div>
         ))}

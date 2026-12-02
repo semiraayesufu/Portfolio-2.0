@@ -2658,3 +2658,42 @@ html body .by-card .by-line{font-size:17px;line-height:1.45;color:var(--muted)}
 html body .by-card .by-go{font-size:17px}
 /* Resources entry titles in Newsreader, a size down */
 html body .rs-text .arch-title{font-family:'Newsreader',var(--f-body);font-weight:500;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.01em;line-height:1.15}
+/* phones: the sell-first table becomes one block per use, each score labelled */
+@media (max-width:700px){
+  .cs-card.cs-matrix{overflow:visible}
+  .cs-mx-head{display:none}
+  .cs-mx-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0!important;gap:10px 14px;padding:14px 10px}
+  .cs-mx-name{grid-column:1/-1;font-weight:600}
+  .cs-mx-meter{flex-wrap:wrap;align-items:center}
+  .cs-mx-meter::before{content:attr(data-k);flex-basis:100%;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .cs-mx-v{grid-column:1/-1}
+  /* road labels a size up so they read on a small screen */
+  .rd-lab{font-size:24px}.rd-val{font-size:30px}.rd-cap{font-size:19px}.rd-sub{font-size:21px}.rd-tag{font-size:17px}
+  .rd-col .rd-lab{font-size:20px}
+  /* still charts keep their layout and scroll sideways, at a readable size */
+  .chs-still{padding:16px 0 14px}
+  .chs-still .chap-t,.chs-still .chs-cap{padding:0 16px}
+  .chs-still .chap-vis{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:0 16px}
+  .chs-still .chap-vis .cv-svg{width:600px;max-width:none}
+  .chs-still .chs-hint{display:block}
+}
+.chs-hint{display:none;margin:8px 16px 0;font-size:13px;color:var(--muted)}
+/* phones: a compact scorecard so the table, call and caption all fit the screen */
+@media (max-width:700px){
+  html body .sc-ask{font-size:18px;margin-bottom:6px}
+  .sc-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q v" "t w";gap:2px 10px;padding:7px 0}
+  .sc-row .sc-q{grid-area:q;grid-column:auto;font-weight:600;font-size:15px}
+  .sc-row .sc-verdict{grid-area:v;grid-column:auto;align-self:start;font-size:10px;padding:2px 6px}
+  .sc-row .sc-v:nth-of-type(2){grid-area:t}.sc-row .sc-v:nth-of-type(3){grid-area:w;text-align:right}
+  .sc-v{gap:0}.sc-v em{font-size:14px}.sc-bar{display:none}
+  .sc-v:nth-of-type(2) em{color:var(--muted)}
+  .sc-call{margin-top:10px;padding:10px 14px}.sc-call b{font-size:26px}.sc-call span{font-size:13px}
+  .chs-pinned .chap-pin{min-height:auto}
+  html body .chs-pinned .chap-pin p{position:relative;display:none;font-size:15px;padding:10px 14px}
+  html body .chs-pinned .chap-pin p.on{display:block}
+  .chs-pinned .sc-zoom{inset:0;overflow:hidden;padding:14px}
+  html body .sc-zq{font-size:22px;margin-bottom:12px}
+  .zv-shrink .zv-sq{width:44vw}
+  html body .zv-big,.zv-lab b{font-size:34px}
+}
+@media (max-width:700px){.sc-row{padding:5px 0}.sc-row .sc-q{font-size:14px}.sc-call span{display:none}.sc-call{padding:8px 14px}.sc-call b{font-size:24px}.chs-pinned .sc{padding-bottom:8px}}
