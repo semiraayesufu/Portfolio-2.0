@@ -7,9 +7,9 @@ import { articles, builds, resourceGroups, site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Resources | Semira Yesufu',
-  description: 'Path4Her, Semira’s Notes and free Claude skills, the communities, notes and tools I’m building to help others grow.',
+  description: 'Path4Her, free Claude skills and Semira’s Notes, the communities, tools and notes I’m building to help others grow.',
   alternates: { canonical: '/resources/' },
-  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, Semira’s Notes and free Claude skills, the communities, notes and tools I’m building to help others grow.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
+  openGraph: { title: 'Resources | Semira Yesufu', description: 'Path4Her, free Claude skills and Semira’s Notes, the communities, tools and notes I’m building to help others grow.', url: 'https://semirayesufu.com/resources/', images: ['/og.jpg'] },
 };
 
 const Go = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
@@ -33,7 +33,7 @@ export default function ResourcesPage() {
           <header className="ab5-hero pp-hero">
             <p className="ab5-kick"><span className="hl">Resources</span></p>
             <h1 className="ab5-name ab5-roles"><span className="r-build">Do more,</span> <span className="r-design">be more</span></h1>
-            <p className="pp-desc">The communities, notes and tools I’m actively building to help others grow.</p>
+            <p className="pp-desc">The communities, tools and notes I’m actively building to help others grow.</p>
           </header>
 
           <section id="path4her" className="rs-entry" aria-labelledby="path4her-h">
@@ -48,6 +48,16 @@ export default function ResourcesPage() {
             </div>
           </section>
 
+          <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
+            <div className="rs-media"><ResCover kind="workflows" /></div>
+            <div className="rs-text">
+              <p className="ab3-k">{g('workflows').kicker}</p>
+              <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
+              <p className="arch-blurb">{g('workflows').blurb}</p>
+              {links('workflows')}
+              <p className="res-note">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p>
+            </div>
+          </section>
           <section id="writing" className="rs-entry" aria-labelledby="writing-h">
             <div className="rs-media"><img src="/assets/builds/notes-polaroids.webp" alt="Three instant photos of Semira laughing and posing in a checked cardigan" loading="lazy" /></div>
             <div className="rs-text">
@@ -63,16 +73,6 @@ export default function ResourcesPage() {
             </div>
           </section>
 
-          <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
-            <div className="rs-media"><ResCover kind="workflows" /></div>
-            <div className="rs-text">
-              <p className="ab3-k">{g('workflows').kicker}</p>
-              <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
-              <p className="arch-blurb">{g('workflows').blurb}</p>
-              {links('workflows')}
-              <p className="res-note">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p>
-            </div>
-          </section>
 
 
         </div>

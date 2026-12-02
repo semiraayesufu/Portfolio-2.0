@@ -2656,3 +2656,5 @@ html body .sp-meta{font-size:17px;line-height:1.4}
 html body .by-card .by-name{font-family:var(--f-body);font-weight:400;font-size:var(--t-body);line-height:1.45;letter-spacing:normal}
 html body .by-card .by-line{font-size:17px;line-height:1.45;color:var(--muted)}
 html body .by-card .by-go{font-size:17px}
+/* Resources entry titles in Newsreader, a size down */
+html body .rs-text .arch-title{font-family:'Newsreader',var(--f-body);font-weight:500;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.01em;line-height:1.15}
