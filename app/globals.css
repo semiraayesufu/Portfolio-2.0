@@ -2764,3 +2764,4 @@ html body .rs-install{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(-
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.dock{transition:opacity .2s ease}.dock.is-hidden{transform:translateX(-50%)}.dock-menu{animation:none}}
+@media (max-width:860px){.dm-go{display:grid;place-items:center}.dm-go svg{width:18px;height:18px;stroke-width:1.7}}
