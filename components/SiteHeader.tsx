@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import Logo from './Logo';
-import { site } from '@/lib/content';
 
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: '/projects/', label: 'Projects' },
@@ -23,7 +22,6 @@ const I = {
   book: <><path d="M4 5.5c2.7-1 5.4-.8 8 1 2.6-1.8 5.3-2 8-1V19c-2.7-1-5.4-.8-8 1-2.6-1.8-5.3-2-8-1z" /><path d="M12 6.5V20" /></>,
   play: <><rect x="3" y="7.5" width="18" height="10" rx="5" /><path d="M7.5 11v3M6 12.5h3" /><circle cx="15.5" cy="11.5" r=".8" /><circle cx="17.5" cy="13.8" r=".8" /></>,
   doc: <><path d="M6.5 3.5h7.5l4 4v13h-11.5z" /><path d="M13.5 3.5v4.5h4.5M9.5 12.5h5M9.5 16h5" /></>,
-  link: <><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2.1.9 2.1 2.3V16M11.5 10.5V16" /></>,
 };
 const dock = [
   { href: '/', label: 'Home', icon: I.home },
@@ -34,7 +32,6 @@ const more: { href: string; label: string; sub: string; icon: ReactNode; externa
   { href: '/resources/', label: 'Resources', sub: 'Communities, skills and notes', icon: I.book },
   { href: '/fun/', label: 'Fun', sub: 'Noughts and crosses, and riddles', icon: I.play },
   { href: links[3].href, label: 'CV', sub: 'My full experience', icon: I.doc, external: true },
-  { href: site.linkedin, label: 'LinkedIn', sub: 'Say hello', icon: I.link, external: true },
 ];
 const Svg = ({ d }: { d: ReactNode }) => <svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>;
 
@@ -104,7 +101,7 @@ export default function SiteHeader({ home = false, current }: { home?: boolean; 
       <nav className={`dock${hidden && !menu ? ' is-hidden' : ''}${menu ? ' is-open' : ''}`} aria-label="Primary, mobile">
         <div className="dock-menu" id="dock-menu" hidden={!menu}>
           {more.map(m => {
-            const inner = <><span className="dm-ico"><Svg d={m.icon} /></span><span className="dm-t"><b>{m.label}</b><small>{m.sub}</small></span>{m.external && <span className="dm-go" aria-hidden="true">↗</span>}</>;
+            const inner = <><span className="dm-ico"><Svg d={m.icon} /></span><span className="dm-t"><b>{m.label}</b><small>{m.sub}</small></span>{m.external && <span className="dm-go"><Svg d={<path d="M7.5 16.5 16.5 7.5M9 7.5h7.5V15" />} /></span>}</>;
             return m.external
               ? <a key={m.label} href={m.href} target="_blank" rel="noopener" onClick={() => setMenu(false)}>{inner}</a>
               : <Link key={m.label} href={m.href} onClick={() => setMenu(false)} aria-current={m.label === here ? 'page' : undefined}>{inner}</Link>;
