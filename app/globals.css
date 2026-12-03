@@ -2725,3 +2725,10 @@ html body .rs-install{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(-
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.tabbar.is-hidden{transform:translateX(-50%)}}
+/* Tab bar: label floats above an icon on hover, keyboard focus or press */
+@media (max-width:860px){
+  .tabbar a{position:relative;transition:background-color .2s ease,color .2s ease,transform .2s var(--out)}
+  html body .tabbar span{position:absolute;left:50%;bottom:calc(100% + 12px);width:auto;height:auto;overflow:visible;clip:auto;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.2;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .2s var(--out)}
+  .tabbar a:hover span,.tabbar a:focus-visible span,.tabbar a:active span{opacity:1;transform:translate(-50%,0)}
+  .tabbar a:hover,.tabbar a:active{color:var(--ink);transform:translateY(-2px) scale(1.08)}
+}
