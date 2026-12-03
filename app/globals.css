@@ -2700,3 +2700,18 @@ html body .rs-install{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(-
   html body .zv-big,.zv-lab b{font-size:34px}
 }
 @media (max-width:700px){.sc-row{padding:5px 0}.sc-row .sc-q{font-size:14px}.sc-call span{display:none}.sc-call{padding:8px 14px}.sc-call b{font-size:24px}.chs-pinned .sc{padding-bottom:8px}}
+
+/* Phone tab bar (Instagram-style): floating pill at the foot of the screen, hides on scroll down */
+.tabbar{display:none}
+@media (max-width:860px){
+  .menu-btn,.nav-links{display:none!important}
+  .tabbar{position:fixed;z-index:45;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:2px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 14px 36px -14px rgba(0,0,0,.55);transition:transform .32s var(--out),opacity .25s ease}
+  .tabbar.is-hidden{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none}
+  .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:999px;text-decoration:none;color:var(--muted);transition:background-color .2s ease,color .2s ease}
+  .tabbar a[aria-current="page"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .tabbar a[aria-current="page"] svg{stroke-width:2}
+  html body .tabbar span{font-family:var(--f-body);font-size:11px;line-height:1.1;letter-spacing:.01em;white-space:nowrap}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.tabbar{transition:opacity .2s ease}.tabbar.is-hidden{transform:none}}
