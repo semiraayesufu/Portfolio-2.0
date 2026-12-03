@@ -2715,3 +2715,13 @@ html body .rs-install{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(-
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.tabbar{transition:opacity .2s ease}.tabbar.is-hidden{transform:none}}
+/* Tab bar: icons only, labels kept for screen readers */
+@media (max-width:860px){
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(340px,calc(100% - 32px));padding:5px}
+  .tabbar.is-hidden{transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom,0px)))}
+  .tabbar a{padding:10px 0;gap:0}
+  html body .tabbar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabbar svg{width:24px;height:24px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.tabbar.is-hidden{transform:translateX(-50%)}}
