@@ -2732,3 +2732,35 @@ html body .rs-install{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(-
   .tabbar a:hover span,.tabbar a:focus-visible span,.tabbar a:active span{opacity:1;transform:translate(-50%,0)}
   .tabbar a:hover,.tabbar a:active{color:var(--ink);transform:translateY(-2px) scale(1.08)}
 }
+/* Phone dock: Home, Projects, About, More and a contact pill, with a More panel above it */
+.dock{display:none}
+@media (max-width:860px){
+  .menu-btn,.nav-links{display:none!important}
+  .dock{--dk-bar:#2B2F2C;--dk-btn:#1E2220;--dk-ink:#F3F5F2;--dk-mut:#A9B0AB;position:fixed;z-index:45;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:block;width:max-content;max-width:calc(100% - 24px);transform:translateX(-50%);transition:transform .32s var(--out),opacity .25s ease}
+  .dock.is-hidden{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none}
+  .dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .dock-bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--dk-bar) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 16px 40px -14px rgba(0,0,0,.6)}
+  .dk{position:relative;display:grid;place-items:center;width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--dk-btn);color:var(--dk-mut);cursor:pointer;transition:transform .22s var(--out),color .2s ease}
+  .dk[aria-current="page"],.dk.is-here,.dk[aria-expanded="true"]{color:var(--dk-ink)}
+  .dk[aria-current="page"]::after,.dk.is-here::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--c-green)}
+  .dk[aria-expanded="true"]{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c-green) 70%,transparent)}
+  .dk:hover,.dk:active{transform:translateY(-3px) scale(1.12);color:var(--dk-ink)}
+  .dk-tip{position:absolute;left:50%;bottom:calc(100% + 10px);padding:4px 9px;border-radius:7px;background:var(--dk-bar);color:var(--dk-ink);font-family:var(--f-body);font-size:12.5px;line-height:1.2;white-space:nowrap;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .2s var(--out)}
+  .dk:hover .dk-tip,.dk:focus-visible .dk-tip,.dk:active .dk-tip{opacity:1;transform:translate(-50%,0)}
+  .dock.is-open .dk-tip{display:none}
+  .dk-rule{width:1px;height:26px;margin:0 3px;background:rgba(255,255,255,.14);flex:none}
+  .dk-cta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 13px;border-radius:999px;background:var(--dk-ink);color:var(--dk-btn);text-decoration:none;font-family:var(--f-body);font-size:15px;white-space:nowrap;flex:none;transition:transform .22s var(--out)}
+  .dk-cta:active{transform:scale(.97)}
+  .dock-menu{position:absolute;left:0;right:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:22px;background:var(--dk-bar);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 44px -16px rgba(0,0,0,.65);transform-origin:50% 100%;animation:dm-in .22s var(--out)}
+  .dock-menu[hidden]{display:none}
+  @keyframes dm-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+  .dock-menu a{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:14px;text-decoration:none;color:var(--dk-ink);transition:background-color .15s ease}
+  .dock-menu a:hover,.dock-menu a[aria-current="page"]{background:rgba(255,255,255,.06)}
+  .dm-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dk-btn);flex:none}
+  .dm-t{display:flex;flex-direction:column;min-width:0;flex:1}
+  html body .dm-t b{font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.25}
+  html body .dm-t small{font-family:var(--f-body);font-size:13.5px;line-height:1.3;color:var(--dk-mut)}
+  .dm-go{color:var(--dk-mut);font-size:15px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.dock{transition:opacity .2s ease}.dock.is-hidden{transform:translateX(-50%)}.dock-menu{animation:none}}
