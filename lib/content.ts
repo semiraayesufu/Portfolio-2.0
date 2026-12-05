@@ -173,6 +173,34 @@ export const placeAlts: Record<string, string> = {
   'bjl-paradiso': 'The neon Paradiso sign lighting up a street at night in Banjul',
 };
 
+/* where each travel photo was taken, shown on the photo; a photo without an entry shows no label */
+export const placeNames: Record<string, string> = {
+  'znz-boats': 'Le Mersenne Zanzibar',
+  'znz-starfish': 'Menai Bay Conservation Area',
+  'znz-spices': 'Darajani Market, Stone Town',
+  'znz-terrace': 'Le Mersenne Zanzibar',
+  'med-minarets': 'The Prophet’s Mosque',
+  'med-airport-hall': 'Prince Mohammad bin Abdulaziz Airport',
+  'med-airport-night': 'Outside Medina airport',
+  'med-umbrellas': 'The Prophet’s Mosque',
+  'la-hollywood': 'The Hollywood Sign',
+  'la-pantages': 'Hollywood Walk of Fame',
+  'la-pier': 'Santa Monica Pier',
+  'la-santa-monica': 'Santa Monica Pier',
+  'nyc-met': 'The Met',
+  'nyc-flowers': 'The Flower District',
+  'nyc-library': 'New York Public Library',
+  'nyc-taxis': 'Outside the Met',
+  'abj-pergola': 'Canes & Lemons',
+  'abj-bar': 'Katina Restaurant',
+  'chi-marina': 'Marina City',
+  'chi-michigan': 'The Loop',
+  'chi-mural': 'United Center',
+  'chi-jordan': 'United Center',
+  'bjl-baskets': 'A private Airbnb',
+  'bjl-paradiso': 'Paradiso Pizzeria & Restaurant',
+};
+
 export const places: { city: string; country: string; photos: string[]; tall?: boolean }[] = [
   { city: 'Zanzibar', country: 'Tanzania', photos: ['/assets/places/znz-boats.webp|50% 62%', '/assets/places/znz-starfish.webp|50% 50%', '/assets/places/znz-spices.webp|50% 40%', '/assets/places/znz-terrace.webp|50% 70%'] },
   { city: 'Medina', country: 'Saudi Arabia', photos: ['/assets/places/med-minarets.webp|50% 62%', '/assets/places/med-airport-hall.webp|50% 40%', '/assets/places/med-airport-night.webp|60% 38%', '/assets/places/med-umbrellas.webp|50% 42%'] },

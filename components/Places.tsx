@@ -3,7 +3,8 @@
    A photo can carry a focal point after a bar, as in '/x.webp|50% 60%'.
    The grid layout changes with the number of photos, every photo shares one colour grade, and a click opens it larger. */
 import { useEffect, useRef, useState } from 'react';
-import { places, placeAlts } from '@/lib/content';
+import { places, placeAlts, placeNames } from '@/lib/content';
+const key = (src: string) => src.split('|')[0].split('/').pop()!.replace('.webp', '');
 
 export default function Places() {
   const [at, setAt] = useState(0);
@@ -46,6 +47,7 @@ export default function Places() {
           {tiles.map((src, i) => src
             ? <button key={src} type="button" className={`pl-tile t${i}`} aria-label={`View ${p.city} photo ${i + 1}`} onClick={e => { back.current = e.currentTarget; setOpen(i); }}>
                 <img src={src.split('|')[0]} alt={placeAlts[src.split('|')[0].split('/').pop()!.replace('.webp', '')] ?? `${p.city}, ${p.country}`} loading="lazy" style={src.includes('|') ? { objectPosition: src.split('|')[1] } : undefined} />
+                {placeNames[key(src)] && <span className="pl-cap">{placeNames[key(src)]}</span>}
               </button>
             : <div key={i} className={`pl-tile pl-ph t${i}`} aria-hidden="true"><span>{p.city}</span></div>)}
         </figure>
@@ -54,7 +56,7 @@ export default function Places() {
         <div className="pl-box" role="dialog" aria-modal="true" aria-label={`${p.city} photo ${open + 1}`} onClick={() => setOpen(null)}>
           <button ref={shut} type="button" className="pl-close" aria-label="Close photo" onClick={() => setOpen(null)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           <img src={p.photos[open].split('|')[0]} alt={placeAlts[p.photos[open].split('|')[0].split('/').pop()!.replace('.webp', '')] ?? `${p.city}, ${p.country}`} />
-          <p>{p.city} <span>{open + 1} / {p.photos.length}</span></p>
+          <p>{placeNames[key(p.photos[open])] ? `${placeNames[key(p.photos[open])]}, ${p.city}` : p.city} <span>{open + 1} / {p.photos.length}</span></p>
         </div>
       )}
     </div>
