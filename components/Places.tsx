@@ -47,7 +47,6 @@ export default function Places() {
           {tiles.map((src, i) => src
             ? <button key={src} type="button" className={`pl-tile t${i}`} aria-label={`View ${p.city} photo ${i + 1}`} onClick={e => { back.current = e.currentTarget; setOpen(i); }}>
                 <img src={src.split('|')[0]} alt={placeAlts[src.split('|')[0].split('/').pop()!.replace('.webp', '')] ?? `${p.city}, ${p.country}`} loading="lazy" style={src.includes('|') ? { objectPosition: src.split('|')[1] } : undefined} />
-                {placeNames[key(src)] && <span className="pl-cap">{placeNames[key(src)]}</span>}
               </button>
             : <div key={i} className={`pl-tile pl-ph t${i}`} aria-hidden="true"><span>{p.city}</span></div>)}
         </figure>

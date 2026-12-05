@@ -194,7 +194,7 @@ export const placeNames: Record<string, string> = {
   'abj-pergola': 'Canes & Lemons, the terrace',
   'abj-lounge': 'Canes & Lemons, inside',
   'abj-neon': 'Barlance',
-  'abj-bar': 'Cantina',
+  'abj-bar': 'Cantina Restaurant',
   'chi-marina': 'Marina City',
   'chi-michigan': 'The Loop',
   'chi-mural': 'United Center, the Chicago mural',
