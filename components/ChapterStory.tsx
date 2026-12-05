@@ -94,7 +94,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
-        <div className="chap-vis"><Visual d={c.data} step={step} t={t} /></div>
+        <div className="chap-vis"><Visual d={c.data} step={step} t={t} intro={c.steps[0]} /></div>
         {units
           ? <div className="chap-ruler">{c.steps.map((_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           : <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>}
@@ -113,7 +113,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
 
 const W = 640, H = 380;
 
-function Visual({ d, step, t = 1 }: { d: ChapterData; step: number; t?: number }) {
+function Visual({ d, step, t = 1, intro = '' }: { d: ChapterData; step: number; t?: number; intro?: string }) {
   switch (d.kind) {
     case 'pass': return <Pass d={d} step={step} />;
     case 'scale': return <Scale d={d} step={step} />;
@@ -126,7 +126,7 @@ function Visual({ d, step, t = 1 }: { d: ChapterData; step: number; t?: number }
     case 'story': return <Story d={d} step={step} />;
     case 'units': return <Units d={d} step={step} />;
     case 'track': return <TrackScene d={d} step={step} />;
-    case 'scorecard': return <Committee d={d} step={step} t={t} />;
+    case 'scorecard': return <Committee d={d} step={step} t={t} intro={intro} />;
     case 'road': return <Road r={d.road} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
@@ -468,7 +468,7 @@ function TrackScene({ d, step }: { d: Extract<ChapterData, { kind: 'track' }>; s
 /* Elevate's opener: an investment committee works through the pitch one question at a time.
    Each question gets the full stage and plays in two beats as the reader scrolls through its card:
    first what the founders pitched, then what we found, stamped with a verdict. The last scene is the scorecard and the call. */
-function Committee({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number; t: number }) {
+function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number; t: number; intro: string }) {
   const beat = t > 0.38;
   const m = d.ask.match(/(\$[\d.]+[MBK])\s*(.*)$/);
   const askBig = m ? m[1] : d.ask, askSub = m ? m[2] : '';
@@ -477,11 +477,11 @@ function Committee({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard'
   return (
     <div className="ec">
       <section className={cls(0)}>
+        <p className="ec-intro">{rich(intro)}</p>
         <div className="ec-ask">
           <p className="ec-cap">{d.ask.split(':')[0]}</p>
           <p className="ec-askbig">{askBig}</p>
           <p className="ec-asksub">{askSub}</p>
-          <ul className="ec-qs">{d.rows.map((r, i) => <li key={r.q} style={{ ['--i' as string]: i }}>{r.q}</li>)}</ul>
         </div>
       </section>
       {d.rows.map((r, i) => (
@@ -489,7 +489,6 @@ function Committee({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard'
           <div className="ec-head">
             <p className="ec-n">Question {i + 1} of {d.rows.length}</p>
             <p className="ec-q">{r.q}</p>
-            <span className={`ec-stamp${r.worse ? ' bad' : ''}`}>{r.verdict}</span>
           </div>
           <div className="ec-body">{r.viz && <Scene v={r.viz} they={r.they} />}</div>
         </section>
@@ -502,7 +501,6 @@ function Committee({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard'
               <span className="ec-rq">{r.q}</span>
               <span className="ec-rthey">{r.they}</span>
               <span className="ec-rwe">{r.we}</span>
-              <span className="ec-chip">{r.verdict}</span>
             </div>
           ))}
         </div>
@@ -520,18 +518,20 @@ function Scene({ v, they }: { v: Viz; they: string }) {
       const k = Math.sqrt(v.to.value / v.from.value);
       return (
         <div className="es es-shrink">
-          <div className="es-box">
+          <div className="es-box" style={{ ['--k' as string]: k }}>
+            <i className="es-grid" />
             <div className="es-from"><span>{v.from.label}</span><b>{v.from.show}</b></div>
-            <i className="es-sq" style={{ ['--k' as string]: k }} />
+            <i className="es-sq" />
           </div>
-          <div className="es-found"><span>{v.to.label}</span><b>{v.to.show}</b><em>{v.note}</em></div>
+          <div className="es-found"><span>Found, {v.to.label.toLowerCase()}</span><b>{v.to.show}</b><em>{v.note}</em></div>
         </div>
       );
     }
     case 'drain': return (
       <div className="es es-drain">
         <p className="ec-cap">{v.label}</p>
-        <div className="es-bar"><i style={{ ['--w' as string]: `${v.v}%` }} /><span className="es-was">{v.from}</span><b className="es-is" style={{ left: `${v.v}%` }}>{v.to}</b></div>
+        <div className="es-bar"><i style={{ ['--w' as string]: `${v.v}%` }} /><span className="es-was">{v.from}</span></div>
+        <div className="es-split"><p><b>{v.to}</b><span>Software</span></p><p className="rest"><b>{Math.round((100 - v.v) * 10) / 10}%</b><span>The device</span></p></div>
       </div>
     );
     case 'rerank': {
