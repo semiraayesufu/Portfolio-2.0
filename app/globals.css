@@ -2885,3 +2885,8 @@ html body .es-note{margin:14px 0 0;font-size:16px;color:var(--a);opacity:0;trans
 
 @media (max-width:700px){.ec-head{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px}.ec-n{grid-column:1/-1}.ec-stamp{margin:0 0 4px}.es-ticks .es-unit{display:none}}
 .pl-photos .pl-tile .pl-cap{white-space:normal;text-overflow:clip;width:fit-content}
+
+/* place names in a mono face, like the signage and coordinates at an airport */
+html body .pl-photos .pl-tile .pl-cap{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.35;padding:4px 8px}
+html body .pl-box p{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em}
+@media (max-width:600px){html body .pl-photos .pl-tile .pl-cap{font-size:9.5px;padding:3px 6px}}
