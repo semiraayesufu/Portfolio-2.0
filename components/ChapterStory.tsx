@@ -90,7 +90,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
   /* these scenes keep their caption inside the stage, under the chart, so nothing scrolls over it */
   const pinned = c.data.kind === 'scorecard' || c.data.kind === 'road';
   return (
-    <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}${pinned ? ' chs-pinned' : ''}${c.data.kind === 'road' ? ' chs-road' : ''}`} aria-label={c.title}>
+    <figure className={`chs chs-${c.tone}${units ? ' chs-units' : ''}${pinned ? ' chs-pinned' : ''}${c.data.kind === 'road' || c.data.kind === 'scorecard' ? ' chs-road' : ''}${c.data.kind === 'scorecard' ? ' chs-ec' : ''}`} aria-label={c.title}>
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
@@ -126,7 +126,7 @@ function Visual({ d, step, t = 1 }: { d: ChapterData; step: number; t?: number }
     case 'story': return <Story d={d} step={step} />;
     case 'units': return <Units d={d} step={step} />;
     case 'track': return <TrackScene d={d} step={step} />;
-    case 'scorecard': return <Scorecard d={d} step={step} t={t} />;
+    case 'scorecard': return <Committee d={d} step={step} t={t} />;
     case 'road': return <Road r={d.road} step={step} />;
     case 'squares': return <Squares d={d} />;
   }
@@ -465,93 +465,112 @@ function TrackScene({ d, step }: { d: Extract<ChapterData, { kind: 'track' }>; s
   );
 }
 
-/* the investment committee's questions. Each question first opens as its own chart,
-   then files down into its row, and the table builds to the call */
-function Scorecard({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number; t: number }) {
-  const done = step > d.rows.length;
-  const cur = step >= 1 && step <= d.rows.length ? step - 1 : -1;
-  const filing = cur >= 0 && t > 0.62;
-  const filed = (i: number) => step > i + 1 || (step === i + 1 && filing);
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const box = useRef<HTMLDivElement>(null);
-  const row = cur >= 0 ? rowRefs.current[cur] : null;
-  const oy = row && box.current ? row.offsetTop + row.offsetHeight / 2 : 0;
+/* Elevate's opener: an investment committee works through the pitch one question at a time.
+   Each question gets the full stage and plays in two beats as the reader scrolls through its card:
+   first what the founders pitched, then what we found, stamped with a verdict. The last scene is the scorecard and the call. */
+function Committee({ d, step, t }: { d: Extract<ChapterData, { kind: 'scorecard' }>; step: number; t: number }) {
+  const beat = t > 0.38;
+  const m = d.ask.match(/(\$[\d.]+[MBK])\s*(.*)$/);
+  const askBig = m ? m[1] : d.ask, askSub = m ? m[2] : '';
+  const final = d.rows.length + 1;
+  const cls = (i: number) => `ec-s${step === i ? ' on' : ''}${step === i && beat ? ' b2' : ''}${step > i ? ' past' : ''}`;
   return (
-    <div className="sc" ref={box}>
-      <p className="sc-ask">{d.ask}</p>
-      <div className="sc-row sc-head"><span>Question</span><span>They pitched</span><span>We found</span><span>Verdict</span></div>
-      {d.rows.map((r, i) => {
-        const on = filed(i), max = Math.max(r.tv, r.wv) || 1;
-        return (
-          <div key={r.q} ref={el => { rowRefs.current[i] = el; }} className={`sc-row${on ? ' on' : ''}${step === i + 1 && on ? ' now' : ''}`}>
-            <span className="sc-q">{r.q}</span>
-            <span className="sc-v"><em>{r.they}</em><i className="sc-bar they" style={{ width: on ? `${(r.tv / max) * 100}%` : 0 }} /></span>
-            <span className="sc-v"><em>{r.we}</em><i className={`sc-bar we${r.worse ? ' worse' : ''}`} style={{ width: on ? `${Math.max(2, (r.wv / max) * 100)}%` : 0 }} /></span>
-            <span className={`sc-verdict${on ? ' in' : ''}`}>{r.verdict}</span>
-          </div>
-        );
-      })}
-      <div className={`sc-call${done ? ' on' : ''}`}><b>{d.verdict}</b><span>{d.sub}</span></div>
-      {cur >= 0 && d.rows[cur].viz && (
-        <div key={cur} className={`sc-zoom${filing ? ' filing' : ''}`} style={{ transformOrigin: `50% ${oy}px` }}>
-          <p className="sc-zq">{d.rows[cur].q}</p>
-          <ZoomViz v={d.rows[cur].viz!} />
+    <div className="ec">
+      <section className={cls(0)}>
+        <div className="ec-ask">
+          <p className="ec-cap">{d.ask.split(':')[0]}</p>
+          <p className="ec-askbig">{askBig}</p>
+          <p className="ec-asksub">{askSub}</p>
+          <ul className="ec-qs">{d.rows.map((r, i) => <li key={r.q} style={{ ['--i' as string]: i }}>{r.q}</li>)}</ul>
         </div>
-      )}
+      </section>
+      {d.rows.map((r, i) => (
+        <section key={r.q} className={cls(i + 1)}>
+          <div className="ec-head">
+            <p className="ec-n">Question {i + 1} of {d.rows.length}</p>
+            <p className="ec-q">{r.q}</p>
+            <span className={`ec-stamp${r.worse ? ' bad' : ''}`}>{r.verdict}</span>
+          </div>
+          <div className="ec-body">{r.viz && <Scene v={r.viz} they={r.they} />}</div>
+        </section>
+      ))}
+      <section className={`${cls(final)} ec-final`}>
+        <p className="ec-cap">{d.ask}</p>
+        <div className="ec-table">
+          {d.rows.map((r, i) => (
+            <div key={r.q} className="ec-row" style={{ ['--i' as string]: i }}>
+              <span className="ec-rq">{r.q}</span>
+              <span className="ec-rthey">{r.they}</span>
+              <span className="ec-rwe">{r.we}</span>
+              <span className="ec-chip">{r.verdict}</span>
+            </div>
+          ))}
+        </div>
+        <div className="ec-call"><b>{d.verdict}</b><span>{d.sub}</span></div>
+      </section>
     </div>
   );
 }
 
-function ZoomViz({ v }: { v: Viz }) {
+const Clinic = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V18l18-11 18 11v24z" /><path d="M24 20v12M18 26h12" /></svg>;
+
+function Scene({ v, they }: { v: Viz; they: string }) {
   switch (v.kind) {
     case 'shrink': {
       const k = Math.sqrt(v.to.value / v.from.value);
       return (
-        <div className="zv zv-shrink">
-          <div className="zv-sq big"><span>{v.from.label}</span><b>{v.from.show}</b></div>
-          <div className="zv-sq small" style={{ ['--k' as string]: k }} />
-          <div className="zv-lab"><span>{v.to.label}</span><b>{v.to.show}</b><em>{v.note}</em></div>
+        <div className="es es-shrink">
+          <div className="es-box">
+            <div className="es-from"><span>{v.from.label}</span><b>{v.from.show}</b></div>
+            <i className="es-sq" style={{ ['--k' as string]: k }} />
+          </div>
+          <div className="es-found"><span>{v.to.label}</span><b>{v.to.show}</b><em>{v.note}</em></div>
         </div>
       );
     }
     case 'drain': return (
-      <div className="zv zv-drain">
-        <p className="zv-cap">{v.label}</p>
-        <div className="zv-track"><i style={{ ['--w' as string]: `${v.v}%` }} /><span className="zv-from">{v.from}</span></div>
-        <p className="zv-big">{v.to}</p>
+      <div className="es es-drain">
+        <p className="ec-cap">{v.label}</p>
+        <div className="es-bar"><i style={{ ['--w' as string]: `${v.v}%` }} /><span className="es-was">{v.from}</span><b className="es-is" style={{ left: `${v.v}%` }}>{v.to}</b></div>
       </div>
     );
     case 'rerank': {
       const order = [...v.items].sort((a, b) => b.v - a.v);
       return (
-        <div className="zv zv-rerank">
-          {v.items.map((it, i) => {
-            const to = order.indexOf(it);
-            return (
-              <div key={it.label} className={`zv-rr${it.hit ? ' hit' : ''}`} style={{ ['--from' as string]: i, ['--to' as string]: to }}>
-                <span className="zv-rr-n">{to + 1}</span><span className="zv-rr-l">{it.label}</span>
-                <span className="zv-rr-t"><i style={{ ['--w' as string]: `${it.v}%` }} /></span>
+        <div className="es es-rank">
+          <p className="ec-cap es-pitch">Pitched as {they.toLowerCase()}</p>
+          <div className="es-rows">
+            {v.items.map((it, i) => (
+              <div key={it.label} className={`es-r${it.hit ? ' hit' : ''}`} style={{ ['--from' as string]: i, ['--to' as string]: order.indexOf(it) }}>
+                <span className="es-rl">{it.label}</span>
+                <span className="es-rt"><i style={{ ['--w' as string]: `${it.v}%` }} /></span>
               </div>
-            );
-          })}
-          <p className="zv-cap hit">{v.note}</p>
+            ))}
+          </div>
+          <p className="es-note">{v.note}</p>
         </div>
       );
     }
     case 'overrun': {
-      const lim = (v.limit / v.max) * 100, val = (v.value / v.max) * 100;
+      const pc = (x: number) => `${(x / v.max) * 100}%`;
+      const ticks = Array.from({ length: Math.floor(v.max / 12) + 1 }, (_, i) => i * 12);
       return (
-        <div className="zv zv-over">
-          <div className="zv-track"><i className="ok" style={{ ['--w' as string]: `${lim}%` }} /><i className="bad" style={{ left: `${lim}%`, ['--w' as string]: `${val - lim}%` }} /><span className="zv-limit" style={{ left: `${lim}%` }}><em>{v.limitLabel}</em></span></div>
-          <p className="zv-big">{v.show}</p>
+        <div className="es es-over">
+          <div className="es-track">
+            <i className="ok" style={{ width: pc(v.limit) }} />
+            <i className="over" style={{ left: pc(v.limit), ['--w' as string]: pc(v.value - v.limit) }} />
+            <span className="es-limit" style={{ left: pc(v.limit) }}><em>{v.limitLabel}</em></span>
+          </div>
+          <div className="es-ticks">{ticks.map(x => <span key={x} style={{ left: pc(x) }}>{x}</span>)}<span className="es-unit">months</span></div>
+          <p className="es-big bad">{v.show}</p>
         </div>
       );
     }
     case 'seats': return (
-      <div className="zv zv-seats">
-        <p className="zv-cap">{v.label}</p>
-        <div className="zv-row">{Array.from({ length: v.n }).map((_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}</div>
-        <p className="zv-big">{v.end}</p>
+      <div className="es es-seats">
+        <p className="ec-cap">{v.label}</p>
+        <div className="es-clinics">{Array.from({ length: v.n }).map((_, i) => <span key={i} style={{ ['--i' as string]: i }}><Clinic /></span>)}</div>
+        <p className="es-big bad">{v.end}</p>
       </div>
     );
   }
