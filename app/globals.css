@@ -2909,3 +2909,7 @@ html body .es-split p{margin:0;display:grid}
 .es-split .rest{text-align:right}.es-split .rest b{color:var(--ec-ink)}
 @media (max-width:700px){.ec-row{grid-template-columns:minmax(0,1fr)}.ec-rwe{grid-row:auto}html body .ec-intro{font-size:15.5px}html body .ec-askbig{font-size:72px}.es-split b{font-size:38px}}
 html body .chs-ec .chap-pin p:first-child,html body .chs-ec.chs-pinned .chap-pin p:first-child.on{display:none}
+/* Elevate opener: the intro sits with the ask in the middle of the screen */
+.ec-s:first-child{justify-content:center;gap:clamp(18px,3.5vh,36px)}
+.ec-s:first-child .ec-ask{margin:0}
+html body .ec-intro{font-size:clamp(18px,1.7vw,23px);max-width:820px}
