@@ -192,12 +192,16 @@ export const placeNames: Record<string, string> = {
   'nyc-library': 'New York Public Library',
   'nyc-taxis': 'Outside the Met',
   'abj-pergola': 'Canes & Lemons',
-  'abj-bar': 'Katina Restaurant',
+  'abj-lounge': 'Canes & Lemons',
+  'abj-neon': 'Barlance',
+  'abj-bar': 'Cantina',
   'chi-marina': 'Marina City',
   'chi-michigan': 'The Loop',
   'chi-mural': 'United Center',
   'chi-jordan': 'United Center',
-  'bjl-baskets': 'A private Airbnb',
+  'bjl-palm': 'Senegambia Beach Hotel',
+  'bjl-statue': 'Senegambia Beach Hotel',
+  'bjl-baskets': 'Princess Apartment, Serrekunda',
   'bjl-paradiso': 'Paradiso Pizzeria & Restaurant',
 };
 
