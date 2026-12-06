@@ -40,7 +40,7 @@ export type ChapterData =
   | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'track'; scenes: Track[] }
   | { kind: 'road'; road: RoadData }
-  | { kind: 'scorecard'; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
+  | { kind: 'scorecard'; company?: { name: string; line: string; body: string; thesis: string; facts: string[] }; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -94,7 +94,7 @@ function ChapterScroll({ c }: { c: Chapter }) {
       <p className="sr-only">{c.summary}</p>
       <div className="chap-stage" aria-hidden="true">
         <p className="chap-t">{c.title}</p>
-        <div className="chap-vis"><Visual d={c.data} step={step} t={t} intro={c.steps[0]} /></div>
+        <div className="chap-vis"><Visual d={c.data} step={step} t={t} intro={c.steps[1]} /></div>
         {units
           ? <div className="chap-ruler">{c.steps.map((_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
           : <div className="chap-prog"><span style={{ width: `${((step + 1) / c.steps.length) * 100}%` }} /></div>}
@@ -472,11 +472,27 @@ function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'sco
   const beat = t > 0.38;
   const m = d.ask.match(/(\$[\d.]+[MBK])\s*(.*)$/);
   const askBig = m ? m[1] : d.ask, askSub = m ? m[2] : '';
-  const final = d.rows.length + 1;
+  const o = d.company ? 1 : 0;
+  const final = d.rows.length + 1 + o;
   const cls = (i: number) => `ec-s${step === i ? ' on' : ''}${step === i && beat ? ' b2' : ''}${step > i ? ' past' : ''}`;
   return (
     <div className="ec">
-      <section className={cls(0)}>
+      {d.company && (
+        <section className={`${cls(0)} ec-co`}>
+          <div className="ec-cotext">
+            <p className="ec-cap">The company</p>
+            <p className="ec-coname">{d.company.name}</p>
+            <p className="ec-coline">{d.company.line}</p>
+            <p className="ec-cobody">{d.company.body}</p>
+            <ul className="ec-facts">{d.company.facts.map(f => <li key={f}>{f}</li>)}</ul>
+          </div>
+          <div className="ec-coart">
+            <Device />
+            <blockquote className="ec-thesis"><span>The founders’ bet</span>{d.company.thesis}</blockquote>
+          </div>
+        </section>
+      )}
+      <section className={cls(o)}>
         <p className="ec-intro">{rich(intro)}</p>
         <div className="ec-ask">
           <p className="ec-cap">{d.ask.split(':')[0]}</p>
@@ -485,7 +501,7 @@ function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'sco
         </div>
       </section>
       {d.rows.map((r, i) => (
-        <section key={r.q} className={cls(i + 1)}>
+        <section key={r.q} className={cls(i + 1 + o)}>
           <div className="ec-head">
             <p className="ec-n">Question {i + 1} of {d.rows.length}</p>
             <p className="ec-q">{r.q}</p>
@@ -509,6 +525,17 @@ function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'sco
     </div>
   );
 }
+
+/* a handheld therapy tool sending a live force trace, drawn for the company scene */
+const Device = () => (
+  <svg className="ec-dev" viewBox="0 0 420 220" aria-hidden="true">
+    <rect x="14" y="20" width="392" height="180" rx="16" className="dv-screen" />
+    <text x="34" y="48" className="dv-lab">Force, live</text>
+    <path className="dv-grid" d="M34 150H386M34 110H386M34 70H386" />
+    <path className="dv-line" pathLength={1} d="M34 150 C60 150 70 96 96 96 S130 140 150 128 S184 70 210 74 S246 132 268 120 S300 62 326 66 S360 118 386 104" />
+    <circle className="dv-dot" cx="386" cy="104" r="5" />
+  </svg>
+);
 
 const Clinic = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V18l18-11 18 11v24z" /><path d="M24 20v12M18 26h12" /></svg>;
 
