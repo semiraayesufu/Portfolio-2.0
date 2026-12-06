@@ -44,7 +44,7 @@ export default function Beyond() {
             {beyond.map(b => (
               <li key={b.id} className="by-card">
                 <Link className="by-tile" href={`/resources/#${b.id}`}>
-                  <span className={`by-media by-m-${b.id}`}>{b.image ? <img src={b.image} alt="" loading="lazy" /> : <ResCover kind={b.cover as 'writing' | 'workflows'} />}</span>
+                  <span className={`by-media by-m-${b.id}`}>{b.image ? <img src={b.image} alt="" loading="lazy" /> : <ResCover kind={b.cover as 'writing' | 'workflows'} />}{b.id === 'path4her' && <img className="by-sticker" src="/assets/builds/sticker-p.webp" alt="" aria-hidden="true" loading="lazy" />}</span>
                   <b className="by-name">{b.name}</b>
                   <span className="by-line">{hl(b.line, b.tone)}</span>
                   <span className="by-go">Explore <Go /></span>

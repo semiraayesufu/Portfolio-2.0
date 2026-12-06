@@ -2968,3 +2968,14 @@ html body .ec-conote{margin:auto 0 0;font-family:'DM Mono',ui-monospace,monospac
 :root{--t-body:19px;--t-sub:17px;--fs-body:19px;--fs-sub:17px}
 @media (max-width:700px){:root{--t-body:18px;--t-sub:16px;--fs-body:18px;--fs-sub:16px}}
 html body .pp-desc{font-size:clamp(18px,1.35vw,19.5px)}
+/* body copy settles at 19.5px on desktop */
+:root{--t-body:19.5px;--fs-body:19.5px}
+@media (max-width:700px){:root{--t-body:18px;--fs-body:18px}}
+/* Path4Her sticker on the home card */
+.by-media{position:relative}
+.by-sticker{position:absolute;left:10px;bottom:10px;width:clamp(48px,5.5vw,70px)!important;height:auto!important;object-fit:contain!important;transform:rotate(-10deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));pointer-events:none}
+/* light mode: the grain darkens the page, whether light comes from the toggle or the system */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--grain:.2}:root:not([data-theme="dark"]) body::after{mix-blend-mode:multiply}}
+:root[data-theme="light"]{--grain:.2}
+:root[data-theme="light"]{--grain:.4}
+:root[data-theme="light"] body::after{filter:contrast(1.7) brightness(1.1)}
