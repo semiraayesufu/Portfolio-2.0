@@ -2944,3 +2944,23 @@ html body .chs-ec .chap-pin p:nth-child(-n+2),html body .chs-ec.chs-pinned .chap
   .ec-dev{display:none}
   html body .ec-thesis{font-size:16px;padding:10px 14px}
 }
+/* Elevate company scene, round two: same layout as the question scenes, the founders' bet drawn as a chain */
+.ec-co{flex-direction:column;align-items:stretch;gap:clamp(14px,2.4vh,26px)}
+html body .ec-co .ec-coline{margin:6px 0 0;max-width:720px;font-family:var(--f-body);font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:var(--ec-ink)}
+.es-bet .ec-cap{margin-bottom:16px}
+.bet{display:flex;align-items:stretch;gap:0}
+html body .bet p{position:relative;flex:1 1 0;margin:0;padding:18px 28px 18px 0;border-top:2px solid rgba(242,244,239,.18);font-family:var(--f-display);font-size:clamp(20px,2.2vw,30px);line-height:1.2;color:var(--ec-ink);opacity:0;transform:translateY(8px);transition:opacity .5s calc(.25s + var(--i) * .35s),transform .5s calc(.25s + var(--i) * .35s),border-color .5s calc(.25s + var(--i) * .35s)}
+.bet p::after{content:"";position:absolute;top:-7px;right:14px;width:10px;height:10px;border-top:2px solid rgba(242,244,239,.4);border-right:2px solid rgba(242,244,239,.4);transform:rotate(45deg)}
+.bet p:last-child::after{display:none}
+.ec-s.on .bet p{opacity:1;transform:none;border-color:var(--a)}
+html body .bet p:last-child{color:var(--a)}
+html body .ec-conote{margin:auto 0 0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ec-mut)}
+@media (max-width:700px){
+  .bet{flex-direction:column}
+  html body .bet p{padding:12px 0 12px;font-size:22px;border-top:0;border-left:2px solid rgba(242,244,239,.18);padding-left:14px}
+  .ec-s.on .bet p{border-color:var(--a)}
+  .bet p::after{display:none}
+  html body .ec-co .ec-coline{font-size:15px}
+}
+.ec-head{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){.ec-head{grid-template-columns:minmax(0,1fr)}.ec-head>*{grid-column:1/-1}}

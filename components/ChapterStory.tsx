@@ -40,7 +40,7 @@ export type ChapterData =
   | { kind: 'units'; n: number; scenes: Scene[] }
   | { kind: 'track'; scenes: Track[] }
   | { kind: 'road'; road: RoadData }
-  | { kind: 'scorecard'; company?: { name: string; line: string; body: string; thesis: string; facts: string[] }; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
+  | { kind: 'scorecard'; company?: { name: string; line: string; body: string; thesis: string; note: string; bet: string[] }; ask: string; rows: { q: string; they: string; we: string; tv: number; wv: number; verdict: string; worse?: boolean; viz?: Viz }[]; verdict: string; sub: string }
   | { kind: 'ramp'; years: string[]; series: { name: string; values: number[] }[]; reveal: number[]; unit: string };
 
 /* static chapters show the finished chart with no scrolling; only a case's opener scrolls */
@@ -479,17 +479,18 @@ function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'sco
     <div className="ec">
       {d.company && (
         <section className={`${cls(0)} ec-co`}>
-          <div className="ec-cotext">
-            <p className="ec-cap">The company</p>
-            <p className="ec-coname">{d.company.name}</p>
-            <p className="ec-coline">{d.company.line}</p>
-            <p className="ec-cobody">{d.company.body}</p>
-            <ul className="ec-facts">{d.company.facts.map(f => <li key={f}>{f}</li>)}</ul>
+          <div className="ec-head">
+            <p className="ec-n">The company</p>
+            <p className="ec-q">{d.company.name}</p>
+            <p className="ec-coline">{d.company.line}. {d.company.body}</p>
           </div>
-          <div className="ec-coart">
-            <Device />
-            <blockquote className="ec-thesis"><span>The founders’ bet</span>{d.company.thesis}</blockquote>
+          <div className="ec-body">
+            <div className="es es-bet">
+              <p className="ec-cap">The founders’ bet</p>
+              <div className="bet">{d.company.bet.map((b, i) => <p key={b} style={{ ['--i' as string]: i }}>{b}</p>)}</div>
+            </div>
           </div>
+          <p className="ec-conote">{d.company.note}</p>
         </section>
       )}
       <section className={cls(o)}>
@@ -525,17 +526,6 @@ function Committee({ d, step, t, intro }: { d: Extract<ChapterData, { kind: 'sco
     </div>
   );
 }
-
-/* a handheld therapy tool sending a live force trace, drawn for the company scene */
-const Device = () => (
-  <svg className="ec-dev" viewBox="0 0 420 220" aria-hidden="true">
-    <rect x="14" y="20" width="392" height="180" rx="16" className="dv-screen" />
-    <text x="34" y="48" className="dv-lab">Force, live</text>
-    <path className="dv-grid" d="M34 150H386M34 110H386M34 70H386" />
-    <path className="dv-line" pathLength={1} d="M34 150 C60 150 70 96 96 96 S130 140 150 128 S184 70 210 74 S246 132 268 120 S300 62 326 66 S360 118 386 104" />
-    <circle className="dv-dot" cx="386" cy="104" r="5" />
-  </svg>
-);
 
 const Clinic = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V18l18-11 18 11v24z" /><path d="M24 20v12M18 26h12" /></svg>;
 
