@@ -2964,3 +2964,7 @@ html body .ec-conote{margin:auto 0 0;font-family:'DM Mono',ui-monospace,monospac
 }
 .ec-head{grid-template-columns:minmax(0,1fr)}
 @media (max-width:700px){.ec-head{grid-template-columns:minmax(0,1fr)}.ec-head>*{grid-column:1/-1}}
+/* Body copy one to two pixels smaller across the site (Dec 2026) */
+:root{--t-body:19px;--t-sub:17px;--fs-body:19px;--fs-sub:17px}
+@media (max-width:700px){:root{--t-body:18px;--t-sub:16px;--fs-body:18px;--fs-sub:16px}}
+html body .pp-desc{font-size:clamp(18px,1.35vw,19.5px)}

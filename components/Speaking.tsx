@@ -9,8 +9,8 @@ export default function Speaking() {
       <div className="arch-intro">
         <p className="ab3-k"><span className="hl hl-pink">Speaking</span></p>
         <h2 id="speak-h" className="arch-title sp-h">A committed<br />yapper</h2>
-        <p className="arch-blurb">I’ve given 30+ talks since 2022, at universities, conferences and community events across Africa and the US.</p>
-        <p className="arch-blurb">For my bio and speaker headshots, see my <a className="sp-link" href={pressKit} target="_blank" rel="noopener">press kit</a>.</p>
+        <p className="arch-blurb">I’ve given 30+ talks on tech careers, personal finance and women in tech, at universities, tech conferences and communities across Africa and the US.</p>
+        <p className="arch-blurb">Open to speaking at your event. My <a className="sp-link" href={pressKit} target="_blank" rel="noopener">press kit</a> has my bio, headshots and contact details.</p>
       </div>
       <div>
         <ul className="sp-list">
