@@ -136,7 +136,7 @@ function Render({ b }: { b: Block }) {
     case 'solution': return (
       <figure className="cs-card cs-solution">
         <ol className="cs-sol-steps">{b.steps.map((x, i) => <li key={x.title}><span className="cs-sol-n">{i + 1}</span><p><b>{x.title}.</b> {x.body}</p></li>)}</ol>
-        <div className="cs-sol-shots">{b.shots.map(x => <div key={x.caption}><img src={x.src} alt={x.caption} loading="lazy" /><span>{x.caption}</span></div>)}</div>
+        {b.shots && <div className="cs-sol-shots">{b.shots.map(x => <div key={x.caption}><img src={x.src} alt={x.caption} loading="lazy" /><span>{x.caption}</span></div>)}</div>}
         <p className="cs-read"><em>Our read</em>{b.read}</p>
       </figure>
     );

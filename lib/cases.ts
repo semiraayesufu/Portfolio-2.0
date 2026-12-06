@@ -23,7 +23,7 @@ export type Block =
   | { t: 'callout'; title?: string; items: string[] }
   | { t: 'tests'; rows: { test: string; guards: string; checks: string; bar: string }[]; must: string[]; lacks: string; foot?: string }
   | { t: 'reasons'; stats: { label: string; value: string; line: string }[]; title: string; bars: { label: string; value: number; note?: string }[]; read: string }
-  | { t: 'solution'; steps: { title: string; body: string }[]; shots: { src: string; caption: string }[]; read: string }
+  | { t: 'solution'; steps: { title: string; body: string }[]; shots?: { src: string; caption: string }[]; read: string }
   | { t: 'tiles'; items: { label: string; value: string; line: string; pick?: boolean }[] }
   | { t: 'milestones'; items: { when: string; title: string; body: string }[]; end: { title: string; line: string } }
   | { t: 'dots'; story?: string }
@@ -948,12 +948,7 @@ export const cases: CaseStudy[] = [
             { title: 'Measure', body: 'The system captures force, motion, angle, area and stroke pattern.' },
             { title: 'Record', body: 'Each session is stored in the cloud with patient and treatment history.' },
             { title: 'Learn', body: 'Clinician reports, dashboards and future AI models use the data.' },
-          ], shots: [
-            { src: img('sol-use.webp'), caption: 'Device in clinical use' },
-            { src: img('sol-kit.webp'), caption: 'Production kit' },
-            { src: img('sol-live.webp'), caption: 'Live force data' },
-            { src: img('sol-dash.webp'), caption: 'Enterprise dashboard' },
-          ], read: 'A capability no EMR or manual technique offers today.' },
+          ], read: 'A capability that no EMR or manual technique offers today.' },
         ],
       },
       {
@@ -1203,7 +1198,7 @@ const local = (slug: string, f: string) => `/assets/cases/${slug}/${f.replace(/^
 for (const c of cases) {
   if (c.hero.startsWith('@')) c.hero = local(c.slug, c.hero) + '.webp';
   for (const s of c.sections) s.blocks = s.blocks.map(b => {
-    if (b.t === 'solution') return { ...b, shots: b.shots.map(x => (x.src.startsWith('@') ? { ...x, src: local(c.slug, x.src) + '.webp' } : x)) };
+    if (b.t === 'solution') return { ...b, shots: b.shots?.map(x => (x.src.startsWith('@') ? { ...x, src: local(c.slug, x.src) + '.webp' } : x)) };
     if (b.t !== 'img' || !b.src.startsWith('@')) return b;
     const base = local(c.slug, b.src);
     return b.src.endsWith('.gif') ? { t: 'loop', src: base + '.mp4', poster: base + '.webp', caption: b.caption, alt: b.alt } : { ...b, src: base + '.webp' };

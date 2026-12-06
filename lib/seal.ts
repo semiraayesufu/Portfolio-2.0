@@ -30,7 +30,7 @@ export async function seal(c: CaseStudy) {
   const withImages: CaseStudy = {
     ...c,
     hero: inline(c.hero),
-    sections: c.sections.map(s => ({ ...s, blocks: s.blocks.map(b => (b.t === 'img' ? { ...b, src: inline(b.src) } : b.t === 'solution' ? { ...b, shots: b.shots.map(x => ({ ...x, src: inline(x.src) })) } : b)) })),
+    sections: c.sections.map(s => ({ ...s, blocks: s.blocks.map(b => (b.t === 'img' ? { ...b, src: inline(b.src) } : b.t === 'solution' ? { ...b, shots: b.shots?.map(x => ({ ...x, src: inline(x.src) })) } : b)) })),
   };
   const salt = wc.getRandomValues(new Uint8Array(16));
   const iv = wc.getRandomValues(new Uint8Array(12));
