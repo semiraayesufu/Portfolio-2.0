@@ -2979,3 +2979,30 @@ html body .pp-desc{font-size:clamp(18px,1.35vw,19.5px)}
 :root[data-theme="light"]{--grain:.2}
 :root[data-theme="light"]{--grain:.4}
 :root[data-theme="light"] body::after{filter:contrast(1.7) brightness(1.1)}
+/* Mobile scroll stories: steadier and no overlaps (Dec 2026)
+   Every caption shares one slot, sized to the longest, so the chart above never jumps between steps */
+@media (max-width:860px){
+  .chs-pinned .chap-pin{display:grid}
+  html body .chs-pinned .chap-pin p{grid-area:1/1;display:block;position:relative;visibility:hidden;opacity:0;transform:none;transition:opacity .3s}
+  html body .chs-pinned .chap-pin p.on{visibility:visible;opacity:1}
+  html body .chs-ec .chap-pin p:nth-child(-n+2){display:none}
+}
+/* Elevate market: the pitched label sits above the box, clear of the tiles */
+.es-box{margin-top:44px}
+.es-from{top:auto;bottom:calc(100% + 6px);left:0}
+/* Elevate scorecard on phones: compact so the call fits above the caption */
+@media (max-width:700px){
+  .ec-final{gap:6px}
+  .ec-row{padding:4px 0}
+  .ec-rq{font-size:13px}.ec-rwe{font-size:12.5px}
+  html body .ec-final .ec-cap{font-size:11px}
+  .ec-call{padding:8px 12px;margin-top:2px}.ec-call b{font-size:28px}.ec-call span{font-size:12.5px}
+  .es-box{margin-top:40px}
+}
+@media (max-width:700px){
+  .es-shrink{flex-direction:row;align-items:flex-end;gap:16px}
+  .es-box{width:40vw;min-width:0;margin-top:46px}
+  .es-from b{font-size:22px}
+  .es-found b{font-size:34px}
+  .es-found em{font-size:13.5px;margin-top:6px}
+}

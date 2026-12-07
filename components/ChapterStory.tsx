@@ -620,8 +620,8 @@ function Road({ r, step }: { r: RoadData; step: number }) {
           </g>
           <g className={`rd-lane${step === 1 ? ' on' : ''}`}>
             <path d="M322,40 L390,40 L600,340 L322,340 Z" className="rd-ghost" />
-            <text x={628} y={100} textAnchor="end" className="rd-lab y">{r.unproven.lane}</text>
-            <text x={628} y={128} textAnchor="end" className="rd-sub">{r.unproven.note}</text>
+            <text x={628} y={22} textAnchor="end" className="rd-lab y">{r.unproven.lane}</text>
+            <text x={628} y={46} textAnchor="end" className="rd-sub">{r.unproven.note}</text>
           </g>
         </g>
         {/* 2: road life, as two strips of road */}
