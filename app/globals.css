@@ -3006,3 +3006,5 @@ html body .pp-desc{font-size:clamp(18px,1.35vw,19.5px)}
   .es-found b{font-size:34px}
   .es-found em{font-size:13.5px;margin-top:6px}
 }
+/* light mode has no grain; the texture is for dark mode only */
+html:root[data-theme="light"] body::after{display:none}
