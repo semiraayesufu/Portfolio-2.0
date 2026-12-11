@@ -116,20 +116,19 @@ export const passions = [
 
 /* Fellowships, listed in the personal index */
 export const fellowships = [
-  { name: 'John T. Chambers Innovation Fellow', by: 'Indiana University' },
+  { name: 'Chambers Innovation Fellow', by: 'Indiana University' },
   { name: 'Forté Fellow', by: 'Forté Foundation' },
   { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
 ];
 
-export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Yapping, because nothing beats a good conversation'];
+export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Documenting'];
 
 export const screen = [
-  { title: 'Marvel Cinematic Universe (MCU)' },
-  { title: 'Breath of Life' },
-  { title: 'Brooklyn Nine-Nine' },
-  { title: 'Gossip Girl' },
-  { title: 'Suits' },
   { title: 'I Said What I Said, the podcast' },
+  { title: 'Marvel Cinematic Universe (MCU)' },
+  { title: 'Brooklyn Nine-Nine' },
+  { title: 'Adults' },
+  { title: 'Modern Family' },
 ];
 
 /* pieces I keep going back to; add more as you find them */
