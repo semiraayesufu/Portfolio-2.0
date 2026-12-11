@@ -15,7 +15,7 @@ const TIP_AMOUNTS = [
 
 const cards = [
   <>African creators earned only through sales. Fans had <b>no simple way to show appreciation</b> beyond buying a product.</>,
-  <>We saw an opportunity. Tipping could deepen creator–fan relationships and give Selar <b>a new revenue stream</b>.</>,
+  <>We saw an opportunity. Tipping could deepen the bond between creators and fans and give Selar <b>a new revenue stream</b>.</>,
   <>To stand out, we bet on <b>more than ten African currencies</b>, where competitors offered one.</>,
   <>Research surfaced a barrier. Creators feared tipping would <b>look like begging</b>. I reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice.</>,
   <>Every page also links to the creator’s Selar storefront, turning a tip into <b>a path to a sale</b>.</>,

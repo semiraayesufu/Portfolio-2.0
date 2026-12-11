@@ -228,7 +228,7 @@ export const cases: CaseStudy[] = [
     slug: 'selar-onboarding',
     lead: 'selar',
     name: 'Selar Onboarding',
-    title: 'Reimagining an erroneous onboarding experience',
+    title: 'Reimagining a one-size-fits-all onboarding experience',
     dek: 'I redesigned onboarding around user intent for Selar’s three segments, cutting new user drop-off by 20% and customer support costs by 50% as the platform grew to 1.5 million users.',
     hero: img('UXxfZ43CKsJFJqjolDha8Lji4xk.png'),
     heroCaption: 'Selar’s new registration page',
@@ -248,7 +248,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Problem',
-        heading: 'An erroneous onboarding',
+        heading: 'One onboarding for every kind of user',
         blocks: [
           { t: 'p', text: 'I joined Selar as the sole product designer in 2023 with a clear mission to improve the platform’s user experience. One pressing challenge was the generic onboarding process, which caused a substantial number of users to drop off.' },
           { t: 'p', text: 'New users were often shown features irrelevant to their user type. Customers, for example, saw creator options like “view products” and “add bank details” immediately after signing up. The mismatch confused people and kept them from finding the features that mattered to them.' },

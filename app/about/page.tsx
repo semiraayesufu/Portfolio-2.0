@@ -83,7 +83,7 @@ export default function About() {
                     <ul>{hobbies.map(h => <li key={h}>{h}</li>)}</ul>
                   </div>
                   <div>
-                    <h3>Movies &amp; shows</h3>
+                    <h3>Movies, shows and podcasts</h3>
                     <ul>{screen.map(m => <li key={m.title}>{m.title}</li>)}</ul>
                   </div>
                 </div>
