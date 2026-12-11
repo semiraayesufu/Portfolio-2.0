@@ -3009,3 +3009,15 @@ html:root[data-theme="light"] body::after{display:none}
 /* mobile uses the regular menu again; the floating dock is retired */
 .dock,.tabbar{display:none!important}
 @media (max-width:860px){body{padding-bottom:0}}
+/* The record, three lenses: one row of three, each with its lens in the intro's colour */
+.rec-grid li:nth-last-child(-n+3){border-bottom:0}
+html body .rec-lens{display:block;margin-bottom:14px;font-family:var(--f-body);font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.rec-green .rec-lens,.rec-green b{color:var(--c-green)}
+.rec-pink .rec-lens,.rec-pink b{color:var(--c-pink)}
+.rec-violet .rec-lens,.rec-violet b{color:var(--c-violet)}
+@media (max-width:900px){
+  .rec-grid{grid-template-columns:minmax(0,1fr)}
+  .rec-grid li,.rec-grid li:nth-child(3n){border-right:0;border-bottom:1px solid var(--rule)}
+  .rec-grid li:last-child{border-bottom:0}
+}
+@media (max-width:900px){.rec-grid li{border-right:0!important}.rec-grid li:not(:last-child){border-bottom:1px solid var(--rule)!important}}

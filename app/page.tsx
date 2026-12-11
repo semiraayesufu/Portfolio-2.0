@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import SideNav from '@/components/SideNav';
 import SiteFooter from '@/components/SiteFooter';
 import Projects from '@/components/Projects';
+import Record from '@/components/Record';
 import Testimonials from '@/components/Testimonials';
 import Beyond from '@/components/Beyond';
 
@@ -14,6 +15,9 @@ export default function Home() {
       <SiteHeader home />
       <main id="main">
         <Hero />
+        <section className="rec-full" aria-label="The record">
+          <div className="wrap"><Record /></div>
+        </section>
         <section className="work-full" id="work">
           <div className="wrap"><Projects /></div>
         </section>
