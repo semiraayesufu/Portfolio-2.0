@@ -2,7 +2,7 @@
 
 const record = [
   { tone: 'green', n: '100x', d: 'User growth as founding PM, taking a peer-to-peer payments product from 500 to 50,000 users in six months' },
-  { tone: 'pink', n: '$7M', d: 'Platform GMV at Selar, driven by product experiences I designed for 240,000 creators across Africa' },
+  { tone: 'pink', n: '$7M', d: 'In creator sales on Selar, driven by product experiences I designed for 240,000 creators across Africa' },
   { tone: 'violet', n: '50%', d: 'Faster AI workflow setup at The New York Times, by structuring institutional knowledge for teams to reuse' },
 ];
 
