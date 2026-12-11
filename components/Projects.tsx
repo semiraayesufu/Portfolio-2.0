@@ -18,10 +18,9 @@ export default function Projects({ full = false }: { full?: boolean }) {
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
   const [all, setAll] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => { const m = matchMedia('(max-width: 700px)'); const f = () => setMobile(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
-  /* phones show four, larger screens six */
-  const LIMIT = mobile ? 4 : 6;
+  /* the home page shows four open case studies; the locked ones wait behind "View all" */
+  const LIMIT = 4;
+  const LOCKED = ['/projects/heritage/', '/projects/elevate/'];
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);
@@ -32,7 +31,7 @@ export default function Projects({ full = false }: { full?: boolean }) {
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
   /* the full list shows only a few until "View more"; filters and search always show every match */
   const capped = !full && area === 'All' && !needle && !all && matches.length > LIMIT;
-  const list = capped ? matches.slice(0, LIMIT) : matches;
+  const list = capped ? matches.filter(p => !LOCKED.includes(p.href ?? '')).slice(0, LIMIT) : matches;
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
 

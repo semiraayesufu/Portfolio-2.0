@@ -3,17 +3,11 @@
 import { site } from '@/lib/content';
 
 
-const services = [
-  { name: 'Product management', note: 'Discovery, product design, roadmaps and shipping 0 to 1 and 1 to n products' },
-  { name: 'Applied AI', note: 'AI use cases, context engineering and helping teams adopt AI tools' },
-  { name: 'Business strategy and operations', note: 'Market sizing, due diligence and commercialisation' },
-];
 
 const elsewhere: { name: string; handle: string; hover?: string; href: string }[] = [
   { name: 'LinkedIn', handle: 'Semira Yesufu', hover: 'Notes from business school, product and applied AI', href: site.linkedin },
   { name: 'Medium', handle: '@semirayesufu', hover: 'Essays on AI, careers and personal growth', href: site.medium },
   { name: 'GitHub', handle: '@semiraayesufu', hover: 'Prototypes, experiments and more', href: site.github },
-  { name: 'Press kit', handle: 'Bio and headshots', hover: 'For events and media', href: 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj' },
 ];
 
 export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
@@ -27,12 +21,6 @@ export default function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
         <div>
           <p className="ct-label">Email</p>
           <a className="ct-mail" href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-        <div>
-          <p className="ct-label">What I do</p>
-          <ul className="ct-list">
-            {services.map(s => <li key={s.name}><b>{s.name}</b><span>{s.note}</span></li>)}
-          </ul>
         </div>
         <div>
           <p className="ct-label">Socials</p>
