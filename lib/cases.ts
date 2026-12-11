@@ -69,18 +69,11 @@ export const cases: CaseStudy[] = [
     ],
     sections: [
       {
-        label: 'Overview',
-        heading: 'An AI study copilot for MBA students',
-        blocks: [
-          { t: 'p', text: 'Jesa AI is an AI-powered study copilot designed to help MBA students move beyond AI-generated summaries toward deeper understanding and long-term knowledge retention. Built during the Kelley AI PM Hackathon, Jesa transforms uploaded course materials into personalised quizzes, adaptive flashcards and multilingual video explainers that adapt to each student’s learning progress in real time.' },
-        ],
-      },
-      {
         label: 'Problem',
         heading: 'Summarisation isn’t the same as learning',
         blocks: [
-          { t: 'p', text: 'MBA students are expected to absorb large volumes of complex information while balancing recruiting, networking, leadership responsibilities and coursework. As these demands increase, many turn to AI tools to summarise readings, lecture notes and case studies simply to keep up.' },
-          { t: 'p', text: 'While AI helps students consume information faster, it rarely helps them understand, retain or apply that knowledge. Students often finish reading a summary without knowing whether they’ve truly mastered the underlying concepts. We framed this as a knowledge assimilation problem, and that’s the challenge we set out to solve with Jesa AI.' },
+          { t: 'p', text: 'MBA students lean on AI to summarise readings just to keep up. Summaries help them read faster, but rarely help them understand, retain or apply what they read.' },
+          { t: 'p', text: 'Jesa AI is a study copilot that turns a student’s own course materials into adaptive quizzes, flashcards and multilingual video explainers. My team built it at the Kelley AI PM Hackathon, and won.' },
           { t: 'quote', text: 'I juggle this with part-time work and it gets overwhelming. So most times I just don’t even bother to learn, I just ask ChatGPT to answer assignments for me.', who: 'MBA student, working part-time' },
         ],
       },
@@ -88,83 +81,52 @@ export const cases: CaseStudy[] = [
         label: 'Research',
         heading: 'Ten student interviews revealed three recurring pain points',
         blocks: [
-          { t: 'p', text: 'To validate whether this problem extended beyond our own experience, I conducted ten semi-structured interviews with Kelley MBA students.' },
+          { t: 'p', text: 'I interviewed ten Kelley MBA students. Three pain points came up again and again.' },
           { t: 'list', items: [
-            'Dense course materials that lacked adaptive explanations for different levels of prior knowledge.',
-            'Technical concepts that were particularly challenging for career-switchers and international students, who often needed additional context beyond lectures and readings.',
-            'A fragmented learning experience, with students switching between multiple AI tools for summaries, flashcards, quizzes and video explanations instead of having one study workflow.',
+            'Course materials didn’t adapt to different levels of prior knowledge.',
+            'Career-switchers and international students needed extra context.',
+            'Students jumped between several AI tools in one study session.',
           ] },
-          { t: 'quote', text: 'English is my second language, so most times I have to understand the meaning of some words before translating it into the context it needs.', who: 'International MBA student' },
-          { t: 'p', text: 'I also benchmarked existing solutions such as ChatGPT, NotebookLM and Quizlet. Each excelled at specific tasks. None combined grounded content generation, adaptive learning and multimodal study formats within a single workflow built around a student’s own course materials.' },
+          { t: 'p', text: 'ChatGPT, NotebookLM and Quizlet each did part of the job. None combined all three in one workflow built on a student’s own materials.' },
         ],
       },
       {
         label: 'Solution',
-        heading: 'Our solution',
+        heading: 'One study copilot, grounded in your own course materials',
         blocks: [
-          { t: 'p', text: 'Jesa AI ingests any course document (PDF, DOCX, PPTX) and transforms it into a complete, adaptive learning system.' },
+          { t: 'p', text: 'Jesa grounds every answer in the student’s uploaded document, which keeps it from inventing content. An adaptive engine raises or lowers quiz difficulty as the student improves.' },
           { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI', autoplay: true },
-          { t: 'p', text: 'The adaptive difficulty engine uses Item Response Theory (IRT) via scikit-learn to continuously calibrate quiz difficulty based on each student’s performance. The Retrieval-Augmented Generation (RAG) framework ensures the AI only cites content from the student’s own uploaded document. This removes the hallucination risk that makes general-purpose tools like ChatGPT a poor fit here.' },
-        ],
-      },
-      {
-        label: 'Product and AI architecture',
-        heading: 'Product and AI architecture',
-        blocks: [
-          { t: 'p', text: 'I was the product manager on the team. I led the user research, competitive benchmarking and feature mapping, set the product strategy, authored the PRD and defined the end-to-end AI system architecture. Jefferson focused on financial viability, and Samuel shaped the technical implementation.' },
+          { t: 'p', text: 'I was the product manager. I led the research, set the product strategy, wrote the PRD and designed the AI system architecture.' },
           { t: 'arch', name: 'jesa' },
-          { t: 'points', items: [
-            { title: 'Grounding responses with RAG', body: 'Every AI-generated output is grounded in the student’s uploaded course materials. This significantly reduced hallucinations and made explanations, quizzes and flashcards traceable to source content.' },
-            { title: 'Adaptive learning', body: 'Instead of presenting identical questions to every student, Jesa adjusts quiz difficulty using IRT. As students show mastery, questions get harder. When they struggle, Jesa adds reinforcement.' },
-          ] },
         ],
       },
       {
         label: 'Evaluation',
         heading: 'How evaluation shaped the product',
         blocks: [
-          { t: 'p', text: 'We set acceptance thresholds before building, and our evaluations shaped what Jesa produces. Summaries had to be 90% accurate, 70% of quizzes had to feel “just right” in difficulty, and translation errors had to stay under 5%.' },
+          { t: 'p', text: 'We set the bar before building. Summaries had to be 90% accurate, 70% of quizzes had to feel just right, and translation errors had to stay under 5%.' },
           { t: 'points', items: [
-            { title: 'Expert review', body: 'Jefferson, our finance expert, reviewed generated summaries against the source material to hold them to the 90% accuracy bar.' },
-            { title: 'Confidence scoring', body: 'Jesa reads the model’s log probabilities. Low-confidence answers carry a banner asking students to verify them against their course materials.' },
-            { title: 'Source matching', body: 'Each output is checked against the text of the uploaded document. If it drifts, students see a note that it may not match their materials.' },
-            { title: 'Translation checks', body: 'Back-translation tests, plus native-speaking MBA students reviewing translated summaries. Every translation is labelled as AI-generated, with a one-click feedback button.' },
+            { title: 'Checked before students see it', body: 'Low-confidence answers, and anything that drifts from the source, carry a note to verify.' },
+            { title: 'Privacy first', body: 'Personal data is removed before it reaches the model, and OpenAI keeps nothing.' },
+            { title: 'Errors get flagged', body: 'Any topic with more than 2% reported errors goes to review.' },
+            { title: 'Costs stay predictable', body: 'Limits on videos and requests keep computing costs in check.' },
           ] },
-          { t: 'p', text: 'Beyond the hackathon, we planned validation in three phases. A closed MVP with 10 Kelley students tests accuracy and quiz calibration. A beta with 25 to 30 students tracks comprehension and study time. A pilot of 100 students runs an A/B test against traditional study.' },
-        ],
-      },
-      {
-        label: 'Guardrails',
-        heading: 'Guardrails for safety, privacy and cost',
-        blocks: [
-          { t: 'points', items: [
-            { title: 'Privacy before the model', body: 'Emails, phone numbers and card numbers are redacted before any text reaches the AI. Data is encrypted in transit and at rest, and OpenAI is set to zero data retention.' },
-            { title: 'Hallucination reporting', body: 'Students can report an incorrect explanation. Any topic with an error rate above 2% is flagged for review.' },
-            { title: 'Content filtering', body: 'Outputs are screened for profanity and bias. Anything flagged is regenerated.' },
-            { title: 'Cost controls', body: 'Free users get 5 videos a week, and every user is capped at 100 requests an hour. This keeps compute costs predictable.' },
-            { title: 'Graceful fallbacks', body: 'If a video fails, students get a text summary instead. FERPA and GDPR compliance means no student data is shared, and students can delete their data.' },
+          { t: 'targets', title: 'Targets for the MVP', items: [
+            { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
+            { value: '3×', label: 'More pre-class engagement' },
+            { value: '<5%', label: 'Hallucination reports, held down by grounding' },
+            { value: '50+', label: 'Net Promoter Score, benchmarked against Duolingo and Khan Academy' },
           ] },
         ],
-      },
-      {
-        label: 'Metrics',
-        heading: 'The success metrics we designed for',
-        blocks: [{ t: 'targets', title: 'Targets for the MVP', items: [
-          { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
-          { value: '3×', label: 'More pre-class engagement' },
-          { value: '<5%', label: 'Hallucination reports, held down by RAG grounding' },
-          { value: '50+', label: 'Net Promoter Score, benchmarked against Duolingo and Khan Academy' },
-        ] }],
       },
       {
         label: 'Reflection',
         heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
-          { t: 'p', text: 'Winning the Kelley AI PM Hackathon validated the approach, from how we researched the problem to how we designed the solution. Beyond the win, building Jesa sharpened how I think about AI product strategy in every project since.' },
           { t: 'points', items: [
-            { title: 'Responsible AI is a product decision.', body: 'Privacy-first design, hallucination prevention through RAG and FERPA compliance were built into the architecture from day one.' },
-            { title: 'Narrow scope creates better products.', body: 'Rather than trying to reinvent studying, we focused on one critical moment, helping students move from passive reading to active learning. That focus let us address a clear user need within the constraints of a hackathon.' },
-            { title: 'Product strategy is trade-off management.', body: 'We chose GPT-4 for answer quality despite higher costs, capped video generation to control compute expenses, and prioritised grounded responses over unrestricted generation to maximise user trust.' },
+            { title: 'Responsible AI is a product decision.', body: 'We built privacy and grounding in from day one.' },
+            { title: 'Narrow scope makes better products.', body: 'We focused on one moment, moving from passive reading to active learning.' },
+            { title: 'Strategy is trade-offs.', body: 'We paid more for GPT-4’s quality and capped video to control cost.' },
           ] },
           { t: 'img', src: img('team-win.webp'), alt: 'Semira and four others smiling with first-place medals after the Kelley AI PM Hackathon', caption: 'Celebrating first place at the Kelley AI PM Hackathon' },
           { t: 'h3', text: 'Team' },
@@ -1086,21 +1048,19 @@ export const cases: CaseStudy[] = [
         label: 'The challenge',
         heading: 'AI is only as useful as the context it gets',
         blocks: [
-          { t: 'p', text: 'A recurring challenge with AI-assisted work is getting the right information, in the right structure, at the right time. Before an AI tool can meaningfully support a task, people may need to:' },
-          { t: 'list', items: ['locate relevant background information', 'determine which sources are current', 'explain terminology and constraints', 'provide project history and previous decisions', 'reintroduce the same context in every new session'] },
-          { t: 'p', text: 'This creates friction before the actual work even begins, and it caps the return on every AI tool a team adopts.' },
-          { t: 'p', text: 'That led to the question behind my project. What if important organisational context could be structured once and reused across multiple AI workflows?' },
+          { t: 'p', text: 'Before an AI tool could help, people had to find background information, check which sources were current and explain the same history in every new session. That friction capped the return on every AI tool the team adopted.' },
+          { t: 'p', text: 'It led to one question. What if the team’s context could be structured once and reused across every AI workflow?' },
         ],
       },
       {
         label: 'Discovery',
         heading: 'Understanding how context flows',
         blocks: [
-          { t: 'p', text: 'I started with product discovery. I ran 1:1 interviews with 8 stakeholders across product, engineering, design and business to learn how they created, found, shared and maintained information. Three themes came up consistently, and they shaped the structure of the Context Kit.' },
+          { t: 'p', text: 'I interviewed 8 stakeholders across product, engineering, design and business. Three themes shaped the Context Kit.' },
           { t: 'points', items: [
-            { title: 'Context was scattered and easily lost', body: 'Information was distributed across multiple places. Teams knew the context existed, but finding the right source took time, and decisions and the rationale behind them were hard to retrieve later.' },
-            { title: 'Not all context changes at the same pace', body: 'Terminology, team standards and core goals stay relatively stable. Project status, decisions and dependencies change much more often.' },
-            { title: 'Different roles worked across different tools', body: 'Any solution had to support existing ways of working rather than introduce another system people had to manage.' },
+            { title: 'Context was scattered and easily lost', body: 'Teams knew the context existed, but finding the right source took time.' },
+            { title: 'Not all context changes at the same pace', body: 'Some of it changed weekly and some barely changed at all.' },
+            { title: 'Every role worked in different tools', body: 'Any fix had to fit how people already worked.' },
           ] },
           { t: 'img', src: img('process.png'), caption: 'My development process' },
         ],
@@ -1119,7 +1079,7 @@ export const cases: CaseStudy[] = [
         label: 'Workflows',
         heading: 'Turning context into everyday workflows',
         blocks: [
-          { t: 'p', text: 'A knowledge base only creates value if people use it in everyday work. From my research and workflow mapping, I picked the recurring tasks the team spent the most time on and built an AI-enabled workflow for each, all drawing on the same Context Kit.' },
+          { t: 'p', text: 'I picked the recurring tasks the team spent the most time on and built an AI-enabled workflow for each, all drawing on the same kit.' },
           { t: 'points', items: [
             { title: 'Product brief creation', body: 'Turns early project discussions into structured briefs, bringing relevant existing context into the draft.' },
             { title: 'PRD drafting', body: 'Expands an approved brief into a product requirements document, grounded in the team’s goals, users and technical constraints.' },
@@ -1128,65 +1088,32 @@ export const cases: CaseStudy[] = [
             { title: 'Project synthesis', body: 'Turns distributed project context into a concise, stakeholder-ready view of current work.' },
           ] },
           { t: 'img', src: img('skills.png'), caption: 'The AI-enabled workflows built on the Context Kit' },
-          { t: 'p', text: 'The kit is only useful if it stays current, which is why the adjustment workflow runs alongside the others.' },
         ],
       },
       {
-        label: 'Guardrails',
+        label: 'Trust and testing',
         heading: 'Building trust into the kit',
         blocks: [
-          { t: 'p', text: 'AI tools would read the kit and act on it, so every file had to be accurate and approved. I built guardrails into how the kit is written, changed and used.' },
+          { t: 'p', text: 'AI tools would act on the kit. Every file had to be accurate and approved.' },
           { t: 'points', items: [
-            { title: 'People approve what goes in', body: 'Nothing entered the kit until the person who shared it had seen it. Anything they called off the record stayed out.' },
-            { title: 'Link to sources, don’t copy them', body: 'The kit points to the team’s systems of record instead of reproducing them, which keeps one source of truth.' },
-            { title: 'Constraints written down', body: 'A constraints file records non-negotiable technical limits, editorial boundaries and deprecated systems, so AI outputs respect them from the first prompt.' },
-            { title: 'Every change is reviewed', body: 'Updates go through pull requests on GitHub. The team can see what changed, when and why.' },
-            { title: 'Drafts, not decisions', body: 'The workflows produce drafts. A person is always the first reviewer of anything built with AI, and decision records keep what was rejected and why.' },
-          ] },
-        ],
-      },
-      {
-        label: 'Evaluation',
-        heading: 'How I tested whether it worked',
-        blocks: [
-          { t: 'points', items: [
-            { title: 'Start where documentation is strongest', body: 'I piloted with one team that had mature documentation and clear systems of record. That made it a fair test before expanding to other teams.' },
-            { title: 'Fact-check with the team', body: 'Team members reviewed the stable layer to cross-check it and remove inaccuracies before any workflow drew on it.' },
-            { title: 'Test on real work', body: 'Engineers, an engineering manager and senior stakeholders used the kit on real tasks, like drafting a spec, checking a pull request against constraints and running a status report.' },
-            { title: 'Measure against a baseline', body: 'I recorded time saved against their usual process, then adjusted which files the kit included based on their feedback.' },
+            { title: 'People approve what goes in', body: 'Nothing entered the kit until its source had seen it.' },
+            { title: 'Every change is reviewed', body: 'Updates go through pull requests. The team can see what changed and why.' },
+            { title: 'Drafts, not decisions', body: 'A person reviews anything the workflows produce.' },
+            { title: 'Tested on real work', body: 'I piloted with one well-documented team. Engineers and senior stakeholders fact-checked the kit, then used it on real specs, pull requests and status reports, measured against their usual process.' },
           ] },
         ],
       },
       {
         label: 'Results',
-        heading: 'Testing it with the team',
+        heading: 'Half the time to give AI the context it needs',
         blocks: [
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },
             { value: '6', label: 'AI-enabled workflows built on the kit' },
           ] },
-          { t: 'p', text: 'I tested the Context Kit in hands-on pilots with subject-matter experts, engineers and a senior stakeholder, validating both the knowledge structure and the workflows end to end. Early feedback was positive. Testers reached usable outputs faster than with their usual process, cutting the time needed to gather the right context by about 50%.' },
+          { t: 'p', text: 'Testers reached usable outputs faster than with their usual process, cutting the time spent gathering context by about 50%. Next, the kit can be adapted for other teams across New AI Products and Platforms. My main lesson was to structure institutional knowledge before scaling AI.' },
           { t: 'img', src: img('team.jpg'), caption: 'With the team on my presentation day' },
-        ],
-      },
-      {
-        label: 'Next steps',
-        heading: 'Where the Context Kit goes next',
-        blocks: [
-          { t: 'points', items: [
-            { title: 'Replicate across teams', body: 'Adapt the structure for other teams in New AI Products and Platforms.' },
-            { title: 'Strengthen documentation practices', body: 'Use consistent naming, metadata, ownership and source-of-truth rules so the kit stays current and authoritative.' },
-            { title: 'Build more workflows', body: 'Keep developing AI-enabled workflows that use the kit for recurring work and new use cases.' },
-          ] },
-        ],
-      },
-      {
-        label: 'Reflection',
-        heading: 'What I learned',
-        blocks: [
-          { t: 'h3', text: 'Structure institutional knowledge before scaling AI' },
-          { t: 'p', text: 'Clear information architecture gives AI systems a reliable foundation to work from. When knowledge is structured, current and reusable, AI workflows become easier to scale, easier for teams to adopt and more likely to deliver consistent value.' },
         ],
       },
     ],
