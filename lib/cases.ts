@@ -1110,7 +1110,7 @@ export const cases: CaseStudy[] = [
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },
-            { value: '5', label: 'AI-enabled workflows built on the kit' },
+            { value: '6', label: 'AI-enabled workflows built on the kit' },
           ] },
           { t: 'p', text: 'Testers reached usable outputs faster than with their usual process, cutting the time spent gathering context by about 50%. Next, the kit can be adapted for other teams across New AI Products and Platforms. My main lesson was to structure institutional knowledge before scaling AI.' },
           { t: 'img', src: img('team.jpg'), caption: 'With the team on my presentation day' },
