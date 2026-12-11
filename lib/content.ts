@@ -124,11 +124,11 @@ export const fellowships = [
 export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Documenting'];
 
 export const screen = [
-  { title: 'I Said What I Said, the podcast' },
   { title: 'Marvel Cinematic Universe (MCU)' },
+  { title: 'I Said What I Said, the podcast' },
   { title: 'Brooklyn Nine-Nine' },
-  { title: 'Adults' },
   { title: 'Modern Family' },
+  { title: 'Adults' },
 ];
 
 /* pieces I keep going back to; add more as you find them */
