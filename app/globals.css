@@ -3021,3 +3021,5 @@ html body .rec-lens{display:block;margin-bottom:14px;font-family:var(--f-body);f
   .rec-grid li:last-child{border-bottom:0}
 }
 @media (max-width:900px){.rec-grid li{border-right:0!important}.rec-grid li:not(:last-child){border-bottom:1px solid var(--rule)!important}}
+/* Track record numbers in the page's ink, no colour */
+html body .rec-grid li b{color:var(--ink)}

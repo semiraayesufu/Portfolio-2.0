@@ -9,7 +9,7 @@ const record = [
 export default function Record() {
   return (
     <div className="rec">
-      <p className="rec-k" id="record-h">The record</p>
+      <p className="rec-k" id="record-h">Track record</p>
       <ul className="rec-grid" aria-labelledby="record-h">
         {record.map(r => <li key={r.n} className={`rec-${r.tone}`}><b>{r.n}</b><span>{r.d}</span></li>)}
       </ul>

@@ -15,7 +15,7 @@ export default function Home() {
       <SiteHeader home />
       <main id="main">
         <Hero />
-        <section className="rec-full" aria-label="The record">
+        <section className="rec-full" aria-label="Track record">
           <div className="wrap"><Record /></div>
         </section>
         <section className="work-full" id="work">
