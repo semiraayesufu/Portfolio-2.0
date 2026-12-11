@@ -233,7 +233,6 @@ function Riddles() {
     <section className="fun-card" aria-labelledby="rd-h">
       <div className="fun-card-head">
         <h2 id="rd-h">Riddles</h2>
-        <p className="fun-count">{at + 1} of {order.length}</p>
       </div>
       <div className="rd-cats" role="group" aria-label="Riddle category">
         {CATS.map(c => <button key={c} type="button" className={`pbar-tab${cat === c ? ' on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>)}
@@ -264,7 +263,7 @@ export default function Fun() {
   return (
     <div className="fun">
       <h1 className="ct-head">Fun</h1>
-      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then have a go at more than 1,000 easy riddles.</p>
+      <p className="ct-lede">Take a break. Play a round of noughts and crosses, then have a go at some easy riddles.</p>
       <div className="fun-grid">
         <Noughts />
         <Riddles />

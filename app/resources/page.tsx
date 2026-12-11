@@ -49,7 +49,7 @@ export default function ResourcesPage() {
           </section>
 
           <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
-            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings, or place it in <code>~/.claude/skills</code> for Claude Code.</p></div>
+            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings.</p></div>
             <div className="rs-text">
               <p className="ab3-k"><span className="hl">{g('workflows').kicker}</span></p>
               <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
