@@ -1087,6 +1087,7 @@ export const cases: CaseStudy[] = [
             { title: 'Test case creation', body: 'Uses existing product information to structure test scenarios grounded in real requirements.' },
             { title: 'Project synthesis', body: 'Turns distributed project context into a concise, stakeholder-ready view of current work.' },
           ] },
+          { t: 'p', text: 'Two more workflows keep the kit current. One refreshes the stable team context, and the other updates each project’s files as work moves on.' },
           { t: 'img', src: img('skills.png'), caption: 'The AI-enabled workflows built on the Context Kit' },
         ],
       },
@@ -1110,7 +1111,7 @@ export const cases: CaseStudy[] = [
           { t: 'stats', items: [
             { value: '50%', label: 'Less time spent gathering context for AI setup' },
             { value: '8', label: 'Stakeholders interviewed in discovery' },
-            { value: '6', label: 'AI-enabled workflows built on the kit' },
+            { value: '7', label: 'AI-enabled workflows built on the kit' },
           ] },
           { t: 'p', text: 'Testers reached usable outputs faster than with their usual process, cutting the time spent gathering context by about 50%. Next, the kit can be adapted for other teams across New AI Products and Platforms. My main lesson was to structure institutional knowledge before scaling AI.' },
           { t: 'img', src: img('team.jpg'), caption: 'With the team on my presentation day' },
