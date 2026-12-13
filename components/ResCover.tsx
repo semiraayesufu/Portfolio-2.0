@@ -14,7 +14,7 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
   return (
     <div className="rc rc-skills" aria-hidden="true">
       <span className="rk-top"><span>~/.claude/skills</span><span>free</span></span>
-      <ul className="rk-list">{skills.map((s, i) => <li key={s.name} style={{ ['--i' as string]: i }}><span className="rk-p">$</span>{slug(s.name)}</li>)}</ul>
+      <ul className="rk-list">{skills.map((s, i) => <li key={s.name} style={{ ['--i' as string]: i }}><span className="rk-p">&gt;</span>{slug(s.name)}</li>)}</ul>
       <b className="rk-big">Skills<i /></b>
     </div>
   );
