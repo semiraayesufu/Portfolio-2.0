@@ -54,7 +54,7 @@ export default function Hero() {
       /* the name stays put and takes turns in the three role colours; the logo follows */
       const [a, b] = TINTS[step];
       const ws = [...n.querySelectorAll<HTMLElement>('.swapbox .word')];
-      ws[0]?.style.setProperty('color', a); later(() => ws[1]?.style.setProperty('color', b), 140);
+      void ws; /* the words stay neutral now; single letters carry the colour */
       document.documentElement.style.setProperty('--role-c', a === 'inherit' ? b : a);
     };
 
@@ -75,6 +75,20 @@ export default function Hero() {
     addEventListener('resize', onResize);
 
     if (!reduce) later(() => { next(); interval = setInterval(next, 2200); }, 2600);
+
+    /* letters light up on their own, a few at a time, in the role colours */
+    let sparkTimer: ReturnType<typeof setInterval> | undefined;
+    if (!reduce) later(() => {
+      sparkTimer = setInterval(() => {
+        if (!inView || document.hidden) return;
+        const all = [...n.querySelectorAll<HTMLElement>('.ch:not([data-hit])')];
+        for (let k = 0; k < 2 && all.length; k++) {
+          const ch = all.splice(Math.floor(Math.random() * all.length), 1)[0];
+          ch.dataset.hit = String(1 + Math.floor(Math.random() * 5));
+          setTimeout(() => { if (ch !== prev) delete ch.dataset.hit; }, 1400 + Math.random() * 900);
+        }
+      }, 420);
+    }, 2400);
 
     /* letters light up and play a note */
     let last = 0, prev: Element | null = null;
@@ -103,7 +117,7 @@ export default function Hero() {
     }
 
     return () => {
-      timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (slotTimer) clearInterval(slotTimer);
+      timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (sparkTimer) clearInterval(sparkTimer); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
       n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);

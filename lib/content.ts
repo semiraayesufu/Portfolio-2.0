@@ -88,8 +88,8 @@ export const builds: Build[] = [
     body: ['A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.'],
     href: 'https://path4her.framer.website', cta: 'Visit Path4Her', brand: 'path4her',
     shots: [
-      { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
       { src: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', fit: 'cover' },
+      { src: '/assets/builds/p4h-badge.webp', alt: 'Path4Her badge: The Female Tech Community', tone: 'p4h' },
       { src: '/assets/builds/p4h-classroom.webp', alt: 'Students cheering with raised hands during a Path4Her school outreach', fit: 'cover' },
     ],
     stickers: [
