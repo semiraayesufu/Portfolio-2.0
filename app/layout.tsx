@@ -45,7 +45,6 @@ const personLd = {
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' },
       alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' }],
       knowsAbout: ['Applied AI', 'Product management', 'Strategy', 'Operations'],
-      founder: { '@type': 'Organization', name: 'Path4Her' },
       sameAs: [
         'https://www.linkedin.com/in/semirayesufu',
         'https://medium.com/@semirayesufu',
@@ -59,6 +58,11 @@ const personLd = {
       url: 'https://semirayesufu.com',
       name: 'Semira Yesufu',
       publisher: { '@id': 'https://semirayesufu.com/#semira' },
+    },
+    {
+      '@type': 'Organization',
+      name: 'Path4Her',
+      founder: { '@id': 'https://semirayesufu.com/#semira' },
     },
     {
       '@type': 'ProfilePage',
