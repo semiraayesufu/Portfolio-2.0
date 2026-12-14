@@ -1048,8 +1048,7 @@ export const cases: CaseStudy[] = [
         label: 'The challenge',
         heading: 'AI is only as useful as the context it gets',
         blocks: [
-          { t: 'p', text: 'Before an AI tool could help, people had to find background information, check which sources were current and explain the same history in every new session. That friction capped the return on every AI tool the team adopted.' },
-          { t: 'p', text: 'It led to one question. What if the team’s context could be structured once and reused across every AI workflow?' },
+          { t: 'p', text: 'Gathering context by hand capped the return on every AI tool the team adopted. Before I designed a fix, I needed to understand how context moved across the team.' },
         ],
       },
       {
@@ -1073,6 +1072,8 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'The kit has two layers. The stable layer holds knowledge the team relies on again and again, like the glossary, standards, constraints and stakeholders. The project layer holds what changes as work moves forward, like the brief, decisions, status and blockers. Separating them keeps the kit easier to maintain. It also tells the AI which information is settled and which is expected to change.' },
           { t: 'img', src: img('anatomy.png'), caption: 'Anatomy of a Context Kit' },
           { t: 'p', text: 'The project layer stays current through MCP connections to the tools the team already uses, including Glean, Jira, Slack and Braintrust.' },
+          { t: 'h3', text: 'Why Markdown on GitHub' },
+          { t: 'p', text: 'The biggest decision was where the kit should live. Building it inside one AI product would have tied the team to that product. I chose plain Markdown on GitHub to keep the kit app-agnostic. The same files plug into Claude, ChatGPT or whichever tool the team adopts next.' },
         ],
       },
       {
