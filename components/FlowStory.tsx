@@ -171,7 +171,7 @@ export default function FlowStory() {
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
           <span>{s.axis[1]}</span>
         </div>
-        <p className="dg-note">The start and end are real. The flow between is illustrative.</p>
+        <p className="dg-note">{s.note ?? 'The start and end are real. The flow between is illustrative.'}</p>
       </div>
       <div className="dg-steps" aria-hidden="true">
         {s.cards.map((c, i) => (
