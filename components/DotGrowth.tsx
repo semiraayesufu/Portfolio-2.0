@@ -39,7 +39,6 @@ export const stories: Record<string, Story> = {
   selar: {
     hue: 'pink', perDot: 1000, start: 0, end: 1000000, unit: 'users', endLabel: '1 million',
     axis: ['Start', 'End of 2024'],
-    note: 'The end figure is real. The path to it is illustrative.',
     cards: [
       <>Selar serves <b>three segments</b> with very different goals. Creators sell, affiliates promote and customers buy. Each dot is a new user arriving.</>,
       <>Yet onboarding was one-size-fits-all, and it was driving a <b>high drop-off rate</b> among new users.</>,

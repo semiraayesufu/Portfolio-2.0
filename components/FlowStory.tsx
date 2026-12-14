@@ -8,7 +8,6 @@ import { noMotion } from '@/lib/motion';
 import { useEffect, useRef, useState } from 'react';
 import { stories } from '@/components/DotGrowth';
 
-const fmt = (n: number) => n.toLocaleString('en-GB');
 const ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');
@@ -142,7 +141,6 @@ export default function FlowStory() {
     return () => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener('resize', size); };
   }, []);
 
-  const count = Math.round((s.start + (s.end - s.start) * Math.pow(p, 1.6)) / 1000) * 1000;
   const at = (i: number) => i / s.cards.length;
   const active = s.cards.reduce<number>((a, _c, i) => (p + 0.12 >= at(i) ? i : a), 0);
   const split = Math.min(1, Math.max(0, (p - 0.32) / 0.18));
@@ -153,7 +151,7 @@ export default function FlowStory() {
       <div className="dg-stage" aria-hidden="true">
         <canvas ref={canvas} className="dg-canvas" />
         <div className="dg-count">
-          <b>{p >= 0.999 ? s.endLabel : fmt(count)}</b>
+          <b>{s.endLabel}</b>
           <span>{s.unit}</span>
         </div>
         <ul className="dg-key">
@@ -166,12 +164,6 @@ export default function FlowStory() {
             <span key={l} className={`dg-lane lane-${i}`} style={{ opacity: split, top: `calc(var(--cy) + ${(i - 1)} * var(--spread))` }}>{l}</span>
           ))}
         </div>
-        <div className="dg-axis">
-          <span>{s.axis[0]}</span>
-          <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
-          <span>{s.axis[1]}</span>
-        </div>
-        <p className="dg-note">{s.note ?? 'The start and end are real. The flow between is illustrative.'}</p>
       </div>
       <div className="dg-steps" aria-hidden="true">
         {s.cards.map((c, i) => (
