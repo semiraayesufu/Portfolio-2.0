@@ -22,7 +22,6 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/semirayesufu',
   medium: 'https://medium.com/@semirayesufu',
   github: 'https://github.com/semiraayesufu',
-  instagram: 'https://www.instagram.com/semira.yesufu',
   resume: 'https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/edit?usp=sharing',
 };
 

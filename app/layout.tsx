@@ -48,7 +48,6 @@ const personLd = {
       sameAs: [
         'https://www.linkedin.com/in/semirayesufu',
         'https://medium.com/@semirayesufu',
-        'https://www.instagram.com/semira.yesufu',
         'https://github.com/semiraayesufu',
       ],
     },
