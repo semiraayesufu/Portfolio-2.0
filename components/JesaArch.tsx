@@ -13,11 +13,11 @@ const stages: { name: string; note: string; items: string[] }[] = [
 const guardrails = [
   'Personal data removed before the model',
   'Encrypted in transit and at rest',
-  'Zero data retention with OpenAI',
+  'Designed for zero data retention with OpenAI',
   'Topics above 2% errors flagged',
   'Rate limits on videos and requests',
   'Fallbacks when a step fails',
-  'FERPA and GDPR compliant',
+  'Designed with FERPA and GDPR in mind',
 ];
 
 export default function JesaArch() {

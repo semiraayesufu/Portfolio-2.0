@@ -58,7 +58,7 @@ export const cases: CaseStudy[] = [
     lead: 'jesa',
     name: 'Jesa AI',
     title: 'Turning dense MBA coursework into personalised, adaptive learning',
-    dek: 'As AI product manager, I helped shape Jesa AI, a study copilot that turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. My team won the Kelley AI PM Hackathon.',
+    dek: 'Jesa AI is a hackathon prototype of a study copilot. It turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. As AI product manager, I led the research, wrote the PRD and designed the system architecture.',
     hero: img('cover.png'),
     badge: 'Winner, Kelley AI PM Hackathon 2025',
     meta: [
@@ -73,7 +73,6 @@ export const cases: CaseStudy[] = [
         heading: 'Summarisation isn’t the same as learning',
         blocks: [
           { t: 'p', text: 'MBA students lean on AI to summarise readings just to keep up. Summaries help them read faster, but rarely help them understand, retain or apply what they read.' },
-          { t: 'p', text: 'Jesa AI is a study copilot that turns a student’s own course materials into adaptive quizzes, flashcards and multilingual video explainers. My team built it at the Kelley AI PM Hackathon, and won.' },
           { t: 'quote', text: 'I juggle this with part-time work and it gets overwhelming. So most times I just don’t even bother to learn, I just ask ChatGPT to answer assignments for me.', who: 'MBA student, working part-time' },
         ],
       },
@@ -94,9 +93,9 @@ export const cases: CaseStudy[] = [
         label: 'Solution',
         heading: 'One study copilot, grounded in your own course materials',
         blocks: [
-          { t: 'p', text: 'Jesa grounds every answer in the student’s uploaded document, which keeps it from inventing content. An adaptive engine raises or lowers quiz difficulty as the student improves.' },
+          { t: 'p', text: 'Jesa grounds every answer in the student’s uploaded document to limit invented content. An adaptive engine raises or lowers quiz difficulty as the student improves.' },
           { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI', autoplay: true },
-          { t: 'p', text: 'I was the product manager. I led the research, set the product strategy, wrote the PRD and designed the AI system architecture.' },
+          { t: 'p', text: 'I set the product strategy and designed the AI system architecture below. I built Jesa with Samuel Oduba, a software engineer, and Jefferson Aryettey, a financial analyst.' },
           { t: 'arch', name: 'jesa' },
         ],
       },
@@ -104,17 +103,17 @@ export const cases: CaseStudy[] = [
         label: 'Evaluation',
         heading: 'How evaluation shaped the product',
         blocks: [
-          { t: 'p', text: 'We set the bar before building. Summaries had to be 90% accurate, 70% of quizzes had to feel just right, and translation errors had to stay under 5%.' },
+          { t: 'p', text: 'Before building, we set quality targets for the prototype. Summaries should be 90% accurate. We aimed for 70% of quizzes to feel just right and for translation errors to stay under 5%. Jesa hasn’t reached students yet, and every figure here is a target.' },
           { t: 'points', items: [
-            { title: 'Checked before students see it', body: 'Low-confidence answers, and anything that drifts from the source, carry a note to verify.' },
-            { title: 'Privacy first', body: 'Personal data is removed before it reaches the model, and OpenAI keeps nothing.' },
-            { title: 'Errors get flagged', body: 'Any topic with more than 2% reported errors goes to review.' },
+            { title: 'Checked before students see it', body: 'Low-confidence answers, and anything that drifts from the source, are designed to carry a note to verify.' },
+            { title: 'Privacy first', body: 'Jesa is designed to remove personal data before it reaches the model. It is also designed for zero data retention with OpenAI.' },
+            { title: 'Errors get flagged', body: 'Any topic above 2% reported errors is set to go to review.' },
             { title: 'Costs stay predictable', body: 'Limits on videos and requests keep computing costs in check.' },
           ] },
-          { t: 'targets', title: 'Targets for the MVP', items: [
+          { t: 'targets', title: 'MVP targets, set before any students used it', items: [
             { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
             { value: '3×', label: 'More pre-class engagement' },
-            { value: '<5%', label: 'Hallucination reports, held down by grounding' },
+            { value: '<5%', label: 'Hallucination reports, with grounding to keep them low' },
             { value: '50+', label: 'Net Promoter Score, benchmarked against Duolingo and Khan Academy' },
           ] },
         ],
@@ -124,9 +123,9 @@ export const cases: CaseStudy[] = [
         heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
           { t: 'points', items: [
-            { title: 'Responsible AI is a product decision.', body: 'We built privacy and grounding in from day one.' },
-            { title: 'Narrow scope makes better products.', body: 'We focused on one moment, moving from passive reading to active learning.' },
-            { title: 'Strategy is trade-offs.', body: 'We paid more for GPT-4’s quality and capped video to control cost.' },
+            { title: 'Responsible AI is a product decision.', body: 'I designed privacy and grounding into the architecture from day one.' },
+            { title: 'Narrow scope makes better products.', body: 'I focused the product on one moment, moving from passive reading to active learning.' },
+            { title: 'Strategy is trade-offs.', body: 'I chose GPT-4 for its quality despite the higher cost, and capped video to keep spending in check.' },
           ] },
           { t: 'img', src: img('team-win.webp'), alt: 'Semira and four others smiling with first-place medals after the Kelley AI PM Hackathon', caption: 'Celebrating first place at the Kelley AI PM Hackathon' },
           { t: 'h3', text: 'Team' },
