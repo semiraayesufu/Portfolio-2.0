@@ -163,7 +163,7 @@ export const cases: CaseStudy[] = [
         label: 'My role',
         heading: 'My role as a service design consultant',
         blocks: [
-          { t: 'p', text: 'I worked with a multidisciplinary team to integrate design thinking into public sector workflows. I facilitated collaborative design sprints with civil servants across various agencies, led field research on critical state programmes, and co-developed the Edo State Design Sprint Playbook. The playbook is a practical guide that helps civil servants sustain design-led problem-solving long after our engagement.' },
+          { t: 'p', text: 'I worked with a multidisciplinary team to integrate design thinking into public sector workflows. I facilitated collaborative design sprints with civil servants across various agencies, led field research on critical state programmes, and co-developed the Edo State Design Sprint Playbook.' },
           { t: 'img', src: img('bpkH2gkB9iXPP5haW4BiBvIM.jpeg'), caption: 'Edo State Government officials carrying out problem identification during design sprints' },
         ],
       },
@@ -182,7 +182,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'Our first sprint, especially Day 1, became a powerful turning point. Every detail, from the way sessions were facilitated to the co-creation exercises, was crafted to build confidence, foster collaboration and show how this approach could enhance existing workflows.' },
           { t: 'p', text: 'We began with team bonding exercises that helped break silos, then moved into collaborative problem-definition workshops. One highlight was a playful naming game where participants chose titles like “Chief Pixel Pusher” and “Idea Activator”. These lighthearted moments sparked energy and made the process feel approachable.' },
-          { t: 'p', text: 'By Day 2, mindsets had shifted. Civil servants who once viewed design as “extra” now saw it as essential. They moved from passive participants to active problem solvers.' },
+          { t: 'p', text: 'By Day 2, the mood had shifted. Participants who had called design “extra” were taking an active part in the sprint.' },
           { t: 'img', src: img('BDbxlSMK2GOuorHGA4HpIbA0BDs.webp'), caption: 'Edo State Government officials carrying out user research during a design sprint' },
         ],
       },
@@ -216,7 +216,7 @@ export const cases: CaseStudy[] = [
             { value: '20+', label: 'Internal Digital Champions trained to lead sprints' },
             { value: '1,000+', label: 'Sign-ups in the Edo Residency ID pilot' },
           ] },
-          { t: 'p', text: 'This project proved that when design is truly collaborative, government innovation becomes inevitable.' },
+          { t: 'p', text: 'My biggest lesson was that civil servants adopt a new method faster when they help shape it.' },
         ],
       },
     ],
@@ -315,13 +315,13 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Growth in revenue and engagement by the end of 2024',
+        heading: 'Lower drop-off and support costs as Selar grew',
         blocks: [
           { t: 'stats', items: [
-            { value: '$7M+', label: 'Platform revenue (GMV) processed' },
-            { value: '1.5M', label: 'Users, up from 800k' },
-            { value: '50%', label: 'Lower customer support operating cost' },
             { value: '20%', label: 'Lower new user drop-off' },
+            { value: '50%', label: 'Lower customer support operating cost' },
+            { value: '1.5M', label: 'Platform users by the end of 2024, up from 800k' },
+            { value: '$7M+', label: 'Platform revenue (GMV) processed' },
           ] },
         ],
       },
@@ -456,7 +456,6 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'African creators had no structured way to receive tips or gifts from their fans. Sales were the only real form of support, leaving little room for small gestures of appreciation.' },
           { t: 'p', text: 'We built Show Love, a tool that makes it easy for creators to receive tips and tokens of gratitude. Whether it’s ₦500 or $10, audiences now have a way to say thanks beyond words.' },
-          { t: 'p', text: 'For Selar, Show Love opened a revenue stream beyond digital product sales.' },
         ],
       },
       {
@@ -504,12 +503,12 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Strong adoption and a new revenue stream for Selar',
+        heading: 'Strong adoption in the first year',
         blocks: [
           { t: 'stats', items: [
             { value: '23,000', label: 'Creators within 12 months of launch' },
             { value: '$30,000', label: 'Creators’ first-year earnings from tips' },
-            { value: 'New', label: 'Revenue stream beyond digital product sales' },
+            { value: '10+', label: 'African currencies supported' },
           ] },
         ],
       },
@@ -632,7 +631,7 @@ export const cases: CaseStudy[] = [
         heading: 'The brief',
         blocks: [
           { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience while keeping people in charge of important decisions. Through the Kelley Business Marketing Academy, they asked my team to help them sell to health insurance companies, a market with long buying cycles and strict compliance rules.' },
-          { t: 'p', text: 'My team researched how insurers buy. I turned that research into a working prototype and wrote the product requirements document, including the architecture. The tool is projected to cut the time the sales team spends researching buyers by 30%.' },
+          { t: 'p', text: 'My team researched how insurers buy. I turned that research into a working prototype and wrote the product requirements document, including the architecture. The target is for the tool to cut the time the sales team spends researching buyers by 30%.' },
         ],
       },
       {
@@ -705,6 +704,8 @@ export const cases: CaseStudy[] = [
             { title: 'Phase 2, later in 2026', body: 'CRM integration, all four buyer types and two more industries. About $80 a month.' },
             { title: 'Phase 3, 2027', body: 'Lead scoring, account-based automation and a white-label version for enterprise clients. About $500 or more a month.' },
           ] },
+          { t: 'h3', text: 'Why the first phase starts narrow' },
+          { t: 'p', text: 'I scoped Phase 1 to two of the four buyer types and Base44’s free tier. That keeps the cost at zero while the team tests whether the tool saves time. The catch is a monthly credit limit, which the risks below plan for.' },
         ],
       },
       {
@@ -712,8 +713,8 @@ export const cases: CaseStudy[] = [
         heading: 'What could go wrong',
         blocks: [
           { t: 'points', items: [
-            { title: 'Skipping human review under pressure', body: 'The review queue cannot be bypassed. No AI message reaches a buyer without a logged approval.' },
-            { title: 'Claims running ahead of compliance proof', body: 'Every buyer conversation starts with HIPAA and SOC 2 documentation.' },
+            { title: 'Skipping human review under pressure', body: 'The review queue is designed so it cannot be bypassed. No AI message should reach a buyer without a logged approval.' },
+            { title: 'Claims running ahead of compliance proof', body: 'The plan is to open every buyer conversation with HIPAA and SOC 2 documentation.' },
             { title: 'Content quality slipping as the tool grows', body: 'Each template has an owner, and new content is reviewed before release.' },
             { title: 'Running out of platform credits', body: 'Move to a paid plan before real accounts go live, with an alert at 70% of the monthly limit.' },
           ] },
@@ -738,7 +739,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'The business case for licensing a university patent',
     title: 'The business case for licensing a university patent',
-    dek: 'The Heritage Group was weighing a licence for a university patent on longer-lasting asphalt. I built the commercial case, sizing an $8.3B US market and structuring a staged $150k research investment with $9M to $28M a year of profit upside.',
+    dek: 'The Heritage Group was weighing a licence for a university patent on longer-lasting asphalt. I built the commercial case, sizing an $8.3B US market and structuring a staged $150k research investment with a projected $9M to $28M a year of profit.',
     hero: img('cover.png'),
     meta: [
       { label: 'Role', value: ['Commercialisation Lead'] },
@@ -820,8 +821,8 @@ export const cases: CaseStudy[] = [
           { t: 'h3', text: 'Revenue projection' },
           { t: 'p', text: 'I turned the go-to-market plan into a year-by-year revenue build. Nothing sells while the research and pilot run in years 0 to 2. Sales start in Indiana in year 3, then add neighbouring states, airports and a public-private concession, reaching all 2.53M tons by year 7.' },
 { t: 'chapter', c: {"static": true, "tone": "heritage", "title": "Projected revenue and profit by year", "steps": ["Nothing sells in **years 0 to 2** while the research and road pilot run.", "Sales start in **Indiana in year 3**, about $3.1M of revenue once the state approves the binder.", "Two or three neighbouring states and then airports take revenue to **$19.2M by year 5**.", "A public-private concession and the full market reach **$47.1M a year by year 7**, with $26.7M of profit at an exceptional result and $8.1M at a significant one."], "summary": "Revenue at an exceptional result ramps from zero in years 0 to 2 to $3.1M in year 3, $19.2M in year 5 and $47.1M by year 7. Profit reaches $26.7M, or $8.1M at a significant result.", "data": {"kind": "ramp", "unit": "$", "reveal": [0, 1, 3, 5], "years": ["0 to 2", "3", "4", "5", "6", "7+"], "series": [{"name": "Revenue", "values": [0, 3.1, 9.3, 19.2, 36.4, 47.1]}, {"name": "Profit, exceptional", "values": [0, 1.7, 5.3, 10.9, 20.6, 26.7]}, {"name": "Profit, significant", "values": [0, 0.5, 1.6, 3.3, 6.2, 8.1]}]}} },
-          { t: 'p', text: 'Profit is after polymer cost and a 3% royalty, and the pace of the ramp is a team estimate. Heritage turns cash positive in year 3 or 4, with a ten-year net present value of $21M to $71M at a 10% discount rate.' },
-          { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk sits in the lab result, not the supply cost.' },
+          { t: 'p', text: 'Profit is after polymer cost and a 3% royalty, and the pace of the ramp is a team estimate. Heritage would turn cash positive in year 3 or 4, with a projected ten-year net present value of $21M to $71M at a 10% discount rate.' },
+          { t: 'p', text: 'I also tested how high the polymer price could go. A significant result still breaks even at $2.20 per lb, and an exceptional one at $3.70, against our planning price of $1.50. The biggest risk is the lab result. Supply cost matters far less.' },
         ],
       },
       {
@@ -881,7 +882,7 @@ export const cases: CaseStudy[] = [
     locked: true,
     teaser: 'Stress-testing a medtech investment thesis',
     title: 'Stress-testing a medtech investment thesis',
-    dek: 'A due diligence engagement for Elevate Ventures on a medtech start-up’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped turn a pass into a clear path to an investable company.',
+    dek: 'A due diligence engagement for Elevate Ventures on a medtech start-up’s $1.4M pre-seed round. I led the unit economics, market sizing and go-to-market workstreams, and helped define the milestones that would make the company investable.',
     hero: img('cover.png'),
     badge: 'Winner, Elevate Ventures Competition 2026',
     meta: [
@@ -998,7 +999,7 @@ export const cases: CaseStudy[] = [
         label: 'Investable case',
         heading: 'What would make Kinesa investable',
         blocks: [
-          { t: 'p', text: 'A pass is only useful if it shows the founders a path forward. Kinesa is a good company aimed at the wrong first buyer, so I focused on where it could win.' },
+          { t: 'p', text: 'A pass is only useful if it shows the founders a path forward. Kinesa is a good company aimed at the wrong first buyer. I focused on where it could win.' },
           { t: 'points', items: [
             { title: 'A niche worth leading', body: 'A $598M SAM is too small to draw large medtech players. That gives Kinesa room to become the category leader in treatment measurement.' },
             { title: 'A new go-to-market pathway', body: 'I proposed starting with college and professional sports, where return-to-play data carries clear economic value, budgets are institutional and insurance is less central. Wins there become reference accounts for expansion into enterprise physical therapy and multi-site chiropractic.' },
