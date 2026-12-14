@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   return c.locked
     ? { title: `${c.name}, a locked case study by Semira Yesufu`, robots: { index: false }, alternates: { canonical: `/projects/${c.slug}/` } }
-    : { title: `${c.name}, a case study by Semira Yesufu`, description: c.title, alternates: { canonical: `/projects/${c.slug}/` } };
+    : { title: `${c.name}, a case study by Semira Yesufu`, description: c.dek ?? c.title, alternates: { canonical: `/projects/${c.slug}/` } };
 }
 
 export default async function CasePage({ params }: Props) {
