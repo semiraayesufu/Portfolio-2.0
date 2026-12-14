@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Lenis smooth scrolling, with in-page anchor links routed through it.
    A page opened from a link starts at the top. Going back, going forward or reloading
    returns to where the reader left that page. */
@@ -22,7 +23,7 @@ export default function SmoothScroll() {
     let t = 0;
     const save = () => { clearTimeout(t); t = window.setTimeout(() => { try { sessionStorage.setItem(KEY + location.pathname, String(Math.round(window.scrollY))); } catch {} }, 120); };
     window.addEventListener('scroll', save, { passive: true });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (noMotion()) return;
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenisRef.current = lenis;
     let id = 0;

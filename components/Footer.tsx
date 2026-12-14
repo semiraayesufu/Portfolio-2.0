@@ -8,6 +8,7 @@ export default function Footer({ style }: { style?: React.CSSProperties }) {
   return (
     <footer className="foot" style={style}>
       <span>© {year} Semira Yesufu</span>
+      <span className="foot-motion">Animations play on desktop.</span>
     </footer>
   );
 }

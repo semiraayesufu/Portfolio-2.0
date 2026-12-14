@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* NYT: the same AI setup done two ways, racing side by side as you scroll.
    By hand, people gather context step by step, in every new session.
    With the Context Kit, the context loads at once and setup takes half the time.
@@ -25,7 +26,7 @@ export default function TimeRace() {
 
   useEffect(() => {
     const el = wrap.current; if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setP(1); return; }
+    if (noMotion()) { setP(1); return; }
     let raf = 0, last = -1;
     const tick = () => {
       const r = el.getBoundingClientRect();

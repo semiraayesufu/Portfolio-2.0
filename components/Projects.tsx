@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Selected projects: a heading, a pill filter bar with search, then a two-column grid.
    Cards follow rachelchen.tech: a wide thumbnail, one quiet caption line, and a cursor tag on hover. */
 import Link from 'next/link';
@@ -38,7 +39,7 @@ export default function Projects({ full = false }: { full?: boolean }) {
   /* cards rise in as they enter, again whenever the filter changes */
   useEffect(() => {
     const cards = grid.current?.querySelectorAll<HTMLElement>('.card') ?? [];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach(c => c.classList.add('in')); return; }
+    if (noMotion()) { cards.forEach(c => c.classList.add('in')); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     cards.forEach(c => io.observe(c));
     return () => io.disconnect();

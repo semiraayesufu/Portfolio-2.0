@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Show Love's first year: creators join as small hearts inside one big heart,
    and tips float up from fans to fill them in.
    A companion to the Blue crowd and the Selar flow, in the green of the Show Love card.
@@ -37,7 +38,7 @@ export default function HeartStory() {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0, carry = 0, col = [79, 211, 160], ink = [237, 237, 236];
     let cells: { x: number; y: number }[] = [], order: number[] = [], cell = 20;

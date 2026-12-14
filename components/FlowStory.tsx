@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Selar's onboarding as a stream of new users, a companion to the Blue crowd.
    Users flow in from the left and pass through onboarding. Before the redesign,
    many fall away. The path then splits into tailored lanes for creators, affiliates
@@ -27,7 +28,7 @@ export default function FlowStory() {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0, carry = 0;
     let cols: number[][] = [[240, 196, 228], [199, 125, 219], [255, 255, 255]], pre = [240, 196, 228];

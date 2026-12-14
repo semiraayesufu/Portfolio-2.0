@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Jesa AI: the Kelley AI PM Hackathon as five teams, ours of three (me, Jeff and Sam) and four of four, ending on the win.
    Our team brightens, builds Jesa, then a podium rises and a classic championship cup settles above it.
    In Jesa AI's own violet-to-cyan. Reduced motion shows the finished picture. */
@@ -31,7 +32,7 @@ export default function TrophyStory() {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, prev = 0;
     let vio = [91, 75, 219], cya = [63, 184, 232], ink = [238, 240, 255];

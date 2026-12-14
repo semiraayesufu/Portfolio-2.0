@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* About: a dotted pen line draws down the left edge as you scroll and lights each chapter dot */
 import { useEffect } from 'react';
 
@@ -12,7 +13,7 @@ export default function AboutTrail() {
     inner.appendChild(trail);
     const mask = trail.querySelector<HTMLElement>('.mask')!, tsvg = trail.querySelector<SVGSVGElement>('.mask svg')!, tpath = tsvg.querySelector('path')!, tip = trail.querySelector<SVGSVGElement>('.tip')!;
     const dotY = (c: HTMLElement) => c.offsetTop + parseFloat(getComputedStyle(c, '::before').top) + 6;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     let H = 0;
     const layout = () => {
       const y0 = dotY(chaps[0]), y1 = dotY(chaps[chaps.length - 1]); H = y1 - y0;

@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* The cover: the name rises in, then its two words take turns in the role colours.
    Letters light up and play a note under the pointer. The photo frame cycles portraits. */
 import { useEffect, useRef } from 'react';
@@ -18,7 +19,7 @@ export default function Hero() {
 
   useEffect(() => {
     const c = cover.current!, n = name.current!;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const timers: ReturnType<typeof setTimeout>[] = [];
     const later = (f: () => void, ms: number) => { const t = setTimeout(f, ms); timers.push(t); return t; };
     let interval: ReturnType<typeof setInterval> | undefined, slotTimer: ReturnType<typeof setInterval> | undefined;

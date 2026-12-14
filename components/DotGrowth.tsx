@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Growth as a crowd of small people, after The Pudding's democracy story.
    Scrolling grows the field from the real starting figure to the real end figure,
    while short cards explain what drove it. Colours come from the site's own palette,
@@ -64,7 +65,7 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     /* a grid of seats that fills from the middle outward, a little unevenly */
     let cells: { x: number; y: number }[] = [], order: number[] = [], cell = 10;
     const layout = () => {

@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* DigiLink: new ways of delivering public services.
    A tangled, top-down route between residents and government untangles into a clear journey
    as civil servants learn to design with residents, and champions reach in to reshape it.
@@ -31,7 +32,7 @@ export default function ServiceStory() {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0, t0 = 0;
     let clay = [174, 151, 255], cream = [226, 217, 255], ink = [241, 236, 255];

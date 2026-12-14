@@ -1,4 +1,5 @@
 'use client';
+import { noMotion } from '@/lib/motion';
 /* Jobified: over 200 hackathon teams narrow to a top 10, with Jobified among them.
    Teams are small tiles, a cousin of the Jesa trophy story, ending on a verified badge and a Top 10 rosette.
    In Jobified's blue and mint. Reduced motion shows the finished picture. */
@@ -30,7 +31,7 @@ export default function FinalistStory() {
 
   useEffect(() => {
     const el = wrap.current, cv = canvas.current; if (!el || !cv) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = noMotion();
     const ctx = cv.getContext('2d')!;
     let w = 0, h = 0, raf = 0, last = -1, seen = 0;
     let blue = [59, 111, 224], mint = [159, 208, 198], ink = [234, 240, 255];
