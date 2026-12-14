@@ -8,8 +8,8 @@ import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://semirayesufu.com'),
-  title: 'Semira Yesufu | Builder, Designer and Strategist',
-  description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
+  title: 'Semira Yesufu | Product, Strategy and Applied AI',
+  description: 'MBA candidate at Kelley and former AI Strategist at The New York Times. I work across product, strategy and operations to turn AI into real results.',
   alternates: { canonical: '/' },
   authors: [{ name: 'Semira Yesufu', url: 'https://semirayesufu.com' }],
   creator: 'Semira Yesufu',
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://semirayesufu.com',
     siteName: 'Semira Yesufu',
-    title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
+    title: 'Semira Yesufu | Product, Strategy and Applied AI',
+    description: 'MBA candidate at Kelley and former AI Strategist at The New York Times. I work across product, strategy and operations to turn AI into real results.',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Semira Yesufu, builder, designer and strategist' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Semira Yesufu | Builder, Designer and Strategist',
-    description: "I bring a builder’s mindset, a designer’s touch and a strategist’s sense to every business problem. MBA candidate at Kelley School of Business and former AI Strategist at The New York Times.",
+    title: 'Semira Yesufu | Product, Strategy and Applied AI',
+    description: 'MBA candidate at Kelley and former AI Strategist at The New York Times. I work across product, strategy and operations to turn AI into real results.',
     images: ['/og.jpg'],
   },
 };
@@ -40,7 +40,7 @@ const personLd = {
       name: 'Semira Yesufu',
       url: 'https://semirayesufu.com',
       image: 'https://semirayesufu.com/assets/about-portrait.webp',
-      description: 'Builder, designer and strategist working across AI, fintech and media.',
+      description: 'MBA candidate at Kelley and former AI Strategist at The New York Times, working across product, strategy and applied AI.',
       jobTitle: 'MBA Candidate',
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' },
       alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kelley School of Business, Indiana University' }],
