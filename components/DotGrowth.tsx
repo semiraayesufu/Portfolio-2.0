@@ -23,17 +23,17 @@ const fmt = (n: number) => n.toLocaleString('en-GB');
 
 export const stories: Record<string, Story> = {
   blue: {
-    hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'users', endLabel: '50,000+',
-    axis: ['Start', 'Six months'],
+    hue: 'violet', perDot: 50, start: 500, end: 50000, unit: 'active users', endLabel: '50,000+',
+    axis: ['Beta launch', 'Six months later'],
     cards: [
       <>Nigeria’s P2P payments were <b>fragmented</b>, and small businesses had few easy ways to collect money digitally.</>,
       <>Blue bet on one idea. <b>QR and barcode payments</b> would let anyone pay, and any business collect, in seconds.</>,
-      <>We launched with <b>500 users</b>. Each figure is 50 of them.</>,
+      <>We launched the beta with <b>500 active users</b>. Each figure is 50 of them.</>,
       <>Early testing showed the home screen buried our core value. I reprioritised it around <b>Scan, Pay, Receive and Wallet</b>.</>,
-      <>I identified the retail partners best placed to drive adoption and structured <b>partnerships that benefited both sides</b>. That became our turning point.</>,
+      <>I identified the retail partners best placed to drive adoption. I built a business case that <b>benefited both sides</b> and pitched it to each one. That became our turning point.</>,
     ],
-    final: <>Within six months, Blue grew <b>100 times</b>, from 500 to more than 50,000 users.</>,
-    summary: 'Nigeria’s P2P payments were fragmented, and small businesses had few easy ways to collect money digitally. Blue bet on QR and barcode payments that let anyone pay and any business collect in seconds. It launched with 500 users. Early testing led me to reprioritise the home screen around Scan, Pay, Receive and Wallet. I identified the retail partners best placed to drive adoption and structured partnerships that benefited both sides, which became the turning point. Within six months, Blue grew 100 times, to more than 50,000 users.',
+    final: <>Six months after launch, Blue had grown <b>100 times</b>, to more than 50,000 active users.</>,
+    summary: 'Nigeria’s P2P payments were fragmented, and small businesses had few easy ways to collect money digitally. Blue bet on QR and barcode payments that let anyone pay and any business collect in seconds. The beta launched with 500 active users. Early testing led me to reprioritise the home screen around Scan, Pay, Receive and Wallet. I identified the retail partners best placed to drive adoption, built a business case that benefited both sides and pitched it to each one. That became the turning point. Six months after launch, Blue had grown 100 times, to more than 50,000 active users.',
   },
   selar: {
     hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',

@@ -523,7 +523,7 @@ export const cases: CaseStudy[] = [
     lead: 'blue',
     name: 'Blue',
     title: 'Redefining peer-to-peer payments in Nigeria',
-    dek: 'As founding product manager, I took Blue from idea to beta launch in six months, then grew it 100 times through retail partnerships.',
+    dek: 'As founding product manager, I took Blue from idea to beta launch in six months. In the six months after launch, the retail partnerships I pitched grew it from 500 to 50,000 active users.',
     hero: img('xbwWtbPfhfgqUu2Tutr5vKAz1Q.png'),
     heroCaption: 'BluePersonal screens',
     meta: [
@@ -556,8 +556,8 @@ export const cases: CaseStudy[] = [
             { title: 'Lead with QR and barcodes', body: 'Small businesses lacked easy ways to collect payments. Making QR and barcode payments the core of Blue gave it a clear edge over other P2P apps.' },
             { title: 'Let anyone receive money', body: 'Paying by phone number meant people without Blue could still be paid. It added a step for recipients but widened Blue’s reach beyond existing users.' },
             { title: 'Let testing reshape the home screen', body: 'When testing showed Send, Receive, Top-up and Withdraw hid our QR ecosystem, I changed them to Scan, Pay, Receive and Wallet.' },
-            { title: 'Cut costs without cutting scope', body: 'Moving to new vendors lowered recurring infrastructure costs by 50%, and Blue still launched on schedule.' },
-            { title: 'Grow through the right partners', body: 'I identified the retail businesses best placed to drive adoption and structured partnerships that benefited both sides. They became Blue’s main growth engine.' },
+            { title: 'Cut costs without cutting scope', body: 'I built a business case for new vendors that worked for both sides and pitched it to them. The switch lowered recurring infrastructure costs by 50%, and Blue still launched on schedule.' },
+            { title: 'Grow through the right partners', body: 'I identified the retail businesses best placed to drive adoption. I then built a business case that benefited both sides and pitched it to each one. These partners became Blue’s main growth engine.' },
           ] },
         ],
       },
@@ -603,11 +603,11 @@ export const cases: CaseStudy[] = [
         heading: 'Launched on schedule in six months, with strong beta adoption',
         blocks: [
           { t: 'stats', items: [
-            { value: '50,000+', label: 'Users, up from 500, driven by the retail partnerships I identified' },
+            { value: '50,000+', label: 'Active users six months after beta launch, up from 500' },
             { value: '50%', label: 'Lower recurring infrastructure costs through new vendors' },
             { value: '6 months', label: 'From idea to beta launch' },
           ], tone: 'blue' },
-          { t: 'p', text: 'Blue grew 100 times in six months. That traction strengthened investor confidence, and management is now pursuing Series A funding.' },
+          { t: 'p', text: 'The partnerships drove that growth. The traction strengthened investor confidence, and management is now pursuing Series A funding.' },
         ],
       },
     ],
