@@ -11,7 +11,7 @@ export function Carousel({ shots, name, stickers }: { shots: Shot[]; name: strin
   const go = (d: number) => setI(v => (v + d + n) % n);
   return (
     <div className={`arch-car${stickers ? ' has-stickers' : ''}`} role="group" aria-roledescription="carousel" aria-label={`${name} images`}>
-      {stickers?.map(st => <img key={st.src} className={`arch-sticker s-${st.pos}${st.photosOnly && shots[i]?.tone ? ' off' : ''}`} src={st.src} alt="" aria-hidden="true" loading="lazy" />)}
+      {stickers?.map(st => <img key={st.src} className={`arch-sticker s-${st.pos}${st.photosOnly && shots[i]?.tone ? ' off' : ''}`} src={st.src} alt={`${name} sticker`} aria-hidden="true" loading="lazy" />)}
       <div className="arch-frame">
         {shots.map((s, k) => (
           <figure key={s.src} className={`arch-shot${k === i ? ' on' : ''}${s.fit === 'cover' ? ' is-cover' : ''}${s.tone ? ' tone-' + s.tone : ''}`} aria-hidden={k !== i}

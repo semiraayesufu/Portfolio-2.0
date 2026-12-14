@@ -13,8 +13,8 @@ export default function WorkedWith() {
             {l.mask
               ? <span className="ww-logo" role="img" aria-label={l.name} style={{ WebkitMaskImage: `url(${l.src})`, maskImage: `url(${l.src})` }} />
               : <img className="ww-img" src={l.src} alt={l.name} />}
-            {l.hover && <img className={`ww-color${l.hoverLight ? ' on-dark' : ''}`} src={l.hover} alt="" aria-hidden="true" loading="lazy" />}
-            {l.hoverLight && <img className="ww-color on-light" src={l.hoverLight} alt="" aria-hidden="true" loading="lazy" />}
+            {l.hover && <img className={`ww-color${l.hoverLight ? ' on-dark' : ''}`} src={l.hover} alt={`${l.name} logo in colour`} aria-hidden="true" loading="lazy" />}
+            {l.hoverLight && <img className="ww-color on-light" src={l.hoverLight} alt={`${l.name} logo in colour`} aria-hidden="true" loading="lazy" />}
           </li>
         ))}
       </ul>
