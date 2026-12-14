@@ -318,7 +318,7 @@ export const cases: CaseStudy[] = [
         heading: 'Lower drop-off and support costs as Selar grew',
         blocks: [
           { t: 'stats', items: [
-            { value: '20%', label: 'Lower new user drop-off' },
+            { value: '20%', label: 'Fewer new users leaving before completing setup, tracked on our analytics dashboard' },
             { value: '50%', label: 'Lower customer support cost, measured by ticket volume' },
             { value: '1M', label: 'Platform users' },
             { value: '$7M+', label: 'Platform revenue (GMV) processed' },
@@ -1101,7 +1101,7 @@ export const cases: CaseStudy[] = [
             { title: 'People approve what goes in', body: 'Nothing entered the kit until its source had seen it.' },
             { title: 'Every change is reviewed', body: 'Updates go through pull requests. The team can see what changed and why.' },
             { title: 'Drafts, not decisions', body: 'A person reviews anything the workflows produce.' },
-            { title: 'Tested on real work', body: 'I piloted with one well-documented team. Engineers and senior stakeholders fact-checked the kit, then used it on real specs, pull requests and status reports, measured against their usual process.' },
+            { title: 'Tested on real work', body: 'I piloted with one well-documented team of 40 in New AI Products and Platforms, over a two-week test period. Engineers and senior stakeholders fact-checked the kit, then used it on real specs, pull requests and status reports, measured against their usual process.' },
           ] },
         ],
       },

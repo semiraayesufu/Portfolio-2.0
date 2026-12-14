@@ -17,6 +17,7 @@ type Story = {
   cards: ReactNode[];
   final: ReactNode;
   summary: string;
+  note?: string;
 };
 
 const fmt = (n: number) => n.toLocaleString('en-GB');
@@ -36,17 +37,18 @@ export const stories: Record<string, Story> = {
     summary: 'Nigeria’s P2P payments were fragmented, and small businesses had few easy ways to collect money digitally. Blue bet on QR and barcode payments that let anyone pay and any business collect in seconds. The beta launched with 500 active users. Early testing led me to reprioritise the home screen around Scan, Pay, Receive and Wallet. I identified the retail partners best placed to drive adoption, built a business case that benefited both sides and pitched it to each one. That became the turning point. Six months after launch, Blue had grown 100 times, to more than 50,000 active users.',
   },
   selar: {
-    hue: 'pink', perDot: 1000, start: 800000, end: 1000000, unit: 'users', endLabel: '1 million',
-    axis: ['Before', 'End of 2024'],
+    hue: 'pink', perDot: 1000, start: 0, end: 1000000, unit: 'users', endLabel: '1 million',
+    axis: ['Start', 'End of 2024'],
+    note: 'The end figure is real. The path to it is illustrative.',
     cards: [
-      <>Selar had <b>800,000 users</b> across three segments with very different goals. Creators sell, affiliates promote and customers buy. Each dot is a new user arriving.</>,
+      <>Selar serves <b>three segments</b> with very different goals. Creators sell, affiliates promote and customers buy. Each dot is a new user arriving.</>,
       <>Yet onboarding was one-size-fits-all, and it was driving a <b>high drop-off rate</b> among new users.</>,
       <>The root cause was a segment mismatch. Customers were shown creator tasks like “add bank details” right after signing up.</>,
       <>I redesigned onboarding around <b>user intent</b>. New users state why they’re on Selar, and each segment gets its own path and dashboard.</>,
       <>Journey mapping showed the chat widget served the same self-service content to every segment. I tailored it to each journey, cutting <b>support costs by 50%</b> and the new user <b>drop-off rate by 20%</b>.</>,
     ],
-    final: <>By the end of 2024, Selar reached <b>1 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar had 800,000 users across three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar grew to 1 million users by the end of 2024 and processed over $7 million in sales.',
+    final: <>By the end of 2024, Selar had <b>1 million users</b> and processed <b>over $7 million</b> in sales.</>,
+    summary: 'Selar serves three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar had 1 million users by the end of 2024 and processed over $7 million in sales.',
   },
 };
 
@@ -160,7 +162,7 @@ export default function DotGrowth({ story = 'blue' }: { story?: string }) {
           <div className="dg-track"><div className="dg-fill" style={{ transform: `scaleX(${p})` }} /></div>
           <span>{s.axis[1]}</span>
         </div>
-        <p className="dg-note">The start and end are real. The path between is illustrative.</p>
+        <p className="dg-note">{s.note ?? 'The start and end are real. The path between is illustrative.'}</p>
       </div>
       <div className="dg-steps" aria-hidden="true">
         {s.cards.map((c, i) => (
