@@ -36,7 +36,7 @@ export const stories: Record<string, Story> = {
     summary: 'Nigeria’s P2P payments were fragmented, and small businesses had few easy ways to collect money digitally. Blue bet on QR and barcode payments that let anyone pay and any business collect in seconds. The beta launched with 500 active users. Early testing led me to reprioritise the home screen around Scan, Pay, Receive and Wallet. I identified the retail partners best placed to drive adoption, built a business case that benefited both sides and pitched it to each one. That became the turning point. Six months after launch, Blue had grown 100 times, to more than 50,000 active users.',
   },
   selar: {
-    hue: 'pink', perDot: 1500, start: 800000, end: 1500000, unit: 'users', endLabel: '1.5 million',
+    hue: 'pink', perDot: 1000, start: 800000, end: 1000000, unit: 'users', endLabel: '1 million',
     axis: ['Before', 'End of 2024'],
     cards: [
       <>Selar had <b>800,000 users</b> across three segments with very different goals. Creators sell, affiliates promote and customers buy. Each dot is a new user arriving.</>,
@@ -45,8 +45,8 @@ export const stories: Record<string, Story> = {
       <>I redesigned onboarding around <b>user intent</b>. New users state why they’re on Selar, and each segment gets its own path and dashboard.</>,
       <>Journey mapping showed the chat widget served the same self-service content to every segment. I tailored it to each journey, cutting <b>support costs by 50%</b> and the new user <b>drop-off rate by 20%</b>.</>,
     ],
-    final: <>By the end of 2024, Selar reached <b>1.5 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar had 800,000 users across three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar grew to 1.5 million users by the end of 2024 and processed over $7 million in sales.',
+    final: <>By the end of 2024, Selar reached <b>1 million users</b> and processed <b>over $7 million</b> in sales.</>,
+    summary: 'Selar had 800,000 users across three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar grew to 1 million users by the end of 2024 and processed over $7 million in sales.',
   },
 };
 

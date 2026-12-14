@@ -214,7 +214,7 @@ export const cases: CaseStudy[] = [
           { t: 'stats', items: [
             { value: '100+', label: 'Civil servants equipped with practical design skills' },
             { value: '20+', label: 'Internal Digital Champions trained to lead sprints' },
-            { value: '1,000+', label: 'Sign-ups in the Edo Residency ID pilot' },
+            { value: '1,000+', label: 'Residents signed up for an Edo Residency ID in the pilot' },
           ] },
           { t: 'p', text: 'My biggest lesson was that civil servants adopt a new method faster when they help shape it.' },
         ],
@@ -228,7 +228,7 @@ export const cases: CaseStudy[] = [
     lead: 'selar',
     name: 'Selar Onboarding',
     title: 'Reimagining a one-size-fits-all onboarding experience',
-    dek: 'I redesigned onboarding around user intent for Selar’s three segments, cutting new user drop-off by 20% and customer support costs by 50% as the platform grew to 1.5 million users.',
+    dek: 'I redesigned onboarding around user intent for Selar’s three segments, cutting new user drop-off by 20% and customer support costs by 50% on a platform of 1 million users.',
     hero: img('UXxfZ43CKsJFJqjolDha8Lji4xk.png'),
     heroCaption: 'Selar’s new registration page',
     meta: [
@@ -240,9 +240,9 @@ export const cases: CaseStudy[] = [
     sections: [
       {
         label: 'Overview',
-        heading: 'Empowering over 200,000 African creators',
+        heading: 'Empowering over 240,000 African creators',
         blocks: [
-          { t: 'p', text: 'Selar is an e-commerce platform enabling African creators to sell digital products and services globally. With a footprint in over 15 African countries and a user base of 1 million, Selar has helped over 200,000 creators launch and profit from their knowledge.' },
+          { t: 'p', text: 'Selar is an e-commerce platform enabling African creators to sell digital products and services globally. With a footprint in over 15 African countries and a user base of 1 million, Selar has helped over 240,000 creators launch and profit from their knowledge.' },
         ],
       },
       {
@@ -297,7 +297,7 @@ export const cases: CaseStudy[] = [
           { t: 'list', items: ['Dashboard', 'Receipt', 'Landing page', 'Storefront'] },
           { t: 'p', text: 'I then mapped typical user journeys for each area, considering the context in which each segment would contact customer support.' },
           { t: 'img', src: img('14zatTiA0TpoA0PRotrK5qoKVs0.png'), caption: 'User journey map of the chat widget' },
-          { t: 'p', text: 'The maps showed that serving the same how-to guides and contact options at every touchpoint wasn’t resolving queries. I partnered with Romoke, Selar’s Head of Customer Service, to analyse support tickets and user feedback and pinpoint the most common queries for each journey. With that data, I tailored the chat widget’s self-service content to each segment and touchpoint, reducing ticket volume.' },
+          { t: 'p', text: 'The maps showed that serving the same how-to guides and contact options at every touchpoint wasn’t resolving queries. I partnered with Romoke, Selar’s Head of Customer Service, to analyse support tickets and user feedback and pinpoint the most common queries for each journey. With that data, I tailored the chat widget’s self-service content to each segment and touchpoint. We measured support cost by ticket volume. Tickets about onboarding, and total tickets for the period, both dropped significantly.' },
           { t: 'img', src: img('j47Ux1FYWY7xKwd9aQYCrj1ABo.png'), caption: 'The new chat widget for receipts, landing pages and storefronts' },
         ],
       },
@@ -319,8 +319,8 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'stats', items: [
             { value: '20%', label: 'Lower new user drop-off' },
-            { value: '50%', label: 'Lower customer support operating cost' },
-            { value: '1.5M', label: 'Platform users by the end of 2024, up from 800k' },
+            { value: '50%', label: 'Lower customer support cost, measured by ticket volume' },
+            { value: '1M', label: 'Platform users' },
             { value: '$7M+', label: 'Platform revenue (GMV) processed' },
           ] },
         ],
@@ -440,7 +440,7 @@ export const cases: CaseStudy[] = [
     lead: 'show-love',
     name: 'Show Love',
     title: 'Providing African creators an easy way to receive support',
-    dek: 'I led product strategy and design for Show Love, a tipping product that gave Selar a new revenue stream. Within 12 months, 23,000 creators had joined and earned $30,000 in tips.',
+    dek: 'I led product strategy and design for Show Love, a tipping product that gave Selar a new revenue stream. Within 12 months, 23,000 creators had signed up and received $30,000 in tips.',
     hero: img('d2BSIr9MUudggDWLO9on0lERL4.png'),
     heroCaption: 'Show Love landing page',
     meta: [
@@ -506,7 +506,7 @@ export const cases: CaseStudy[] = [
         heading: 'Strong adoption in the first year',
         blocks: [
           { t: 'stats', items: [
-            { value: '23,000', label: 'Creators within 12 months of launch' },
+            { value: '23,000', label: 'Creators who signed up and received tips within 12 months' },
             { value: '$30,000', label: 'Creators’ first-year earnings from tips' },
             { value: '10+', label: 'African currencies supported' },
           ] },
@@ -616,7 +616,7 @@ export const cases: CaseStudy[] = [
     name: 'Cogenthubcx.ai',
     teaser: 'Designing an AI sales intelligence tool for health insurance',
     title: 'Designing an AI sales intelligence tool for health insurance',
-    dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a tool that helps its sales team research buyers and prepare outreach.',
+    dek: 'CogentHubCX.ai wanted to sell its AI customer experience services to health insurers. I defined the product requirements and architecture for a proof of concept that helps its sales team research buyers and prepare outreach.',
     hero: img('cover.png'),
     heroCaption: 'Cogenthubcx.ai',
     meta: [
@@ -631,7 +631,7 @@ export const cases: CaseStudy[] = [
         heading: 'The brief',
         blocks: [
           { t: 'p', text: 'CogentHubCX.ai helps B2B companies use AI in customer experience while keeping people in charge of important decisions. Through the Kelley Business Marketing Academy, they asked my team to help them sell to health insurance companies, a market with long buying cycles and strict compliance rules.' },
-          { t: 'p', text: 'My team researched how insurers buy. I turned that research into a working prototype and wrote the product requirements document, including the architecture. The target is for the tool to cut the time the sales team spends researching buyers by 30%.' },
+          { t: 'p', text: 'My team researched how insurers buy. I turned that research into a working proof of concept and wrote the product requirements document, including the architecture. The target is for the tool to cut the time the sales team spends researching buyers by 30%.' },
         ],
       },
       {
@@ -714,7 +714,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'points', items: [
             { title: 'Skipping human review under pressure', body: 'The review queue is designed so it cannot be bypassed. No AI message should reach a buyer without a logged approval.' },
-            { title: 'Claims running ahead of compliance proof', body: 'The plan is to open every buyer conversation with HIPAA and SOC 2 documentation.' },
+            { title: 'Claims running ahead of compliance proof', body: 'The supervisor check blocks any compliance claim that doesn’t link to a document. As a proof of concept, the tool is designed with HIPAA and SOC 2 in mind, and that proof needs to be in place before it reaches real buyers.' },
             { title: 'Content quality slipping as the tool grows', body: 'Each template has an owner, and new content is reviewed before release.' },
             { title: 'Running out of platform credits', body: 'Move to a paid plan before real accounts go live, with an alert at 70% of the monthly limit.' },
           ] },

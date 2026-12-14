@@ -21,8 +21,8 @@ const cards = [
   <>Research surfaced a barrier. Creators feared tipping would <b>look like begging</b>. I reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice.</>,
   <>Every page also links to the creator’s Selar storefront, turning a tip into <b>a path to a sale</b>.</>,
 ];
-const final = <>Within 12 months, <b>23,000 creators</b> were on Show Love, earning <b>$30,000</b> in tips.</>;
-const summary = 'African creators earned only through sales, and fans had no simple way to show appreciation. Tipping could deepen creator and fan relationships and give Selar a new revenue stream. Show Love supports more than ten African currencies, where competitors offered one. Research showed creators feared tipping would look like begging. I reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice. Every page links to the creator’s Selar storefront. Within 12 months of launch, 23,000 creators had joined and earned $30,000 in tips.';
+const final = <>Within 12 months, <b>23,000 creators</b> had signed up for Show Love and received <b>$30,000</b> in tips.</>;
+const summary = 'African creators earned only through sales, and fans had no simple way to show appreciation. Tipping could deepen creator and fan relationships and give Selar a new revenue stream. Show Love supports more than ten African currencies, where competitors offered one. Research showed creators feared tipping would look like begging. I reframed it as appreciation, with prompts and thank-you messages in each creator’s own voice. Every page links to the creator’s Selar storefront. Within 12 months of launch, 23,000 creators had signed up and received $30,000 in tips.';
 
 const rgb = (hex: string) => {
   const h = hex.trim().replace('#', '');
