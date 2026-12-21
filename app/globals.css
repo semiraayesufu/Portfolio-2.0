@@ -3103,3 +3103,7 @@ html body .ct-name small{font-size:14px;color:var(--muted);max-height:0;opacity:
 /* Travel banner text stays white on the photo in both themes */
 html body .ab3-banner,html body .ab3-banner .ab3-banner-k,html body .ab3-banner .ab3-banner-t{color:#fff}
 .cs-skip-row{margin-top:clamp(8px,1.5vw,16px)}
+/* One more pixel off every size, desktop and phone, and a slightly smaller name */
+:root{--t-micro:12px;--t-label:13px;--t-sub:15px;--fs-sub:15px;--t-body:17px;--fs-body:17px;--t-lead:21.5px;--fs-h3:21.5px;--t-h2:27.5px;--t-h1:39px;--t-display:45px;--t-stat:53px}
+@media (max-width:700px){:root{--t-micro:11.5px;--t-label:12px;--t-sub:14px;--fs-sub:14px;--t-body:16px;--fs-body:16px;--t-lead:19.5px;--fs-h3:19.5px;--t-h2:22px;--t-h1:25.5px;--t-display:31.5px;--t-stat:37px}}
+html body .name{font-size:clamp(42px,8.3vw,158px)}
