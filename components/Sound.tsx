@@ -1,5 +1,5 @@
 'use client';
-/* Soft Web Audio sounds (no files): clicks on links and buttons, a plucked note per letter of the name, and a piano note as each hero word appears.
+/* Soft Web Audio sounds (no files): a tick on hovering links and buttons, a plucked note per letter of the name, and a piano note as each hero word appears.
    Browsers only allow sound after the visitor has clicked or tapped once. */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
@@ -96,7 +96,21 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     try { const c0 = ac(); c0?.resume().catch(() => {}); } catch {}
     document.addEventListener('click', click, true);
     window.addEventListener('keydown', key, { once: true });
-    return () => { document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
+    /* a soft tick when the mouse moves onto anything clickable, so visitors hear what they can press */
+    let last: Element | null = null, at = 0;
+    const hover = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || !onRef.current) return;
+      const el = (e.target as Element | null)?.closest?.('a[href], button, [role="button"], [role="tab"], summary, label[for], select');
+      if (!el || el === last) return;
+      last = el;
+      const now = performance.now(); if (now - at < 45) return; at = now;
+      const c = ctx.current; if (!c || c.state !== 'running') return;
+      tone(2100, 1500, 0.028, 0.022, 'triangle');
+    };
+    const leave = (e: PointerEvent) => { if (last && !last.contains(e.relatedTarget as Node | null)) last = null; };
+    document.addEventListener('pointerover', hover, true);
+    document.addEventListener('pointerout', leave, true);
+    return () => { document.removeEventListener('pointerover', hover, true); document.removeEventListener('pointerout', leave, true); document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
   }, [ac, tone]);
 
   const toggle = useCallback(() => {

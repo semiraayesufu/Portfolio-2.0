@@ -22,7 +22,7 @@ export default function About() {
         <div className="wrap">
           {/* hero, after sequoiacap.com/people: centred name, then a ruled two-by-two frame */}
           <header className="ab5-hero">
-            <p className="ab5-kick"><span className="hl">About</span></p>
+            <p className="ab5-kick">About</p>
             <h1 className="ab5-name ab5-roles"><span className="r-build">Builder</span>, <span className="r-design">designer</span> and <span className="r-strat">strategist</span></h1>
             <ul className="ab5-social" aria-label="Find me elsewhere">
               <li><a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a></li>
@@ -58,7 +58,7 @@ export default function About() {
           <section className="ab3-sec ab5-ruled" aria-labelledby="index-h">
             <div className="arch">
               <div className="arch-intro">
-                <p className="ab3-k"><span className="hl">Personal anecdotes</span></p>
+                <p className="ab3-k">Personal anecdotes</p>
                 <h2 id="index-h" className="arch-title">A personal index</h2>
                 <p className="arch-blurb">The fellowships that shaped me, the ideas I keep returning to and what I love outside work.</p>
               </div>
@@ -96,7 +96,7 @@ export default function About() {
         <section aria-labelledby="travel-h">
           <div className="ab3-banner">
             <div className="wrap">
-              <p className="ab3-banner-k" id="travel-h"><span className="hl">Travel</span></p>
+              <p className="ab3-banner-k" id="travel-h">Travel</p>
               <p className="ab3-banner-t">I travel for the people, the food and the stories. Every city adds a new way of seeing the world.</p>
             </div>
           </div>

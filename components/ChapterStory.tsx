@@ -50,7 +50,9 @@ export type Chapter = { static?: boolean; tone: 'elevate' | 'heritage'; title: s
 const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x));
 
 export default function ChapterStory({ c }: { c: Chapter }) {
-  return c.static ? <ChapterStill c={c} /> : <ChapterScroll c={c} />;
+  if (c.static) return <ChapterStill c={c} />;
+  /* phones get the finished picture; the scroll animation plays on larger screens */
+  return <><div className="chs-desk"><ChapterScroll c={c} /></div><div className="chs-mob"><ChapterStill c={c} /><p className="anim-note">The animated version plays on desktop.</p></div></>;
 }
 
 function ChapterStill({ c }: { c: Chapter }) {

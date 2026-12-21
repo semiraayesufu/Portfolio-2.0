@@ -3087,3 +3087,19 @@ html body .ct-name small{font-size:14px;color:var(--muted);max-height:0;opacity:
 .rk-list li{color:#DDF5EA}
 .rk-p,.rk-big{color:#4FD3A0}
 .rk-big i{background:#C8F5E0;animation:none}
+/* Phones: scroll stories show their finished picture, with the cards stacked below instead of scrolling over it */
+.chs-mob{display:none}
+.anim-note{display:none}
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+  .chs-desk{display:none}.chs-mob{display:block}
+  .dg-stage{position:relative;height:72svh;min-height:460px}
+  .dg-steps{margin-top:0;display:grid;gap:12px;padding:16px max(16px,env(safe-area-inset-left,0px)) 20px}
+  .dg-step{height:auto;display:block;padding:0}
+  .dg-card{max-width:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* Smaller type across the site, about 1 to 1.5px down */
+:root{--t-micro:13px;--t-label:14px;--t-sub:16px;--fs-sub:16px;--t-body:18px;--fs-body:18px;--t-lead:22.5px;--fs-h3:22.5px;--t-h2:28.5px;--t-h1:40px;--t-display:46px;--t-stat:54px}
+@media (max-width:700px){:root{--t-micro:12px;--t-label:13px;--t-sub:15px;--fs-sub:15px;--t-body:17px;--fs-body:17px;--t-lead:20.5px;--fs-h3:20.5px;--t-h2:23px;--t-h1:26.5px;--t-display:32.5px;--t-stat:38px}}
+/* Travel banner text stays white on the photo in both themes */
+html body .ab3-banner,html body .ab3-banner .ab3-banner-k,html body .ab3-banner .ab3-banner-t{color:#fff}
+.cs-skip-row{margin-top:clamp(8px,1.5vw,16px)}

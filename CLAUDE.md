@@ -54,7 +54,7 @@ Check a change on a phone-width screen (about 390px) as well as desktop. Nothing
 - Nothing slanted or tilted.
 - Vary highlight colours (green, pink, violet), not only green.
 - Each case study uses its own brand colours, matching its project card.
-- Keep font sizes even across the site. Body text is 19.5px on desktop and 18px on phones.
+- Keep font sizes even across the site. Body text is 18px on desktop and 17px on phones.
 - Light mode has no grain texture. Dark mode keeps it.
 
 ## Writing style

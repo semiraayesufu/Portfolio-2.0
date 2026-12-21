@@ -207,6 +207,9 @@ function Render({ b }: { b: Block }) {
 
 export default function CaseBody({ c }: { c: CaseStudy }) {
   const first = c.sections.length ? `${id(c.sections[0].label)}-0` : '';
+  /* cases that open on a scroll story with no brief still get a way past it */
+  const opener = !c.lead && c.sections.length > 1 && c.sections[0].blocks[0]?.t === 'chapter';
+  const second = opener ? `${id(c.sections[1].label)}-1` : '';
   return (
     <>
       <CaseZoom />
@@ -225,6 +228,7 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
           ))}
         </dl>
       </header>
+      {opener && <div className="cs-col cs-lead-top cs-skip-row"><a className="cs-jump" href={`#${second}`}>Skip to the full case <span aria-hidden="true">↓</span></a></div>}
 
       {c.lead && (
         <section className="cs-lead" aria-labelledby="cs-lead-t">
