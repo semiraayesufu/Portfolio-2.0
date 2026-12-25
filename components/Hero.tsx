@@ -145,7 +145,7 @@ export default function Hero() {
       </div>
       <div className="cover-foot">
         <Lines className="lenses" instant>
-          I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel simple and seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
+          I bring three lenses to every business problem. A <span className="r-build">builder’s mindset</span> for turning ideas into working systems, a <span className="r-design">designer’s touch</span> for making complex experiences feel seamless, and a <span className="r-strat">strategist’s sense</span> of what moves the business.
         </Lines>
         <dl className="hero-now">
           <div><dt>Foundation</dt><dd>MBA, Kelley School of Business (2027)</dd><dd>BSc Computer Science</dd></div>
