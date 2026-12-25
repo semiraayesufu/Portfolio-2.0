@@ -61,7 +61,7 @@ export default function About() {
               <div className="arch-intro">
                 <p className="ab3-k">Personal anecdotes</p>
                 <h2 id="index-h" className="arch-title">A personal index</h2>
-                <p className="arch-blurb">The fellowships that shaped me, the ideas I keep returning to and what I love outside work.</p>
+                <p className="arch-blurb">The fellowships that shaped me, the thinkpieces I keep returning to and what I love outside work.</p>
               </div>
               <div className="ab3-index">
                 <div className="ab3-cols">
@@ -72,7 +72,7 @@ export default function About() {
                     </ul>
                   </div>
                   <div>
-                    <h3>Thinkpieces I love returning to</h3>
+                    <h3>Articles I go back to</h3>
                     <ul className="ab3-reads">
                       {reads.map(r => (
                         <li key={r.title}><a href={r.href} target="_blank" rel="noopener"><span>{r.title}<em>{r.by}</em></span><Go /></a></li>
