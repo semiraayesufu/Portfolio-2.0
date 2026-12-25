@@ -163,7 +163,7 @@ export const cases: CaseStudy[] = [
         heading: 'My role as a service design consultant',
         blocks: [
           { t: 'p', text: 'I worked with a multidisciplinary team to integrate design thinking into public sector workflows. I facilitated collaborative design sprints with civil servants across various agencies, led field research on critical state programmes, and co-developed the Edo State Design Sprint Playbook.' },
-          { t: 'img', src: img('bpkH2gkB9iXPP5haW4BiBvIM.jpeg'), caption: 'Edo State Government officials carrying out problem identification during design sprints' },
+          { t: 'img', src: img('bpkH2gkB9iXPP5haW4BiBvIM.jpeg'), caption: 'Me facilitating a design sprint workshop with Edo State Government officials' },
         ],
       },
       {
