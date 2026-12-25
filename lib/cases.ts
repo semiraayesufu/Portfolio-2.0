@@ -58,13 +58,13 @@ export const cases: CaseStudy[] = [
     lead: 'jesa',
     name: 'Jesa AI',
     title: 'Turning dense MBA coursework into personalised, adaptive learning',
-    dek: 'Jesa AI is a hackathon prototype of a study copilot. It turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. As AI product manager, I led the research, wrote the PRD and designed the system architecture.',
+    dek: 'Jesa AI is a hackathon prototype of a study copilot. It turns students’ own course materials into adaptive quizzes, flashcards and multilingual video explainers. As AI product manager, I led the research, wrote the PRD, built the prototype and set the guardrails.',
     hero: img('cover.png'),
     badge: 'Winner, Kelley AI PM Hackathon 2025',
     meta: [
       { label: 'Role', value: ['AI Product Manager'] },
-      { label: 'Focus', value: ['AI product strategy', 'User research', 'System architecture', 'Evaluation and guardrails'] },
-      { label: 'Methods', value: ['Student interviews', 'Competitive benchmarking', 'Prototyping', 'PRD writing'] },
+      { label: 'Focus', value: ['AI product strategy', 'User research', 'Prototyping', 'Evaluation and guardrails'] },
+      { label: 'Methods', value: ['Student interviews', 'Competitive benchmarking', 'PRD writing'] },
       { label: 'Year', value: ['2025'] },
     ],
     sections: [
@@ -95,7 +95,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'Jesa grounds every answer in the student’s uploaded document to limit invented content. An adaptive engine raises or lowers quiz difficulty as the student improves.' },
           { t: 'video', src: '/assets/cases/jesa-ai/demo.mp4', poster: '/assets/cases/jesa-ai/demo.webp', caption: 'Demo video of Jesa AI', autoplay: true },
-          { t: 'p', text: 'I set the product strategy and designed the AI system architecture below. I built Jesa with Samuel Oduba, a software engineer, and Jefferson Aryettey, a financial analyst.' },
+          { t: 'p', text: 'I set the product strategy and built the prototype. Samuel Oduba, our software engineer, designed the AI system architecture below. I worked with Jefferson Aryettey, our financial analyst, on the guardrails that govern it, including how far costs could run before a cap kicks in.' },
           { t: 'arch', name: 'jesa' },
         ],
       },
@@ -108,7 +108,7 @@ export const cases: CaseStudy[] = [
             { title: 'Checked before students see it', body: 'Low-confidence answers, and anything that drifts from the source, are designed to carry a note to verify.' },
             { title: 'Privacy first', body: 'Jesa is designed to remove personal data before it reaches the model. It is also designed for zero data retention with OpenAI.' },
             { title: 'Errors get flagged', body: 'Any topic above 2% reported errors is set to go to review.' },
-            { title: 'Costs stay predictable', body: 'Limits on videos and requests keep computing costs in check.' },
+            { title: 'Costs stay predictable', body: 'Jefferson and I set caps on videos and requests to keep computing costs in check.' },
           ] },
           { t: 'targets', title: 'MVP targets, set before any students used it', items: [
             { value: '60%', label: 'Less study time each week, from 18 hours to 7' },
@@ -123,8 +123,7 @@ export const cases: CaseStudy[] = [
         heading: 'What building Jesa taught me about AI product strategy',
         blocks: [
           { t: 'points', items: [
-            { title: 'Responsible AI is a product decision.', body: 'I designed privacy and grounding into the architecture from day one.' },
-            { title: 'Narrow scope makes better products.', body: 'I focused the product on one moment, moving from passive reading to active learning.' },
+            { title: 'Responsible AI is a product decision.', body: 'I built privacy and grounding into the guardrails from day one.' },
             { title: 'Strategy is trade-offs.', body: 'I chose GPT-4 for its quality despite the higher cost, and capped video to keep spending in check.' },
           ] },
           { t: 'img', src: img('team-win.webp'), alt: 'Semira and four others smiling with first-place medals after the Kelley AI PM Hackathon', caption: 'Celebrating first place at the Kelley AI PM Hackathon' },
