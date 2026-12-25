@@ -3161,3 +3161,4 @@ html body .cs-pn .cs-next-text b{font-size:var(--t-h2)}
 .cs-pn-item:hover .is-next .cs-pn-arrow{transform:translateX(4px)}
 @media (min-width:761px){.cs-pn-item:last-child .cs-pn-label{justify-content:flex-end}.cs-pn-item:last-child .cs-next-text{align-items:flex-end;text-align:right}}
 html body .cs-next-go svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:761px){.cs-pn-item:only-child{grid-column:2}}

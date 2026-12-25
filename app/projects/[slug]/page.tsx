@@ -50,7 +50,7 @@ export default async function CasePage({ params }: Props) {
           : <CaseBody c={c} />}
 
         <nav className="cs-next-wrap cs-pn" aria-label="More case studies">
-          {[{ x: prev, label: 'Previous case study' }, { x: next, label: 'Next case study' }].map(({ x, label }) => {
+          {[...(order.indexOf(c) > 0 ? [{ x: prev, label: 'Previous case study' }] : []), { x: next, label: 'Next case study' }].map(({ x, label }) => {
             const k = cardOf(x);
             return (
               <div key={label} className="cs-pn-item">
