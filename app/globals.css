@@ -3165,3 +3165,6 @@ html body .cs-next-go svg path{fill:none;stroke:currentColor;stroke-width:1.6;st
 /* Jesa AI's winner badge in Jesa's violet-to-cyan */
 html body .cs[data-case="jesa-ai"] .cs-badge{color:#EEF0FF;background:linear-gradient(90deg,#6E5EF0,#3FB8E8)}
 html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#fff;background:linear-gradient(90deg,#5B4BDB,#2A9BCB)}
+/* Jesa AI badge: a light tint of Jesa's violet, like the other badges */
+html body .cs[data-case="jesa-ai"] .cs-badge{color:#B3A8FF;background:color-mix(in srgb,#6E5EF0 18%,transparent)}
+html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#4B3BC4;background:color-mix(in srgb,#6E5EF0 12%,transparent)}
