@@ -3140,10 +3140,10 @@ html:root[data-theme="light"] body .cs[data-case="elevate"] .cs-badge{color:#1E7
 :root[data-theme="light"] .cs-next-img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);border-radius:inherit}
 :root[data-theme="light"] .cs-next-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.08));box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none;border-radius:inherit}
 
-/* Skills cover: hand-drawn tool shelf (deck, story, report, cleanup). Sage ground in light mode, deep green in dark */
-.rc-shelf{--sk-ground:#E4EEE7;--sk-ink:#16261E;--sk-acc:#3BBF8A;--sk-tint:rgba(22,38,30,.10);--sk-soft:rgba(22,38,30,.6);padding:0;background:var(--sk-ground);color:var(--sk-ink);border:1px solid rgba(22,38,30,.08)}
-:root[data-theme="dark"] .rc-shelf{--sk-ground:#0E241A;--sk-ink:#DDF0E6;--sk-acc:#4FD3A0;--sk-tint:rgba(221,240,230,.12);--sk-soft:rgba(221,240,230,.62);border-color:#17513D}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rc-shelf{--sk-ground:#0E241A;--sk-ink:#DDF0E6;--sk-acc:#4FD3A0;--sk-tint:rgba(221,240,230,.12);--sk-soft:rgba(221,240,230,.62);border-color:#17513D}}
+/* Skills cover: hand-drawn tool shelf (deck, story, report, cleanup). Mauve: soft lilac ground in light mode, deep plum in dark */
+.rc-shelf{--sk-ground:#ECE6F4;--sk-ink:#211B2E;--sk-acc:#A792EC;--sk-tint:rgba(33,27,46,.09);--sk-soft:rgba(33,27,46,.58);padding:0;background:var(--sk-ground);color:var(--sk-ink);border:1px solid rgba(33,27,46,.08)}
+:root[data-theme="dark"] .rc-shelf{--sk-ground:#1B1726;--sk-ink:#ECE6FA;--sk-acc:#B6A3F5;--sk-tint:rgba(236,230,250,.11);--sk-soft:rgba(236,230,250,.6);border-color:#2E2740}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rc-shelf{--sk-ground:#1B1726;--sk-ink:#ECE6FA;--sk-acc:#B6A3F5;--sk-tint:rgba(236,230,250,.11);--sk-soft:rgba(236,230,250,.6);border-color:#2E2740}}
 .rc-shelf .sk-svg{display:block;width:100%;height:100%}
 .rc-shelf .ln{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .rc-shelf .fl{stroke:none}.rc-shelf .fl.tint{fill:var(--sk-tint)}.rc-shelf .fl.acc{fill:var(--sk-acc)}.rc-shelf .fl.ink{fill:currentColor}
