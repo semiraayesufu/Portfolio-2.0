@@ -227,7 +227,7 @@ export const cases: CaseStudy[] = [
     lead: 'selar',
     name: 'Selar Onboarding',
     title: 'Reimagining a one-size-fits-all onboarding experience',
-    dek: 'I redesigned onboarding around user intent for Selar’s three segments, cutting new user drop-off by 20% and customer support costs by 50% on a platform of 1 million users.',
+    dek: 'I redesigned onboarding around user intent for Selar’s three segments, cutting new user drop-off by 20% and customer support volume by 50% on a platform of 1 million users.',
     hero: img('UXxfZ43CKsJFJqjolDha8Lji4xk.png'),
     heroCaption: 'Selar’s new registration page',
     meta: [
@@ -296,7 +296,7 @@ export const cases: CaseStudy[] = [
           { t: 'list', items: ['Dashboard', 'Receipt', 'Landing page', 'Storefront'] },
           { t: 'p', text: 'I then mapped typical user journeys for each area, considering the context in which each segment would contact customer support.' },
           { t: 'img', src: img('14zatTiA0TpoA0PRotrK5qoKVs0.png'), caption: 'User journey map of the chat widget' },
-          { t: 'p', text: 'The maps showed that serving the same how-to guides and contact options at every touchpoint wasn’t resolving queries. I partnered with Romoke, Selar’s Head of Customer Service, to analyse support tickets and user feedback and pinpoint the most common queries for each journey. With that data, I tailored the chat widget’s self-service content to each segment and touchpoint. We measured support cost by ticket volume. Tickets about onboarding, and total tickets for the period, both dropped significantly.' },
+          { t: 'p', text: 'The maps showed that serving the same how-to guides and contact options at every touchpoint wasn’t resolving queries. I partnered with Romoke, Selar’s Head of Customer Service, to analyse support tickets and user feedback and pinpoint the most common queries for each journey. With that data, I tailored the chat widget’s self-service content to each segment and touchpoint. We measured support volume by the number of tickets. Tickets about onboarding, and total tickets for the period, both dropped significantly.' },
           { t: 'img', src: img('j47Ux1FYWY7xKwd9aQYCrj1ABo.png'), caption: 'The new chat widget for receipts, landing pages and storefronts' },
         ],
       },
@@ -314,11 +314,11 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Result',
-        heading: 'Lower drop-off and support costs as Selar grew',
+        heading: 'Lower drop-off and support volume as Selar grew',
         blocks: [
           { t: 'stats', items: [
             { value: '20%', label: 'Fewer new users leaving before completing setup, tracked on our analytics dashboard' },
-            { value: '50%', label: 'Lower customer support cost, measured by ticket volume' },
+            { value: '50%', label: 'Less customer support volume, measured by tickets' },
             { value: '1M', label: 'Platform users' },
             { value: '$7M+', label: 'Platform revenue (GMV) processed' },
           ] },
