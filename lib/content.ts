@@ -115,8 +115,9 @@ export const passions = [
 /* Fellowships, listed in the personal index */
 export const fellowships = [
   { name: 'Chambers Innovation Fellow', by: 'Indiana University' },
-  { name: 'Forté Fellow', by: 'Forté Foundation' },
   { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
+  { name: 'Innovation Fellow', by: 'IU Innovates' },
+  { name: 'Forté Fellow', by: 'Forté Foundation' },
 ];
 
 export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Documenting'];
