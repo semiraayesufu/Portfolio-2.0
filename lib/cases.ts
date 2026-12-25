@@ -1048,7 +1048,11 @@ export const cases: CaseStudy[] = [
         label: 'The challenge',
         heading: 'AI is only as useful as the context it gets',
         blocks: [
-          { t: 'p', text: 'Gathering context by hand capped the return on every AI tool the team adopted. Before I designed a fix, I needed to understand how context moved across the team.' },
+          { t: 'p', text: 'A recurring problem with AI-assisted work is getting the right information to the tool, in the right structure, at the right time.' },
+          { t: 'p', text: 'Before an AI tool could meaningfully support a task, people often had to do the groundwork first.' },
+          { t: 'list', items: ['Find the relevant background information', 'Work out which sources were current', 'Explain terminology and constraints', 'Supply project history and past decisions', 'Reintroduce the same context in every new session'] },
+          { t: 'p', text: 'That friction came before the real work had even begun, and it capped the return on every AI tool the team adopted.' },
+          { t: 'p', text: 'It led me to one question. What if the team’s most important context could be structured once and reused across every AI workflow? Before I designed an answer, I needed to understand how context moved across the team.' },
         ],
       },
       {
@@ -1069,7 +1073,14 @@ export const cases: CaseStudy[] = [
         heading: 'Designing the Context Kit',
         blocks: [
           { t: 'p', text: 'I designed the Context Kit as a curated set of Markdown files stored in GitHub. GitHub gives the team version control and shared access, and Markdown is easy for AI to read and uses fewer tokens.' },
-          { t: 'p', text: 'The kit has two layers. The stable layer holds knowledge the team relies on again and again, like the glossary, standards, constraints and stakeholders. The project layer holds what changes as work moves forward, like the brief, decisions, status and blockers. Separating them keeps the kit easier to maintain. It also tells the AI which information is settled and which is expected to change.' },
+          { t: 'p', text: 'The kit has two layers.' },
+          { t: 'h3', text: 'The stable layer' },
+          { t: 'p', text: 'Knowledge the team relies on again and again.' },
+          { t: 'list', items: ['Terminology and definitions', 'Goals and priorities', 'Stakeholders', 'Operating standards', 'Constraints'] },
+          { t: 'h3', text: 'The project layer' },
+          { t: 'p', text: 'What changes as the work moves forward.' },
+          { t: 'list', items: ['Project status', 'Blockers', 'Brief', 'Decisions', 'Dependencies'] },
+          { t: 'p', text: 'Separating them keeps the kit easier to maintain. It also tells the AI which information is settled and which is expected to change.' },
           { t: 'img', src: img('anatomy.png'), caption: 'Anatomy of a Context Kit' },
           { t: 'p', text: 'The project layer stays current through MCP connections to the tools the team already uses, including Glean, Jira, Slack and Braintrust.' },
           { t: 'h3', text: 'Why Markdown on GitHub' },
