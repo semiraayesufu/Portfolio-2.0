@@ -3155,3 +3155,9 @@ html:root[data-theme="light"] body .cs[data-case="elevate"] .cs-badge{color:#1E7
 html body .cs-pn .cs-next-text b{font-size:var(--t-h2)}
 .cs-pn-item:last-child .cs-label{text-align:left}
 @media (max-width:760px){.cs-pn{grid-template-columns:minmax(0,1fr)}}
+.cs-pn-label{display:flex;align-items:center;gap:10px}
+.cs-pn-arrow{font-family:var(--f-body);font-size:1.25em;line-height:1;color:var(--ink);transition:transform .3s var(--out)}
+.cs-pn-item:hover .cs-pn-arrow{transform:translateX(-4px)}
+.cs-pn-item:hover .is-next .cs-pn-arrow{transform:translateX(4px)}
+@media (min-width:761px){.cs-pn-item:last-child .cs-pn-label{justify-content:flex-end}.cs-pn-item:last-child .cs-next-text{align-items:flex-end;text-align:right}}
+html body .cs-next-go svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

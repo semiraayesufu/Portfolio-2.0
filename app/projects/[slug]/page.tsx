@@ -54,7 +54,11 @@ export default async function CasePage({ params }: Props) {
             const k = cardOf(x);
             return (
               <div key={label} className="cs-pn-item">
-                <p className="cs-label">{label}</p>
+                <p className={`cs-label cs-pn-label${label.startsWith('Next') ? ' is-next' : ''}`}>
+                  {label.startsWith('Previous') && <span className="cs-pn-arrow" aria-hidden="true">←</span>}
+                  {label}
+                  {label.startsWith('Next') && <span className="cs-pn-arrow" aria-hidden="true">→</span>}
+                </p>
                 <Link href={`/projects/${x.slug}/`} className="cs-next-card">
                   <span className="cs-next-img"><img src={x.hero} alt={`${x.name} case study cover`} loading="lazy" /></span>
                   <span className="cs-next-text">
