@@ -3162,3 +3162,6 @@ html body .cs-pn .cs-next-text b{font-size:var(--t-h2)}
 @media (min-width:761px){.cs-pn-item:last-child .cs-pn-label{justify-content:flex-end}.cs-pn-item:last-child .cs-next-text{align-items:flex-end;text-align:right}}
 html body .cs-next-go svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:761px){.cs-pn-item:only-child{grid-column:2}}
+/* Jesa AI's winner badge in Jesa's violet-to-cyan */
+html body .cs[data-case="jesa-ai"] .cs-badge{color:#EEF0FF;background:linear-gradient(90deg,#6E5EF0,#3FB8E8)}
+html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#fff;background:linear-gradient(90deg,#5B4BDB,#2A9BCB)}
