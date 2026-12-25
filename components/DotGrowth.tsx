@@ -47,7 +47,7 @@ export const stories: Record<string, Story> = {
       <>Journey mapping showed the chat widget served the same self-service content to every segment. I tailored it to each journey, cutting <b>support volume by 50%</b> and the new user <b>drop-off rate by 20%</b>.</>,
     ],
     final: <>By the end of 2024, Selar had <b>1 million users</b> and processed <b>over $7 million</b> in sales.</>,
-    summary: 'Selar serves three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support costs fell by 50% and the new user drop-off rate by 20%. Selar had 1 million users by the end of 2024 and processed over $7 million in sales.',
+    summary: 'Selar serves three segments with very different goals. Creators sell, affiliates promote and customers buy. Yet onboarding was one-size-fits-all, and it drove a high drop-off rate among new users. The root cause was a segment mismatch, with customers shown creator tasks like adding bank details right after signing up. I redesigned onboarding around user intent, giving each segment its own path and dashboard, and tailored the chat widget’s self-service content to each journey. Support volume fell by 50% and the new user drop-off rate by 20%. Selar had 1 million users by the end of 2024 and processed over $7 million in sales.',
   },
 };
 
