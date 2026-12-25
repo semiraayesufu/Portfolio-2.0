@@ -120,7 +120,7 @@ export const fellowships = [
   { name: 'Forté Fellow', by: 'Forté Foundation' },
 ];
 
-export const hobbies = ['Tinkering', 'Travelling', 'Watching movies', 'Writing', 'Documenting'];
+export const hobbies = ['Watching movies', 'Documenting', 'Tinkering', 'Travelling', 'Writing'];
 
 export const screen = [
   { title: 'Marvel Cinematic Universe (MCU)' },
@@ -132,10 +132,10 @@ export const screen = [
 
 /* pieces I keep going back to; add more as you find them */
 export const reads: { title: string; by: string; href?: string }[] = [
-  { title: 'A New Shape for Work', by: 'Notion', href: 'https://www.notion.com/a-new-shape-for-work' },
   { title: 'Preparing for an Unknown Future Beats Predicting a Specific One', by: 'Richard Banfield', href: 'https://medium.com/@richardmbanfield/preparing-for-an-unknown-future-beats-predicting-a-specific-one-9e40cce0b8a9' },
   { title: 'Better Than a Master of One', by: 'Ire Aderinokun', href: 'https://medium.com/@ireade/better-than-a-master-of-one-e05078c3e698' },
   { title: 'How to Enter Side Doors', by: 'Maja, Velvet Noise', href: 'https://velvetnoise.substack.com/p/how-to-enter-side-doors' },
+  { title: 'A New Shape for Work', by: 'Notion', href: 'https://www.notion.com/a-new-shape-for-work' },
 ];
 
 /* add photos to each place as /assets/places/<file>; empty places show soft placeholders */
