@@ -36,6 +36,16 @@ export default function ResourcesPage() {
             <p className="pp-desc">The communities, tools and notes I’m actively building to help others grow.</p>
           </header>
 
+          <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
+            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings.</p></div>
+            <div className="rs-text">
+              <p className="ab3-k">{g('workflows').kicker}</p>
+              <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
+              <p className="arch-blurb">{g('workflows').blurb}</p>
+              {links('workflows')}
+            </div>
+          </section>
+
           <section id="path4her" className="rs-entry" aria-labelledby="path4her-h">
             <div className="rs-media">{p4h?.shots && <Carousel shots={p4h.shots} name="Path4Her" stickers={p4h.stickers} />}{p4h?.credit && <p className="arch-credit">{p4h.credit}</p>}</div>
             <div className="rs-text">
@@ -45,16 +55,6 @@ export default function ResourcesPage() {
               <div className="res-btns">
                 {[...g('path4her').items].reverse().map(r => <a key={r.name} className={`res-btn${r.cta === 'Subscribe' ? ' solid' : ''}`} href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
               </div>
-            </div>
-          </section>
-
-          <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
-            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings.</p></div>
-            <div className="rs-text">
-              <p className="ab3-k">{g('workflows').kicker}</p>
-              <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
-              <p className="arch-blurb">{g('workflows').blurb}</p>
-              {links('workflows')}
             </div>
           </section>
           <section id="writing" className="rs-entry" aria-labelledby="writing-h">

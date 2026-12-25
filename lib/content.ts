@@ -303,14 +303,6 @@ const SKILLS = 'https://github.com/semiraayesufu/AI-Workflows/tree/main';
 export type Resource = { name: string; type: string; body: string; href: string; cta: string; price?: string };
 export const resourceGroups: { id: string; title: string; kicker: string; blurb: string; items: Resource[] }[] = [
   {
-    id: 'path4her', kicker: 'Community', title: 'Path4Her',
-    blurb: 'The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.',
-    items: [
-      { name: 'Path4HerHQ newsletter', type: 'Substack', body: 'Programme updates, spotlights on female founders and resources for women building product and tech careers, straight to your inbox.', href: 'https://path4herhq.substack.com/', cta: 'Subscribe', price: 'Free' },
-      { name: 'Path4Her', type: 'Nonprofit', body: 'Workshops, mentoring and school outreach that help young women and girls take their first steps into tech.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her' },
-    ],
-  },
-  {
     id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
     blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
@@ -320,13 +312,21 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
       { name: 'File cleanup', type: 'Claude skill', body: 'Tidies Notion, Google Drive and your computer in one pass.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
     ],
   },
+  {
+    id: 'path4her', kicker: 'Community', title: 'Path4Her',
+    blurb: 'The nonprofit I founded to equip young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.',
+    items: [
+      { name: 'Path4HerHQ newsletter', type: 'Substack', body: 'Programme updates, spotlights on female founders and resources for women building product and tech careers, straight to your inbox.', href: 'https://path4herhq.substack.com/', cta: 'Subscribe', price: 'Free' },
+      { name: 'Path4Her', type: 'Nonprofit', body: 'Workshops, mentoring and school outreach that help young women and girls take their first steps into tech.', href: 'https://path4her.framer.website', cta: 'Visit Path4Her' },
+    ],
+  },
 ];
 
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
 /* Home: Beyond the 9 to 5, one tile for each kind of resource */
 export const beyond = [
-  { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.', image: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', tone: 'pink' },
   { id: 'workflows', name: 'AI-enabled workflows', line: 'Four Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
+  { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.', image: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', tone: 'pink' },
   { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for more than 7,000 followers across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', alt: 'Three instant photos of Semira laughing and posing in a checked cardigan', tone: 'violet' },
 ];
 export const pressKit = 'https://drive.google.com/drive/folders/1QfGub7SRknIdxdRsUIGR8Ppr9RnTDRyj';
