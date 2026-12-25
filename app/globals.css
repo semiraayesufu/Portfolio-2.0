@@ -3110,3 +3110,7 @@ html body .name{font-size:clamp(42px,8.3vw,158px)}
 /* Half a pixel back up: the last step down read a little too small */
 :root{--t-micro:12.5px;--t-label:13.5px;--t-sub:15.5px;--fs-sub:15.5px;--t-body:17.5px;--fs-body:17.5px;--t-lead:22px;--fs-h3:22px;--t-h2:28px;--t-h1:39.5px;--t-display:45.5px;--t-stat:53.5px}
 @media (max-width:700px){:root{--t-micro:12px;--t-label:12.5px;--t-sub:14.5px;--fs-sub:14.5px;--t-body:16.5px;--fs-body:16.5px;--t-lead:20px;--fs-h3:20px;--t-h2:22.5px;--t-h1:26px;--t-display:32px;--t-stat:37.5px}}
+/* Phones and tablets: no scroll stories at all. The case study starts straight after its header */
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+  .cs-lead,.cs-body .dg,.cs-body .chs-desk,.cs-body .chs-mob{display:none!important}
+}

@@ -208,8 +208,9 @@ function Render({ b }: { b: Block }) {
 export default function CaseBody({ c }: { c: CaseStudy }) {
   const first = c.sections.length ? `${id(c.sections[0].label)}-0` : '';
   /* cases that open on a scroll story with no brief still get a way past it */
-  const opener = !c.lead && c.sections.length > 1 && c.sections[0].blocks[0]?.t === 'chapter';
-  const second = opener ? `${id(c.sections[1].label)}-1` : '';
+  const opener = !c.lead && c.sections.length > 0 && c.sections[0].blocks[0]?.t === 'chapter';
+  /* a case that opens on a scroll story shows it as its brief, above the sections, the same way NYT and Blue do */
+  const sections = opener ? [{ ...c.sections[0], blocks: c.sections[0].blocks.slice(1) }, ...c.sections.slice(1)] : c.sections;
   return (
     <>
       <CaseZoom />
@@ -228,15 +229,13 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
           ))}
         </dl>
       </header>
-      {opener && <div className="cs-col cs-lead-top cs-skip-row"><a className="cs-jump" href={`#${second}`}>Skip to the full case <span aria-hidden="true">↓</span></a></div>}
-
-      {c.lead && (
+      {(c.lead || opener) && (
         <section className="cs-lead" aria-labelledby="cs-lead-t">
           <div className="cs-col cs-lead-top">
             <p className="cs-label" id="cs-lead-t">The story in brief</p>
             <a className="cs-jump" href={`#${first}`}>Skip to the full case <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="cs-col"><Render b={{ t: 'dots', story: c.lead }} /></div>
+          {c.lead ? <div className="cs-col"><Render b={{ t: 'dots', story: c.lead }} /></div> : <Render b={c.sections[0].blocks[0]} />}
           <div className="cs-col cs-lead-end">
             <a className="cs-more" href={`#${first}`}>Read the full case <span aria-hidden="true">↓</span></a>
           </div>
@@ -244,9 +243,9 @@ export default function CaseBody({ c }: { c: CaseStudy }) {
       )}
 
       <div className="cs-body">
-        <CaseToc items={c.sections.map((s, n) => ({ id: `${id(s.label)}-${n}`, label: s.label }))} />
+        <CaseToc items={sections.map((s, n) => ({ id: `${id(s.label)}-${n}`, label: s.label }))} />
         <div className="cs-col">
-          {c.sections.map((s, n) => (
+          {sections.map((s, n) => (
             <section className="cs-sec" key={n} id={`${id(s.label)}-${n}`}>
               <p className="cs-label">{s.label}</p>
               <h2>{s.heading}</h2>
