@@ -3149,3 +3149,9 @@ html:root[data-theme="light"] body .cs[data-case="elevate"] .cs-badge{color:#1E7
 .rc-shelf .fl{stroke:none}.rc-shelf .fl.tint{fill:var(--sk-tint)}.rc-shelf .fl.acc{fill:var(--sk-acc)}.rc-shelf .fl.ink{fill:currentColor}
 .rc-shelf .sk-mono{font:500 11px 'DM Mono',ui-monospace,monospace;letter-spacing:.06em;fill:var(--sk-soft)}
 .rc-shelf .sk-cap{font:400 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.04em;fill:var(--sk-soft)}
+/* Previous and next case studies, side by side */
+.cs-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.cs-pn .cs-next-card{grid-template-columns:minmax(0,1fr);align-items:start;gap:18px}
+html body .cs-pn .cs-next-text b{font-size:var(--t-h2)}
+.cs-pn-item:last-child .cs-label{text-align:left}
+@media (max-width:760px){.cs-pn{grid-template-columns:minmax(0,1fr)}}

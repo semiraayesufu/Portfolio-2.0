@@ -33,7 +33,8 @@ export default async function CasePage({ params }: Props) {
   /* follow the same order as the cards on the home page */
   const order = projects.map(p => cases.find(x => p.href === `/projects/${x.slug}/`)).filter((x): x is NonNullable<typeof x> => !!x);
   const next = order[(order.indexOf(c) + 1) % order.length];
-  const nextCard = projects.find(p => p.href === `/projects/${next.slug}/`);
+  const prev = order[(order.indexOf(c) - 1 + order.length) % order.length];
+  const cardOf = (x: typeof c) => projects.find(p => p.href === `/projects/${x.slug}/`);
   const card = projects.find(p => p.href === `/projects/${c.slug}/`);
 
   return (
@@ -48,17 +49,24 @@ export default async function CasePage({ params }: Props) {
           ? <LockedCase sealed={await seal(c)} org={c.name} title={c.teaser ?? c.title} kind={card?.kind ?? ''} year={card?.year} preview={{ ...c, lead: undefined, sections: [] }} />
           : <CaseBody c={c} />}
 
-        <div className="cs-next-wrap">
-          <p className="cs-label">Next case study</p>
-          <Link href={`/projects/${next.slug}/`} className="cs-next-card">
-            <span className="cs-next-img"><img src={next.hero} alt={`${next.name} case study cover`} loading="lazy" /></span>
-            <span className="cs-next-text">
-              <span className="cs-next-cap">{next.name}<span aria-hidden="true"> / </span>{nextCard?.kind}{nextCard?.year ? `, ${nextCard.year}` : ''}</span>
-              <b>{next.teaser ?? next.title}</b>
-              <span className="cs-next-go">Read the case study <Arrow /></span>
-            </span>
-          </Link>
-        </div>
+        <nav className="cs-next-wrap cs-pn" aria-label="More case studies">
+          {[{ x: prev, label: 'Previous case study' }, { x: next, label: 'Next case study' }].map(({ x, label }) => {
+            const k = cardOf(x);
+            return (
+              <div key={label} className="cs-pn-item">
+                <p className="cs-label">{label}</p>
+                <Link href={`/projects/${x.slug}/`} className="cs-next-card">
+                  <span className="cs-next-img"><img src={x.hero} alt={`${x.name} case study cover`} loading="lazy" /></span>
+                  <span className="cs-next-text">
+                    <span className="cs-next-cap">{x.name}<span aria-hidden="true"> / </span>{k?.kind}{k?.year ? `, ${k.year}` : ''}</span>
+                    <b>{x.teaser ?? x.title}</b>
+                    <span className="cs-next-go">Read the case study <Arrow /></span>
+                  </span>
+                </Link>
+              </div>
+            );
+          })}
+        </nav>
         <SiteFooter />
       </main>
     </>
