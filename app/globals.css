@@ -3168,3 +3168,9 @@ html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#fff
 /* Jesa AI badge: a light tint of Jesa's violet, like the other badges */
 html body .cs[data-case="jesa-ai"] .cs-badge{color:#B3A8FF;background:color-mix(in srgb,#6E5EF0 18%,transparent)}
 html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#4B3BC4;background:color-mix(in srgb,#6E5EF0 12%,transparent)}
+/* Phones: hero text centred again, with balanced lines so no word sits alone */
+@media (max-width:900px){
+  html body .cover .cover-foot{align-items:center;text-align:center}
+  html body .cover .cover-foot .lenses,html body .cover .cover-foot .hero-now{width:min(34ch,100%);max-width:34ch;text-align:center;justify-items:center;text-wrap:balance}
+  html body .cover .cover-foot .lenses *{text-align:center}
+}

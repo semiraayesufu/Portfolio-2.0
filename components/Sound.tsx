@@ -14,7 +14,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   const ctx = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    try { if (localStorage.getItem('sy-sound') === 'off') { setOn(false); onRef.current = false; } } catch {}
+    /* sound starts on for every visit; the header toggle turns it off for that visit */
+    try { localStorage.removeItem('sy-sound'); } catch {}
   }, []);
 
   const ac = useCallback(() => {
@@ -104,19 +105,33 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
       if (!el || el === last) return;
       last = el;
       const now = performance.now(); if (now - at < 45) return; at = now;
-      const c = ctx.current; if (!c || c.state !== 'running') return;
-      tone(2100, 1500, 0.028, 0.022, 'triangle');
+      const c = ctx.current; if (!c) return;
+      if (c.state === 'running') tone(2100, 1500, 0.028, 0.022, 'triangle');
+      else c.resume().then(() => tone(2100, 1500, 0.028, 0.022, 'triangle')).catch(() => {});
     };
+    /* phones have no hover, so a tap on anything clickable gives the same tick */
+    const tap = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' || !onRef.current) return;
+      const el = (e.target as Element | null)?.closest?.('a[href], button, [role="button"], [role="tab"], summary, label[for], select');
+      if (!el) return;
+      const c = ac(); if (!c) return;
+      if (c.state === 'running') tone(2100, 1500, 0.028, 0.026, 'triangle');
+      else c.resume().then(() => tone(2100, 1500, 0.028, 0.026, 'triangle')).catch(() => {});
+    };
+    document.addEventListener('pointerdown', tap, true);
+    /* wake the audio again when the visitor comes back to the tab */
+    const wake = () => { if (!document.hidden && ctx.current?.state === 'suspended') ctx.current.resume().catch(() => {}); };
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('focus', wake);
     const leave = (e: PointerEvent) => { if (last && !last.contains(e.relatedTarget as Node | null)) last = null; };
     document.addEventListener('pointerover', hover, true);
     document.addEventListener('pointerout', leave, true);
-    return () => { document.removeEventListener('pointerover', hover, true); document.removeEventListener('pointerout', leave, true); document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
+    return () => { document.removeEventListener('pointerdown', tap, true); document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); document.removeEventListener('pointerover', hover, true); document.removeEventListener('pointerout', leave, true); document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
   }, [ac, tone]);
 
   const toggle = useCallback(() => {
     setOn(v => {
       const n = !v; onRef.current = n;
-      try { localStorage.setItem('sy-sound', n ? 'on' : 'off'); } catch {}
       if (n) tone(1250, 950, 0.035, 0.03, 'triangle');
       return n;
     });

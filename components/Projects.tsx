@@ -31,7 +31,8 @@ export default function Projects({ full = false }: { full?: boolean }) {
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
   /* the full list shows only a few until "View more"; filters and search always show every match */
   const capped = !full && area === 'All' && !needle && !all && matches.length > LIMIT;
-  const list = capped ? matches.slice(0, LIMIT) : matches;
+  const FEATURED = ['/projects/nyt/', '/projects/jesa-ai/', '/projects/blue/', '/projects/heritage/'];
+  const list = capped ? FEATURED.map(h => matches.find(p => p.href === h)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, LIMIT) : matches;
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
 

@@ -192,6 +192,7 @@ export const cases: CaseStudy[] = [
           { t: 'p', text: 'One of the most impactful applications of our approach was the Edo Residency ID programme. I co-led the user research effort alongside civil servants, running field interviews and usability tests with parents, traders, students and public workers.' },
           { t: 'p', text: 'Their feedback shaped the product at every level. We rewrote the onboarding flow to match how people naturally moved through registration, and simplified the language for every literacy level. Many residents didn’t understand why the ID mattered, so we reworked the value proposition to show its everyday benefits.' },
           { t: 'img', src: img('ekvuDM6NccSYEDTMrARvKVg09R4.webp'), caption: 'Government officials who took part in the Residency ID design sprint' },
+          { t: 'img', src: img('team.webp'), caption: 'With the sprint team and partners at the end of the workshop' },
         ],
       },
       {
@@ -672,8 +673,8 @@ export const cases: CaseStudy[] = [
         label: 'Architecture',
         heading: 'How the product works',
         blocks: [
-          { t: 'p', text: 'I designed the product in four layers. The diagram shows the architecture as specified in the PRD.' },
-          { t: 'img', src: img('architecture.png'), caption: 'The product architecture' },
+          { t: 'p', text: 'I sketched the build as a whiteboard map. Four sources feed one knowledge base. The Anthropic API works through four steps, every draft passes two checks, and approved work goes back to the sales team.' },
+          { t: 'img', src: img('sketch.webp'), caption: 'Whiteboard sketch of the proof of concept' },
           { t: 'h3', text: 'A knowledge base the AI can search' },
           { t: 'p', text: 'All buyer data sits in one knowledge base. It holds our interview transcripts, industry research, compliance documents and account data from Salesforce. Contact details and activity come in through the CRM, which keeps one record for every buyer. The AI answers only from what it finds here, so each draft can point back to a source.' },
           { t: 'h3', text: 'What the Anthropic API does' },
@@ -1019,6 +1020,7 @@ export const cases: CaseStudy[] = [
         blocks: [
           { t: 'p', text: 'Nothing replaces talking to customers. Our clinician interviews gave us a fuller picture than any market report, revealing why patients actually stop care and how little of that a device could change. It also showed me why staying close to customers is one of the strongest advantages a founder can build.' },
           { t: 'p', text: 'Our memo won the Elevate Ventures Competition.' },
+          { t: 'img', src: img('award.webp'), caption: 'First place, Elevate Ventures Challenge, Kelley MBA Entrepreneurial Innovation Academy, 2026' },
           { t: 'h3', text: 'Team' },
           { t: 'list', items: ['Ansaf Raza, Product assessment', 'Ayush Mishra, Finance'] },
         ],
