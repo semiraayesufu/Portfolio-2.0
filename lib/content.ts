@@ -39,7 +39,6 @@ export const nameLoop: [string, string][] = [
 /* Photos in the frame between the two words */
 export const heroPhotos = [
   { src: '/assets/slot-1.jpg', alt: 'Semira Yesufu in the studio' },
-  { src: '/assets/slot-nyt.jpg', alt: 'Semira Yesufu at The New York Times, as a polaroid' },
   { src: '/assets/slot-pink.jpg', alt: 'Semira Yesufu smiling outdoors in a pink hijab' },
   { src: '/assets/slot-portrait.jpg', alt: 'Semira Yesufu seated on a wooden chair' },
   { src: '/assets/slot-cardigan.jpg', alt: 'Semira Yesufu in a pink cardigan' },

@@ -3175,3 +3175,4 @@ html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#4B3
   html body .cover .cover-foot .lenses *{text-align:center}
 }
 html body .name .pic{cursor:pointer;pointer-events:auto}
+html body .name .slot .frame img{object-position:50% 40%}
