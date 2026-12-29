@@ -105,20 +105,27 @@ export default function Hero() {
 
     /* photo frame: each portrait wipes up over the last */
     const frames = [...n.querySelectorAll<HTMLElement>('.slot .frame')];
-    if (!reduce && frames.length > 1) {
-      let i = 0;
-      later(() => {
-        slotTimer = setInterval(() => {
-          const p = frames[i]; i = (i + 1) % frames.length; const q = frames[i];
-          frames.forEach(f => f.classList.remove('top'));
-          p.classList.add('under'); q.classList.remove('under'); q.classList.add('top', 'on');
-          later(() => p.classList.remove('on', 'under'), 1000);
-        }, 3000);
-      }, 2200);
+    const slot = n.querySelector<HTMLElement>('.pic');
+    let flip: ((e?: Event) => void) | undefined;
+    if (frames.length > 1) {
+      let i = 0, busy = false;
+      const step = () => {
+        if (busy) return; busy = true;
+        const p = frames[i]; i = (i + 1) % frames.length; const q = frames[i];
+        frames.forEach(f => f.classList.remove('top'));
+        p.classList.add('under'); q.classList.remove('under'); q.classList.add('top', 'on');
+        later(() => { p.classList.remove('on', 'under'); busy = false; }, reduce ? 50 : 700);
+      };
+      const start = () => { if (slotTimer) clearInterval(slotTimer); slotTimer = setInterval(step, 3000); };
+      if (!reduce) later(start, 2200);
+      /* hover on desktop, or a tap on a phone, flips to the next photo like a photo booth */
+      flip = (e?: Event) => { if (e && e.type === 'pointerenter' && (e as PointerEvent).pointerType !== 'mouse') return; step(); if (!reduce) start(); };
+      slot?.addEventListener('pointerenter', flip);
+      slot?.addEventListener('click', flip);
     }
 
     return () => {
-      timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (sparkTimer) clearInterval(sparkTimer); if (slotTimer) clearInterval(slotTimer);
+      if (flip) { slot?.removeEventListener('pointerenter', flip); slot?.removeEventListener('click', flip); } timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (sparkTimer) clearInterval(sparkTimer); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
       n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);
@@ -132,9 +139,9 @@ export default function Hero() {
         <span className="mask swapbox"><span className="slide"><span className="word" style={{ ['--at' as string]: '100ms' }} aria-hidden="true">{nameHome[0]}</span></span></span>
         <span className="pic" aria-hidden="true">
           <span className="slot">
-            {heroPhotos.map((src, i) => (
+            {heroPhotos.map(({ src, alt }, i) => (
               <span key={src} className={`frame${i === 0 ? ' on' : ''}`}>
-                <img src={src} alt={i === 0 ? 'Semira Yesufu in the studio' : 'Semira Yesufu seated on a wooden chair'} width={704} height={640} loading={i === 0 ? 'eager' : 'lazy'} />
+                <img src={src} alt={alt} width={704} height={640} loading={i === 0 ? 'eager' : 'lazy'} />
               </span>
             ))}
           </span>

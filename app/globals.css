@@ -3174,3 +3174,4 @@ html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#4B3
   html body .cover .cover-foot .lenses,html body .cover .cover-foot .hero-now{width:min(34ch,100%);max-width:34ch;text-align:center;justify-items:center;text-wrap:balance}
   html body .cover .cover-foot .lenses *{text-align:center}
 }
+html body .name .pic{cursor:pointer;pointer-events:auto}
