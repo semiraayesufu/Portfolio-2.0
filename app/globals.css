@@ -3176,3 +3176,6 @@ html:root[data-theme="light"] body .cs[data-case="jesa-ai"] .cs-badge{color:#4B3
 }
 html body .name .pic{cursor:pointer;pointer-events:auto}
 html body .name .slot .frame img{object-position:50% 40%}
+/* Hero photo: a wide black-and-white frame between the two names */
+html body .name .pic{width:calc(var(--cap,.7em) * 1.6)}
+html body .name .slot .frame img,html body .name .pic:hover .slot .frame img{filter:grayscale(1) contrast(1.06);object-position:50% 32%}
