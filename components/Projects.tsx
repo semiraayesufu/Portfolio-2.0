@@ -19,7 +19,7 @@ export default function Projects({ full = false }: { full?: boolean }) {
   const [q, setQ] = useState('');
   const [searching, setSearching] = useState(false);
   const [all, setAll] = useState(false);
-  /* the home page shows four case studies: NYT, Jesa AI, Blue, Heritage; the rest wait behind "View all" */
+  /* the home page shows the first four case studies in the projects order; the rest wait behind "View all" */
   const LIMIT = 4;
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -31,8 +31,7 @@ export default function Projects({ full = false }: { full?: boolean }) {
     .filter(p => !needle || `${p.org} ${p.title} ${p.kind} ${p.area}`.toLowerCase().includes(needle));
   /* the full list shows only a few until "View more"; filters and search always show every match */
   const capped = !full && area === 'All' && !needle && !all && matches.length > LIMIT;
-  const FEATURED = ['/projects/nyt/', '/projects/jesa-ai/', '/projects/blue/', '/projects/heritage/'];
-  const list = capped ? FEATURED.map(h => matches.find(p => p.href === h)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, LIMIT) : matches;
+  const list = capped ? matches.slice(0, LIMIT) : matches;
 
   useEffect(() => { if (searching) input.current?.focus(); }, [searching]);
 
