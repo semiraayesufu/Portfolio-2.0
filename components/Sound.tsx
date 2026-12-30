@@ -19,13 +19,16 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const ac = useCallback(() => {
+    if (ctx.current && ctx.current.state === 'closed') ctx.current = null;
     if (!ctx.current) {
       const C = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!C) return null;
       ctx.current = new C();
     }
-    if (ctx.current.state === 'suspended') ctx.current.resume();
-    return ctx.current;
+    const c = ctx.current;
+    /* Safari can leave the audio "interrupted" after a call or another tab plays sound */
+    if (c.state !== 'running' && c.state !== 'closed') c.resume().catch(() => {});
+    return c;
   }, []);
 
   const tone = useCallback((f1: number, f2: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0) => {
@@ -87,16 +90,32 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   }, [note, ac]);
 
   useEffect(() => {
-    /* a click or key press only unlocks audio; the hero music is the site's only sound */
-    const click = () => { ac(); };
-    const key = () => ac();
-    const early = () => ac();
+    /* Browsers allow sound only after a click, tap or key press. Every one of those wakes the audio again,
+       and once it is awake a silent note keeps it from drifting back to sleep, so the ticks stay steady. */
+    let kept = false;
+    const keepAlive = (c: AudioContext) => {
+      if (kept || c.state !== 'running') return;
+      kept = true;
+      const o = c.createOscillator(), g = c.createGain();
+      g.gain.value = 0; o.connect(g).connect(c.destination); o.start();
+      /* a one-sample silent buffer is what finally unlocks audio on iPhones */
+      const b = c.createBuffer(1, 1, 22050), src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(0);
+    };
+    const unlock = () => {
+      const c = ac(); if (!c) return;
+      if (c.state === 'running') keepAlive(c);
+      else c.resume().then(() => keepAlive(c)).catch(() => {});
+    };
+    const click = unlock;
+    const key = unlock;
+    const early = unlock;
     document.addEventListener('pointerdown', early, true);
     document.addEventListener('touchend', early, true);
+    document.addEventListener('mousedown', early, true);
     /* some browsers let a site play sound straight away once a visitor has engaged with it before */
     try { const c0 = ac(); c0?.resume().catch(() => {}); } catch {}
     document.addEventListener('click', click, true);
-    window.addEventListener('keydown', key, { once: true });
+    window.addEventListener('keydown', key, true);
     /* a soft tick when the mouse moves onto anything clickable, so visitors hear what they can press */
     let last: Element | null = null, at = 0;
     const hover = (e: PointerEvent) => {
@@ -105,7 +124,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
       if (!el || el === last) return;
       last = el;
       const now = performance.now(); if (now - at < 45) return; at = now;
-      const c = ctx.current; if (!c) return;
+      const c = ac(); if (!c) return;
       if (c.state === 'running') tone(2100, 1500, 0.028, 0.022, 'triangle');
       else c.resume().then(() => tone(2100, 1500, 0.028, 0.022, 'triangle')).catch(() => {});
     };
@@ -120,13 +139,14 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener('pointerdown', tap, true);
     /* wake the audio again when the visitor comes back to the tab */
-    const wake = () => { if (!document.hidden && ctx.current?.state === 'suspended') ctx.current.resume().catch(() => {}); };
+    const wake = () => { if (!document.hidden && ctx.current && ctx.current.state !== 'running') ctx.current.resume().catch(() => {}); };
+    window.addEventListener('pageshow', wake);
     document.addEventListener('visibilitychange', wake);
     window.addEventListener('focus', wake);
     const leave = (e: PointerEvent) => { if (last && !last.contains(e.relatedTarget as Node | null)) last = null; };
     document.addEventListener('pointerover', hover, true);
     document.addEventListener('pointerout', leave, true);
-    return () => { document.removeEventListener('pointerdown', tap, true); document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); document.removeEventListener('pointerover', hover, true); document.removeEventListener('pointerout', leave, true); document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key); };
+    return () => { document.removeEventListener('pointerdown', tap, true); document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); window.removeEventListener('pageshow', wake); document.removeEventListener('pointerover', hover, true); document.removeEventListener('pointerout', leave, true); document.removeEventListener('click', click, true); document.removeEventListener('pointerdown', early, true); document.removeEventListener('touchend', early, true); window.removeEventListener('keydown', key, true); document.removeEventListener('mousedown', early, true); };
   }, [ac, tone]);
 
   const toggle = useCallback(() => {
