@@ -13,7 +13,7 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
   return (
     <div className="rc rc-box" aria-hidden="true">
       <span className="rb-art" dangerouslySetInnerHTML={{ __html: skillBoxSvg }} />
-      <b className="rb-title">Repeat work, done well</b>
+      <b className="rb-title">Expertise, built once and reused</b>
     </div>
   );
 }
