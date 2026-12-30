@@ -54,8 +54,8 @@ export default function ResourcesPage() {
               <p className="ab3-k">{g('path4her').kicker}</p>
               <h2 id="path4her-h" className="arch-title">Path4Her</h2>
               <p className="arch-blurb">A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.</p>
-              <div className="res-btns">
-                {[...g('path4her').items].reverse().map(r => <a key={r.name} className={`res-btn${r.cta === 'Subscribe' ? ' solid' : ''}`} href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
+              <div className="rs-more-row">
+                {[...g('path4her').items].reverse().map(r => <a key={r.name} className="rs-more" href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
               </div>
             </div>
           </section>
@@ -67,7 +67,7 @@ export default function ResourcesPage() {
               <p className="arch-blurb">On finance, AI and personal growth. Personal essays and practical notes I share with more than 7,000 followers across LinkedIn and Medium.</p>
               <ul className="rs-links">
                 {articles.slice(0, 3).map(a => (
-                  <li key={a.title}><a href={a.href} target="_blank" rel="noopener"><span><b>{a.title}</b><em>{a.mins} min read, {a.year}</em></span><Go /></a></li>
+                  <li key={a.title}><a href={a.href} target="_blank" rel="noopener"><span><b>{a.title}</b><em>{a.mins} min read</em></span><Go /></a></li>
                 ))}
               </ul>
               <a className="rs-more" href={site.medium} target="_blank" rel="noopener">Read more on Medium <Go /></a>

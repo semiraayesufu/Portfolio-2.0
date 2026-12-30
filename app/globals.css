@@ -3218,3 +3218,5 @@ html body .rc-box .rb-title{font-family:var(--f-body);font-weight:420;font-varia
 .dl-steps li::before{content:counter(dl);font-family:var(--f-display);font-size:1.25em;line-height:1.2;color:var(--muted)}
 .dl-back{margin-top:28px}.dl-back a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .dl-steps{margin-left:auto;margin-right:auto}.dl-back{text-align:center}
+.rs-more-row{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:4px}
+.wr-head{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) 22px}@media (max-width:640px){.wr-head{grid-template-columns:minmax(0,1fr) 22px}}

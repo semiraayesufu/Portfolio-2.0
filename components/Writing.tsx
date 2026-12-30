@@ -17,7 +17,6 @@ export default function Writing() {
               <a className="arch-head wr-head" href={a.href} target="_blank" rel="noopener">
                 <span className="arch-name">{a.title}</span>
                 <span className="arch-what">{a.mins} min read</span>
-                <span className="arch-tag">{a.year}</span>
                 <Go />
               </a>
             </li>
