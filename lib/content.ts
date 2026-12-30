@@ -40,7 +40,6 @@ export const nameLoop: [string, string][] = [
 export const heroPhotos: { src: string; alt: string; keep?: boolean }[] = [
   { src: '/assets/slot-1.jpg', alt: 'Semira Yesufu in the studio' },
   { src: '/assets/slot-portrait.jpg', alt: 'Semira Yesufu seated on a wooden chair' },
-  { src: '/assets/slot-cardigan.jpg', alt: 'Semira Yesufu smiling in a dark hijab', keep: true },
 ];
 
 const CASE = 'https://semiraworks.framer.website/';
