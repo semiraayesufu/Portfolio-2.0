@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const Go = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
+const Down = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12M7 12l5 5 5-5M6 20h12" /></svg>;
 
 /* Each resource is one calm entry, after sheistheaisha.com/resources: a picture, a name, a line or two and plain links */
 export default function ResourcesPage() {
@@ -21,7 +22,9 @@ export default function ResourcesPage() {
   const links = (id: string) => (
     <ul className="rs-links">
       {g(id).items.map(r => (
-        <li key={r.name}><a href={r.href} target="_blank" rel="noopener"><span><b>{r.name}</b><em>{r.body}</em></span><Go /></a></li>
+        <li key={r.name}>{r.href.startsWith('/download/')
+          ? <a href={r.href} aria-label={`Download ${r.name}`}><span><b>{r.name}</b><em>{r.body}</em></span><Down /></a>
+          : <a href={r.href} target="_blank" rel="noopener"><span><b>{r.name}</b><em>{r.body}</em></span><Go /></a>}</li>
       ))}
     </ul>
   );
@@ -37,7 +40,7 @@ export default function ResourcesPage() {
           </header>
 
           <section id="workflows" className="rs-entry" aria-labelledby="workflows-h">
-            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">To install one, download its folder from GitHub and upload it under Skills in Claude’s settings.</p></div>
+            <div className="rs-media"><ResCover kind="workflows" /><p className="res-note rs-install">Download a skill as a .zip file. In Claude, open Plugins in the sidebar, click Add, then Upload and choose the file.</p></div>
             <div className="rs-text">
               <p className="ab3-k">{g('workflows').kicker}</p>
               <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>

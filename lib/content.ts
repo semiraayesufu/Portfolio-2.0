@@ -310,10 +310,10 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
     id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
     blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
-      { name: 'Deck builder', type: 'Claude skill', body: 'Builds consultant-style decks. The answer leads, every title states the takeaway and every number has a source.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth story into an animated case-study opener, with the visual chosen to fit the data. Exports as a GIF for slides.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of notes into a one-page leadership brief with the trend, the risks and clear recommendations.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
-      { name: 'File cleanup', type: 'Claude skill', body: 'Renames, re-files and dedupes your computer, Google Drive and Notion in one pass, then reports every change.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Deck builder', type: 'Claude skill', body: 'Builds consultant-style decks. The answer leads, every title states the takeaway and every number has a source.', href: '/download/deck/', cta: 'Download', price: 'Free' },
+      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth story into an animated case-study opener, with the visual chosen to fit the data. Exports as a GIF for slides.', href: '/download/scroll-story/', cta: 'Download', price: 'Free' },
+      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of notes into a one-page leadership brief with the trend, the risks and clear recommendations.', href: '/download/weekly-report/', cta: 'Download', price: 'Free' },
+      { name: 'File cleanup', type: 'Claude skill', body: 'Renames, re-files and dedupes your computer, Google Drive and Notion in one pass, then reports every change.', href: '/download/cleanup/', cta: 'Download', price: 'Free' },
     ],
   },
   {
