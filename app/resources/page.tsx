@@ -41,7 +41,6 @@ export default function ResourcesPage() {
             <div className="rs-text">
               <p className="ab3-k">{g('workflows').kicker}</p>
               <h2 id="workflows-h" className="arch-title">{g('workflows').title}</h2>
-              <p className="arch-blurb">{g('workflows').blurb}</p>
               {links('workflows')}
             </div>
           </section>
