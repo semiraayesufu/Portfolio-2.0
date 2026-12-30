@@ -3179,3 +3179,5 @@ html body .name .slot .frame img{object-position:50% 40%}
 /* Hero photo: a wide black-and-white frame between the two names */
 html body .name .pic{width:calc(var(--cap,.7em) * 1.6)}
 html body .name .slot .frame img,html body .name .pic:hover .slot .frame img{filter:grayscale(1) contrast(1.06);object-position:50% 32%}
+/* the cardigan photo is already black and white on pink, so it keeps its colour */
+html body .name .slot .frame.keep img,html body .name .pic:hover .slot .frame.keep img{filter:none;object-position:50% 50%}

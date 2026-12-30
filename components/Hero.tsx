@@ -139,8 +139,8 @@ export default function Hero() {
         <span className="mask swapbox"><span className="slide"><span className="word" style={{ ['--at' as string]: '100ms' }} aria-hidden="true">{nameHome[0]}</span></span></span>
         <span className="pic" aria-hidden="true">
           <span className="slot">
-            {heroPhotos.map(({ src, alt }, i) => (
-              <span key={src} className={`frame${i === 0 ? ' on' : ''}`}>
+            {heroPhotos.map(({ src, alt, keep }, i) => (
+              <span key={src} className={`frame${i === 0 ? ' on' : ''}${keep ? ' keep' : ''}`}>
                 <img src={src} alt={alt} width={704} height={640} loading={i === 0 ? 'eager' : 'lazy'} />
               </span>
             ))}

@@ -37,11 +37,10 @@ export const nameLoop: [string, string][] = [
 ];
 
 /* Photos in the frame between the two words */
-export const heroPhotos = [
+export const heroPhotos: { src: string; alt: string; keep?: boolean }[] = [
   { src: '/assets/slot-1.jpg', alt: 'Semira Yesufu in the studio' },
-  { src: '/assets/slot-pink.jpg', alt: 'Semira Yesufu smiling outdoors in a pink hijab' },
   { src: '/assets/slot-portrait.jpg', alt: 'Semira Yesufu seated on a wooden chair' },
-  { src: '/assets/slot-cardigan.jpg', alt: 'Semira Yesufu in a pink cardigan' },
+  { src: '/assets/slot-cardigan.jpg', alt: 'Semira Yesufu in black and white on a light pink background', keep: true },
 ];
 
 const CASE = 'https://semiraworks.framer.website/';
