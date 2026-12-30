@@ -3193,3 +3193,6 @@ html body .name .slot .frame.keep img,html body .name .pic:hover .slot .frame.ke
 /* cover card now carries the title alone, set large and centred on the ruled card */
 .rr-card{justify-content:center;align-items:center;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1px),#D9E3EC calc(var(--rule) - 1px) var(--rule))}
 .rr-card .rr-title{border:0;margin:0;padding:0 4cqw;text-align:center;font-size:clamp(26px,10.5cqw,48px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;color:#173A5E}
+/* Skills cover: hand-drawn card file on flat lilac, the same in light and dark mode */
+.rc-box{padding:0;background:#CFC5EE;border:1px solid #BDB1E6;align-items:center;justify-content:center}
+.rc-box .rr-svg{width:64%;height:auto;max-height:86%}
