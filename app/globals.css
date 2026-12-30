@@ -3196,3 +3196,7 @@ html body .name .slot .frame.keep img,html body .name .pic:hover .slot .frame.ke
 /* Skills cover: hand-drawn card file on flat lilac, the same in light and dark mode */
 .rc-box{padding:0;background:#CFC5EE;border:1px solid #BDB1E6;align-items:center;justify-content:center}
 .rc-box .rr-svg{width:64%;height:auto;max-height:86%}
+.rc-box{container-type:size;flex-direction:column;gap:3cqh}
+.rc-box .rb-art{display:flex;justify-content:center;width:100%;height:58%}
+.rc-box .rb-art .rr-svg{width:auto;height:100%;max-height:none}
+.rc-box .rb-title{font-family:var(--f-display);font-weight:500;font-size:clamp(20px,7.4cqw,34px);line-height:1.05;letter-spacing:-.025em;color:#141414;text-align:center}

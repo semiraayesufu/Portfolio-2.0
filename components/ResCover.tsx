@@ -10,5 +10,10 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
       <span className="rc-foot">{articles[0].mins} min read</span>
     </div>
   );
-  return <div className="rc rc-box" aria-hidden="true" dangerouslySetInnerHTML={{ __html: skillBoxSvg }} />;
+  return (
+    <div className="rc rc-box" aria-hidden="true">
+      <span className="rb-art" dangerouslySetInnerHTML={{ __html: skillBoxSvg }} />
+      <b className="rb-title">AI-enabled workflows</b>
+    </div>
+  );
 }
