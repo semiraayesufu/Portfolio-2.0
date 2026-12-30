@@ -55,7 +55,9 @@ export default function ResourcesPage() {
               <h2 id="path4her-h" className="arch-title">Path4Her</h2>
               <p className="arch-blurb">A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.</p>
               <div className="rs-more-row">
-                {[...g('path4her').items].reverse().map(r => <a key={r.name} className="rs-more" href={r.href} target="_blank" rel="noopener">{r.cta === 'Subscribe' ? 'Subscribe to the newsletter' : r.cta} <Go /></a>)}
+                {g('path4her').items.map(r => r.cta === 'Subscribe'
+                  ? <a key={r.name} className="res-btn solid" href={r.href} target="_blank" rel="noopener">Subscribe to the newsletter <Go /></a>
+                  : <a key={r.name} className="rs-more" href={r.href} target="_blank" rel="noopener">{r.cta} <Go /></a>)}
               </div>
             </div>
           </section>
