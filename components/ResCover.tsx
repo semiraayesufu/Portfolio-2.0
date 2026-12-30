@@ -11,15 +11,7 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
   );
   return (
     <div className="rc rc-recipe" aria-hidden="true">
-      <div className="rr-card">
-        <b className="rr-title">Workflow recipes</b>
-        <dl>
-          <dt>Serves</dt><dd>anyone with repeat work</dd>
-          <dt>Prep time</dt><dd>one request</dd>
-          <dt>Method</dt><dd>add the skill, then ask</dd>
-        </dl>
-        <span className="rr-foot">New recipes added over time</span>
-      </div>
+      <div className="rr-card"><b className="rr-title">AI-enabled workflows</b></div>
     </div>
   );
 }
