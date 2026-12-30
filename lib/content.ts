@@ -308,12 +308,12 @@ export type Resource = { name: string; type: string; body: string; href: string;
 export const resourceGroups: { id: string; title: string; kicker: string; blurb: string; items: Resource[] }[] = [
   {
     id: 'workflows', kicker: 'Claude skills', title: 'AI-enabled workflows',
-    blurb: 'Workflows I built for my own work and packaged for anyone to use. Each one encodes a proven method, from consulting-grade decks to weekly reporting. Add a skill to Claude, fill in its settings and it adapts to you.',
+    blurb: 'Workflows I built for my own work and packaged for anyone to use. Add a skill to Claude, fill in its settings and it adapts to you.',
     items: [
-      { name: 'Deck builder', type: 'Claude skill', body: 'Builds decks the way strategy consultants do. The recommendation leads, every title states the takeaway and every number carries its source. Ready for a case competition, a client readout or an investment committee.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth story into an animated case-study opener. It reads the data first, picks the visual that proves the point and pairs each step with a short line on what drove it. The same story exports as a GIF for slides.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
-      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of scattered notes into a one-page brief for leadership. It surfaces the trend, flags risks and opportunities, and closes with clear recommendations in the same format every week.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
-      { name: 'File cleanup', type: 'Claude skill', body: 'Brings order to your computer, Google Drive and Notion in one pass. It renames files to one standard, re-files them, removes duplicates and backs up key documents, then reports every change it made.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Deck builder', type: 'Claude skill', body: 'Builds consultant-style decks. The answer leads, every title states the takeaway and every number has a source.', href: `${SKILLS}/deck`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Scroll storytelling', type: 'Claude skill', body: 'Turns a growth story into an animated case-study opener, with the visual chosen to fit the data. Exports as a GIF for slides.', href: `${SKILLS}/scroll-story`, cta: 'Get the skill', price: 'Free' },
+      { name: 'Weekly report', type: 'Claude skill', body: 'Turns a week of notes into a one-page leadership brief with the trend, the risks and clear recommendations.', href: `${SKILLS}/weekly-report`, cta: 'Get the skill', price: 'Free' },
+      { name: 'File cleanup', type: 'Claude skill', body: 'Renames, re-files and dedupes your computer, Google Drive and Notion in one pass, then reports every change.', href: `${SKILLS}/cleanup`, cta: 'Get the skill', price: 'Free' },
     ],
   },
   {
@@ -329,7 +329,7 @@ export const resourceGroups: { id: string; title: string; kicker: string; blurb:
 /* About: speaking topics and a short list of standout talks (Marketing in the AI era first) */
 /* Home: Beyond the 9 to 5, one tile for each kind of resource */
 export const beyond = [
-  { id: 'workflows', name: 'AI-enabled workflows', line: 'Claude skills that turn hours of repeat work into consistent, consulting-grade output from one request.', cover: 'workflows', tone: 'green' },
+  { id: 'workflows', name: 'AI-enabled workflows', line: 'Claude skills that turn hours of repeat work into one request.', cover: 'workflows', tone: 'green' },
   { id: 'path4her', name: 'Path4Her', line: 'A nonprofit that equips young women and girls with AI and tech literacy skills. It has reached more than 2,000 women and girls across five locations in Africa.', image: '/assets/builds/p4h-group.webp', alt: 'The Path4Her team and students in matching No Code T-shirts', tone: 'pink' },
   { id: 'writing', name: 'Semira’s Notes', line: 'On finance, AI and personal growth, for more than 7,000 followers across LinkedIn and Medium.', image: '/assets/builds/notes-polaroids.webp', alt: 'Three instant photos of Semira laughing and posing in a checked cardigan', tone: 'violet' },
 ];
