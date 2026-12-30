@@ -1,6 +1,5 @@
 /* Typographic covers for resources that have no picture of their own */
 import { articles } from '@/lib/content';
-import { skillShelfSvg } from '@/lib/skill-cover';
 
 export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
   if (kind === 'writing') return (
@@ -10,5 +9,17 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
       <span className="rc-foot">{articles[0].mins} min read</span>
     </div>
   );
-  return <div className="rc rc-shelf" aria-hidden="true" dangerouslySetInnerHTML={{ __html: skillShelfSvg }} />;
+  return (
+    <div className="rc rc-recipe" aria-hidden="true">
+      <div className="rr-card">
+        <b className="rr-title">Workflow recipes</b>
+        <dl>
+          <dt>Serves</dt><dd>anyone with repeat work</dd>
+          <dt>Prep time</dt><dd>one request</dd>
+          <dt>Method</dt><dd>add the skill, then ask</dd>
+        </dl>
+        <span className="rr-foot">New recipes added over time</span>
+      </div>
+    </div>
+  );
 }

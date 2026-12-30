@@ -3182,3 +3182,11 @@ html body .name .slot .frame img,html body .name .pic:hover .slot .frame img{fil
 /* the cardigan photo is already black and white on pink, so it keeps its colour */
 html body .name .slot .frame.keep img,html body .name .pic:hover .slot .frame.keep img{filter:none;object-position:50% 50%}
 .rc-shelf .fl.gr{fill:var(--sk-ground)}
+/* Skills cover: a lined recipe card on blue, the same in light and dark mode */
+.rc-recipe{position:relative;padding:0;background:#173A5E;border:1px solid #1F4870;container-type:size}
+.rr-card{position:absolute;inset:10% 8.5% 9% 8.5%;background:#FBFAF6;border-radius:4px;box-shadow:0 10px 24px rgba(5,18,32,.35);color:#16202B;padding:0 6cqw;overflow:hidden;--rule:clamp(24px,11cqh,40px);display:flex;flex-direction:column}
+.rr-title{display:block;font-family:var(--f-display);font-weight:500;font-size:clamp(18px,6.6cqw,28px);letter-spacing:-.02em;padding:4.5cqh 0 2.5cqh;margin:0 -6cqw;padding-inline:6cqw;border-bottom:2px solid #E07A8F}
+.rr-card dl{margin:0 -6cqw;padding:0 6cqw;display:grid;grid-template-columns:auto 1fr;column-gap:4cqw;font-family:'Newsreader',var(--f-body);line-height:var(--rule);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1px),#D9E3EC calc(var(--rule) - 1px) var(--rule))}
+.rr-card dt{font-style:italic;color:#C2566E;font-size:clamp(12px,3.4cqw,15px)}
+.rr-card dd{margin:0;font-size:clamp(14px,4.4cqw,19px);color:#173A5E;white-space:nowrap}
+.rr-foot{margin-top:auto;align-self:flex-end;padding-bottom:4cqh;font-family:'Newsreader',var(--f-body);font-style:italic;font-size:clamp(11px,3cqw,14px);color:#4F6B88}
