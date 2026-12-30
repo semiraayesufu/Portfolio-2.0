@@ -3222,3 +3222,6 @@ html body .rc-box .rb-title{font-family:var(--f-body);font-weight:420;font-varia
 .wr-head{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) 22px}@media (max-width:640px){.wr-head{grid-template-columns:minmax(0,1fr) 22px}}
 .rs-more-row{align-items:center;gap:14px 28px;margin-top:22px}.rs-more-row .rs-more{margin-top:0}
 .rs-more-row .res-btn,.rs-more-row .rs-more{font-size:16px}
+/* the photo turns to colour while the name is colourful */
+html body .name .slot .frame img{transition:filter .9s ease,transform 1.4s var(--swap)}
+html body .name.is-lit .slot .frame img,html body .name.is-lit .pic:hover .slot .frame img{filter:none}

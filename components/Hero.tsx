@@ -78,10 +78,16 @@ export default function Hero() {
     if (!reduce) later(() => { next(); interval = setInterval(next, 2200); }, 2600);
 
     /* letters light up on their own, a few at a time, in the role colours */
-    let sparkTimer: ReturnType<typeof setInterval> | undefined;
+    let sparkTimer: ReturnType<typeof setInterval> | undefined, phaseTimer: ReturnType<typeof setInterval> | undefined;
+    /* the name runs in waves: a few seconds of colour, then a calm spell. While it is colourful,
+       the photo shows in colour too, then fades back to black and white. */
+    let lit = false, hovering = false;
+    const paint = () => n.classList.toggle('is-lit', lit || hovering);
     if (!reduce) later(() => {
+      lit = true; paint();
+      phaseTimer = setInterval(() => { lit = !lit; paint(); }, 3200);
       sparkTimer = setInterval(() => {
-        if (!inView || document.hidden) return;
+        if (!inView || document.hidden || !lit) return;
         const all = [...n.querySelectorAll<HTMLElement>('.ch:not([data-hit])')];
         for (let k = 0; k < 2 && all.length; k++) {
           const ch = all.splice(Math.floor(Math.random() * all.length), 1)[0];
@@ -95,12 +101,13 @@ export default function Hero() {
     let last = 0, prev: Element | null = null;
     const over = (e: PointerEvent) => {
       const ch = (e.target as HTMLElement).closest('.ch'); if (!ch || ch === prev) return; prev = ch;
+      hovering = true; paint();
       (ch as HTMLElement).dataset.hit = String(1 + Math.floor(Math.random() * 5));
       const now = performance.now(); if (now - last < 45) return; last = now;
       const i = [...n.querySelectorAll('.ch')].indexOf(ch);
       pluckRef.current(NOTES[Math.max(0, i) % NOTES.length]);
     };
-    const leave = () => { prev = null; n.querySelectorAll<HTMLElement>('.ch[data-hit]').forEach(x => delete x.dataset.hit); };
+    const leave = () => { prev = null; hovering = false; paint(); n.querySelectorAll<HTMLElement>('.ch[data-hit]').forEach(x => delete x.dataset.hit); };
     n.addEventListener('pointerover', over); n.addEventListener('pointerleave', leave);
 
     /* photo frame: each portrait wipes up over the last */
@@ -125,7 +132,7 @@ export default function Hero() {
     }
 
     return () => {
-      if (flip) { slot?.removeEventListener('pointerenter', flip); slot?.removeEventListener('click', flip); } timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (sparkTimer) clearInterval(sparkTimer); if (slotTimer) clearInterval(slotTimer);
+      if (flip) { slot?.removeEventListener('pointerenter', flip); slot?.removeEventListener('click', flip); } timers.forEach(clearTimeout); if (interval) clearInterval(interval); if (sparkTimer) clearInterval(sparkTimer); if (phaseTimer) clearInterval(phaseTimer); if (slotTimer) clearInterval(slotTimer);
       removeEventListener('resize', onResize);
       io.disconnect();
       n.removeEventListener('pointerover', over); n.removeEventListener('pointerleave', leave);
