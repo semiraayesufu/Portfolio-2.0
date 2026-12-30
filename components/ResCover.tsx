@@ -14,7 +14,6 @@ export default function ResCover({ kind }: { kind: 'writing' | 'workflows' }) {
     <div className="rc rc-box" aria-hidden="true">
       <span className="rb-art" dangerouslySetInnerHTML={{ __html: skillBoxSvg }} />
       <b className="rb-title">Tools for the busywork</b>
-      <span className="rb-sub">AI-enabled workflows, free to use</span>
     </div>
   );
 }

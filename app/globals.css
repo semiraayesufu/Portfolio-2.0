@@ -3204,3 +3204,6 @@ html body .name .slot .frame.keep img,html body .name .pic:hover .slot .frame.ke
 .rc-box{gap:2.2cqh}.rc-box .rb-art{height:52%}
 .rc-box .rb-sub{font-family:var(--f-body);font-style:italic;font-size:clamp(13px,4cqw,18px);color:#3A3355;margin-top:-.2cqh}
 .rc-box .rb-title{letter-spacing:-.022em;word-spacing:.04em}
+/* zoomed out: smaller drawing and title with more room around them */
+.rc-box{gap:3.5cqh}.rc-box .rb-art{height:38%}
+.rc-box .rb-title{font-size:clamp(18px,6.2cqw,30px)}
