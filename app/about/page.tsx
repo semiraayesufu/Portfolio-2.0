@@ -4,6 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Arrow from '@/components/Arrow';
 import Places from '@/components/Places';
+import SideNav from '@/components/SideNav';
 import { fellowships, hobbies, passions, reads, screen, site } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function About() {
   return (
     <>
       <SiteHeader current="About" />
+      <SideNav items={[{ id: 'story', label: 'Backstory' }, { id: 'index', label: 'A personal index' }, { id: 'travel', label: 'Travel' }]} />
       <main id="main" className="ab3">
         <div className="wrap">
           {/* hero, after sequoiacap.com/people: centred name, then a ruled two-by-two frame */}
@@ -37,7 +39,7 @@ export default function About() {
             </ul>
           </header>
 
-          <section className="ab5-frame" aria-labelledby="story-h">
+          <section id="story" className="ab5-frame" aria-labelledby="story-h">
             <div className="ab5-cell ab5-pic">
               <img src="/assets/about-portrait.webp" alt="Semira Yesufu" width={1160} height={1450} />
             </div>
@@ -61,7 +63,7 @@ export default function About() {
           </section>
 
           {/* personal index, in the site's own archive layout */}
-          <section className="ab3-sec ab5-ruled" aria-labelledby="index-h">
+          <section id="index" className="ab3-sec ab5-ruled" aria-labelledby="index-h">
             <div className="arch">
               <div className="arch-intro">
                 <p className="ab3-k">Personal anecdotes</p>
@@ -99,7 +101,7 @@ export default function About() {
         </div>
 
         {/* travel, after dnbls.com: a full-width banner, then places */}
-        <section aria-labelledby="travel-h">
+        <section id="travel" aria-labelledby="travel-h">
           <div className="ab3-banner">
             <div className="wrap">
               <p className="ab3-banner-k" id="travel-h">Travel</p>

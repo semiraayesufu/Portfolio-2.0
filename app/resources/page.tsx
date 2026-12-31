@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SideNav from '@/components/SideNav';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ResCover from '@/components/ResCover';
@@ -31,6 +32,7 @@ export default function ResourcesPage() {
   return (
     <>
       <SiteHeader current="Resources" />
+      <SideNav items={[{ id: 'workflows', label: 'AI-enabled workflows' }, { id: 'path4her', label: 'Path4Her' }, { id: 'writing', label: "Semira’s Notes" }]} />
       <main id="main" className="ct-page res-page">
         <div className="wrap">
           <header className="ab5-hero pp-hero">

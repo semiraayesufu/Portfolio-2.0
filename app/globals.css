@@ -3281,3 +3281,7 @@ html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover,html[data-theme="ligh
 html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover small{color:rgba(255,255,255,.85)}
 html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover .ct-go{stroke:#fff}
 .ct-tile:hover .ct-go,.ct-tile:focus-visible .ct-go{color:inherit;stroke:currentColor}.ct-tile:hover .ct-go path,.ct-tile:focus-visible .ct-go path{stroke:currentColor}
+/* testimonial author photo beside the name */
+html body .tm-card figcaption.tm-who{flex-direction:row;align-items:center;gap:14px}
+.tm-face{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.tm-id{display:flex;flex-direction:column;gap:3px;min-width:0}

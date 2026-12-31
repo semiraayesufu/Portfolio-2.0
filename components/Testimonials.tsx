@@ -38,7 +38,7 @@ export default function Testimonials() {
           {voices.map((v, k) => (
             <figure key={v.name} className="tm-card" aria-label={`${k + 1} of ${n}`}>
               <blockquote>“{lit(v.quote)}”</blockquote>
-              <figcaption><b>{v.name}</b><span>{v.role}</span></figcaption>
+              <figcaption className="tm-who">{v.photo && <img className="tm-face" src={v.photo} alt="" aria-hidden="true" loading="lazy" width={80} height={80} />}<span className="tm-id"><b>{v.name}</b><span>{v.role}</span></span></figcaption>
             </figure>
           ))}
         </div>

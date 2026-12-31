@@ -2,22 +2,28 @@
 /* A quiet rail of dots down the left edge. Each dot is a section; hover shows its name. */
 import { useEffect, useState } from 'react';
 
-const items = [
+const homeItems = [
   { id: 'work', label: 'Projects' },
   { id: 'builds', label: 'Beyond the 9 to 5' },
   { id: 'words', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function SideNav() {
+export default function SideNav({ items = homeItems }: { items?: { id: string; label: string }[] }) {
   const [active, setActive] = useState('');
   useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
-    items.forEach(i => { const s = document.getElementById(i.id); if (s) io.observe(s); });
-    const hero = () => { if (scrollY < innerHeight * .6) setActive(''); };
-    addEventListener('scroll', hero, { passive: true });
-    return () => { io.disconnect(); removeEventListener('scroll', hero); };
-  }, []);
+    /* the active dot is the last section whose top has passed the middle of the screen */
+    const pick = () => {
+      if (scrollY < innerHeight * .6) { setActive(''); return; }
+      let cur = '';
+      items.forEach(i => { const s = document.getElementById(i.id); if (s && s.getBoundingClientRect().top < innerHeight * .5) cur = i.id; });
+      setActive(cur);
+    };
+    pick();
+    addEventListener('scroll', pick, { passive: true });
+    addEventListener('resize', pick);
+    return () => { removeEventListener('scroll', pick); removeEventListener('resize', pick); };
+  }, [items]);
   return (
     <nav className={`dots${active ? ' show' : ''}`} aria-label="Sections">
       {items.map(i => (
