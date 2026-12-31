@@ -79,7 +79,7 @@ export default function Hero() {
 
     /* letters light up on their own, a few at a time, in the role colours */
     let sparkTimer: ReturnType<typeof setInterval> | undefined, phaseTimer: ReturnType<typeof setInterval> | undefined;
-    /* the name runs in waves: a few seconds of colour, then a calm spell. While it is colourful,
+    /* the name runs in waves: a few seconds of colour, then a calm spell. (The photo now stays in colour.)
        the photo shows in colour too, then fades back to black and white. */
     let lit = false, hovering = false;
     const paint = () => n.classList.toggle('is-lit', lit || hovering);
