@@ -73,7 +73,13 @@ export default function About() {
                   <div>
                     <h3>Fellowships</h3>
                     <ul className="ab3-reads ab3-fellows">
-                      {fellowships.map(f => <li key={f.name}><span>{f.name}<em>{f.by}</em></span></li>)}
+                      {fellowships.map(f => (
+                        <li key={f.name}><span>{f.name}
+                          {f.marks
+                            ? <em className="fl-marks" aria-label={f.by}>{f.marks.map(m => <span key={m.name} className="fl-mark" role="img" aria-label={m.name} style={{ ['--src' as string]: `url(${m.src})`, ['--ar' as string]: m.ar, ['--h' as string]: m.h ?? 1 }} />)}</em>
+                            : <em className="fl-by">{f.icon && <img src={f.icon} alt="" aria-hidden="true" />}{f.by}</em>}
+                        </span></li>
+                      ))}
                     </ul>
                   </div>
                   <div>

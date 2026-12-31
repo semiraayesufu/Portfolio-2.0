@@ -3236,3 +3236,21 @@ html body .name .slot .frame img,html body .name .pic:hover .slot .frame img,htm
 :root{--t-body:16px;--fs-body:16px}
 @media (max-width:700px){:root{--t-body:15px;--fs-body:15px}}
 body{letter-spacing:-.011em}
+/* Fellowships: who each one is with, shown with logos */
+.ab3-fellows .fl-by{display:flex;align-items:center;gap:.45em}
+.ab3-fellows .fl-by img{height:1.15em;width:auto;flex:none}
+.ab3-fellows .fl-marks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:8px}
+.fl-mark{display:block;height:calc(.82em * var(--h));aspect-ratio:var(--ar);background:color-mix(in srgb,var(--ink) 72%,transparent);-webkit-mask:var(--src) no-repeat center/contain;mask:var(--src) no-repeat center/contain}
+/* the "moving woman" quote keeps its original Newsreader italic */
+html body .ab5-quote p{font-family:'Newsreader','Iowan Old Style',Georgia,serif;font-style:italic;letter-spacing:-.005em}
+/* a touch smaller and tighter body text */
+:root{--t-body:15.5px;--fs-body:15.5px}
+@media (max-width:700px){:root{--t-body:14.5px;--fs-body:14.5px}}
+body{line-height:1.5}
+html body .ab3-text p,html body .cs-p,html body .cs-list li{line-height:1.55}
+/* bigger logos */
+.org img{height:1.3em}
+.org-mark{height:1.1em;vertical-align:-.18em}
+.ab3-fellows .fl-by img{height:1.35em}
+.fl-mark{height:calc(1.05em * var(--h))}
+.ab3-fellows .fl-marks{gap:12px 22px;margin-top:10px}
