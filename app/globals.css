@@ -3272,3 +3272,4 @@ html body .ab3-text p,html body .cs-p,html body .cs-list li,html body .arch-blur
 .ct-tile:hover .ct-ico,.ct-tile:focus-visible .ct-ico{color:var(--brand)}
 :root body main .rec-grid span{line-height:1.45}
 :root body main :is(.rec-green,.rec-pink,.rec-violet) :is(span,b){line-height:1.45}
+:root body main .tm-card blockquote,:root body main .tm-card blockquote *{line-height:1.45}
