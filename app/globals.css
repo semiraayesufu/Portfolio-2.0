@@ -3235,7 +3235,7 @@ html body .name .slot .frame img,html body .name .pic:hover .slot .frame img,htm
 /* body text in Geist, a touch smaller than the old serif since Geist reads larger */
 :root{--t-body:16px;--fs-body:16px}
 @media (max-width:700px){:root{--t-body:15px;--fs-body:15px}}
-body{letter-spacing:-.011em}
+body{letter-spacing:-.022em}
 /* Fellowships: who each one is with, shown with logos */
 .ab3-fellows .fl-by{display:flex;align-items:center;gap:.45em}
 .ab3-fellows .fl-by img{height:1.15em;width:auto;flex:none}
@@ -3246,8 +3246,6 @@ html body .ab5-quote p{font-family:'Newsreader','Iowan Old Style',Georgia,serif;
 /* a touch smaller and tighter body text */
 :root{--t-body:15.5px;--fs-body:15.5px}
 @media (max-width:700px){:root{--t-body:14.5px;--fs-body:14.5px}}
-body{line-height:1.5}
-html body .ab3-text p,html body .cs-p,html body .cs-list li{line-height:1.55}
 /* bigger logos */
 .org img{height:1.3em}
 .org-mark{height:1.1em;vertical-align:-.18em}
@@ -3262,14 +3260,6 @@ html body .ab3-index h3{font-family:var(--f-body);font-weight:420;letter-spacing
 .ab3-fellows .fl-marks{gap:8px 16px;margin-top:6px}
 /* one body size everywhere: list descriptions, notes, links, buttons and page intros */
 html body .rs-links em,html body .rs-links b,html body .res-note,html body .rs-more-row .res-btn,html body .rs-more-row .rs-more,html body .by-tile .by-line,html body .pp-desc,html body .ab5-hero .pp-desc{font-size:var(--t-body)}
-/* tighter line spacing */
-body{line-height:1.42}
-html body .ab3-text p,html body .cs-p,html body .cs-list li,html body .arch-blurb,html body .ct-lede,html body .pp-desc,html body .rs-links em,html body .ab3-reads li,html body .ab5-topics li,html body .card-line,html body .hero-now dd,html body .lenses{line-height:1.45}
-/* the same line spacing for every piece of body text */
-:root body main :is(p,li,dd,figcaption,.dg-card,.cs-dek,.cap-meta,.res-note):not(blockquote *):not(blockquote){line-height:1.45}
 /* contact tiles: the icon takes the service's own colour on hover */
 .ct-tile .ct-ico{transition:transform .35s var(--out),color .25s ease}
 .ct-tile:hover .ct-ico,.ct-tile:focus-visible .ct-ico{color:var(--brand)}
-:root body main .rec-grid span{line-height:1.45}
-:root body main :is(.rec-green,.rec-pink,.rec-violet) :is(span,b){line-height:1.45}
-:root body main .tm-card blockquote,:root body main .tm-card blockquote *{line-height:1.45}
