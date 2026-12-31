@@ -3254,3 +3254,9 @@ html body .ab3-text p,html body .cs-p,html body .cs-list li{line-height:1.55}
 .ab3-fellows .fl-by img{height:1.35em}
 .fl-mark{height:calc(1.05em * var(--h))}
 .ab3-fellows .fl-marks{gap:12px 22px;margin-top:10px}
+/* About index headings in the body font, like the other section labels */
+html body .ab3-index h3{font-family:var(--f-body);font-weight:420;letter-spacing:.14em}
+/* fellowship logos, smaller */
+.ab3-fellows .fl-by img{height:1.1em}
+.fl-mark{height:calc(.78em * var(--h))}
+.ab3-fellows .fl-marks{gap:8px 16px;margin-top:6px}
