@@ -116,16 +116,11 @@ export const passions = [
 ];
 
 /* Fellowships, listed in the personal index */
-export const fellowships: { name: string; by: string; icon?: string; marks?: { name: string; src: string; ar: number; h?: number }[] }[] = [
-  { name: 'Chambers Innovation Fellow', by: 'Indiana University', icon: '/assets/logos/iu.svg' },
-  { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic', marks: [
-    { name: 'The New York Times', src: '/assets/logos/nyt.svg', ar: 7.4 },
-    { name: 'The Guardian', src: '/assets/logos/guardian.png', ar: 3.05, h: 1.55 },
-    { name: 'POLITICO', src: '/assets/logos/politico.svg', ar: 5.53 },
-    { name: 'The Atlantic', src: '/assets/logos/atlantic.svg', ar: 2.86, h: 1.35 },
-  ] },
-  { name: 'Innovation Fellow', by: 'IU Innovates', icon: '/assets/logos/iu.svg' },
-  { name: 'Forté Fellow', by: 'Forté Foundation', icon: '/assets/logos/forte.png' },
+export const fellowships = [
+  { name: 'Chambers Innovation Fellow', by: 'Indiana University' },
+  { name: 'MBA Media Fellow', by: 'The New York Times, The Guardian, POLITICO and The Atlantic' },
+  { name: 'Innovation Fellow', by: 'IU Innovates' },
+  { name: 'Forté Fellow', by: 'Forté Foundation' },
 ];
 
 export const hobbies = ['Watching movies', 'Documenting', 'Tinkering', 'Travelling', 'Writing'];

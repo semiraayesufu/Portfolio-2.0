@@ -3260,3 +3260,5 @@ html body .ab3-index h3{font-family:var(--f-body);font-weight:420;letter-spacing
 .ab3-fellows .fl-by img{height:1.1em}
 .fl-mark{height:calc(.78em * var(--h))}
 .ab3-fellows .fl-marks{gap:8px 16px;margin-top:6px}
+/* one body size everywhere: list descriptions, notes, links, buttons and page intros */
+html body .rs-links em,html body .rs-links b,html body .res-note,html body .rs-more-row .res-btn,html body .rs-more-row .rs-more,html body .by-tile .by-line,html body .pp-desc,html body .ab5-hero .pp-desc{font-size:var(--t-body)}
