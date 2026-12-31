@@ -3263,3 +3263,12 @@ html body .rs-links em,html body .rs-links b,html body .res-note,html body .rs-m
 /* contact tiles: the icon takes the service's own colour on hover */
 .ct-tile .ct-ico{transition:transform .35s var(--out),color .25s ease}
 .ct-tile:hover .ct-ico,.ct-tile:focus-visible .ct-ico{color:var(--brand)}
+/* contact tiles fill with the service's colour on hover */
+.ct-tile{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.ct-tile:hover,.ct-tile:focus-visible{background:var(--brand);border-color:var(--brand);color:#fff}
+.ct-tile:hover .ct-ico,.ct-tile:focus-visible .ct-ico{color:#fff}
+.ct-tile:hover small,.ct-tile:hover .ct-go,.ct-tile:focus-visible small{color:rgba(255,255,255,.85);stroke:#fff}
+/* Medium and GitHub are black brands: they invert to the page's ink colour so they show in dark mode too */
+.ct-tile[style*="#111111"]:hover,.ct-tile[style*="#111111"]:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ct-tile[style*="#111111"]:hover .ct-ico,.ct-tile[style*="#111111"]:focus-visible .ct-ico{color:var(--bg)}
+.ct-tile[style*="#111111"]:hover small,.ct-tile[style*="#111111"]:hover .ct-go{color:color-mix(in srgb,var(--bg) 80%,transparent);stroke:var(--bg)}
