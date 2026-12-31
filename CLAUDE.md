@@ -54,7 +54,7 @@ Check a change on a phone-width screen (about 390px) as well as desktop. Nothing
 - Nothing slanted or tilted.
 - Vary highlight colours (green, pink, violet), not only green.
 - Each case study uses its own brand colours, matching its project card.
-- Keep font sizes even across the site. Body text is 15.5px on desktop and 14.5px on phones, line height about 1.5. The About quote stays in Newsreader italic.
+- Keep font sizes even across the site. Body text is 15.5px on desktop and 14.5px on phones, line height about 1.45. The About quote stays in Newsreader italic.
 - Light mode has no grain texture. Dark mode keeps it.
 
 ## Writing style
