@@ -3272,3 +3272,4 @@ html body .rs-links em,html body .rs-links b,html body .res-note,html body .rs-m
 .ct-tile[style*="#111111"]:hover,.ct-tile[style*="#111111"]:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .ct-tile[style*="#111111"]:hover .ct-ico,.ct-tile[style*="#111111"]:focus-visible .ct-ico{color:var(--bg)}
 .ct-tile[style*="#111111"]:hover small,.ct-tile[style*="#111111"]:hover .ct-go{color:color-mix(in srgb,var(--bg) 80%,transparent);stroke:var(--bg)}
+html body .ct-tile .ct-name{font-size:var(--t-body)}html body .ct-tile .ct-name small{font-size:var(--t-body)}
