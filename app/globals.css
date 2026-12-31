@@ -3225,3 +3225,4 @@ html body .rc-box .rb-title{font-family:var(--f-body);font-weight:420;font-varia
 /* the photo turns to colour while the name is colourful */
 html body .name .slot .frame img{transition:filter .9s ease,transform 1.4s var(--swap)}
 html body .name.is-lit .slot .frame img,html body .name.is-lit .pic:hover .slot .frame img{filter:none}
+@media (max-width:760px){.cs-pn .cs-pn-next{order:-1}}

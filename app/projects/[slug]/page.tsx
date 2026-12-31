@@ -53,7 +53,7 @@ export default async function CasePage({ params }: Props) {
           {[...(order.indexOf(c) > 0 ? [{ x: prev, label: 'Previous case study' }] : []), { x: next, label: 'Next case study' }].map(({ x, label }) => {
             const k = cardOf(x);
             return (
-              <div key={label} className="cs-pn-item">
+              <div key={label} className={`cs-pn-item${label.startsWith('Next') ? ' cs-pn-next' : ''}`}>
                 <p className={`cs-label cs-pn-label${label.startsWith('Next') ? ' is-next' : ''}`}>
                   {label.startsWith('Previous') && <span className="cs-pn-arrow" aria-hidden="true">←</span>}
                   {label}
