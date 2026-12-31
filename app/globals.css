@@ -3228,3 +3228,7 @@ html body .name.is-lit .slot .frame img,html body .name.is-lit .pic:hover .slot 
 @media (max-width:760px){.cs-pn .cs-pn-next{order:-1}}
 /* hero photos always in colour */
 html body .name .slot .frame img,html body .name .pic:hover .slot .frame img,html body .name.is-lit .slot .frame img{filter:none}
+/* About backstory: organisations shown with their logos in line */
+.org{display:inline-flex;align-items:baseline;gap:.3em;color:var(--ink);font-weight:500;white-space:nowrap}
+.org img{height:1.05em;width:auto;align-self:center;transform:translateY(.02em)}
+.org-mark{display:inline-block;height:.92em;aspect-ratio:var(--ar);vertical-align:-.12em;background:var(--ink);-webkit-mask:var(--src) no-repeat center/contain;mask:var(--src) no-repeat center/contain}

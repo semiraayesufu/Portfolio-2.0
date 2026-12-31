@@ -14,6 +14,11 @@ export const metadata: Metadata = {
 
 const Go = () => <svg className="wr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>;
 
+/* an organisation named in running text, with its logo in line, like a business card mention */
+const Org = ({ name, icon, mark, ar, h }: { name: string; icon?: string; mark?: string; ar?: number; h?: string }) => mark
+  ? <span className="org org-mark" role="img" aria-label={name} style={{ ['--src' as string]: `url(${mark})`, ['--ar' as string]: ar, ...(h ? { height: h, verticalAlign: '-.3em' } : {}) }} />
+  : <span className="org"><img src={icon} alt="" aria-hidden="true" />{name}</span>;
+
 export default function About() {
   return (
     <>
@@ -42,9 +47,9 @@ export default function About() {
               <div className="ab3-text">
                 <p>Give me a laptop and I can disappear for days.</p>
                 <p>For as long as I can remember, I’ve loved <span className="hl">tinkering with technology</span> and imagining what it could make possible for me and for others. Once I understand a tool, I start to see how I could put it to work, through software I build, skills I teach and workflows I design.</p>
-                <p>Early on, that looked like designing experiences at Selar that helped <span className="hl hl-pink">240,000 African creators</span> turn their knowledge into products they could sell worldwide, generating <span className="hl">over $7 million</span> in earnings. I then joined Blue Fintech as its <span className="hl">founding PM</span> to expand access to mobile payments in Nigeria, and grew peer-to-peer payments from 500 to <span className="hl hl-violet">50,000 active users</span> in six months post-launch.</p>
-                <p>Along the way, I saw how few women and girls in Africa had access to technology, let alone the chance to build with it. I founded <span className="hl hl-violet">Path4Her</span> to change that. Through teaching and mentorship, our nonprofit has helped <span className="hl hl-pink">more than 2,000 women and girls</span> build their tech and AI literacy.</p>
-                <p>Eventually, knowing how to build wasn’t enough. I wanted to understand the business decisions behind what gets built and why. That curiosity took me to the <span className="hl">Kelley School of Business</span> and into <span className="hl hl-violet">AI strategy at The New York Times</span>. Today, I bring all of that experience into exploring what AI makes possible.</p>
+                <p>Early on, that looked like designing experiences at <Org mark="/assets/logos/selar.png" ar={1.94} h="1.25em" name="Selar" /> that helped <span className="hl hl-pink">240,000 African creators</span> turn their knowledge into products they could sell worldwide, generating <span className="hl">over $7 million</span> in earnings. I then joined Blue Fintech as its <span className="hl">founding PM</span> to expand access to mobile payments in Nigeria, and grew peer-to-peer payments from 500 to <span className="hl hl-violet">50,000 active users</span> in six months post-launch.</p>
+                <p>Along the way, I saw how few women and girls in Africa had access to technology, let alone the chance to build with it. I founded <Org icon="/assets/builds/logo-path4her.png" name="Path4Her" /> to change that. Through teaching and mentorship, our nonprofit has helped <span className="hl hl-pink">more than 2,000 women and girls</span> build their tech and AI literacy.</p>
+                <p>Eventually, knowing how to build wasn’t enough. I wanted to understand the business decisions behind what gets built and why. That curiosity took me to the <span className="hl">Kelley School of Business</span> and into AI strategy at <Org mark="/assets/logos/nyt.svg" ar={7.4} name="The New York Times" />. Today, I bring all of that experience into exploring what AI makes possible.</p>
                 <p>Underneath it all is the question that first drew me to technology. How can it create meaningful and positive change for others?</p>
               </div>
               <a className="ct-cv ab5-cv" href="https://docs.google.com/document/d/1vtkdFNdGjAIQ-ZkoBs7pWNnW5DEOTHTKMo3Rb1MbFZQ/export?format=pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></a>
