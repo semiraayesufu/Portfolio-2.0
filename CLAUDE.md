@@ -47,14 +47,14 @@ Check a change on a phone-width screen (about 390px) as well as desktop. Nothing
 
 ## Design rules
 
-- Fonts: Fraunces for display and headings, Newsreader for body text ("newsletter font"), DM Mono only for small labels.
+- Fonts: Fraunces for display and headings, Geist for body text (16px desktop, 15px phones), DM Mono only for small labels.
 - No numbers with a dot or slash inside the zero.
 - No Claude-style cream and orange colours.
 - No numbered circles or rows of dots.
 - Nothing slanted or tilted.
 - Vary highlight colours (green, pink, violet), not only green.
 - Each case study uses its own brand colours, matching its project card.
-- Keep font sizes even across the site. Body text is 17.5px on desktop and 16.5px on phones.
+- Keep font sizes even across the site. Body text is 16px on desktop and 15px on phones.
 - Light mode has no grain texture. Dark mode keeps it.
 
 ## Writing style
