@@ -3273,3 +3273,11 @@ html body .rs-links em,html body .rs-links b,html body .res-note,html body .rs-m
 .ct-tile[style*="#111111"]:hover .ct-ico,.ct-tile[style*="#111111"]:focus-visible .ct-ico{color:var(--bg)}
 .ct-tile[style*="#111111"]:hover small,.ct-tile[style*="#111111"]:hover .ct-go{color:color-mix(in srgb,var(--bg) 80%,transparent);stroke:var(--bg)}
 html body .ct-tile .ct-name{font-size:var(--t-body)}html body .ct-tile .ct-name small{font-size:var(--t-body)}
+/* Email tile fills with the site's own pink; dark text on the light pink of dark mode */
+.ct-tile[style*="--c-pink"]:hover,.ct-tile[style*="--c-pink"]:focus-visible{color:#1A0A11}
+.ct-tile[style*="--c-pink"]:hover .ct-ico,.ct-tile[style*="--c-pink"]:focus-visible .ct-ico{color:#1A0A11}
+.ct-tile[style*="--c-pink"]:hover small,.ct-tile[style*="--c-pink"]:hover .ct-go{color:rgba(26,10,17,.8);stroke:#1A0A11}
+html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover,html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover .ct-ico{color:#fff}
+html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover small{color:rgba(255,255,255,.85)}
+html[data-theme="light"] .ct-tile[style*="--c-pink"]:hover .ct-go{stroke:#fff}
+.ct-tile:hover .ct-go,.ct-tile:focus-visible .ct-go{color:inherit;stroke:currentColor}.ct-tile:hover .ct-go path,.ct-tile:focus-visible .ct-go path{stroke:currentColor}
